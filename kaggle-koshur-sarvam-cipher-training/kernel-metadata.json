@@ -1,0 +1,13 @@
+{
+  "id": "sameerahmadnajar/koshur-sarvam-cipher-training",
+  "title": "Koshur Sarvam Cipher QLoRA Training",
+  "code_file": "kaggle-koshur-sarvam-cipher-training.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_internet": true,
+  "dataset_sources": [],
+  "competition_sources": [],
+  "kernel_sources": []
+}
