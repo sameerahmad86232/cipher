@@ -2,6 +2,17 @@
 
 Checked 3 December 2026 while preparing additional translation resources for Cipher.
 
+## New online leads checked 3 December 2026
+
+| Source | What it offers | Rights / limitations | Decision |
+| --- | --- | --- | --- |
+| [Koshur-Sarvam-4B](https://huggingface.co/Jibby1729/Koshur-Sarvam-4B) and [its separate diacritizer](https://huggingface.co/Jibby1729/Koshur-JibDiacritizer-152M) | Publicly reported KATHE 2026 mean 14.91 across four held-out sets; 4-bit variant reported at 14.90 and about 3.5 GB VRAM. Training used 108,322 pairs from BPCC human seed, BPCC-H-Daily and NLLB-Seed; model publisher reports dropping 21,504 Qamar-derived pairs after alignment review. | Translator is GPL-3.0 and uses Gemma 3 under Gemma Terms of Use. Results are publisher-reported; check the precise license obligations and test independently before product adoption. | Strong candidate to benchmark against Cipher's current NLLB 600M model. It does not itself give Cipher additional corpus rights. |
+| [AI4Bharat Sangraha](https://huggingface.co/datasets/ai4bharat/sangraha) | Verified Kashmiri (`kas`) text is listed as about 0.5 million tokens. Dataset card reports monolingual material, including curated web text, OCR, and transcripts. | CC BY 4.0 per card; preserve attribution and verify Kashmiri script/source quality. This is not parallel translation data. | Candidate for a small, source-attributed fluency resource after inspecting the `kas` subset. |
+| [PleIAs YouTube-Commons](https://huggingface.co/datasets/PleIAs/YouTube-Commons) | CC BY transcripts from videos, with channel/video provenance; automatic translations are listed for English, French, Spanish, German, Russian, Italian and Dutch. | Very large (163 GB); published language list does not identify Kashmiri among its listed languages. Speech recognition/automatic translations need quality checks; attribution must be retained. | Do not download wholesale. No evidence found that Kashmiri is present, so it is not currently a viable Kashmiri source. Individual CC BY Kashmiri videos may be reviewed and transcribed under their video license, with source attribution. |
+| [LDC-IL Kashmiri Parallel Text Corpus](https://data.ldcil.org/kashmiri-parallel-text-corpus-linguistic-features-and-structures) | 5,332 aligned sentences/phrases organized by 159 grammar categories; 30,820 Kashmiri words across English and Indian languages. | Paid, single-language component pricing; commercial and non-commercial undertakings apply. | Strong structured parallel-data lead if Cipher's owner chooses to purchase and accepts the terms. No purchase made. |
+
+The Koshur-Sarvam result is the strongest public comparison found during this check, but is not an independent guarantee of Cipher quality or a license to reuse training rows. YouTube is useful for conversational speech and potential ASR/TTS work, but only source-licensed, transcribed, language-verified recordings with speaker consent/provenance should enter speech training; YouTube subtitles should not be treated as Kashmiri-English gold pairs by default.
+
 ## Use now
 
 | Source | Material | Reuse terms | Decision |
