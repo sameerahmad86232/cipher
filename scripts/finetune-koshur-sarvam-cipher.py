@@ -25,7 +25,7 @@ DATA = Path(os.getenv("CIPHER_DATA_DIR", ROOT / "training-data"))
 OUT = Path(os.getenv("OUTPUT_DIR", "/kaggle/working/cipher-koshur-sarvam"))
 MODEL_ID = os.getenv("BASE_MODEL", "Jibby1729/Koshur-Sarvam-4B")
 SEED = 2603
-EVAL_MAX = int(os.getenv("EVAL_MAX", "128"))
+EVAL_MAX = int(os.getenv("EVAL_MAX", "16"))
 
 if not torch.cuda.is_available():
     raise SystemExit("CUDA GPU required; no training was started.")
@@ -113,7 +113,8 @@ compute_dtype = torch.bfloat16 if bf16 else torch.float16
 bnb = BitsAndBytesConfig(load_in_4bit=True, bnb_4bit_quant_type="nf4",
                          bnb_4bit_use_double_quant=True, bnb_4bit_compute_dtype=compute_dtype)
 model = AutoModelForCausalLM.from_pretrained(MODEL_ID, quantization_config=bnb,
-                                              torch_dtype=compute_dtype, device_map="auto")
+                                              torch_dtype=compute_dtype,
+                                              device_map={"": torch.cuda.current_device()})
 model.config.use_cache = False
 model = prepare_model_for_kbit_training(model, use_gradient_checkpointing=True)
 peft_config = LoraConfig(r=16, lora_alpha=32, lora_dropout=0.05, bias="none",
@@ -144,7 +145,7 @@ args = TrainingArguments(
     per_device_train_batch_size=1, per_device_eval_batch_size=1,
     gradient_accumulation_steps=8, learning_rate=1.0e-5,
     warmup_ratio=0.03, lr_scheduler_type="cosine", logging_steps=25,
-    eval_strategy="steps", eval_steps=100, save_strategy="steps", save_steps=100,
+    eval_strategy="epoch", save_strategy="epoch",
     save_total_limit=2, gradient_checkpointing=True,
     fp16=not bf16, bf16=bf16, optim="paged_adamw_8bit",
     max_grad_norm=0.3, report_to="none", seed=SEED,
@@ -159,9 +160,11 @@ def generate(text):
                                       {"role": "user", "content": text}],
                                      tokenize=False, add_generation_prompt=True)
     inputs = tok(prompt, return_tensors="pt", truncation=True, max_length=256).to(model.device)
+    end_of_turn = tok.convert_tokens_to_ids("<end_of_turn>")
+    stop_ids = list(dict.fromkeys([int(end_of_turn), int(tok.eos_token_id)]))
     with torch.no_grad():
         output = model.generate(**inputs, max_new_tokens=192, num_beams=1, do_sample=False,
-                                eos_token_id=tok.eos_token_id, pad_token_id=tok.pad_token_id)
+                                eos_token_id=stop_ids, pad_token_id=tok.pad_token_id)
     return tok.decode(output[0, inputs["input_ids"].shape[1]:], skip_special_tokens=True).strip()
 
 # Measure before/after with the same deterministic held-out examples.
