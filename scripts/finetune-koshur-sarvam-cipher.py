@@ -29,6 +29,8 @@ EVAL_MAX = int(os.getenv("EVAL_MAX", "16"))
 
 if not torch.cuda.is_available():
     raise SystemExit("CUDA GPU required; no training was started.")
+if torch.cuda.device_count() != 1:
+    raise SystemExit("This quantized run must use one visible GPU; set CUDA_VISIBLE_DEVICES=0 before starting Python.")
 
 def normalize(s):
     return " ".join(str(s or "").strip().split())
