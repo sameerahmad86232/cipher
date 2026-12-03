@@ -20,27 +20,37 @@ def valid(en, ks):
             and any("\u0600" <= char <= "\u06ff" for char in ks))
 
 
-def add(rows, en, ks, source, tier):
+def add(rows, en, ks, source, tier, license_name=None, source_component=None, source_url=None):
     original_ks = str(ks)
     en, ks = normalize(en), normalize(ks)
     if valid(en, ks):
-        rows.append({"english": en, "kashmiri": ks, "kashmiriOriginal": original_ks, "source": source, "tier": tier})
+        rows.append({"english": en, "kashmiri": ks, "kashmiriOriginal": original_ks,
+                     "source": source, "tier": tier, "license": license_name,
+                     "sourceComponent": source_component, "sourceUrl": source_url})
 
 
-def paired_lines(rows, english_path, kashmiri_path, source, tier):
+def paired_lines(rows, english_path, kashmiri_path, source, tier, license_name=None, source_url=None):
     english = english_path.read_text(encoding="utf-8-sig").splitlines()
     kashmiri = kashmiri_path.read_text(encoding="utf-8-sig").splitlines()
     if len(english) != len(kashmiri):
         raise ValueError(f"Misaligned files for {source}: {len(english)} != {len(kashmiri)}")
     for en, ks in zip(english, kashmiri):
-        add(rows, en, ks, source, tier)
+        add(rows, en, ks, source, tier, license_name=license_name, source_url=source_url)
 
 
-def read_bpcc(rows, path):
+def read_bpcc(rows, path, component, license_name):
+    if not component or not license_name:
+        raise ValueError("BPCC import requires explicit --bpcc-component and --bpcc-license metadata")
     with path.open(encoding="utf-8-sig", newline="") as handle:
         for row in csv.DictReader(handle, delimiter="\t"):
             if row.get("src_lang") == "eng_Latn" and row.get("tgt_lang") == "kas_Arab":
-                add(rows, row.get("src", ""), row.get("tgt", ""), "bpcc", "silver")
+                row_component = row.get("component") or row.get("source_component")
+                if row_component and row_component != component:
+                    raise ValueError(f"BPCC row component {row_component!r} does not match declared {component!r}")
+                if not row_component and component.lower() in ("all", "aggregate", "mixed"):
+                    raise ValueError("Aggregate BPCC TSV needs a component/source_component column for row-level licensing")
+                add(rows, row.get("src", ""), row.get("tgt", ""), "bpcc", "silver",
+                    license_name=license_name, source_component=component)
 
 
 def read_flores(rows, path, source):
@@ -50,7 +60,8 @@ def read_flores(rows, path, source):
         if not {"sentence_eng_Latn", "sentence_kas_Arab"}.issubset(reader.fieldnames or []):
             raise ValueError(f"Expected FLORES bilingual TSV columns in {path}")
         for row in reader:
-            add(rows, row["sentence_eng_Latn"], row["sentence_kas_Arab"], source, "eval")
+            add(rows, row["sentence_eng_Latn"], row["sentence_kas_Arab"], source, "eval",
+                license_name="CC BY-SA 4.0", source_url="https://github.com/facebookresearch/flores")
 
 
 def split_key(en):
@@ -60,11 +71,13 @@ def split_key(en):
 def prepare(args):
     train, evaluation = [], []
     if args.bpcc:
-        read_bpcc(train, args.bpcc)
+        read_bpcc(train, args.bpcc, args.bpcc_component, args.bpcc_license)
     if args.qamar30:
-        paired_lines(train, args.qamar30 / "English.txt", args.qamar30 / "Kashmiri.txt", "qamar30", "noncommercial")
+        paired_lines(train, args.qamar30 / "English.txt", args.qamar30 / "Kashmiri.txt", "qamar30", "noncommercial",
+                     license_name="CC BY-NC-SA 4.0", source_url="https://huggingface.co/datasets/SMUQamar/Kashmiri-English-Parallel-Corpus")
     if args.qamar270:
-        paired_lines(train, args.qamar270 / "English.txt", args.qamar270 / "Kashmiri.txt", "qamar270", "noncommercial")
+        paired_lines(train, args.qamar270 / "English.txt", args.qamar270 / "Kashmiri.txt", "qamar270", "noncommercial",
+                     license_name="CC BY-NC-SA 4.0", source_url="https://huggingface.co/datasets/SMUQamar/Kashmiri-English-Dataset-270K")
     if (args.qamar30 or args.qamar270) and not args.allow_noncommercial:
         raise ValueError("Qamar datasets are CC BY-NC-SA 4.0. Pass --allow-noncommercial only for a noncommercial workflow.")
     if args.flores:
@@ -78,7 +91,12 @@ def prepare(args):
         for line in args.approved.read_text(encoding="utf-8").splitlines():
             if line.strip():
                 row = json.loads(line)
-                add(train, row["english"], row["kashmiri"], "owner-approved", "gold")
+                source_meta = row.get("source")
+                if isinstance(source_meta, dict):
+                    add(train, row["english"], row["kashmiri"], source_meta.get("name", "owner-approved"), "gold",
+                        license_name=source_meta.get("license"), source_url=source_meta.get("url"))
+                else:
+                    add(train, row["english"], row["kashmiri"], "owner-approved", "gold")
 
     normalization_report = None
     if getattr(args, "normalize_kashmiri", False):
@@ -132,6 +150,8 @@ def prepare(args):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--bpcc", type=Path, help="Local, access-approved kas_Arab.tsv")
+    parser.add_argument("--bpcc-component", help="Exact BPCC component, e.g. BPCC-H-Daily, BPCC-H-Wiki, NLLB-Seed, or BPCC-Mined")
+    parser.add_argument("--bpcc-license", help="License for that exact BPCC component, confirmed from its source card")
     parser.add_argument("--qamar30", type=Path, help="Directory with English.txt and Kashmiri.txt")
     parser.add_argument("--qamar270", type=Path, help="Directory with English.txt and Kashmiri.txt")
     parser.add_argument("--allow-noncommercial", action="store_true")

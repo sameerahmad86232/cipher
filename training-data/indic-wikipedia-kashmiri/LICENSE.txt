@@ -1,0 +1,9 @@
+This subset is redistributed under the Creative Commons Attribution-ShareAlike
+4.0 International license (CC BY-SA 4.0), as stated on the source dataset card.
+
+License text: https://creativecommons.org/licenses/by-sa/4.0/legalcode
+
+Attribution: Mansi Aggarwal, Indic Wikipedia Text Corpus: 20 Languages, Kaggle
+(https://www.kaggle.com/datasets/mansiaggarwal88/indian-language-wikipedia-corpus-20-languages).
+Underlying article text is from Kashmiri Wikipedia; each article URL is retained
+in the corresponding JSONL record.

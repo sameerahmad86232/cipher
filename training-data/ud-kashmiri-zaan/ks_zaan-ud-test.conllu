@@ -1,0 +1,3409 @@
+# sent_id = ks_nehru_001
+# text = جَواہَر لال نِہروٗ ، یُس چھُ پَنٛڈِت نِہروٗ یا چاچا نِہروٗ ناوَن سٟتؠ تہِ زاننہٕ یِوان اوس اَكھ ہِندوستٲنؠ سِیاسَتھ دان، ؤکیٖل، أدیٖب تہٕ 1947 پؠٹھٕ 1964 تام گۄڈنُیٛک ہِندوستأنؠ ؤزیٖرِ اَعظَم۔
+# original_text = جَواہَر لال نِہروٗ ، یُس چھُ پَنٛڈِت نِہروٗ یا چاچا نِہروٗ ناوَن سٟتؠ تہِ زاننہٕ یِوان اوس اَكھ ہِندوستٲنؠ سِیاسَتھ دان، ؤکیٖل، أدیٖب تہٕ 1947 پؠٹھٕ 1964 تام گۄڈنُیٛک ہِندوستأنؠ ؤزیٖرِ اَعظَم۔
+# translit = javāhar lāl nihrū , yus chhu panḍit nihrū yā chāchā nihrū nāvan sụ̄tʲ ti zānnụ yivān ōs akh hindōstạ̄nʲ siyāsath dān, vạkīl, ạdīb tụ 1947 pʲṭhụ 1964 tām gọḍnuyk hindōstạnʲ vạzīri azam.
+# translation = Jawaharlal Nehru, also known by the names Pandit Nehru or Chacha Nehru, was an Indian statesman, lawyer, writer, and the first Prime Minister of India from 1947 to 1964.
+# rtl = yes
+1	جَواہَر	جَواہَر	PROPN	_	_	21	nsubj	_	_
+2	لال	لال	PROPN	_	_	1	flat	_	_
+3	نِہروٗ	نِہروٗ	PROPN	_	_	1	flat	_	_
+4	،	،	PUNCT	_	_	15	punct	_	_
+5	یُس	یُس	PRON	_	PronType=Rel	15	nsubj:pass	_	_
+6	چھُ	آسُن	AUX	_	Mood=Ind|Tense=Pres|VerbForm=Fin	15	aux	_	_
+7	پَنٛڈِت	پَنٛڈِت	PROPN	_	_	12	nmod	_	_
+8	نِہروٗ	نِہروٗ	PROPN	_	_	7	flat	_	_
+9	یا	یا	CCONJ	_	_	10	cc	_	_
+10	چاچا	چاچا	PROPN	_	_	7	conj	_	_
+11	نِہروٗ	نِہروٗ	PROPN	_	_	10	flat	_	_
+12	ناوَن	ناو	NOUN	_	_	15	obl	_	_
+13	سٟتؠ	سٟتؠ	ADP	_	_	12	case	_	_
+14	تہِ	تہِ	PART	_	_	15	advmod	_	_
+15	زاننہٕ	زانُن	VERB	_	VerbForm=Inf	1	acl:relcl	_	_
+16	یِوان	یُن	AUX	_	VerbForm=Part	15	aux:pass	_	_
+17	اوس	آسُن	AUX	_	Mood=Ind|Tense=Past|VerbForm=Fin	21	cop	_	_
+18	اَكھ	اَکھ	DET	_	PronType=Ind	21	det	_	CorrectForm=اَکھ
+19	ہِندوستٲنؠ	ہِندوستٲنؠ	ADJ	_	_	21	amod	_	_
+20	سِیاسَتھ	سِیاسَتھ	NOUN	_	_	21	compound	_	_
+21	دان	دان	NOUN	_	_	0	root	_	SpaceAfter=No
+22	،	،	PUNCT	_	_	23	punct	_	_
+23	ؤکیٖل	ؤکیٖل	NOUN	_	_	21	conj	_	SpaceAfter=No
+24	،	،	PUNCT	_	_	25	punct	_	_
+25	أدیٖب	أدیٖب	NOUN	_	_	21	conj	_	_
+26	تہٕ	تہٕ	CCONJ	_	_	33	cc	_	_
+27	1947	1947	NUM	_	NumType=Card	33	nmod	_	_
+28	پؠٹھٕ	پؠٹھٕ	ADP	_	_	27	case	_	_
+29	1964	1964	NUM	_	NumType=Card	33	nmod	_	_
+30	تام	تام	ADP	_	_	29	case	_	_
+31	گۄڈنُیٛک	گۄڈنُیٛک	ADJ	_	_	33	amod	_	_
+32	ہِندوستأنؠ	ہِندوستٲنؠ	ADJ	_	_	33	amod	_	_
+33	ؤزیٖرِ	ؤزیٖر	NOUN	_	_	21	conj	_	_
+34	اَعظَم	اَعظَم	ADJ	_	_	33	amod	_	SpaceAfter=No
+35	۔	۔	PUNCT	_	_	21	punct	_	_
+
+# sent_id = ks_nehru_002
+# text = سُہ اوس وُہمہِ صٔدی یَس مَنٛز ہِندوستٲنؠ آزٲدی تٔحریٖکہٕ سُنٛد اَکھ سؠٹھا بۆڈ رَہنُما۔
+# original_text = سُہ اوس وُہمہِ صٔدی یَس مَنٛز ہِندوستٲنؠ آزٲدی تٔحریٖکہٕ سُنٛد اَکھ سؠٹھا بۆڈ رَہنُما۔
+# translit = suh ōs vuhmi sạdī yas manz hindōstạ̄nʲ āzạ̄dī tạhrīkụ sund akh sʲṭhā boḍ rahnumā.
+# translation = He was one of the very great leaders of the Indian independence movement in the twentieth century.
+# rtl = yes
+1	سُہ	سُہ	PRON	_	Gender=Masc|Number=Sing|Person=3|PronType=Prs	14	nsubj	_	_
+2	اوس	آسُن	AUX	_	Mood=Ind|Tense=Past|VerbForm=Fin	14	cop	_	_
+3	وُہمہِ	وُہُم	ADJ	_	_	4	amod	_	_
+4	صٔدی	صٔدی	NOUN	_	_	14	obl	_	_
+5	یَس	یَس	ADP	_	_	4	case	_	_
+6	مَنٛز	مَنٛز	ADP	_	_	4	case	_	_
+7	ہِندوستٲنؠ	ہِندوستٲنؠ	ADJ	_	_	9	amod	_	_
+8	آزٲدی	آزٲدی	NOUN	_	_	9	nmod	_	_
+9	تٔحریٖکہٕ	تٔحریٖک	NOUN	_	_	14	nmod	_	_
+10	سُنٛد	سُنٛد	ADP	_	_	9	case	_	_
+11	اَکھ	اَکھ	DET	_	PronType=Ind	14	det	_	_
+12	سؠٹھا	سؠٹھا	ADV	_	_	13	advmod	_	_
+13	بۆڈ	بۆڈ	ADJ	_	_	14	amod	_	_
+14	رَہنُما	رَہنُما	NOUN	_	_	0	root	_	SpaceAfter=No
+15	۔	۔	PUNCT	_	_	14	punct	_	_
+
+# sent_id = ks_nehru_003
+# text = نِہروٗ اوس 1929-1930 تہٕ 1936-1937 ہِندوستٲنؠ قومی کانٛگرٛیس سُنٛد صَدٕر تہٕ کٔر ہِندوستٲنؠ جَنٛگہِآزٲدی مَنٛز اَنٛگریٖزی حۆکوٗمَتھ خَلاف مَہاتما گانٛدھی سٟتؠ تٔحریٖک۔
+# original_text = نِہروٗ اوس 1929-1930 تہٕ 1936-1937 ہِندوستٲنؠ قومی کانٛگرٛیس سُنٛد صَدٕر تہٕ کٔر ہِندوستٲنؠ جَنٛگہِآزٲدی مَنٛز اَنٛگریٖزی حۆکوٗمَتھ خَلاف مَہاتما گانٛدھی سٟتؠ تٔحریٖک۔
+# translit = nihrū ōs 1929-1930 tụ 1936-1937 hindōstạ̄nʲ qōmī kāngres sund sadụr tụ kạr hindōstạ̄nʲ jangiāzạ̄dī manz angrīzī hokūmath khalāf mahātmā gāndhī sụ̄tʲ tạhrīk.
+# translation = Nehru was president of the Indian National Congress in 1929-1930 and 1936-1937, and led the movement against British rule alongside Mahatma Gandhi in the Indian freedom struggle.
+# rtl = yes
+1	نِہروٗ	نِہروٗ	PROPN	_	_	10	nsubj	_	_
+2	اوس	آسُن	AUX	_	Mood=Ind|Tense=Past|VerbForm=Fin	10	cop	_	_
+3	1929-1930	1929-1930	NUM	_	NumType=Card	10	obl	_	_
+4	تہٕ	تہٕ	CCONJ	_	_	5	cc	_	_
+5	1936-1937	1936-1937	NUM	_	NumType=Card	3	conj	_	_
+6	ہِندوستٲنؠ	ہِندوستٲنؠ	ADJ	_	_	8	amod	_	_
+7	قومی	قومی	ADJ	_	_	8	amod	_	_
+8	کانٛگرٛیس	کانٛگرٛیس	PROPN	_	_	10	nmod	_	_
+9	سُنٛد	سُنٛد	ADP	_	_	8	case	_	_
+10	صَدٕر	صَدٕر	NOUN	_	_	0	root	_	_
+11	تہٕ	تہٕ	CCONJ	_	_	12	cc	_	_
+12	کٔر	کَرُن	VERB	_	Mood=Ind|Tense=Past|VerbForm=Fin	10	conj	_	_
+13	ہِندوستٲنؠ	ہِندوستٲنؠ	ADJ	_	_	14	amod	_	_
+14	جَنٛگہِآزٲدی	جَنٛگہِآزٲدی	NOUN	_	_	12	obl	_	_
+15	مَنٛز	مَنٛز	ADP	_	_	14	case	_	_
+16	اَنٛگریٖزی	اَنٛگریٖزی	ADJ	_	_	17	amod	_	_
+17	حۆکوٗمَتھ	حۆکوٗمَتھ	NOUN	_	_	12	obl	_	_
+18	خَلاف	خَلاف	ADP	_	_	17	case	_	_
+19	مَہاتما	مَہاتما	PROPN	_	_	12	obl	_	_
+20	گانٛدھی	گانٛدھی	PROPN	_	_	19	flat	_	_
+21	سٟتؠ	سٟتؠ	ADP	_	_	19	case	_	_
+22	تٔحریٖک	تٔحریٖک	NOUN	_	_	12	compound	_	SpaceAfter=No
+23	۔	۔	PUNCT	_	_	10	punct	_	_
+
+# sent_id = ks_nehru_004
+# text = کانٛگرٛیسکِس 1929 لوہوٗر سَبایہِ مَنٛز کۆر تٔمؠ اعلان زِ کانٛگرٛیسُک مَقصَد اوس "پوٗرنٔہ سوَٛراج" (ہِندی: پوٗرٕ آزادی) تہٕ 26 جَنؤری آسہِ آزٲدی دۄہ تہٕ کۆر تَتھ وَقتُک ہِندوستٲنؠ جَنٛڈٕ کھَرٕ۔
+# original_text = کانٛگرٛیسکِس 1929 لوہوٗر سَبایہِ مَنٛز کۆر تٔمؠ اعلان زِ کانٛگرٛیسُک مَقصَد اوس "پوٗرنٔہ سوَٛراج" (ہِندی: پوٗرٕ آزادی) تہٕ 26 جَنؤری آسہِ آزٲدی دۄہ تہٕ کۆر تَتھ وَقتُک ہِندوستٲنؠ جَنٛڈٕ کھَرٕ۔
+# translit = kāngreskis 1929 lōhūr sabāyi manz kor tạmʲ alān zi kāngresuk maqsad ōs "pūrnạh svarāj" (hindī: pūrụ āzādī) tụ 26 janvạrī āsi āzạ̄dī dọh tụ kor tath vaqtuk hindōstạ̄nʲ janḍụ kharụ.
+# translation = At the Congress's 1929 Lahore session he declared that the Congress's aim was 'Purna Swaraj' (complete independence), that 26 January would be independence day, and had the Indian flag of that time hoisted.
+# rtl = yes
+1-2	کانٛگرٛیسکِس	_	_	_	_	_	_	_	_
+1	کانٛگرٛیس	کانٛگرٛیس	PROPN	_	_	5	nmod	_	_
+2	کِس	کِس	ADP	_	_	1	case	_	_
+3	1929	1929	NUM	_	NumType=Card	5	nummod	_	_
+4	لوہوٗر	لوہوٗر	PROPN	_	_	5	compound	_	_
+5	سَبایہِ	سَبا	NOUN	_	_	7	obl	_	_
+6	مَنٛز	مَنٛز	ADP	_	_	5	case	_	_
+7	کۆر	کَرُن	VERB	_	Mood=Ind|Tense=Past|VerbForm=Fin	0	root	_	_
+8	تٔمؠ	سُہ	PRON	_	Gender=Masc|Number=Sing|Person=3|PronType=Prs	7	nsubj	_	_
+9	اعلان	اعلان	NOUN	_	_	7	compound	_	_
+10	زِ	زِ	SCONJ	_	_	15	mark	_	_
+11	کانٛگرٛیسُک	کانٛگرٛیس	PROPN	_	_	12	nmod	_	_
+12	مَقصَد	مَقصَد	NOUN	_	_	15	nsubj	_	_
+13	اوس	آسُن	AUX	_	Mood=Ind|Tense=Past|VerbForm=Fin	15	cop	_	_
+14	"	"	PUNCT	_	_	15	punct	_	SpaceAfter=No
+15	پوٗرنٔہ	پوٗرنٔہ	PROPN	_	_	7	ccomp	_	_
+16	سوَٛراج	سوَٛراج	PROPN	_	_	15	flat	_	SpaceAfter=No
+17	"	"	PUNCT	_	_	15	punct	_	_
+18	(	(	PUNCT	_	_	22	punct	_	SpaceAfter=No
+19	ہِندی	ہِندی	PROPN	_	_	22	nmod	_	SpaceAfter=No
+20	:	:	PUNCT	_	_	19	punct	_	_
+21	پوٗرٕ	پوٗرٕ	ADJ	_	_	22	amod	_	_
+22	آزادی	آزادی	NOUN	_	_	15	appos	_	SpaceAfter=No
+23	)	)	PUNCT	_	_	22	punct	_	_
+24	تہٕ	تہٕ	CCONJ	_	_	29	cc	_	_
+25	26	26	NUM	_	NumType=Card	26	nummod	_	_
+26	جَنؤری	جَنؤری	PROPN	_	_	29	nsubj	_	_
+27	آسہِ	آسُن	AUX	_	Mood=Ind|Tense=Fut|VerbForm=Fin	29	cop	_	_
+28	آزٲدی	آزٲدی	NOUN	_	_	29	compound	_	_
+29	دۄہ	دۄہ	NOUN	_	_	15	conj	_	_
+30	تہٕ	تہٕ	CCONJ	_	_	31	cc	_	_
+31	کۆر	کَرُن	VERB	_	Mood=Ind|Tense=Past|VerbForm=Fin	7	conj	_	_
+32	تَتھ	سُہ	DET	_	PronType=Dem	33	det	_	_
+33	وَقتُک	وَقتھ	NOUN	_	_	35	nmod	_	_
+34	ہِندوستٲنؠ	ہِندوستٲنؠ	ADJ	_	_	35	amod	_	_
+35	جَنٛڈٕ	جَنٛڈٕ	NOUN	_	_	31	obj	_	_
+36	کھَرٕ	کھارُن	VERB	_	VerbForm=Part	31	xcomp	_	SpaceAfter=No
+37	۔	۔	PUNCT	_	_	7	punct	_	_
+
+# sent_id = ks_nehru_005
+# text = اِجلاسہِ پَتہٕ بَنیٛوو سُہ تٔحریٖکہِ آزٲدی سُنٛد اَکھ اَہَم رَہنُما۔
+# original_text = اِجلاسہِ پَتہٕ بَنیٛوو سُہ تٔحریٖکہِ آزٲدی سُنٛد اَکھ اَہَم رَہنُما۔
+# translit = ijlāsi patụ banyōv suh tạhrīki āzạ̄dī sund akh aham rahnumā.
+# translation = After the session he became an important leader of the freedom movement.
+# rtl = yes
+1	اِجلاسہِ	اِجلاس	NOUN	_	_	3	obl	_	_
+2	پَتہٕ	پَتہٕ	ADP	_	_	1	case	_	_
+3	بَنیٛوو	بَنُن	VERB	_	Mood=Ind|Tense=Past|VerbForm=Fin	0	root	_	_
+4	سُہ	سُہ	PRON	_	Gender=Masc|Number=Sing|Person=3|PronType=Prs	3	nsubj	_	_
+5	تٔحریٖکہِ	تٔحریٖک	NOUN	_	_	10	nmod	_	_
+6	آزٲدی	آزٲدی	NOUN	_	_	5	nmod	_	_
+7	سُنٛد	سُنٛد	ADP	_	_	5	case	_	_
+8	اَکھ	اَکھ	DET	_	PronType=Ind	10	det	_	_
+9	اَہَم	اَہَم	ADJ	_	_	10	amod	_	_
+10	رَہنُما	رَہنُما	NOUN	_	_	3	xcomp	_	SpaceAfter=No
+11	۔	۔	PUNCT	_	_	3	punct	_	_
+
+# sent_id = ks_nehru_006
+# text = 1929-1931 اَس مَنٛز لیچھِ تٔمؠ بَننہٕ وول ہِندوستٲنؠ قومَس تہٕ کانٛگرٛیسَس باپَتھ اِقتِصٲدی پالسی تہٕ ژۄداہ بُنؠ‌یٲدی حَق۔
+# original_text = 1929-1931 اَس مَنٛز لیچھِ تٔمؠ بَننہٕ وول ہِندوستٲنؠ قومَس تہٕ کانٛگرٛیسَس باپَتھ اِقتِصٲدی پالسی تہٕ ژۄداہ بُنؠ‌یٲدی حَق۔
+# translit = 1929-1931 as manz lechhi tạmʲ bannụ vōl hindōstạ̄nʲ qōmas tụ kāngresas bāpath iqtisạ̄dī pālsī tụ tsọdāh bunʲyạ̄dī haq.
+# translation = In 1929-1931 he drafted the economic policy and fourteen fundamental rights for the Indian nation that was to be formed and for the Congress.
+# rtl = yes
+1	1929-1931	1929-1931	NUM	_	NumType=Card	4	obl	_	_
+2	اَس	اَس	ADP	_	_	1	case	_	_
+3	مَنٛز	مَنٛز	ADP	_	_	1	case	_	_
+4	لیچھِ	لیکھُن	VERB	_	Mood=Ind|Tense=Past|VerbForm=Fin	0	root	_	_
+5	تٔمؠ	سُہ	PRON	_	Gender=Masc|Number=Sing|Person=3|PronType=Prs	4	nsubj	_	_
+6	بَننہٕ	بَنُن	VERB	_	VerbForm=Inf	9	acl	_	_
+7	وول	وول	PART	_	_	6	mark	_	_
+8	ہِندوستٲنؠ	ہِندوستٲنؠ	ADJ	_	_	9	amod	_	_
+9	قومَس	قوم	NOUN	_	_	4	obl	_	_
+10	تہٕ	تہٕ	CCONJ	_	_	11	cc	_	_
+11	کانٛگرٛیسَس	کانٛگرٛیس	PROPN	_	_	9	conj	_	_
+12	باپَتھ	باپَتھ	ADP	_	_	9	case	_	_
+13	اِقتِصٲدی	اِقتِصٲدی	ADJ	_	_	14	amod	_	_
+14	پالسی	پالسی	NOUN	_	_	4	obj	_	_
+15	تہٕ	تہٕ	CCONJ	_	_	18	cc	_	_
+16	ژۄداہ	ژۄداہ	NUM	_	NumType=Card	18	nummod	_	_
+17	بُنؠ‌یٲدی	بُنؠ‌یٲدی	ADJ	_	_	18	amod	_	_
+18	حَق	حَق	NOUN	_	_	14	conj	_	SpaceAfter=No
+19	۔	۔	PUNCT	_	_	4	punct	_	_
+
+# sent_id = ks_nehru_007
+# text = یِم آیہِ 1931 کانٛگرٛیس اِجلاسَس مَنٛز اعلان کَرنہٕ۔
+# original_text = یِم آیہِ 1931 کانٛگرٛیس اِجلاسَس مَنٛز اعلان کَرنہٕ۔
+# translit = yim āyi 1931 kāngres ijlāsas manz alān karnụ.
+# translation = These were declared at the 1931 Congress session.
+# rtl = yes
+1	یِم	یِم	PRON	_	Number=Plur|PronType=Dem	8	nsubj:pass	_	_
+2	آیہِ	یُن	AUX	_	Mood=Ind|Tense=Past|VerbForm=Fin	8	aux:pass	_	_
+3	1931	1931	NUM	_	NumType=Card	5	nummod	_	_
+4	کانٛگرٛیس	کانٛگرٛیس	PROPN	_	_	5	compound	_	_
+5	اِجلاسَس	اِجلاس	NOUN	_	_	8	obl	_	_
+6	مَنٛز	مَنٛز	ADP	_	_	5	case	_	_
+7	اعلان	اعلان	NOUN	_	_	8	compound	_	_
+8	کَرنہٕ	کَرُن	VERB	_	VerbForm=Inf	0	root	_	SpaceAfter=No
+9	۔	۔	PUNCT	_	_	8	punct	_	_
+
+# sent_id = ks_nehru_008
+# text = اَنٛگریٖزی حۆکوٗمتَن سوٗز تٔمِس نَو لَٹہِ جیل۔
+# original_text = اَنٛگریٖزی حۆکوٗمتَن سوٗز تٔمِس نَو لَٹہِ جیل۔
+# translit = angrīzī hokūmtan sūz tạmis nav laṭi jel.
+# translation = The British government sent him to jail nine times.
+# rtl = yes
+1	اَنٛگریٖزی	اَنٛگریٖزی	ADJ	_	_	2	amod	_	_
+2	حۆکوٗمتَن	حۆکوٗمَتھ	NOUN	_	_	3	nsubj	_	_
+3	سوٗز	سوزُن	VERB	_	Mood=Ind|Tense=Past|VerbForm=Fin	0	root	_	_
+4	تٔمِس	سُہ	PRON	_	Gender=Masc|Number=Sing|Person=3|PronType=Prs	3	obj	_	_
+5	نَو	نَو	NUM	_	NumType=Card	6	nummod	_	_
+6	لَٹہِ	لَٹ	NOUN	_	_	3	obl	_	_
+7	جیل	جیل	NOUN	_	_	3	obl	_	SpaceAfter=No
+8	۔	۔	PUNCT	_	_	3	punct	_	_
+
+# sent_id = ks_nehru_009
+# text = جیلَس مَنٛز لیچھِ نِہروَن کِتاب، مشلَن: 'دَ ڈِسکَوَری آف اِنڈیا' (ہِندوستانٕچ تَلاش) تہٕ "گلِمپسیس آف وَرلڈ ہِسٹَری" (دُنؠیا سٕنٛز تَوٲریٖخ سٕنٛزٕ نَظَر)۔
+# original_text = جیلَس مَنٛز لیچھِ نِہروَن کِتاب، مشلَن: 'دَ ڈِسکَوَری آف اِنڈیا' (ہِندوستانٕچ تَلاش) تہٕ "گلِمپسیس آف وَرلڈ ہِسٹَری" (دُنؠ یا سٕنٛز تَوٲریٖخ سٕنٛزٕ نَظَر)۔
+# translit = jelas manz lechhi nihrvan kitāb, mshlan: 'da ḍiskavarī āf inḍyā' (hindōstānụch talāsh) tụ "glimpses āf varlḍ hisṭarī" (dunʲyā sụnz tavạ̄rīkh sụnzụ nazar).
+# translation = In jail Nehru wrote books, for example: 'The Discovery of India' and 'Glimpses of World History'.
+# rtl = yes
+1	جیلَس	جیل	NOUN	_	_	3	obl	_	_
+2	مَنٛز	مَنٛز	ADP	_	_	1	case	_	_
+3	لیچھِ	لیکھُن	VERB	_	Mood=Ind|Tense=Past|VerbForm=Fin	0	root	_	_
+4	نِہروَن	نِہروٗ	PROPN	_	_	3	nsubj	_	_
+5	کِتاب	کِتاب	NOUN	_	_	3	obj	_	SpaceAfter=No
+6	،	،	PUNCT	_	_	7	punct	_	_
+7	مشلَن	مشلَن	ADV	_	_	11	advmod	_	SpaceAfter=No
+8	:	:	PUNCT	_	_	11	punct	_	_
+9	'	'	PUNCT	_	_	11	punct	_	SpaceAfter=No
+10	دَ	دَ	DET	_	PronType=Art	11	det	_	_
+11	ڈِسکَوَری	ڈِسکَوَری	NOUN	_	_	5	appos	_	_
+12	آف	آف	ADP	_	_	13	case	_	_
+13	اِنڈیا	اِنڈیا	PROPN	_	_	11	nmod	_	SpaceAfter=No
+14	'	'	PUNCT	_	_	11	punct	_	_
+15	(	(	PUNCT	_	_	17	punct	_	SpaceAfter=No
+16	ہِندوستانٕچ	ہِندوستان	PROPN	_	_	17	nmod	_	_
+17	تَلاش	تَلاش	NOUN	_	_	11	appos	_	SpaceAfter=No
+18	)	)	PUNCT	_	_	17	punct	_	_
+19	تہٕ	تہٕ	CCONJ	_	_	21	cc	_	_
+20	"	"	PUNCT	_	_	21	punct	_	SpaceAfter=No
+21	گلِمپسیس	گلِمپسیس	NOUN	_	_	11	conj	_	_
+22	آف	آف	ADP	_	_	24	case	_	_
+23	وَرلڈ	وَرلڈ	PROPN	_	_	24	compound	_	_
+24	ہِسٹَری	ہِسٹَری	NOUN	_	_	21	nmod	_	SpaceAfter=No
+25	"	"	PUNCT	_	_	21	punct	_	_
+26	(	(	PUNCT	_	_	31	punct	_	SpaceAfter=No
+27	دُنؠیا	دُنؠیا	NOUN	_	_	29	nmod	_	_
+28	سٕنٛز	سُنٛد	ADP	_	_	27	case	_	_
+29	تَوٲریٖخ	تَوٲریٖخ	NOUN	_	_	31	nmod	_	_
+30	سٕنٛزٕ	سُنٛد	ADP	_	_	29	case	_	_
+31	نَظَر	نَظَر	NOUN	_	_	21	appos	_	SpaceAfter=No
+32	)	)	PUNCT	_	_	31	punct	_	SpaceAfter=No
+33	۔	۔	PUNCT	_	_	3	punct	_	_
+
+# sent_id = ks_nehru_010
+# text = ہِندوستانَس میٖجہٕ 1947 اَس مَنٛزآزٲدی۔
+# original_text = ہِندوستانَس میٖجہٕ 1947 اَس مَنٛزآزٲدی۔
+# translit = hindōstānas mījụ 1947 as manz āzạ̄dī.
+# translation = India gained independence in 1947.
+# rtl = yes
+1	ہِندوستانَس	ہِندوستان	PROPN	_	_	2	obl	_	_
+2	میٖجہٕ	میلُن	VERB	_	Mood=Ind|Tense=Past|VerbForm=Fin	0	root	_	_
+3	1947	1947	NUM	_	NumType=Card	2	obl	_	_
+4	اَس	اَس	ADP	_	_	3	case	_	_
+5	مَنٛز	مَنٛز	ADP	_	_	3	case	_	CorrectSpaceAfter=Yes|SpaceAfter=No
+6	آزٲدی	آزٲدی	NOUN	_	_	2	nsubj	_	SpaceAfter=No
+7	۔	۔	PUNCT	_	_	2	punct	_	_
+
+# sent_id = ks_nehru_011
+# text = 1951-1952 اِنتِخاب زیٛوٗن کانٛگرٛیسَن تہٕ نِہروٗ بَنیٛوو ؤزیٖرِ اَعظَم۔
+# original_text = 1951-1952 اِنتِخاب زیٛوٗن کانٛگرٛیسَن تہٕ نِہروٗ بَنیٛوو ؤزیٖرِ اَعظَم۔
+# translit = 1951-1952 intikhāb zyūn kāngresan tụ nihrū banyōv vạzīri azam.
+# translation = In the 1951-1952 elections the Congress won and Nehru became Prime Minister.
+# rtl = yes
+1	1951-1952	1951-1952	NUM	_	NumType=Card	2	nummod	_	_
+2	اِنتِخاب	اِنتِخاب	NOUN	_	_	3	obj	_	_
+3	زیٛوٗن	زینُن	VERB	_	Mood=Ind|Tense=Past|VerbForm=Fin	0	root	_	_
+4	کانٛگرٛیسَن	کانٛگرٛیس	PROPN	_	_	3	nsubj	_	_
+5	تہٕ	تہٕ	CCONJ	_	_	7	cc	_	_
+6	نِہروٗ	نِہروٗ	PROPN	_	_	7	nsubj	_	_
+7	بَنیٛوو	بَنُن	VERB	_	Mood=Ind|Tense=Past|VerbForm=Fin	3	conj	_	_
+8	ؤزیٖرِ	ؤزیٖر	NOUN	_	_	7	xcomp	_	_
+9	اَعظَم	اَعظَم	ADJ	_	_	8	amod	_	SpaceAfter=No
+10	۔	۔	PUNCT	_	_	3	punct	_	_
+
+# sent_id = ks_nehru_012
+# text = تٔمؠ کٔر ؤزیٖرِ اَعظَم بٔنِتھ ہِندوستانَس مَنٛز ساینَس، ٹیکنۄالوجی، غٲر مَذہَبِیَت، جۆمہوٗرِیَتھ، سَماج واد تہٕ اِنسٲنؠیَتھ مَنٛز تَرقی۔
+# original_text = تٔمؠ کٔر ؤزیٖرِ اَعظَم بٔنِتھ ہِندوستانَس مَنٛز ساینَس، ٹیکنۄالوجی، غٲر مَذہَبِیَت، جۆمہوٗرِیَتھ، سَماج واد تہٕ اِنسٲنؠ یَتھ مَنٛز تَرقی۔
+# translit = tạmʲ kạr vạzīri azam bạnith hindōstānas manz sāynas, ṭeknọālōjī, ghạ̄r mazhabiyat, jomhūriyath, samāj vād tụ insạ̄nʲyath manz tarqī.
+# translation = As Prime Minister he brought progress in science, technology, secularism, democracy, socialism, and human welfare in India.
+# rtl = yes
+1	تٔمؠ	سُہ	PRON	_	Gender=Masc|Number=Sing|Person=3|PronType=Prs	2	nsubj	_	_
+2	کٔر	کَرُن	VERB	_	Mood=Ind|Tense=Past|VerbForm=Fin	0	root	_	_
+3	ؤزیٖرِ	ؤزیٖر	NOUN	_	_	5	xcomp	_	_
+4	اَعظَم	اَعظَم	ADJ	_	_	3	amod	_	_
+5	بٔنِتھ	بَنُن	VERB	_	VerbForm=Conv	2	advcl	_	_
+6	ہِندوستانَس	ہِندوستان	PROPN	_	_	2	obl	_	_
+7	مَنٛز	مَنٛز	ADP	_	_	6	case	_	_
+8	ساینَس	ساینس	NOUN	_	_	2	obl	_	SpaceAfter=No
+9	،	،	PUNCT	_	_	10	punct	_	_
+10	ٹیکنۄالوجی	ٹیکنۄالوجی	NOUN	_	_	8	conj	_	SpaceAfter=No
+11	،	،	PUNCT	_	_	13	punct	_	_
+12	غٲر	غٲر	ADJ	_	_	13	amod	_	_
+13	مَذہَبِیَت	مَذہَبِیَت	NOUN	_	_	8	conj	_	SpaceAfter=No
+14	،	،	PUNCT	_	_	15	punct	_	_
+15	جۆمہوٗرِیَتھ	جۆمہوٗرِیَتھ	NOUN	_	_	8	conj	_	SpaceAfter=No
+16	،	،	PUNCT	_	_	17	punct	_	_
+17	سَماج	سَماج	NOUN	_	_	18	compound	_	_
+18	واد	واد	NOUN	_	_	8	conj	_	_
+19	تہٕ	تہٕ	CCONJ	_	_	20	cc	_	_
+20	اِنسٲنؠیَتھ	اِنسٲنؠیَتھ	NOUN	_	_	8	conj	_	_
+21	مَنٛز	مَنٛز	ADP	_	_	8	case	_	_
+22	تَرقی	تَرقی	NOUN	_	_	2	compound	_	SpaceAfter=No
+23	۔	۔	PUNCT	_	_	2	punct	_	_
+
+# sent_id = ks_nehru_013
+# text = تٔمؠ کٔر اِنڈیَن اِنسٹیٖچیٛوٗٹ آف ٹیکنالَجی، آل اِنڈیا اِنسٹیٖچیٛوٗٹ آف میڈِکَل ساینٛسَز، اِنڈیَن اِنٛسٹِچیٛوٗٹ آف مینیجمینٛٹ تہٕ نیشنَل اِنٛسٹِچیٛوٗٹ آف ٹیکنالَجی تَشکیٖل۔
+# original_text = تٔمؠ کٔر اِنڈیَن اِنسٹیٖچیٛوٗٹ آف ٹیکنالَجی، آل اِنڈیا اِنسٹیٖچیٛوٗٹ آف میڈِکَل ساینٛسَز، اِنڈیَن اِنٛسٹِچیٛوٗٹ آف مینیجمینٛٹ تہٕ نیشنَل اِنٛسٹِچیٛوٗٹ آف ٹیکنالَجی تَشکیٖل۔
+# translit = tạmʲ kạr inḍyan insṭīchyūṭ āf ṭeknālajī, āl inḍyā insṭīchyūṭ āf meḍikal sāynsaz, inḍyan insṭichyūṭ āf menejmenṭ tụ neshnal insṭichyūṭ āf ṭeknālajī tashkīl.
+# translation = He established the Indian Institute of Technology, the All India Institute of Medical Sciences, the Indian Institute of Management, and the National Institute of Technology.
+# rtl = yes
+1	تٔمؠ	سُہ	PRON	_	Gender=Masc|Number=Sing|Person=3|PronType=Prs	2	nsubj	_	_
+2	کٔر	کَرُن	VERB	_	Mood=Ind|Tense=Past|VerbForm=Fin	0	root	_	_
+3	اِنڈیَن	اِنڈیَن	ADJ	_	_	4	amod	_	_
+4	اِنسٹیٖچیٛوٗٹ	اِنسٹیٖچیٛوٗٹ	NOUN	_	_	2	obj	_	_
+5	آف	آف	ADP	_	_	6	case	_	_
+6	ٹیکنالَجی	ٹیکنالَجی	NOUN	_	_	4	nmod	_	SpaceAfter=No
+7	،	،	PUNCT	_	_	10	punct	_	_
+8	آل	آل	DET	_	PronType=Tot	9	det	_	_
+9	اِنڈیا	اِنڈیا	PROPN	_	_	10	compound	_	_
+10	اِنسٹیٖچیٛوٗٹ	اِنسٹیٖچیٛوٗٹ	NOUN	_	_	4	conj	_	_
+11	آف	آف	ADP	_	_	13	case	_	_
+12	میڈِکَل	میڈِکَل	ADJ	_	_	13	amod	_	_
+13	ساینٛسَز	ساینٛسَز	NOUN	_	_	10	nmod	_	SpaceAfter=No
+14	،	،	PUNCT	_	_	16	punct	_	_
+15	اِنڈیَن	اِنڈیَن	ADJ	_	_	16	amod	_	_
+16	اِنٛسٹِچیٛوٗٹ	اِنسٹیٖچیٛوٗٹ	NOUN	_	_	4	conj	_	_
+17	آف	آف	ADP	_	_	18	case	_	_
+18	مینیجمینٛٹ	مینیجمینٛٹ	NOUN	_	_	16	nmod	_	_
+19	تہٕ	تہٕ	CCONJ	_	_	21	cc	_	_
+20	نیشنَل	نیشنَل	ADJ	_	_	21	amod	_	_
+21	اِنٛسٹِچیٛوٗٹ	اِنسٹیٖچیٛوٗٹ	NOUN	_	_	4	conj	_	_
+22	آف	آف	ADP	_	_	23	case	_	_
+23	ٹیکنالَجی	ٹیکنالَجی	NOUN	_	_	21	nmod	_	_
+24	تَشکیٖل	تَشکیٖل	NOUN	_	_	2	compound	_	SpaceAfter=No
+25	۔	۔	PUNCT	_	_	2	punct	_	_
+
+# sent_id = ks_nehru_014
+# text = ؤزیٖرِ خارِجہٕ بٔنِتھ نِہروٗ اوس غٲر وابَستہٕ تٔحریٖک سُنٛد رَہنُما۔
+# original_text = ؤزیٖرِ خارِجہٕ بٔنِتھ نِہروٗ اوس غٲر وابَستہٕ تٔحریٖک سُنٛد رَہنُما۔
+# translit = vạzīri khārijụ bạnith nihrū ōs ghạ̄r vābastụ tạhrīk sund rahnumā.
+# translation = As foreign minister Nehru was a leader of the Non-Aligned Movement.
+# rtl = yes
+1	ؤزیٖرِ	ؤزیٖر	NOUN	_	_	3	xcomp	_	_
+2	خارِجہٕ	خارِجہٕ	ADJ	_	_	1	amod	_	_
+3	بٔنِتھ	بَنُن	VERB	_	VerbForm=Conv	10	advcl	_	_
+4	نِہروٗ	نِہروٗ	PROPN	_	_	10	nsubj	_	_
+5	اوس	آسُن	AUX	_	Mood=Ind|Tense=Past|VerbForm=Fin	10	cop	_	_
+6	غٲر	غٲر	ADJ	_	_	7	amod	_	_
+7	وابَستہٕ	وابَستہٕ	ADJ	_	_	8	amod	_	_
+8	تٔحریٖک	تٔحریٖک	NOUN	_	_	10	nmod	_	_
+9	سُنٛد	سُنٛد	ADP	_	_	8	case	_	_
+10	رَہنُما	رَہنُما	NOUN	_	_	0	root	_	SpaceAfter=No
+11	۔	۔	PUNCT	_	_	10	punct	_	_
+
+# sent_id = ks_nehru_015
+# text = اَگَرچہِ تٔمؠ سٕنٛزِ وَزارتَس مَنٛز ہور ہِندوستان چیٖنَس خَلاف 1962 جَنٛگَس مَنٛز توتہِ اوس سُہ پَننِس زِنٛدَگی یَس مَنٛز سؠٹھا مَشہوٗر، مَگَر تٔمؠ سٕنٛزٕ اِقتِصٲدی پالسی یَن پؠٹھ چھِ وارِیاہ بَحَث گٔمَژٕ تہٕ ییٚمؠ سٕنٛز چھِ سؠٹھا کٕٹھ کَڈنہٕ آمَژٕ۔
+# original_text = اَگَرچہِ تٔمؠ سٕنٛزِ وَزارتَس مَنٛز ہور ہِندوستان چیٖنَس خَلاف 1962 جَنٛگَس مَنٛز توتہِ اوس سُہ پَننِس زِنٛدَگی یَس مَنٛز سؠٹھا مَشہوٗر، مَگَر تٔمؠ سٕنٛزٕ اِقتِصٲدی پالسی یَن پؠٹھ چھِ وارِیاہ بَحَث گٔمَژٕ تہٕ ییٚمؠ سٕنٛز چھِ سؠٹھا کٕٹھ کَڈنہٕ آمَژٕ۔
+# translit = agarchi tạmʲ sụnzi vazārtas manz hōr hindōstān chīnas khalāf 1962 jangas manz tōti ōs suh pannis zindagī yas manz sʲṭhā mashhūr, magar tạmʲ sụnzụ iqtisạ̄dī pālsī yan pʲṭh chhi vāriyāh bahas gạmatsụ tụ yemʲ sụnz chhi sʲṭhā kụṭh kaḍnụ āmatsụ.
+# translation = Although he remained very famous in his lifetime — even during the 1962 war against China during his ministry — his economic policies have been much debated and heavily criticized.
+# rtl = yes
+1	اَگَرچہِ	اَگَرچہِ	SCONJ	_	_	21	mark	_	_
+2	تٔمؠ	سُہ	PRON	_	Gender=Masc|Number=Sing|Person=3|PronType=Prs	4	nmod	_	_
+3	سٕنٛزِ	سُنٛد	ADP	_	_	2	case	_	_
+4	وَزارتَس	وَزارَتھ	NOUN	_	_	21	obl	_	_
+5	مَنٛز	مَنٛز	ADP	_	_	4	case	_	_
+6	ہور	ہور	ADV	_	_	21	advmod	_	_
+7	ہِندوستان	ہِندوستان	PROPN	_	_	11	compound	_	_
+8	چیٖنَس	چیٖن	PROPN	_	_	11	nmod	_	_
+9	خَلاف	خَلاف	ADP	_	_	8	case	_	_
+10	1962	1962	NUM	_	NumType=Card	11	nummod	_	_
+11	جَنٛگَس	جَنٛگ	NOUN	_	_	21	obl	_	_
+12	مَنٛز	مَنٛز	ADP	_	_	11	case	_	_
+13	توتہِ	توتہِ	ADV	_	_	21	advmod	_	_
+14	اوس	آسُن	AUX	_	Mood=Ind|Tense=Past|VerbForm=Fin	21	cop	_	_
+15	سُہ	سُہ	PRON	_	Gender=Masc|Number=Sing|Person=3|PronType=Prs	21	nsubj	_	_
+16	پَننِس	پَنُن	PRON	_	Poss=Yes|PronType=Prs|Reflex=Yes	17	nmod	_	_
+17	زِنٛدَگی	زِنٛدَگی	NOUN	_	_	21	obl	_	_
+18	یَس	یَس	ADP	_	_	17	case	_	_
+19	مَنٛز	مَنٛز	ADP	_	_	17	case	_	_
+20	سؠٹھا	سؠٹھا	ADV	_	_	21	advmod	_	_
+21	مَشہوٗر	مَشہوٗر	ADJ	_	_	33	advcl	_	SpaceAfter=No
+22	،	،	PUNCT	_	_	33	punct	_	_
+23	مَگَر	مَگَر	CCONJ	_	_	33	cc	_	_
+24	تٔمؠ	سُہ	PRON	_	Gender=Masc|Number=Sing|Person=3|PronType=Prs	27	nmod	_	_
+25	سٕنٛزٕ	سُنٛد	ADP	_	_	24	case	_	_
+26	اِقتِصٲدی	اِقتِصٲدی	ADJ	_	_	27	amod	_	_
+27	پالسی	پالسی	NOUN	_	_	33	obl	_	_
+28	یَن	یَن	ADP	_	_	27	case	_	_
+29	پؠٹھ	پؠٹھ	ADP	_	_	27	case	_	_
+30	چھِ	آسُن	AUX	_	Mood=Ind|Tense=Pres|VerbForm=Fin	33	aux	_	_
+31	وارِیاہ	وارِیاہ	ADJ	_	_	32	amod	_	_
+32	بَحَث	بَحَث	NOUN	_	_	33	nsubj	_	_
+33	گٔمَژٕ	گَژُن	VERB	_	VerbForm=Part	0	root	_	_
+34	تہٕ	تہٕ	CCONJ	_	_	40	cc	_	_
+35	ییٚمؠ	یُس	PRON	_	PronType=Rel	39	nmod	_	_
+36	سٕنٛز	سُنٛد	ADP	_	_	35	case	_	_
+37	چھِ	آسُن	AUX	_	Mood=Ind|Tense=Pres|VerbForm=Fin	40	aux	_	_
+38	سؠٹھا	سؠٹھا	ADV	_	_	40	advmod	_	_
+39	کٕٹھ	کٕٹھ	NOUN	_	_	40	compound	_	_
+40	کَڈنہٕ	کَڈُن	VERB	_	VerbForm=Inf	33	conj	_	_
+41	آمَژٕ	یُن	AUX	_	VerbForm=Part	40	aux:pass	_	SpaceAfter=No
+42	۔	۔	PUNCT	_	_	33	punct	_	_
+
+# sent_id = ks_nehru_016
+# text = نِہروٗ چھُ جَدیٖد ہِندوستان بَناوَن وول ماننہٕ یِوان تہٕ تٔمؠ سُنٛد ؤہرٕ وود 14 نَوَمبَر چھُ ہِندوستانَس مَنٛز "شُر دۄہ" آسان۔
+# original_text = نِہروٗ چھُ جَدیٖد ہِندوستان بَناوَن وول ماننہٕ یِوان تہٕ تٔمؠ سُنٛد ؤہرٕ وود 14 نَوَمبَر چھُ ہِندوستانَس مَنٛز "شُر دۄہ" آسان۔
+# translit = nihrū chhu jadīd hindōstān banāvan vōl mānnụ yivān tụ tạmʲ sund vạhrụ vōd 14 navambar chhu hindōstānas manz "shur dọh" āsān.
+# translation = Nehru is regarded as the builder of modern India, and his birthday, 14 November, is celebrated as 'Children's Day' in India.
+# rtl = yes
+1	نِہروٗ	نِہروٗ	PROPN	_	_	7	nsubj:pass	_	_
+2	چھُ	آسُن	AUX	_	Mood=Ind|Tense=Pres|VerbForm=Fin	7	aux	_	_
+3	جَدیٖد	جَدیٖد	ADJ	_	_	4	amod	_	_
+4	ہِندوستان	ہِندوستان	PROPN	_	_	5	obj	_	_
+5	بَناوَن	بَناوُن	VERB	_	VerbForm=Inf	7	xcomp	_	_
+6	وول	وول	PART	_	_	5	mark	_	_
+7	ماننہٕ	مانُن	VERB	_	VerbForm=Inf	0	root	_	_
+8	یِوان	یُن	AUX	_	VerbForm=Part	7	aux:pass	_	_
+9	تہٕ	تہٕ	CCONJ	_	_	21	cc	_	_
+10	تٔمؠ	سُہ	PRON	_	Gender=Masc|Number=Sing|Person=3|PronType=Prs	13	nmod	_	_
+11	سُنٛد	سُنٛد	ADP	_	_	10	case	_	_
+12	ؤہرٕ	ؤہرٕ	NOUN	_	_	13	compound	_	_
+13	وود	وود	NOUN	_	_	21	nsubj	_	_
+14	14	14	NUM	_	NumType=Card	15	nummod	_	_
+15	نَوَمبَر	نَوَمبَر	PROPN	_	_	13	appos	_	_
+16	چھُ	آسُن	AUX	_	Mood=Ind|Tense=Pres|VerbForm=Fin	21	aux	_	_
+17	ہِندوستانَس	ہِندوستان	PROPN	_	_	21	obl	_	_
+18	مَنٛز	مَنٛز	ADP	_	_	17	case	_	_
+19	"	"	PUNCT	_	_	21	punct	_	SpaceAfter=No
+20	شُر	شُر	NOUN	_	_	21	compound	_	_
+21	دۄہ	دۄہ	NOUN	_	_	7	conj	_	SpaceAfter=No
+22	"	"	PUNCT	_	_	21	punct	_	_
+23	آسان	آسُن	AUX	_	VerbForm=Part	21	cop	_	SpaceAfter=No
+24	۔	۔	PUNCT	_	_	7	punct	_	_
+
+# sent_id = ks_nehru_017
+# text = نِہروٗ خاندان اوس کٔشیٖرِ پؠٹھٕ آمٕتؠ۔
+# original_text = نِہروٗ خاندان اوس کٔشیٖرِ پؠٹھٕ آمٕتؠ۔
+# translit = nihrū khāndān ōs kạshīri pʲṭhụ āmụtʲ.
+# translation = The Nehru family had come from Kashmir.
+# rtl = yes
+1	نِہروٗ	نِہروٗ	PROPN	_	_	2	compound	_	_
+2	خاندان	خاندان	NOUN	_	_	6	nsubj	_	_
+3	اوس	آسُن	AUX	_	Mood=Ind|Tense=Past|VerbForm=Fin	6	aux	_	_
+4	کٔشیٖرِ	کٔشیٖر	PROPN	_	_	6	obl	_	_
+5	پؠٹھٕ	پؠٹھٕ	ADP	_	_	4	case	_	_
+6	آمٕتؠ	یُن	VERB	_	VerbForm=Part	0	root	_	SpaceAfter=No
+7	۔	۔	PUNCT	_	_	6	punct	_	_
+
+# sent_id = ks_nehru_018
+# text = جَواہَرُن بُڈؠ بَب گَنٛگا دھَر نِہروٗ اوس دِل شَہرُک کوتوٲل۔
+# original_text = جَواہَرُن بُڈؠ بَب گَنٛگا دھَر نِہروٗ اوس دِل شَہرُک کوتوٲل۔
+# translit = javāharun buḍʲ bab gangā dhar nihrū ōs dil shahruk kōtvạ̄l.
+# translation = Jawaharlal's great-grandfather Ganga Dhar Nehru was the kotwal (police chief) of the city of Delhi.
+# rtl = yes
+1	جَواہَرُن	جَواہَر	PROPN	_	_	3	nmod	_	_
+2	بُڈؠ	بۆڈ	ADJ	_	_	3	amod	_	_
+3	بَب	بَب	NOUN	_	_	10	nsubj	_	_
+4	گَنٛگا	گَنٛگا	PROPN	_	_	3	appos	_	_
+5	دھَر	دھَر	PROPN	_	_	4	flat	_	_
+6	نِہروٗ	نِہروٗ	PROPN	_	_	4	flat	_	_
+7	اوس	آسُن	AUX	_	Mood=Ind|Tense=Past|VerbForm=Fin	10	cop	_	_
+8	دِل	دِل	PROPN	_	_	9	compound	_	_
+9	شَہرُک	شَہر	NOUN	_	_	10	nmod	_	_
+10	کوتوٲل	کوتوٲل	NOUN	_	_	0	root	_	SpaceAfter=No
+11	۔	۔	PUNCT	_	_	10	punct	_	_
+
+# sent_id = ks_nehru_019
+# text = گَنٛگا دھَر موٗد 1861 مَنٛز۔
+# original_text = گَنٛگا دھَر موٗد 1861 مَنٛز۔
+# translit = gangā dhar mūd 1861 manz.
+# translation = Ganga Dhar died in 1861.
+# rtl = yes
+1	گَنٛگا	گَنٛگا	PROPN	_	_	3	nsubj	_	_
+2	دھَر	دھَر	PROPN	_	_	1	flat	_	_
+3	موٗد	مَرُن	VERB	_	Mood=Ind|Tense=Past|VerbForm=Fin	0	root	_	_
+4	1861	1861	NUM	_	NumType=Card	3	obl	_	_
+5	مَنٛز	مَنٛز	ADP	_	_	4	case	_	SpaceAfter=No
+6	۔	۔	PUNCT	_	_	3	punct	_	_
+
+# sent_id = ks_nehru_020
+# text = 1857 بَغاوتہٕ پَتہٕ گٔیہِ تِم آگرٛا۔
+# original_text = 1857 بَغاوتہٕ پَتہٕ گٔیہِ تِم آگرٛا۔
+# translit = 1857 baghāvtụ patụ gạyi tim āgrā.
+# translation = After the 1857 rebellion they went to Agra.
+# rtl = yes
+1	1857	1857	NUM	_	NumType=Card	2	nummod	_	_
+2	بَغاوتہٕ	بَغاوَتھ	NOUN	_	_	4	obl	_	_
+3	پَتہٕ	پَتہٕ	ADP	_	_	2	case	_	_
+4	گٔیہِ	گَژُن	VERB	_	Mood=Ind|Tense=Past|VerbForm=Fin	0	root	_	_
+5	تِم	تِم	PRON	_	Number=Plur|Person=3|PronType=Prs	4	nsubj	_	_
+6	آگرٛا	آگرٛا	PROPN	_	_	4	obl	_	SpaceAfter=No
+7	۔	۔	PUNCT	_	_	4	punct	_	_
+
+# sent_id = ks_nehru_021
+# text = نِہروٗ سُنٛد بۆڈ پیٔتٕر بَنٛسی دھَر نِہروٗ اوس اَکھ ؤکیٖل تہٕ لۄکُٹ پیٔتٕر نَنٛد لال نِہروٗ اوس سَرکارَس خٲطرٕ کٲم کَران۔
+# original_text = نِہروٗ سُنٛد بۆڈ پیٔتٕر بَنٛسی دھَر نِہروٗ اوس اَکھ ؤکیٖل تہٕ لۄکُٹ پیٔتٕر نَنٛد لال نِہروٗ اوس سَرکارَس خٲطرٕ کٲم کَران۔
+# translit = nihrū sund boḍ pyạtụr bansī dhar nihrū ōs akh vạkīl tụ lọkuṭ pyạtụr nand lāl nihrū ōs sarkāras khạ̄trụ kạ̄m karān.
+# translation = Nehru's elder uncle Bansi Dhar Nehru was a lawyer, and his younger uncle Nand Lal Nehru worked for the government.
+# rtl = yes
+1	نِہروٗ	نِہروٗ	PROPN	_	_	4	nmod	_	_
+2	سُنٛد	سُنٛد	ADP	_	_	1	case	_	_
+3	بۆڈ	بۆڈ	ADJ	_	_	4	amod	_	_
+4	پیٔتٕر	پیٔتٕر	NOUN	_	_	10	nsubj	_	_
+5	بَنٛسی	بَنٛسی	PROPN	_	_	4	appos	_	_
+6	دھَر	دھَر	PROPN	_	_	5	flat	_	_
+7	نِہروٗ	نِہروٗ	PROPN	_	_	5	flat	_	_
+8	اوس	آسُن	AUX	_	Mood=Ind|Tense=Past|VerbForm=Fin	10	cop	_	_
+9	اَکھ	اَکھ	DET	_	PronType=Ind	10	det	_	_
+10	ؤکیٖل	ؤکیٖل	NOUN	_	_	0	root	_	_
+11	تہٕ	تہٕ	CCONJ	_	_	21	cc	_	_
+12	لۄکُٹ	لۄکُٹ	ADJ	_	_	13	amod	_	_
+13	پیٔتٕر	پیٔتٕر	NOUN	_	_	21	nsubj	_	_
+14	نَنٛد	نَنٛد	PROPN	_	_	13	appos	_	_
+15	لال	لال	PROPN	_	_	14	flat	_	_
+16	نِہروٗ	نِہروٗ	PROPN	_	_	14	flat	_	_
+17	اوس	آسُن	AUX	_	Mood=Ind|Tense=Past|VerbForm=Fin	21	aux	_	_
+18	سَرکارَس	سَرکار	NOUN	_	_	21	obl	_	_
+19	خٲطرٕ	خٲطرٕ	ADP	_	_	18	case	_	_
+20	کٲم	کٲم	NOUN	_	_	21	compound	_	_
+21	کَران	کَرُن	VERB	_	VerbForm=Part	10	conj	_	SpaceAfter=No
+22	۔	۔	PUNCT	_	_	10	punct	_	_
+
+# sent_id = ks_nehru_022
+# text = تٔمؠ سُنٛد مول اوس اَکھ أمیٖر ؤکیٖل تہٕ پَتہٕ کانٛگریسُک سِیاسَتھ دان موتی لال نِہروٗ تہٕ مٲج ٲسؠ سوَٛروٗپ رانی نِہروٗ۔
+# original_text = تٔمؠ سُنٛد مول اوس اَکھ أمیٖر ؤکیٖل تہٕ پَتہٕ کانٛگریسُک سِیاسَتھ دان موتی لال نِہروٗ تہٕ مٲج ٲسؠ سوَٛروٗپ رانی نِہروٗ۔
+# translit = tạmʲ sund mōl ōs akh ạmīr vạkīl tụ patụ kāngresuk siyāsath dān mōtī lāl nihrū tụ mạ̄j ạ̄sʲ svarūp rānī nihrū.
+# translation = His father was a wealthy lawyer and later a Congress politician, Motilal Nehru, and his mother was Swaroop Rani Nehru.
+# rtl = yes
+1	تٔمؠ	سُہ	PRON	_	Gender=Masc|Number=Sing|Person=3|PronType=Prs	3	nmod	_	_
+2	سُنٛد	سُنٛد	ADP	_	_	1	case	_	_
+3	مول	مول	NOUN	_	_	7	nsubj	_	_
+4	اوس	آسُن	AUX	_	Mood=Ind|Tense=Past|VerbForm=Fin	7	cop	_	_
+5	اَکھ	اَکھ	DET	_	PronType=Ind	7	det	_	_
+6	أمیٖر	أمیٖر	ADJ	_	_	7	amod	_	_
+7	ؤکیٖل	ؤکیٖل	NOUN	_	_	0	root	_	_
+8	تہٕ	تہٕ	CCONJ	_	_	12	cc	_	_
+9	پَتہٕ	پَتہٕ	ADV	_	_	12	advmod	_	_
+10	کانٛگریسُک	کانٛگرٛیس	PROPN	_	_	12	nmod	_	_
+11	سِیاسَتھ	سِیاسَتھ	NOUN	_	_	12	compound	_	_
+12	دان	دان	NOUN	_	_	7	conj	_	_
+13	موتی	موتی	PROPN	_	_	12	appos	_	_
+14	لال	لال	PROPN	_	_	13	flat	_	_
+15	نِہروٗ	نِہروٗ	PROPN	_	_	13	flat	_	_
+16	تہٕ	تہٕ	CCONJ	_	_	19	cc	_	_
+17	مٲج	مٲج	NOUN	_	_	19	nsubj	_	_
+18	ٲسؠ	آسُن	AUX	_	Mood=Ind|Tense=Past|VerbForm=Fin	19	cop	_	_
+19	سوَٛروٗپ	سوَٛروٗپ	PROPN	_	_	7	conj	_	_
+20	رانی	رانی	PROPN	_	_	19	flat	_	_
+21	نِہروٗ	نِہروٗ	PROPN	_	_	19	flat	_	SpaceAfter=No
+22	۔	۔	PUNCT	_	_	7	punct	_	_
+
+# sent_id = ks_nehru_023
+# text = زٕ لۄکٕٹؠ بیٚنہِ أسؠ: بٔڈ واجیٚنؠ وِجَے لَکشمی پَنٛڈِت تہٕ لۄکٕٹ کرِٛشنا نِہروٗ ہَٹھیٖسِنٛگھ۔
+# original_text = زٕ لۄکٕٹؠ بیٚنہِ أسؠ: بٔڈ واجیٚنؠ وِجَے لَکشمی پَنٛڈِت تہٕ لۄکٕٹ کرِٛشنا نِہروٗ ہَٹھیٖسِنٛگھ۔
+# translit = zụ lọkụṭʲ beni ạsʲ: bạḍ vājenʲ vijay lakshmī panḍit tụ lọkụṭ krishnā nihrū haṭhīsingh.
+# translation = There were two younger sisters: the elder Vijaya Lakshmi Pandit and the younger Krishna Nehru Hutheesing.
+# rtl = yes
+1	زٕ	زٕ	NUM	_	NumType=Card	3	nummod	_	_
+2	لۄکٕٹؠ	لۄکُٹ	ADJ	_	_	3	amod	_	_
+3	بیٚنہِ	بیٚنؠ	NOUN	_	_	0	root	_	_
+4	أسؠ	آسُن	AUX	_	Mood=Ind|Tense=Past|VerbForm=Fin	3	cop	_	SpaceAfter=No
+5	:	:	PUNCT	_	_	8	punct	_	_
+6	بٔڈ	بۆڈ	ADJ	_	_	8	amod	_	_
+7	واجیٚنؠ	وول	PART	_	_	6	mark	_	_
+8	وِجَے	وِجَے	PROPN	_	_	3	appos	_	_
+9	لَکشمی	لَکشمی	PROPN	_	_	8	flat	_	_
+10	پَنٛڈِت	پَنٛڈِت	PROPN	_	_	8	flat	_	_
+11	تہٕ	تہٕ	CCONJ	_	_	13	cc	_	_
+12	لۄکٕٹ	لۄکُٹ	ADJ	_	_	13	amod	_	_
+13	کرِٛشنا	کرِٛشنا	PROPN	_	_	8	conj	_	_
+14	نِہروٗ	نِہروٗ	PROPN	_	_	13	flat	_	_
+15	ہَٹھیٖسِنٛگھ	ہَٹھیٖسِنٛگھ	PROPN	_	_	13	flat	_	SpaceAfter=No
+16	۔	۔	PUNCT	_	_	3	punct	_	_
+
+# sent_id = ks_nehru_024
+# text = جَواہَر لال نِہروٗ اوس 14 نَوَمبَر 1889 اِللّٰه اَبادَس مَنٛز اَکھ کٲشُر پَنٛڈِت خاندانَس مَنٛز زامُت۔
+# original_text = جَواہَر لال نِہروٗ اوس 14 نَوَمبَر 1889 اِللّٰه اَبادَس مَنٛز اَکھ کٲشُر پَنٛڈِت خاندانَس مَنٛز زامُت۔
+# translit = javāhar lāl nihrū ōs 14 navambar 1889 allāh abādas manz akh kạ̄shur panḍit khāndānas manz zāmut.
+# translation = Jawaharlal Nehru was born on 14 November 1889 in Allahabad, into a Kashmiri Pandit family.
+# rtl = yes
+1	جَواہَر	جَواہَر	PROPN	_	_	16	nsubj	_	_
+2	لال	لال	PROPN	_	_	1	flat	_	_
+3	نِہروٗ	نِہروٗ	PROPN	_	_	1	flat	_	_
+4	اوس	آسُن	AUX	_	Mood=Ind|Tense=Past|VerbForm=Fin	16	aux	_	_
+5	14	14	NUM	_	NumType=Card	6	nummod	_	_
+6	نَوَمبَر	نَوَمبَر	PROPN	_	_	16	obl	_	_
+7	1889	1889	NUM	_	NumType=Card	6	nummod	_	_
+8	اِللّٰه	اِللّٰه	PROPN	_	_	16	obl	_	_
+9	اَبادَس	اَباد	PROPN	_	_	8	flat	_	_
+10	مَنٛز	مَنٛز	ADP	_	_	8	case	_	_
+11	اَکھ	اَکھ	DET	_	PronType=Ind	14	det	_	_
+12	کٲشُر	کٲشُر	ADJ	_	_	13	amod	_	_
+13	پَنٛڈِت	پَنٛڈِت	PROPN	_	_	14	compound	_	_
+14	خاندانَس	خاندان	NOUN	_	_	16	obl	_	_
+15	مَنٛز	مَنٛز	ADP	_	_	14	case	_	_
+16	زامُت	زامُن	VERB	_	VerbForm=Part	0	root	_	SpaceAfter=No
+17	۔	۔	PUNCT	_	_	16	punct	_	_
+
+# sent_id = ks_nehru_025
+# text = تِہٕنٛدؠ مَکانُک ناو اوس آنَنٛد بھَوَن۔
+# original_text = تِہٕنٛدؠ مَکانُک ناو اوس آنَنٛد بھَوَن۔
+# translit = tihụndʲ makānuk nāv ōs ānand bhavan.
+# translation = Their house was named Anand Bhavan.
+# rtl = yes
+1	تِہٕنٛدؠ	تِہُنٛد	PRON	_	Person=3|Poss=Yes|PronType=Prs	2	nmod	_	_
+2	مَکانُک	مَکان	NOUN	_	_	3	nmod	_	_
+3	ناو	ناو	NOUN	_	_	5	nsubj	_	_
+4	اوس	آسُن	AUX	_	Mood=Ind|Tense=Past|VerbForm=Fin	5	cop	_	_
+5	آنَنٛد	آنَنٛد	PROPN	_	_	0	root	_	_
+6	بھَوَن	بھَوَن	PROPN	_	_	5	flat	_	SpaceAfter=No
+7	۔	۔	PUNCT	_	_	5	punct	_	_
+
+# sent_id = ks_nehru_026
+# text = ییٚلہِ اوس نِہروٗ کاہ ؤرؠن ہُنٛد، تٔمؠ سُنٛد اَکھ ٹیٛوٗٹَر فَرڈِنَنٛڈ برُٛکس اوس اَکھ آیرِش تہٕ بیلجِیَن تھِیوسافِسٹ سوسایٹی سُنٛد رُکُن۔
+# original_text = ییٚلہِ اوس نِہروٗ کاہ ؤرؠن ہُنٛد، تٔمؠ سُنٛد اَکھ ٹیٛوٗٹَر فَرڈِنَنٛڈ برُٛکس اوس اَکھ آیرِش تہٕ بیلجِیَن تھِیوسافِسٹ سوسایٹی سُنٛد رُکُن۔
+# translit = yeli ōs nihrū kāh vạrʲn hund, tạmʲ sund akh ṭyūṭar farḍinanḍ bruks ōs akh āyrish tụ beljiyan thiyōsāfisṭ sōsāyṭī sund rukun.
+# translation = When Nehru was eleven years old, his tutor Ferdinand Brooks was an Irish and Belgian member of the Theosophical Society.
+# rtl = yes
+1	ییٚلہِ	ییٚلہِ	ADV	_	_	5	advmod	_	_
+2	اوس	آسُن	AUX	_	Mood=Ind|Tense=Past|VerbForm=Fin	5	cop	_	_
+3	نِہروٗ	نِہروٗ	PROPN	_	_	5	nsubj	_	_
+4	کاہ	کاہ	NUM	_	NumType=Card	5	nummod	_	_
+5	ؤرؠن	ؤری	NOUN	_	_	22	advcl	_	_
+6	ہُنٛد	ہُنٛد	ADP	_	_	5	case	_	SpaceAfter=No
+7	،	،	PUNCT	_	_	5	punct	_	_
+8	تٔمؠ	سُہ	PRON	_	Gender=Masc|Number=Sing|Person=3|PronType=Prs	11	nmod	_	_
+9	سُنٛد	سُنٛد	ADP	_	_	8	case	_	_
+10	اَکھ	اَکھ	DET	_	PronType=Ind	11	det	_	_
+11	ٹیٛوٗٹَر	ٹیٛوٗٹَر	NOUN	_	_	22	nsubj	_	_
+12	فَرڈِنَنٛڈ	فَرڈِنَنٛڈ	PROPN	_	_	11	appos	_	_
+13	برُٛکس	برُٛکس	PROPN	_	_	12	flat	_	_
+14	اوس	آسُن	AUX	_	Mood=Ind|Tense=Past|VerbForm=Fin	22	cop	_	_
+15	اَکھ	اَکھ	DET	_	PronType=Ind	22	det	_	_
+16	آیرِش	آیرِش	ADJ	_	_	22	amod	_	_
+17	تہٕ	تہٕ	CCONJ	_	_	18	cc	_	_
+18	بیلجِیَن	بیلجِیَن	ADJ	_	_	16	conj	_	_
+19	تھِیوسافِسٹ	تھِیوسافِسٹ	NOUN	_	_	20	compound	_	_
+20	سوسایٹی	سوسایٹی	NOUN	_	_	22	nmod	_	_
+21	سُنٛد	سُنٛد	ADP	_	_	20	case	_	_
+22	رُکُن	رُکُن	NOUN	_	_	0	root	_	SpaceAfter=No
+23	۔	۔	PUNCT	_	_	22	punct	_	_
+
+# sent_id = ks_nehru_027
+# text = نِہروٗ تہِ گَو سوسایتی یَس مَنٛز دٲخِل ییٚلہِ اوس سُہ ترُٛواہ ؤرؠن ہُنٛد۔
+# original_text = نِہروٗ تہِ گَو سوسایتی یَس مَنٛز دٲخِل ییٚلہِ اوس سُہ ترُٛواہ ؤرؠن ہُنٛد۔
+# translit = nihrū ti gav sōsāytī yas manz dạ̄khil yeli ōs suh truvāh vạrʲn hund.
+# translation = Nehru too joined the society when he was thirteen years old.
+# rtl = yes
+1	نِہروٗ	نِہروٗ	PROPN	_	_	3	nsubj	_	_
+2	تہِ	تہِ	PART	_	_	1	advmod	_	_
+3	گَو	گَژُن	VERB	_	Mood=Ind|Tense=Past|VerbForm=Fin	0	root	_	_
+4	سوسایتی	سوسایٹی	NOUN	_	_	3	obl	_	_
+5	یَس	یَس	ADP	_	_	4	case	_	_
+6	مَنٛز	مَنٛز	ADP	_	_	4	case	_	_
+7	دٲخِل	دٲخِل	ADJ	_	_	3	xcomp	_	_
+8	ییٚلہِ	ییٚلہِ	ADV	_	_	12	advmod	_	_
+9	اوس	آسُن	AUX	_	Mood=Ind|Tense=Past|VerbForm=Fin	12	cop	_	_
+10	سُہ	سُہ	PRON	_	Gender=Masc|Number=Sing|Person=3|PronType=Prs	12	nsubj	_	_
+11	ترُٛواہ	ترُٛواہ	NUM	_	NumType=Card	12	nummod	_	_
+12	ؤرؠن	ؤری	NOUN	_	_	3	advcl	_	_
+13	ہُنٛد	ہُنٛد	ADP	_	_	12	case	_	SpaceAfter=No
+14	۔	۔	PUNCT	_	_	3	punct	_	_
+
+# sent_id = ks_nehru_028
+# text = اَکھ ہِندوستٲنؠ ٹیٛوٗٹَر تہِ اوس یُس اوس تٔمِس ہِندی تہٕ سَنَسکرٕٛت پَرٕناوان۔
+# original_text = اَکھ ہِندوستٲنؠ ٹیٛوٗٹَر تہِ اوس یُس اوس تٔمِس ہِندی تہٕ سَنَسکرٕٛت پَرٕناوان۔
+# translit = akh hindōstạ̄nʲ ṭyūṭar ti ōs yus ōs tạmis hindī tụ sanaskrụt parụnāvān.
+# translation = There was also an Indian tutor who taught him Hindi and Sanskrit.
+# rtl = yes
+1	اَکھ	اَکھ	DET	_	PronType=Ind	3	det	_	_
+2	ہِندوستٲنؠ	ہِندوستٲنؠ	ADJ	_	_	3	amod	_	_
+3	ٹیٛوٗٹَر	ٹیٛوٗٹَر	NOUN	_	_	0	root	_	_
+4	تہِ	تہِ	PART	_	_	3	advmod	_	_
+5	اوس	آسُن	AUX	_	Mood=Ind|Tense=Past|VerbForm=Fin	3	cop	_	_
+6	یُس	یُس	PRON	_	PronType=Rel	12	nsubj	_	_
+7	اوس	آسُن	AUX	_	Mood=Ind|Tense=Past|VerbForm=Fin	12	aux	_	_
+8	تٔمِس	سُہ	PRON	_	Gender=Masc|Number=Sing|Person=3|PronType=Prs	12	iobj	_	_
+9	ہِندی	ہِندی	PROPN	_	_	12	obj	_	_
+10	تہٕ	تہٕ	CCONJ	_	_	11	cc	_	_
+11	سَنَسکرٕٛت	سَنَسکرٕٛت	PROPN	_	_	9	conj	_	_
+12	پَرٕناوان	پَرِناوُن	VERB	_	VerbForm=Part	3	acl:relcl	_	SpaceAfter=No
+13	۔	۔	PUNCT	_	_	3	punct	_	_
+
+# sent_id = ks_nehru_029
+# text = یَتھ وَقتَس پٔر تٔمؠ بُدھ تہٕ ہؠنٛدؠ دَرمَن سٕنٛزٕ کِتابہٕ تہٕ تٔمِس "آیہِ ہِندوستٲنؠ تٔہذیٖبٕچ پَتا"۔
+# original_text = یَتھ وَقتَس پٔر تٔمؠ بُدھ تہٕ ہؠنٛدؠ دَرمَن سٕنٛزٕ کِتابہٕ تہٕ تٔمِس "آیہِ ہِندوستٲنؠ تٔہذیٖبٕچ پَتا"۔
+# translit = yath vaqtas pạr tạmʲ budh tụ hʲndʲ darman sụnzụ kitābụ tụ tạmis "āyi hindōstạ̄nʲ tạhzībụch patā".
+# translation = During this time he read books on Buddhist and Hindu scriptures, and through them 'the traces of Indian civilization came to him'.
+# rtl = yes
+1	یَتھ	یہِ	DET	_	PronType=Dem	2	det	_	_
+2	وَقتَس	وَقتھ	NOUN	_	_	3	obl	_	_
+3	پٔر	پَرُن	VERB	_	Mood=Ind|Tense=Past|VerbForm=Fin	0	root	_	_
+4	تٔمؠ	سُہ	PRON	_	Gender=Masc|Number=Sing|Person=3|PronType=Prs	3	nsubj	_	_
+5	بُدھ	بُدھ	ADJ	_	_	8	amod	_	_
+6	تہٕ	تہٕ	CCONJ	_	_	7	cc	_	_
+7	ہؠنٛدؠ	ہؠنٛدؠ	ADJ	_	_	5	conj	_	_
+8	دَرمَن	دَرم	NOUN	_	_	10	nmod	_	_
+9	سٕنٛزٕ	سُنٛد	ADP	_	_	8	case	_	_
+10	کِتابہٕ	کِتاب	NOUN	_	_	3	obj	_	_
+11	تہٕ	تہٕ	CCONJ	_	_	14	cc	_	_
+12	تٔمِس	سُہ	PRON	_	Gender=Masc|Number=Sing|Person=3|PronType=Prs	14	obl	_	_
+13	"	"	PUNCT	_	_	14	punct	_	SpaceAfter=No
+14	آیہِ	یُن	VERB	_	Mood=Ind|Tense=Past|VerbForm=Fin	3	conj	_	_
+15	ہِندوستٲنؠ	ہِندوستٲنؠ	ADJ	_	_	16	amod	_	_
+16	تٔہذیٖبٕچ	تٔہذیٖب	NOUN	_	_	17	nmod	_	_
+17	پَتا	پَتا	NOUN	_	_	14	nsubj	_	SpaceAfter=No
+18	"	"	PUNCT	_	_	14	punct	_	SpaceAfter=No
+19	۔	۔	PUNCT	_	_	3	punct	_	_
+
+# sent_id = ks_nehru_030
+# text = تٔمؠ سٕنٛز اِبتِدٲیی تٲلیٖم أسؠ پَننِس گَرَس مَنٛز تہٕ پَتہٕ ہیروو سۆکوٗلَس مَنٛز۔
+# original_text = تٔمؠ سٕنٛز اِبتِدٲیی تٲلیٖم أسؠ پَننِس گَرَس مَنٛز تہٕ پَتہٕ ہیروو سۆکوٗلَس مَنٛز۔
+# translit = tạmʲ sụnz ibtidạ̄yī tạ̄līm ạsʲ pannis garas manz tụ patụ herōv sokūlas manz.
+# translation = His early education was at his home and later at Harrow School.
+# rtl = yes
+1	تٔمؠ	سُہ	PRON	_	Gender=Masc|Number=Sing|Person=3|PronType=Prs	4	nmod	_	_
+2	سٕنٛز	سُنٛد	ADP	_	_	1	case	_	_
+3	اِبتِدٲیی	اِبتِدٲیی	ADJ	_	_	4	amod	_	_
+4	تٲلیٖم	تٲلیٖم	NOUN	_	_	7	nsubj	_	_
+5	أسؠ	آسُن	AUX	_	Mood=Ind|Tense=Past|VerbForm=Fin	7	cop	_	_
+6	پَننِس	پَنُن	PRON	_	Poss=Yes|PronType=Prs|Reflex=Yes	7	nmod	_	_
+7	گَرَس	گَر	NOUN	_	_	0	root	_	_
+8	مَنٛز	مَنٛز	ADP	_	_	7	case	_	_
+9	تہٕ	تہٕ	CCONJ	_	_	12	cc	_	_
+10	پَتہٕ	پَتہٕ	ADV	_	_	12	advmod	_	_
+11	ہیروو	ہیروو	PROPN	_	_	12	compound	_	_
+12	سۆکوٗلَس	سۆکوٗل	NOUN	_	_	7	conj	_	_
+13	مَنٛز	مَنٛز	ADP	_	_	12	case	_	SpaceAfter=No
+14	۔	۔	PUNCT	_	_	7	punct	_	_
+
+# sent_id = ks_nehru_031
+# text = سُہ گۆو اَکتوٗبَر 1907 اَس مَنٛز ٹرِٛنِٹی کالیجَس مَنٛز دٲخِل۔
+# original_text = سُہ گۆو اَکتوٗبَر 1907 اَس مَنٛز ٹرِٛنِٹی کالیجَس مَنٛز دٲخِل۔
+# translit = suh gov aktūbar 1907 as manz ṭriniṭī kālejas manz dạ̄khil.
+# translation = He was admitted to Trinity College in October 1907.
+# rtl = yes
+1	سُہ	سُہ	PRON	_	Gender=Masc|Number=Sing|Person=3|PronType=Prs	2	nsubj	_	_
+2	گۆو	گَژُن	VERB	_	Mood=Ind|Tense=Past|VerbForm=Fin	0	root	_	_
+3	اَکتوٗبَر	اَکتوٗبَر	PROPN	_	_	2	obl	_	_
+4	1907	1907	NUM	_	NumType=Card	3	nummod	_	_
+5	اَس	اَس	ADP	_	_	3	case	_	_
+6	مَنٛز	مَنٛز	ADP	_	_	3	case	_	_
+7	ٹرِٛنِٹی	ٹرِٛنِٹی	PROPN	_	_	8	compound	_	_
+8	کالیجَس	کالیج	NOUN	_	_	2	obl	_	_
+9	مَنٛز	مَنٛز	ADP	_	_	8	case	_	_
+10	دٲخِل	دٲخِل	ADJ	_	_	2	xcomp	_	SpaceAfter=No
+11	۔	۔	PUNCT	_	_	2	punct	_	_
+
+# sent_id = ks_nehru_032
+# text = تَتؠن پٔر تٔمؠ نیچَرَل ساینسَس مَنٛز عٔلمہِ کیٖمِیا، اَرضِیات تہٕ باٹٕنی۔
+# original_text = تَتؠن پٔر تٔمؠ نیچَرَل ساینسَس مَنٛز عٔلمہِ کیٖمِیا، اَرضِیات تہٕ باٹٕنی۔
+# translit = tatʲn pạr tạmʲ necharal sāynsas manz ạlmi kīmiyā, arziyāt tụ bāṭụnī.
+# translation = There he studied the natural sciences — chemistry, geology, and botany.
+# rtl = yes
+1	تَتؠن	تَتؠن	ADV	_	_	2	advmod	_	_
+2	پٔر	پَرُن	VERB	_	Mood=Ind|Tense=Past|VerbForm=Fin	0	root	_	_
+3	تٔمؠ	سُہ	PRON	_	Gender=Masc|Number=Sing|Person=3|PronType=Prs	2	nsubj	_	_
+4	نیچَرَل	نیچَرَل	ADJ	_	_	5	amod	_	_
+5	ساینسَس	ساینس	NOUN	_	_	2	obl	_	_
+6	مَنٛز	مَنٛز	ADP	_	_	5	case	_	_
+7	عٔلمہِ	عٔلمہِ	NOUN	_	_	2	obj	_	_
+8	کیٖمِیا	کیٖمِیا	NOUN	_	_	7	nmod	_	SpaceAfter=No
+9	،	،	PUNCT	_	_	10	punct	_	_
+10	اَرضِیات	اَرضِیات	NOUN	_	_	8	conj	_	_
+11	تہٕ	تہٕ	CCONJ	_	_	12	cc	_	_
+12	باٹٕنی	باٹٕنی	NOUN	_	_	8	conj	_	SpaceAfter=No
+13	۔	۔	PUNCT	_	_	2	punct	_	_
+
+# sent_id = ks_nehru_033
+# text = پانہٕ پٔر تٔمؠ سِیاسَتھ، اِقتِصاد، تَوٲریٖخ تہٕ اَدَب؛ تہٕ جارج بَرنَرڈ شا، ہَربَرٹ جارج ویلز، جان مینَرڈ کینز، بَرٹرینٛڈ رَسَل، گولڈزوَرتھی لووز ڈِکِنسَن تہٕ میریڈِتھ ٹاونسینڈ سٕنٛدؠ پۆستَکھ۔
+# original_text = پانہٕ پٔر تٔمؠ سِیاسَتھ، اِقتِصاد، تَوٲریٖخ تہٕ اَدَب؛ تہٕ جارج بَرنَرڈ شا، ہَربَرٹ جارج ویلز، جان مینَرڈ کینز، بَرٹرینٛڈ رَسَل، گولڈزوَرتھی لووز ڈِکِنسَن تہٕ میریڈِتھ ٹاونسینڈ سٕنٛدؠ پۆستَکھ۔
+# translit = pānụ pạr tạmʲ siyāsath, iqtisād, tavạ̄rīkh tụ adab; tụ jārj barnarḍ shā, harbarṭ jārj velz, jān menarḍ kenz, barṭrenḍ rasal, gōlḍzvarthī lōvz ḍikinsan tụ mereḍith ṭāvnsenḍ sụndʲ postakh.
+# translation = On his own he studied politics, economics, history and literature, and the works of George Bernard Shaw, H. G. Wells, John Maynard Keynes, Bertrand Russell, Goldsworthy Lowes Dickinson and Meredith Townsend.
+# rtl = yes
+1	پانہٕ	پان	PRON	_	PronType=Prs|Reflex=Yes	2	obl	_	_
+2	پٔر	پَرُن	VERB	_	Mood=Ind|Tense=Past|VerbForm=Fin	0	root	_	_
+3	تٔمؠ	سُہ	PRON	_	Gender=Masc|Number=Sing|Person=3|PronType=Prs	2	nsubj	_	_
+4	سِیاسَتھ	سِیاسَتھ	NOUN	_	_	2	obj	_	SpaceAfter=No
+5	،	،	PUNCT	_	_	6	punct	_	_
+6	اِقتِصاد	اِقتِصاد	NOUN	_	_	4	conj	_	SpaceAfter=No
+7	،	،	PUNCT	_	_	8	punct	_	_
+8	تَوٲریٖخ	تَوٲریٖخ	NOUN	_	_	4	conj	_	_
+9	تہٕ	تہٕ	CCONJ	_	_	10	cc	_	_
+10	اَدَب	اَدَب	NOUN	_	_	4	conj	_	SpaceAfter=No
+11	؛	؛	PUNCT	_	_	35	punct	_	_
+12	تہٕ	تہٕ	CCONJ	_	_	35	cc	_	_
+13	جارج	جارج	PROPN	_	_	35	nmod	_	_
+14	بَرنَرڈ	بَرنَرڈ	PROPN	_	_	13	flat	_	_
+15	شا	شا	PROPN	_	_	13	flat	_	SpaceAfter=No
+16	،	،	PUNCT	_	_	17	punct	_	_
+17	ہَربَرٹ	ہَربَرٹ	PROPN	_	_	13	conj	_	_
+18	جارج	جارج	PROPN	_	_	17	flat	_	_
+19	ویلز	ویلز	PROPN	_	_	17	flat	_	SpaceAfter=No
+20	،	،	PUNCT	_	_	21	punct	_	_
+21	جان	جان	PROPN	_	_	13	conj	_	_
+22	مینَرڈ	مینَرڈ	PROPN	_	_	21	flat	_	_
+23	کینز	کینز	PROPN	_	_	21	flat	_	SpaceAfter=No
+24	،	،	PUNCT	_	_	25	punct	_	_
+25	بَرٹرینٛڈ	بَرٹرینٛڈ	PROPN	_	_	13	conj	_	_
+26	رَسَل	رَسَل	PROPN	_	_	25	flat	_	SpaceAfter=No
+27	،	،	PUNCT	_	_	28	punct	_	_
+28	گولڈزوَرتھی	گولڈزوَرتھی	PROPN	_	_	13	conj	_	_
+29	لووز	لووز	PROPN	_	_	28	flat	_	_
+30	ڈِکِنسَن	ڈِکِنسَن	PROPN	_	_	28	flat	_	_
+31	تہٕ	تہٕ	CCONJ	_	_	32	cc	_	_
+32	میریڈِتھ	میریڈِتھ	PROPN	_	_	13	conj	_	_
+33	ٹاونسینڈ	ٹاونسینڈ	PROPN	_	_	32	flat	_	_
+34	سٕنٛدؠ	سُنٛد	ADP	_	_	13	case	_	_
+35	پۆستَکھ	پۆستَکھ	NOUN	_	_	4	conj	_	SpaceAfter=No
+36	۔	۔	PUNCT	_	_	2	punct	_	_
+
+# sent_id = ks_nehru_034
+# text = اَرٕترٕٛہَن ؤرؠن پَتہٕ، ژور سَتَمبَر 1948 اَس، لیٖچھ نِہروٗوَن شا ہَس چِٹھؠ، یَتھ مَنٛز مون تٔمؠ کہِ شا سُنٛد اوس تٔمؠ پؠٹھ سؠٹھا زیٛادٕ اَثَر پیٛومُت۔
+# original_text = اَرٕترٕٛہَن ؤرؠن پَتہٕ، ژور سَتَمبَر 1948 اَس، لیٖچھ نِہروٗوَن شا ہَس چِٹھؠ، یَتھ مَنٛز مون تٔمؠ کہِ شا سُنٛد اوس تٔمؠ پؠٹھ سؠٹھا زیٛادٕ اَثَر پیٛومُت۔
+# translit = arụtrụhan vạrʲn patụ, tsōr satambar 1948 as, līchh nihrūvan shā has chiṭhʲ, yath manz mōn tạmʲ ki shā sund ōs tạmʲ pʲṭh sʲṭhā zyādụ asar pyōmut.
+# translation = Thirty-eight years later, in September 1948, Nehru wrote a letter to Shaw, in which he admitted that Shaw had a great influence on him.
+# rtl = yes
+1	اَرٕترٕٛہَن	اَرٕترٕٛہ	NUM	_	NumType=Card	2	nummod	_	_
+2	ؤرؠن	ؤری	NOUN	_	_	10	obl	_	_
+3	پَتہٕ	پَتہٕ	ADP	_	_	2	case	_	SpaceAfter=No
+4	،	،	PUNCT	_	_	6	punct	_	_
+5	ژور	ژور	NUM	_	NumType=Card	6	nummod	_	_
+6	سَتَمبَر	سَتَمبَر	PROPN	_	_	10	obl	_	_
+7	1948	1948	NUM	_	NumType=Card	6	nummod	_	_
+8	اَس	اَس	ADP	_	_	6	case	_	SpaceAfter=No
+9	،	،	PUNCT	_	_	6	punct	_	_
+10	لیٖچھ	لیکھُن	VERB	_	Mood=Ind|Tense=Past|VerbForm=Fin	0	root	_	_
+11	نِہروٗوَن	نِہروٗ	PROPN	_	_	10	nsubj	_	_
+12	شا	شا	PROPN	_	_	10	iobj	_	_
+13	ہَس	ہَس	ADP	_	_	12	case	_	_
+14	چِٹھؠ	چِٹھ	NOUN	_	_	10	obj	_	SpaceAfter=No
+15	،	،	PUNCT	_	_	18	punct	_	_
+16	یَتھ	یُس	PRON	_	PronType=Rel	18	obl	_	_
+17	مَنٛز	مَنٛز	ADP	_	_	16	case	_	_
+18	مون	مانُن	VERB	_	Mood=Ind|VerbForm=Fin	14	acl:relcl	_	_
+19	تٔمؠ	سُہ	PRON	_	Gender=Masc|Number=Sing|Person=3|PronType=Prs	18	nsubj	_	_
+20	کہِ	کہِ	SCONJ	_	_	29	mark	_	_
+21	شا	شا	PROPN	_	_	28	nmod	_	_
+22	سُنٛد	سُنٛد	ADP	_	_	21	case	_	_
+23	اوس	آسُن	AUX	_	Mood=Ind|Tense=Past|VerbForm=Fin	29	aux	_	_
+24	تٔمؠ	سُہ	PRON	_	Gender=Masc|Number=Sing|Person=3|PronType=Prs	29	obl	_	_
+25	پؠٹھ	پؠٹھ	ADP	_	_	24	case	_	_
+26	سؠٹھا	سؠٹھا	ADV	_	_	27	advmod	_	_
+27	زیٛادٕ	زیٛادٕ	ADJ	_	_	28	amod	_	_
+28	اَثَر	اَثَر	NOUN	_	_	29	nsubj	_	_
+29	پیٛومُت	پؠۆن	VERB	_	VerbForm=Part	18	ccomp	_	SpaceAfter=No
+30	۔	۔	PUNCT	_	_	10	punct	_	_
+
+# sent_id = ks_nehru_035
+# text = چِٹھِ مَنٛز اَکھ حِصہٕ اوس: ژَتجؠن ؤرؠن برۆنٛہہ، ییٛلہِ أسؠ مےٚ عُمٕر اَرٕداہ ؤری تہٕ اوسُس بہٕ کیمبرِجَس مَنٛز اَنڈَر گریجوٗیٹ، مےٚ بوٗز تُہٕنٛز اَکھ تَقریٖر۔
+# original_text = چِٹھِ مَنٛز اَکھ حِصہٕ اوس: ژَتجؠن ؤرؠن برۆنٛہہ، ییٛلہِ أسؠ مےٚ عُمٕر اَرٕداہ ؤری تہٕ اوسُس بہٕ کیمبرِجَس مَنٛز اَنڈَر گریجوٗیٹ، مےٚ بوٗز تُہٕنٛز اَکھ تَقریٖر۔
+# translit = chiṭhi manz akh hisụ ōs: tsatjʲn vạrʲn bronh, yeli ạsʲ me umụr arụdāh vạrī tụ ōsus bụ kembrijas manz anḍar grejūyṭ, me būz tuhụnz akh taqrīr.
+# translation = One part of the letter read: forty years ago, when I was eighteen and an undergraduate at Cambridge, I heard a speech of yours.
+# rtl = yes
+1	چِٹھِ	چِٹھ	NOUN	_	_	4	nmod	_	_
+2	مَنٛز	مَنٛز	ADP	_	_	1	case	_	_
+3	اَکھ	اَکھ	DET	_	PronType=Ind	4	det	_	_
+4	حِصہٕ	حِصہٕ	NOUN	_	_	0	root	_	_
+5	اوس	آسُن	AUX	_	Mood=Ind|Tense=Past|VerbForm=Fin	4	cop	_	SpaceAfter=No
+6	:	:	PUNCT	_	_	26	punct	_	_
+7	ژَتجؠن	ژَتجؠن	NUM	_	NumType=Card	8	nummod	_	_
+8	ؤرؠن	ؤری	NOUN	_	_	26	obl	_	_
+9	برۆنٛہہ	برۆنٛہہ	ADP	_	_	8	case	_	SpaceAfter=No
+10	،	،	PUNCT	_	_	16	punct	_	_
+11	ییٛلہِ	ییٚلہِ	ADV	_	_	16	advmod	_	_
+12	أسؠ	آسُن	AUX	_	Mood=Ind|Tense=Past|VerbForm=Fin	16	cop	_	_
+13	مےٚ	بہِ	PRON	_	Number=Sing|Person=1|PronType=Prs	14	nmod	_	_
+14	عُمٕر	عُمٕر	NOUN	_	_	16	nsubj	_	_
+15	اَرٕداہ	اَرٕداہ	NUM	_	NumType=Card	16	nummod	_	_
+16	ؤری	ؤری	NOUN	_	_	26	advcl	_	_
+17	تہٕ	تہٕ	CCONJ	_	_	23	cc	_	_
+18	اوسُس	آسُن	AUX	_	Mood=Ind|Tense=Past|VerbForm=Fin	23	cop	_	_
+19	بہٕ	بہِ	PRON	_	Number=Sing|Person=1|PronType=Prs	23	nsubj	_	_
+20	کیمبرِجَس	کیمبرِج	PROPN	_	_	23	obl	_	_
+21	مَنٛز	مَنٛز	ADP	_	_	20	case	_	_
+22	اَنڈَر	اَنڈَر	NOUN	_	_	23	compound	_	_
+23	گریجوٗیٹ	گریجوٗیٹ	NOUN	_	_	16	conj	_	SpaceAfter=No
+24	،	،	PUNCT	_	_	26	punct	_	_
+25	مےٚ	بہِ	PRON	_	Number=Sing|Person=1|PronType=Prs	26	nsubj	_	_
+26	بوٗز	بوزُن	VERB	_	Mood=Ind|Tense=Past|VerbForm=Fin	4	parataxis	_	_
+27	تُہٕنٛز	تُہُنٛد	PRON	_	Person=2|Poss=Yes|PronType=Prs	29	nmod	_	_
+28	اَکھ	اَکھ	DET	_	PronType=Ind	29	det	_	_
+29	تَقریٖر	تَقریٖر	NOUN	_	_	26	obj	_	SpaceAfter=No
+30	۔	۔	PUNCT	_	_	4	punct	_	_
+
+# sent_id = ks_nehru_036
+# text = مےٚ چھُنہٕ تۄہہِ تَتھ پَتہٕ وُچھمُت، نا چھُم تۄہہِ کێنٛہہ تہِ لیٛوٗکھمُت ... شایَد میٛٲنِس أکِس حِصَس چھُ تُہٕنٛزٕ کِتابہٕ پٔرِتھ اَثَر پیٛومُت۔
+# original_text = مےٚ چھُنہٕ تۄہہِ تَتھ پَتہٕ وُچھمُت، نا چھُم تۄہہِ کێنٛہہ تہِ لیٛوٗکھمُت ... شایَد میٛٲنِس أکِس حِصَس چھُ تُہٕنٛزٕ کِتابہٕ پٔرِتھ اَثَر پیٛومُت۔
+# translit = me chhunụ tọhi tath patụ vuchhmut, nā chhum tọhi kenh ti lyūkhmut ... shāyad myạ̄nis ạkis hisas chhu tuhụnzụ kitābụ pạrith asar pyōmut.
+# translation = I have not seen you since, nor have I written anything to you ... perhaps a part of me was influenced by reading your books.
+# rtl = yes
+1	مےٚ	بہِ	PRON	_	Number=Sing|Person=1|PronType=Prs	6	nsubj	_	_
+2	چھُنہٕ	آسُن	AUX	_	Mood=Ind|Polarity=Neg|Tense=Pres|VerbForm=Fin	6	aux	_	_
+3	تۄہہِ	تۄہہِ	PRON	_	Person=2|PronType=Prs	6	obj	_	_
+4	تَتھ	سُہ	PRON	_	PronType=Dem	6	obl	_	_
+5	پَتہٕ	پَتہٕ	ADP	_	_	4	case	_	_
+6	وُچھمُت	وُچھُن	VERB	_	VerbForm=Part	0	root	_	SpaceAfter=No
+7	،	،	PUNCT	_	_	13	punct	_	_
+8	نا	نَہ	PART	_	_	13	advmod	_	_
+9	چھُم	آسُن	AUX	_	Mood=Ind|Tense=Pres|VerbForm=Fin	13	aux	_	_
+10	تۄہہِ	تۄہہِ	PRON	_	Person=2|PronType=Prs	13	iobj	_	_
+11	کێنٛہہ	کیٚنٛہہ	PRON	_	PronType=Ind	13	obj	_	CorrectForm=کیٚنٛہہ
+12	تہِ	تہِ	PART	_	_	11	advmod	_	_
+13	لیٛوٗکھمُت	لیکھُن	VERB	_	VerbForm=Part	6	conj	_	_
+14	...	...	PUNCT	_	_	24	punct	_	_
+15	شایَد	شایَد	ADV	_	_	24	advmod	_	_
+16	میٛٲنِس	مؠون	PRON	_	Number=Sing|Person=1|Poss=Yes|PronType=Prs	18	nmod	_	_
+17	أکِس	اَکھ	DET	_	PronType=Ind	18	det	_	_
+18	حِصَس	حِصہ	NOUN	_	_	24	obl	_	_
+19	چھُ	آسُن	AUX	_	Mood=Ind|Tense=Pres|VerbForm=Fin	24	aux	_	_
+20	تُہٕنٛزٕ	تُہُنٛد	PRON	_	Person=2|Poss=Yes|PronType=Prs	21	nmod	_	_
+21	کِتابہٕ	کِتاب	NOUN	_	_	22	obj	_	_
+22	پٔرِتھ	پَرُن	VERB	_	VerbForm=Conv	24	advcl	_	_
+23	اَثَر	اَثَر	NOUN	_	_	24	nsubj	_	_
+24	پیٛومُت	پؠۆن	VERB	_	VerbForm=Part	6	conj	_	SpaceAfter=No
+25	۔	۔	PUNCT	_	_	6	punct	_	_
+
+# sent_id = ks_nehru_037
+# text = مےٚ چھُنہٕ پَتا اَگَر یہِ دِیہِ تۄہہِ مَنظوٗری۔
+# original_text = مےٚ چھُنہٕ پَتا اَگَر یہِ دِیہِ تۄہہِ مَنظوٗری۔
+# translit = me chhunụ patā agar yi diyi tọhi manzūrī.
+# translation = I do not know whether this will meet with your approval.
+# rtl = yes
+1	مےٚ	بہِ	PRON	_	Number=Sing|Person=1|PronType=Prs	3	obl	_	_
+2	چھُنہٕ	آسُن	AUX	_	Mood=Ind|Polarity=Neg|Tense=Pres|VerbForm=Fin	3	cop	_	_
+3	پَتا	پَتا	NOUN	_	_	0	root	_	_
+4	اَگَر	اَگَر	SCONJ	_	_	6	mark	_	_
+5	یہِ	یہِ	PRON	_	PronType=Dem	6	nsubj	_	_
+6	دِیہِ	دِیُن	VERB	_	Mood=Ind|Tense=Fut|VerbForm=Fin	3	ccomp	_	_
+7	تۄہہِ	تۄہہِ	PRON	_	Person=2|PronType=Prs	8	nmod	_	_
+8	مَنظوٗری	مَنظوٗری	NOUN	_	_	6	obj	_	SpaceAfter=No
+9	۔	۔	PUNCT	_	_	3	punct	_	_
+
+# sent_id = ks_nehru_038
+# text = کیمبرِج پؠٹھٕ نیٖرِتھ پۆر تٔمؠ زٕ ؤری اِنَر ٹیمپلَس مَنٛز قونوٗن۔
+# original_text = کیمبرِج پؠٹھٕ نیٖرِتھ پۆر تٔمؠ زٕ ؤری اِنَر ٹیمپلَس مَنٛز قونوٗن۔
+# translit = kembrij pʲṭhụ nīrith por tạmʲ zụ vạrī inar ṭemplas manz qōnūn.
+# translation = After leaving Cambridge he studied law for two years at the Inner Temple.
+# rtl = yes
+1	کیمبرِج	کیمبرِج	PROPN	_	_	3	obl	_	_
+2	پؠٹھٕ	پؠٹھٕ	ADP	_	_	1	case	_	_
+3	نیٖرِتھ	نیرُن	VERB	_	VerbForm=Conv	4	advcl	_	_
+4	پۆر	پَرُن	VERB	_	Mood=Ind|Tense=Past|VerbForm=Fin	0	root	_	_
+5	تٔمؠ	سُہ	PRON	_	Gender=Masc|Number=Sing|Person=3|PronType=Prs	4	nsubj	_	_
+6	زٕ	زٕ	NUM	_	NumType=Card	7	nummod	_	_
+7	ؤری	ؤری	NOUN	_	_	4	obl	_	_
+8	اِنَر	اِنَر	ADJ	_	_	9	amod	_	_
+9	ٹیمپلَس	ٹیمپل	NOUN	_	_	4	obl	_	_
+10	مَنٛز	مَنٛز	ADP	_	_	9	case	_	_
+11	قونوٗن	قونوٗن	NOUN	_	_	4	obj	_	SpaceAfter=No
+12	۔	۔	PUNCT	_	_	4	punct	_	_
+
+# sent_id = ks_nehru_039
+# text = 1912 اَس مَنٛز بَنییوو سُہ ؤکیٖل۔
+# original_text = 1912 اَس مَنٛز بَنییوو سُہ ؤکیٖل۔
+# translit = 1912 as manz baneyōv suh vạkīl.
+# translation = In 1912 he became a lawyer.
+# rtl = yes
+1	1912	1912	NUM	_	NumType=Card	4	obl	_	_
+2	اَس	اَس	ADP	_	_	1	case	_	_
+3	مَنٛز	مَنٛز	ADP	_	_	1	case	_	_
+4	بَنییوو	بَنُن	VERB	_	Mood=Ind|Tense=Past|VerbForm=Fin	0	root	_	_
+5	سُہ	سُہ	PRON	_	Gender=Masc|Number=Sing|Person=3|PronType=Prs	4	nsubj	_	_
+6	ؤکیٖل	ؤکیٖل	NOUN	_	_	4	xcomp	_	SpaceAfter=No
+7	۔	۔	PUNCT	_	_	4	punct	_	_
+
+# sent_id = ks_nehru_040
+# text = اَگَست 1912 اَس مَنٛز آو نِہروٗ واپَس ہِندوستانَس تہٕ اِللّٰه اَباد عَدالَتہِ عٲلِیہِ (ہاے کورٹ) مَنٛز گۆو ؤکیٖل دٲخِل۔
+# original_text = اَگَست 1912 اَس مَنٛز آو نِہروٗ واپَس ہِندوستانَس تہٕ اِللّٰه اَباد عَدالَتہِ عٲلِیہِ (ہاے کورٹ) مَنٛز گۆو ؤکیٖل دٲخِل۔
+# translit = agast 1912 as manz āv nihrū vāpas hindōstānas tụ allāh abād adālati ạ̄liyi (hāy kōrṭ) manz gov vạkīl dạ̄khil.
+# translation = In August 1912 Nehru returned to India and enrolled as a lawyer at the Allahabad High Court.
+# rtl = yes
+1	اَگَست	اَگَست	PROPN	_	_	5	obl	_	_
+2	1912	1912	NUM	_	NumType=Card	1	nummod	_	_
+3	اَس	اَس	ADP	_	_	1	case	_	_
+4	مَنٛز	مَنٛز	ADP	_	_	1	case	_	_
+5	آو	یُن	VERB	_	Mood=Ind|Tense=Past|VerbForm=Fin	0	root	_	_
+6	نِہروٗ	نِہروٗ	PROPN	_	_	5	nsubj	_	_
+7	واپَس	واپَس	ADV	_	_	5	advmod	_	_
+8	ہِندوستانَس	ہِندوستان	PROPN	_	_	5	obl	_	_
+9	تہٕ	تہٕ	CCONJ	_	_	19	cc	_	_
+10	اِللّٰه	اِللّٰه	PROPN	_	_	12	compound	_	_
+11	اَباد	اَباد	PROPN	_	_	10	flat	_	_
+12	عَدالَتہِ	عَدالَتھ	NOUN	_	_	19	obl	_	_
+13	عٲلِیہِ	عٲلِیہ	ADJ	_	_	12	amod	_	_
+14	(	(	PUNCT	_	_	16	punct	_	SpaceAfter=No
+15	ہاے	ہاے	ADJ	_	_	16	amod	_	_
+16	کورٹ	کورٹ	NOUN	_	_	12	appos	_	SpaceAfter=No
+17	)	)	PUNCT	_	_	16	punct	_	_
+18	مَنٛز	مَنٛز	ADP	_	_	12	case	_	_
+19	گۆو	گَژُن	VERB	_	Mood=Ind|Tense=Past|VerbForm=Fin	5	conj	_	_
+20	ؤکیٖل	ؤکیٖل	NOUN	_	_	19	obl	_	_
+21	دٲخِل	دٲخِل	ADJ	_	_	19	xcomp	_	SpaceAfter=No
+22	۔	۔	PUNCT	_	_	5	punct	_	_
+
+# sent_id = ks_nehru_041
+# text = مَگَر تٔمِس اوس تَتنُک ماحول سؠٹھا "سُست" باسان، تہٕ باقؠن ؤکیٖلَن سٟتؠ کَتھ باتھ کَرٕنؠ تہِ أسؠ نا تٔمِس جان لَگان۔
+# original_text = مَگَر تٔمِس اوس تَتنُک ماحول سؠٹھا "سُست" باسان، تہٕ باقؠن ؤکیٖلَن سٟتؠ کَتھ باتھ کَرٕنؠ تہِ أسؠ نا تٔمِس جان لَگان۔
+# translit = magar tạmis ōs tatnuk māhōl sʲṭhā "sust" bāsān, tụ bāqʲn vạkīlan sụ̄tʲ kath bāth karụnʲ ti ạsʲ nā tạmis jān lagān.
+# translation = But the atmosphere there felt very 'dull' to him, and he did not enjoy conversing with the other lawyers.
+# rtl = yes
+1	مَگَر	مَگَر	CCONJ	_	_	10	cc	_	_
+2	تٔمِس	سُہ	PRON	_	Gender=Masc|Number=Sing|Person=3|PronType=Prs	10	obl	_	_
+3	اوس	آسُن	AUX	_	Mood=Ind|Tense=Past|VerbForm=Fin	10	aux	_	_
+4	تَتنُک	تَتنُک	ADJ	_	_	5	amod	_	_
+5	ماحول	ماحول	NOUN	_	_	10	nsubj	_	_
+6	سؠٹھا	سؠٹھا	ADV	_	_	8	advmod	_	_
+7	"	"	PUNCT	_	_	8	punct	_	SpaceAfter=No
+8	سُست	سُست	ADJ	_	_	10	xcomp	_	SpaceAfter=No
+9	"	"	PUNCT	_	_	8	punct	_	_
+10	باسان	باسُن	VERB	_	VerbForm=Part	0	root	_	SpaceAfter=No
+11	،	،	PUNCT	_	_	24	punct	_	_
+12	تہٕ	تہٕ	CCONJ	_	_	24	cc	_	_
+13	باقؠن	باقؠ	ADJ	_	_	14	amod	_	_
+14	ؤکیٖلَن	ؤکیٖل	NOUN	_	_	18	obl	_	_
+15	سٟتؠ	سٟتؠ	ADP	_	_	14	case	_	_
+16	کَتھ	کَتھ	NOUN	_	_	18	compound	_	_
+17	باتھ	باتھ	NOUN	_	_	16	compound	_	_
+18	کَرٕنؠ	کَرُن	VERB	_	VerbForm=Inf	24	csubj	_	_
+19	تہِ	تہِ	PART	_	_	18	advmod	_	_
+20	أسؠ	آسُن	AUX	_	Mood=Ind|Tense=Past|VerbForm=Fin	24	aux	_	_
+21	نا	نَہ	PART	_	_	24	advmod	_	_
+22	تٔمِس	سُہ	PRON	_	Gender=Masc|Number=Sing|Person=3|PronType=Prs	24	obl	_	_
+23	جان	جان	ADJ	_	_	24	xcomp	_	_
+24	لَگان	لَگُن	VERB	_	VerbForm=Part	10	conj	_	SpaceAfter=No
+25	۔	۔	PUNCT	_	_	10	punct	_	_
+
+# sent_id = ks_nehru_042
+# text = ییٛلہِ اوس نِہروٗ بَرطانَس مَنٛز، سُہ اوس ہِندوستٲنؠ سِیاستَس سؠٹھا دیٛان دِوان۔
+# original_text = ییٛلہِ اوس نِہروٗ بَرطانَس مَنٛز، سُہ اوس ہِندوستٲنؠ سِیاستَس سؠٹھا دیٛان دِوان۔
+# translit = yeli ōs nihrū bartānas manz, suh ōs hindōstạ̄nʲ siyāstas sʲṭhā dyān divān.
+# translation = When Nehru was in Britain, he paid close attention to Indian politics.
+# rtl = yes
+1	ییٛلہِ	ییٚلہِ	ADV	_	_	4	advmod	_	_
+2	اوس	آسُن	AUX	_	Mood=Ind|Tense=Past|VerbForm=Fin	4	cop	_	_
+3	نِہروٗ	نِہروٗ	PROPN	_	_	4	nsubj	_	_
+4	بَرطانَس	بَرطان	PROPN	_	_	13	advcl	_	_
+5	مَنٛز	مَنٛز	ADP	_	_	4	case	_	SpaceAfter=No
+6	،	،	PUNCT	_	_	4	punct	_	_
+7	سُہ	سُہ	PRON	_	Gender=Masc|Number=Sing|Person=3|PronType=Prs	13	nsubj	_	_
+8	اوس	آسُن	AUX	_	Mood=Ind|Tense=Past|VerbForm=Fin	13	aux	_	_
+9	ہِندوستٲنؠ	ہِندوستٲنؠ	ADJ	_	_	10	amod	_	_
+10	سِیاستَس	سِیاسَتھ	NOUN	_	_	13	obl	_	_
+11	سؠٹھا	سؠٹھا	ADV	_	_	12	advmod	_	_
+12	دیٛان	دیٛان	NOUN	_	_	13	compound	_	_
+13	دِوان	دِیُن	VERB	_	VerbForm=Part	0	root	_	SpaceAfter=No
+14	۔	۔	PUNCT	_	_	13	punct	_	_
+
+# sent_id = ks_nehru_043
+# text = ہِندوستانَس واپَس یِنہٕ پؠٹھ نیُٛو تٔمؠ گۄڈنٕچہِ لَٹہِ کانٛگریس میٖٹِنگَس مَنٛز ۱۹۱۲ اَس مَنٛز بانکِپور، بِہارَس مَنٛز حِصہٕ۔
+# original_text = ہِندوستانَس واپَس یِنہٕ پؠٹھ نیُٛو تٔمؠ گۄڈنٕچہِ لَٹہِ کانٛگریس میٖٹِنگَس مَنٛز ۱۹۱۲ اَس مَنٛز بانکِپور، بِہارَس مَنٛز حِصہٕ۔
+# translit = hindōstānas vāpas yinụ pʲṭh nyuv tạmʲ gọḍnụchi laṭi kāngres mīṭingas manz 1912 as manz bānkipōr, bihāras manz hisụ.
+# translation = After returning to India he took part in the first Congress meeting, at Bankipore, Bihar, in 1912.
+# rtl = yes
+1	ہِندوستانَس	ہِندوستان	PROPN	_	_	3	obl	_	_
+2	واپَس	واپَس	ADV	_	_	3	advmod	_	_
+3	یِنہٕ	یُن	VERB	_	VerbForm=Inf	5	advcl	_	_
+4	پؠٹھ	پؠٹھ	ADP	_	_	3	mark	_	_
+5	نیُٛو	نیُن	VERB	_	Mood=Ind|Tense=Past|VerbForm=Fin	0	root	_	_
+6	تٔمؠ	سُہ	PRON	_	Gender=Masc|Number=Sing|Person=3|PronType=Prs	5	nsubj	_	_
+7	گۄڈنٕچہِ	گۄڈنُیٛک	ADJ	_	_	8	amod	_	_
+8	لَٹہِ	لَٹ	NOUN	_	_	5	obl	_	_
+9	کانٛگریس	کانٛگریس	PROPN	_	_	10	compound	_	_
+10	میٖٹِنگَس	میٖٹِنگ	NOUN	_	_	5	obl	_	_
+11	مَنٛز	مَنٛز	ADP	_	_	10	case	_	_
+12	۱۹۱۲	1912	NUM	_	NumType=Card	5	obl	_	_
+13	اَس	اَس	ADP	_	_	12	case	_	_
+14	مَنٛز	مَنٛز	ADP	_	_	12	case	_	_
+15	بانکِپور	بانکِپور	PROPN	_	_	5	obl	_	SpaceAfter=No
+16	،	،	PUNCT	_	_	15	punct	_	_
+17	بِہارَس	بِہار	PROPN	_	_	15	appos	_	_
+18	مَنٛز	مَنٛز	ADP	_	_	17	case	_	_
+19	حِصہٕ	حِصہٕ	NOUN	_	_	5	obj	_	SpaceAfter=No
+20	۔	۔	PUNCT	_	_	5	punct	_	_
+
+# sent_id = ks_nehru_044
+# text = مَگَر تٔمِس لۆگ کہِ میٖٹِنگ أسؠ سِیٲسی جَمٲژ کھۄتہٕ زیٛادٕ سَمٲجی جَماتھ باسان، تہٕ أسؠ اَنٛگریٖزی زانَن وٲلؠن، أمیٖر لُکَن ہٕنٛز جَماتھ۔
+# original_text = مَگَر تٔمِس لۆگ کہِ میٖٹِنگ أسؠ سِیٲسی جَمٲژ کھۄتہٕ زیٛادٕ سَمٲجی جَماتھ باسان، تہٕ أسؠ اَنٛگریٖزی زانَن وٲلؠن، أمیٖر لُکَن ہٕنٛز جَماتھ۔
+# translit = magar tạmis log ki mīṭing ạsʲ siyạ̄sī jamạ̄ts khọtụ zyādụ samạ̄jī jamāth bāsān, tụ ạsʲ angrīzī zānan vạ̄lʲn, ạmīr lukan hụnz jamāth.
+# translation = But it seemed to him that the meeting was more of a social gathering than a political one, and was an assembly of English-speaking, wealthy people.
+# rtl = yes
+1	مَگَر	مَگَر	CCONJ	_	_	3	cc	_	_
+2	تٔمِس	سُہ	PRON	_	Gender=Masc|Number=Sing|Person=3|PronType=Prs	3	obl	_	_
+3	لۆگ	لَگُن	VERB	_	Mood=Ind|Tense=Past|VerbForm=Fin	0	root	_	_
+4	کہِ	کہِ	SCONJ	_	_	13	mark	_	_
+5	میٖٹِنگ	میٖٹِنگ	NOUN	_	_	13	nsubj	_	_
+6	أسؠ	آسُن	AUX	_	Mood=Ind|Tense=Past|VerbForm=Fin	13	aux	_	_
+7	سِیٲسی	سِیٲسی	ADJ	_	_	8	amod	_	_
+8	جَمٲژ	جَماتھ	NOUN	_	_	10	obl	_	_
+9	کھۄتہٕ	کھۄتہٕ	ADP	_	_	8	case	_	_
+10	زیٛادٕ	زیٛادٕ	ADJ	_	_	12	amod	_	_
+11	سَمٲجی	سَمٲجی	ADJ	_	_	12	amod	_	_
+12	جَماتھ	جَماتھ	NOUN	_	_	13	xcomp	_	_
+13	باسان	باسُن	VERB	_	VerbForm=Part	3	csubj	_	SpaceAfter=No
+14	،	،	PUNCT	_	_	24	punct	_	_
+15	تہٕ	تہٕ	CCONJ	_	_	24	cc	_	_
+16	أسؠ	آسُن	AUX	_	Mood=Ind|Tense=Past|VerbForm=Fin	24	cop	_	_
+17	اَنٛگریٖزی	اَنٛگریٖزی	NOUN	_	_	18	obj	_	_
+18	زانَن	زانُن	VERB	_	VerbForm=Part	22	acl	_	_
+19	وٲلؠن	وول	PART	_	_	18	mark	_	SpaceAfter=No
+20	،	،	PUNCT	_	_	22	punct	_	_
+21	أمیٖر	أمیٖر	ADJ	_	_	22	amod	_	_
+22	لُکَن	لوٗکھ	NOUN	_	_	24	nmod	_	_
+23	ہٕنٛز	ہُنٛد	ADP	_	_	22	case	_	_
+24	جَماتھ	جَماتھ	NOUN	_	_	13	conj	_	SpaceAfter=No
+25	۔	۔	PUNCT	_	_	3	punct	_	_
+
+# sent_id = ks_nehru_045
+# text = گَرَس مَنٛز، تٔمؠ سُنٛد مول موتی لال اوس نہٕ زیٛادٕ حۆکوٗمتَس مُخٲلَفتھ کَران، ییٚمؠ سٕنٛدِ وَجَہ کِنؠ تِمَن مَنٛز أسؠ بَحَث سَپدان۔
+# original_text = گَرَس مَنٛز، تٔمؠ سُنٛد مول موتی لال اوس نہٕ زیٛادٕ حۆکوٗمتَس مُخٲلَفتھ کَران، ییٚمؠ سٕنٛدِ وَجَہ کِنؠ تِمَن مَنٛز أسؠ بَحَث سَپدان۔
+# translit = garas manz, tạmʲ sund mōl mōtī lāl ōs nụ zyādụ hokūmtas mukhạ̄lafth karān, yemʲ sụndi vajah kinʲ timan manz ạsʲ bahas sapdān.
+# translation = At home, his father Motilal did not oppose the government much, which caused debates between them.
+# rtl = yes
+1	گَرَس	گَر	NOUN	_	_	14	obl	_	_
+2	مَنٛز	مَنٛز	ADP	_	_	1	case	_	SpaceAfter=No
+3	،	،	PUNCT	_	_	14	punct	_	_
+4	تٔمؠ	سُہ	PRON	_	Gender=Masc|Number=Sing|Person=3|PronType=Prs	6	nmod	_	_
+5	سُنٛد	سُنٛد	ADP	_	_	4	case	_	_
+6	مول	مول	NOUN	_	_	14	nsubj	_	_
+7	موتی	موتی	PROPN	_	_	6	appos	_	_
+8	لال	لال	PROPN	_	_	7	flat	_	_
+9	اوس	آسُن	AUX	_	Mood=Ind|Tense=Past|VerbForm=Fin	14	aux	_	_
+10	نہٕ	نہٕ	PART	_	_	14	advmod	_	_
+11	زیٛادٕ	زیٛادٕ	ADV	_	_	14	advmod	_	_
+12	حۆکوٗمتَس	حۆکوٗمَتھ	NOUN	_	_	14	obj	_	_
+13	مُخٲلَفتھ	مُخٲلَفتھ	NOUN	_	_	14	compound	_	_
+14	کَران	کَرُن	VERB	_	VerbForm=Part	0	root	_	SpaceAfter=No
+15	،	،	PUNCT	_	_	24	punct	_	_
+16	ییٚمؠ	یُس	PRON	_	PronType=Rel	18	nmod	_	_
+17	سٕنٛدِ	سُنٛد	ADP	_	_	16	case	_	_
+18	وَجَہ	وَجَہ	NOUN	_	_	24	obl	_	_
+19	کِنؠ	کِنؠ	ADP	_	_	18	case	_	_
+20	تِمَن	تِم	PRON	_	Number=Plur|Person=3|PronType=Prs	24	obl	_	_
+21	مَنٛز	مَنٛز	ADP	_	_	20	case	_	_
+22	أسؠ	آسُن	AUX	_	Mood=Ind|Tense=Past|VerbForm=Fin	24	aux	_	_
+23	بَحَث	بَحَث	NOUN	_	_	24	nsubj	_	_
+24	سَپدان	سَپدُن	VERB	_	VerbForm=Part	14	advcl	_	SpaceAfter=No
+25	۔	۔	PUNCT	_	_	14	punct	_	_
+
+# sent_id = ks_nehru_046
+# text = تَمہِ وِزِ اوس ہِندوستٲنؠ سِیاسٔژ مَنٛز دَرمِیٲنی سِیاسَتھ دان گوپال کرِٛشَن گوکھَلے سارِوٕے کھۄتہٕ بۆڈ رَہنُما؛یُس اوس دَپان: "آزٲدی مُتعلِق سونٛچُن چھُ مَژَر"۔
+# original_text = تَمہِ وِزِ اوس ہِندوستٲنؠ سِیاسٔژ مَنٛز دَرمِیٲنی سِیاسَتھ دان گوپال کرِٛشَن گوکھَلے سارِوٕے کھۄتہٕ بۆڈ رَہنُما؛یُس اوس دَپان: "آزٲدی مُتعلِق سونٛچُن چھُ مَژَر"۔
+# translit = tami vizi ōs hindōstạ̄nʲ siyāsạts manz darmiyạ̄nī siyāsath dān gōpāl krishan gōkhale sārivụe khọtụ boḍ rahnumā;yus ōs dapān: "āzạ̄dī mutliq sōnchun chhu matsar".
+# translation = At that time in Indian politics the moderate politician Gopal Krishna Gokhale was a greater leader than all; he used to say: 'thinking about independence is madness'.
+# rtl = yes
+1	تَمہِ	سُہ	DET	_	PronType=Dem	2	det	_	_
+2	وِزِ	وِزِ	NOUN	_	_	16	obl	_	_
+3	اوس	آسُن	AUX	_	Mood=Ind|Tense=Past|VerbForm=Fin	16	cop	_	_
+4	ہِندوستٲنؠ	ہِندوستٲنؠ	ADJ	_	_	5	amod	_	_
+5	سِیاسٔژ	سِیاسَتھ	NOUN	_	_	16	obl	_	_
+6	مَنٛز	مَنٛز	ADP	_	_	5	case	_	_
+7	دَرمِیٲنی	دَرمِیٲنی	ADJ	_	_	9	amod	_	_
+8	سِیاسَتھ	سِیاسَتھ	NOUN	_	_	9	compound	_	_
+9	دان	دان	NOUN	_	_	16	nsubj	_	_
+10	گوپال	گوپال	PROPN	_	_	9	appos	_	_
+11	کرِٛشَن	کرِٛشَن	PROPN	_	_	10	flat	_	_
+12	گوکھَلے	گوکھَلے	PROPN	_	_	10	flat	_	_
+13	سارِوٕے	سٲری	PRON	_	PronType=Tot	15	obl	_	_
+14	کھۄتہٕ	کھۄتہٕ	ADP	_	_	13	case	_	_
+15	بۆڈ	بۆڈ	ADJ	_	_	16	amod	_	_
+16	رَہنُما	رَہنُما	NOUN	_	_	0	root	_	SpaceAfter=No
+17	؛	؛	PUNCT	_	_	20	punct	_	SpaceAfter=No
+18	یُس	یُس	PRON	_	PronType=Rel	20	nsubj	_	_
+19	اوس	آسُن	AUX	_	Mood=Ind|Tense=Past|VerbForm=Fin	20	aux	_	_
+20	دَپان	دَپُن	VERB	_	VerbForm=Part	16	acl:relcl	_	SpaceAfter=No
+21	:	:	PUNCT	_	_	27	punct	_	_
+22	"	"	PUNCT	_	_	27	punct	_	SpaceAfter=No
+23	آزٲدی	آزٲدی	NOUN	_	_	25	obl	_	_
+24	مُتعلِق	مُتعلِق	ADP	_	_	23	case	_	_
+25	سونٛچُن	سونٛچُن	VERB	_	VerbForm=Inf	27	csubj	_	_
+26	چھُ	آسُن	AUX	_	Mood=Ind|Tense=Pres|VerbForm=Fin	27	cop	_	_
+27	مَژَر	مَژَر	NOUN	_	_	20	ccomp	_	SpaceAfter=No
+28	"	"	PUNCT	_	_	27	punct	_	SpaceAfter=No
+29	۔	۔	PUNCT	_	_	16	punct	_	_
+
+# sent_id = ks_nehru_047
+# text = نِہروٗ تہٕ تٔمؠ سٕنٛدؠ طَرَف دار: اینی بێسَنٹ، بال گَنٛگادھَر تِلَک بیترِ أسؠ "شِدَتھ وٲدی" ماننہٕ یِوان۔
+# original_text = نِہروٗ تہٕ تٔمؠ سٕنٛدؠ طَرَف دار: اینی بێسَنٹ، بال گَنٛگادھَر تِلَک بیترِ أسؠ "شِدَتھ وٲدی" ماننہٕ یِوان۔
+# translit = nihrū tụ tạmʲ sụndʲ taraf dār: enī besanṭ, bāl gangādhar tilak betri ạsʲ "shidath vạ̄dī" mānnụ yivān.
+# translation = Nehru and his supporters — Annie Besant, Bal Gangadhar Tilak and others — were regarded as 'extremists'.
+# rtl = yes
+1	نِہروٗ	نِہروٗ	PROPN	_	_	20	nsubj:pass	_	_
+2	تہٕ	تہٕ	CCONJ	_	_	6	cc	_	_
+3	تٔمؠ	سُہ	PRON	_	Gender=Masc|Number=Sing|Person=3|PronType=Prs	6	nmod	_	_
+4	سٕنٛدؠ	سُنٛد	ADP	_	_	3	case	_	_
+5	طَرَف	طَرَف	NOUN	_	_	6	compound	_	_
+6	دار	دار	NOUN	_	_	1	conj	_	SpaceAfter=No
+7	:	:	PUNCT	_	_	8	punct	_	_
+8	اینی	اینی	PROPN	_	_	6	appos	_	_
+9	بێسَنٹ	بێسَنٹ	PROPN	_	_	8	flat	_	SpaceAfter=No
+10	،	،	PUNCT	_	_	11	punct	_	_
+11	بال	بال	PROPN	_	_	8	conj	_	_
+12	گَنٛگادھَر	گَنٛگادھَر	PROPN	_	_	11	flat	_	_
+13	تِلَک	تِلَک	PROPN	_	_	11	flat	_	_
+14	بیترِ	بیترِ	ADV	_	_	8	advmod	_	_
+15	أسؠ	آسُن	AUX	_	Mood=Ind|Tense=Past|VerbForm=Fin	20	aux	_	_
+16	"	"	PUNCT	_	_	18	punct	_	SpaceAfter=No
+17	شِدَتھ	شِدَتھ	NOUN	_	_	18	compound	_	_
+18	وٲدی	وٲدی	NOUN	_	_	20	xcomp	_	SpaceAfter=No
+19	"	"	PUNCT	_	_	18	punct	_	_
+20	ماننہٕ	مانُن	VERB	_	VerbForm=Inf	0	root	_	_
+21	یِوان	یُن	AUX	_	VerbForm=Part	20	aux:pass	_	SpaceAfter=No
+22	۔	۔	PUNCT	_	_	20	punct	_	_
+
+# sent_id = ks_nehru_048
+# text = اَگَرچہِ أسؠ نہٕ تِہٕنٛزٕ نَظَر میلان، توتہِ اوس نِہروٗ گوکھَلے یَس یِزَتھ کَران۔
+# original_text = اَگَرچہِ أسؠ نہٕ تِہٕنٛزٕ نَظَر میلان، توتہِ اوس نِہروٗ گوکھَلے یَس یِزَتھ کَران۔
+# translit = agarchi ạsʲ nụ tihụnzụ nazar melān, tōti ōs nihrū gōkhale yas yizath karān.
+# translation = Although their views did not agree, Nehru still respected Gokhale.
+# rtl = yes
+1	اَگَرچہِ	اَگَرچہِ	SCONJ	_	_	6	mark	_	_
+2	أسؠ	آسُن	AUX	_	Mood=Ind|Tense=Past|VerbForm=Fin	6	aux	_	_
+3	نہٕ	نہٕ	PART	_	_	6	advmod	_	_
+4	تِہٕنٛزٕ	تِہُنٛد	PRON	_	Person=3|Poss=Yes|PronType=Prs	5	nmod	_	_
+5	نَظَر	نَظَر	NOUN	_	_	6	nsubj	_	_
+6	میلان	میلُن	VERB	_	VerbForm=Part	14	advcl	_	SpaceAfter=No
+7	،	،	PUNCT	_	_	14	punct	_	_
+8	توتہِ	توتہِ	ADV	_	_	14	advmod	_	_
+9	اوس	آسُن	AUX	_	Mood=Ind|Tense=Past|VerbForm=Fin	14	aux	_	_
+10	نِہروٗ	نِہروٗ	PROPN	_	_	14	nsubj	_	_
+11	گوکھَلے	گوکھَلے	PROPN	_	_	14	obj	_	_
+12	یَس	یَس	ADP	_	_	11	case	_	_
+13	یِزَتھ	یِزَتھ	NOUN	_	_	14	compound	_	_
+14	کَران	کَرُن	VERB	_	VerbForm=Part	0	root	_	SpaceAfter=No
+15	۔	۔	PUNCT	_	_	14	punct	_	_
+
+# sent_id = ks_nehru_049
+# text = گۄڈ لۆگ تٔمِس زِ کانٛگرٛیس أسؠ نہٕ کیٚنٛہہ کٲم کَران، تہٕ پیٛۆو جۆنوٗبی اَفرٛیٖقاہَس مَنٛز مَہاتما گانٛدھی سٕنٛدؠن طٔریٖقَن ہُنٛد اَثَر۔
+# original_text = گۄڈ لۆگ تٔمِس زِ کانٛگرٛیس أسؠ نہٕ کیٚنٛہہ کٲم کَران، تہٕ پیٛۆو جۆنوٗبی اَفرٛیٖقاہَس مَنٛز مَہاتما گانٛدھی سٕنٛدؠن طٔریٖقَن ہُنٛد اَثَر۔
+# translit = gọḍ log tạmis zi kāngres ạsʲ nụ kenh kạ̄m karān, tụ pyov jonūbī afrīqāhas manz mahātmā gāndhī sụndʲn tạrīqan hund asar.
+# translation = At first it seemed to him that the Congress was not doing any work, and then came the influence of Mahatma Gandhi's methods in South Africa.
+# rtl = yes
+1	گۄڈ	گۄڈ	ADV	_	_	2	advmod	_	_
+2	لۆگ	لَگُن	VERB	_	Mood=Ind|Tense=Past|VerbForm=Fin	0	root	_	_
+3	تٔمِس	سُہ	PRON	_	Gender=Masc|Number=Sing|Person=3|PronType=Prs	2	obl	_	_
+4	زِ	زِ	SCONJ	_	_	10	mark	_	_
+5	کانٛگرٛیس	کانٛگرٛیس	PROPN	_	_	10	nsubj	_	_
+6	أسؠ	آسُن	AUX	_	Mood=Ind|Tense=Past|VerbForm=Fin	10	aux	_	_
+7	نہٕ	نہٕ	PART	_	_	10	advmod	_	_
+8	کیٚنٛہہ	کیٚنٛہہ	DET	_	PronType=Ind	9	det	_	_
+9	کٲم	کٲم	NOUN	_	_	10	compound	_	_
+10	کَران	کَرُن	VERB	_	VerbForm=Part	2	csubj	_	SpaceAfter=No
+11	،	،	PUNCT	_	_	13	punct	_	_
+12	تہٕ	تہٕ	CCONJ	_	_	13	cc	_	_
+13	پیٛۆو	پؠۆن	VERB	_	Mood=Ind|Tense=Past|VerbForm=Fin	2	conj	_	_
+14	جۆنوٗبی	جۆنوٗبی	ADJ	_	_	15	amod	_	_
+15	اَفرٛیٖقاہَس	اَفرٛیٖقاہ	NOUN	_	_	20	nmod	_	_
+16	مَنٛز	مَنٛز	ADP	_	_	15	case	_	_
+17	مَہاتما	مَہاتما	PROPN	_	_	20	nmod	_	_
+18	گانٛدھی	گانٛدھی	PROPN	_	_	17	flat	_	_
+19	سٕنٛدؠن	سُنٛد	ADP	_	_	17	case	_	_
+20	طٔریٖقَن	طٔریٖقہ	NOUN	_	_	22	nmod	_	_
+21	ہُنٛد	ہُنٛد	ADP	_	_	20	case	_	_
+22	اَثَر	اَثَر	NOUN	_	_	13	nsubj	_	SpaceAfter=No
+23	۔	۔	PUNCT	_	_	2	punct	_	_
+
+# sent_id = ks_nehru_050
+# text = نَوَمبَر 1913 اَس مَنٛز پۆک گاندھی سَتیٛاگرَہ کَرنہٕ ڈایَن ساسَن ہِندوستٲنؠ مۆزوٗرَن سٟتؠ نٔتالہٕ پؠٹھٕ ٹرٛانٛسوال تام۔
+# original_text = نَوَمبَر 1913 اَس مَنٛز پۆک گاندھی سَتیٛاگرَہ کَرنہٕ ڈایَن ساسَن ہِندوستٲنؠ مۆزوٗرَن سٟتؠ نٔتالہٕ پؠٹھٕ ٹرٛانٛسوال تام۔
+# translit = navambar 1913 as manz pok gāndhī satyāgrah karnụ ḍāyan sāsan hindōstạ̄nʲ mozūran sụ̄tʲ nạtālụ pʲṭhụ ṭrānsvāl tām.
+# translation = In November 1913 Gandhi marched with about 2,500 Indian laborers from Natal to the Transvaal to do satyagraha.
+# rtl = yes
+1	نَوَمبَر	نَوَمبَر	PROPN	_	_	5	obl	_	_
+2	1913	1913	NUM	_	NumType=Card	1	nummod	_	_
+3	اَس	اَس	ADP	_	_	1	case	_	_
+4	مَنٛز	مَنٛز	ADP	_	_	1	case	_	_
+5	پۆک	پَکُن	VERB	_	Mood=Ind|Tense=Past|VerbForm=Fin	0	root	_	_
+6	گاندھی	گانٛدھی	PROPN	_	_	5	nsubj	_	_
+7	سَتیٛاگرَہ	سَتیٛاگرَہ	PROPN	_	_	8	obj	_	_
+8	کَرنہٕ	کَرُن	VERB	_	VerbForm=Inf	5	advcl	_	_
+9	ڈایَن	ڈایَن	NUM	_	NumType=Card	10	compound	_	_
+10	ساسَن	ساس	NUM	_	NumType=Card	12	nummod	_	_
+11	ہِندوستٲنؠ	ہِندوستٲنؠ	ADJ	_	_	12	amod	_	_
+12	مۆزوٗرَن	مۆزوٗر	NOUN	_	_	5	obl	_	_
+13	سٟتؠ	سٟتؠ	ADP	_	_	12	case	_	_
+14	نٔتالہٕ	نٔتال	PROPN	_	_	5	obl	_	_
+15	پؠٹھٕ	پؠٹھٕ	ADP	_	_	14	case	_	_
+16	ٹرٛانٛسوال	ٹرٛانٛسوال	PROPN	_	_	5	obl	_	_
+17	تام	تام	ADP	_	_	16	case	_	SpaceAfter=No
+18	۔	۔	PUNCT	_	_	5	punct	_	_
+
+# sent_id = ks_nehru_051
+# text = "سَتیٛاگرَہ" (ہِندی: सत्याग्रह) اوس گانٛدھی یُن تٔحریٖک کَرنُک طٔریٖقہٕ یَتھ مَنٛز اوس مارنہٕ وَرٲے تٔحریٖک سَپدان، تہٕ اِرادٕ تہِ اوس میلان۔
+# original_text = "سَتیٛاگرَہ" (ہِندی: सत्याग्रह) اوس گانٛدھی یُن تٔحریٖک کَرنُک طٔریٖقہٕ یَتھ مَنٛز اوس مارنہٕ وَرٲے تٔحریٖک سَپدان، تہٕ اِرادٕ تہِ اوس میلان۔
+# translit = "satyāgrah" (hindī: satyāgrah) ōs gāndhī yun tạhrīk karnuk tạrīqụ yath manz ōs mārnụ varạ̄e tạhrīk sapdān, tụ irādụ ti ōs melān.
+# translation = 'Satyagraha' was Gandhi's method of conducting a movement in which the struggle was carried out without killing, while still achieving its aim.
+# rtl = yes
+1	"	"	PUNCT	_	_	2	punct	_	SpaceAfter=No
+2	سَتیٛاگرَہ	سَتیٛاگرَہ	PROPN	_	_	14	nsubj	_	SpaceAfter=No
+3	"	"	PUNCT	_	_	2	punct	_	_
+4	(	(	PUNCT	_	_	5	punct	_	SpaceAfter=No
+5	ہِندی	ہِندی	PROPN	_	_	2	parataxis	_	SpaceAfter=No
+6	:	:	PUNCT	_	_	5	punct	_	_
+7	सत्याग्रह	सत्याग्रह	PROPN	_	_	5	appos	_	SpaceAfter=No
+8	)	)	PUNCT	_	_	5	punct	_	_
+9	اوس	آسُن	AUX	_	Mood=Ind|Tense=Past|VerbForm=Fin	14	cop	_	_
+10	گانٛدھی	گانٛدھی	PROPN	_	_	14	nmod	_	_
+11	یُن	ہُنٛد	ADP	_	_	10	case	_	_
+12	تٔحریٖک	تٔحریٖک	NOUN	_	_	13	obj	_	_
+13	کَرنُک	کَرُن	VERB	_	VerbForm=Inf	14	acl	_	_
+14	طٔریٖقہٕ	طٔریٖقہ	NOUN	_	_	0	root	_	_
+15	یَتھ	یُس	PRON	_	PronType=Rel	21	obl	_	_
+16	مَنٛز	مَنٛز	ADP	_	_	15	case	_	_
+17	اوس	آسُن	AUX	_	Mood=Ind|Tense=Past|VerbForm=Fin	21	aux	_	_
+18	مارنہٕ	مارُن	VERB	_	VerbForm=Inf	21	obl	_	_
+19	وَرٲے	وَرٲے	ADP	_	_	18	mark	_	_
+20	تٔحریٖک	تٔحریٖک	NOUN	_	_	21	nsubj	_	_
+21	سَپدان	سَپدُن	VERB	_	VerbForm=Part	14	acl:relcl	_	SpaceAfter=No
+22	،	،	PUNCT	_	_	27	punct	_	_
+23	تہٕ	تہٕ	CCONJ	_	_	27	cc	_	_
+24	اِرادٕ	اِرادٕ	NOUN	_	_	27	nsubj	_	_
+25	تہِ	تہِ	PART	_	_	24	advmod	_	_
+26	اوس	آسُن	AUX	_	Mood=Ind|Tense=Past|VerbForm=Fin	27	aux	_	_
+27	میلان	میلُن	VERB	_	VerbForm=Part	21	conj	_	SpaceAfter=No
+28	۔	۔	PUNCT	_	_	14	punct	_	_
+
+# sent_id = ks_nehru_052
+# text = یَتھ لَفظُک مَطلَب چھُ ہِندی تہٕ سَنَسکرٕٛت زَبانَن مَنٛز "پٔزِس خٲطرٕ تَحریٖک"۔
+# original_text = یَتھ لَفظُک مَطلَب چھُ ہِندی تہٕ سَنَسکرٕٛت زَبانَن مَنٛز "پٔزِس خٲطرٕ تَحریٖک"۔
+# translit = yath lafzuk matlab chhu hindī tụ sanaskrụt zabānan manz "pạzis khạ̄trụ tahrīk".
+# translation = The meaning of this word in Hindi and Sanskrit is 'a movement for truth'.
+# rtl = yes
+1	یَتھ	یہِ	DET	_	PronType=Dem	2	det	_	_
+2	لَفظُک	لَفظ	NOUN	_	_	3	nmod	_	_
+3	مَطلَب	مَطلَب	NOUN	_	_	13	nsubj	_	_
+4	چھُ	آسُن	AUX	_	Mood=Ind|Tense=Pres|VerbForm=Fin	13	cop	_	_
+5	ہِندی	ہِندی	PROPN	_	_	8	compound	_	_
+6	تہٕ	تہٕ	CCONJ	_	_	7	cc	_	_
+7	سَنَسکرٕٛت	سَنَسکرٕٛت	PROPN	_	_	5	conj	_	_
+8	زَبانَن	زَبان	NOUN	_	_	13	obl	_	_
+9	مَنٛز	مَنٛز	ADP	_	_	8	case	_	_
+10	"	"	PUNCT	_	_	13	punct	_	SpaceAfter=No
+11	پٔزِس	پٔز	NOUN	_	_	13	nmod	_	_
+12	خٲطرٕ	خٲطرٕ	ADP	_	_	11	case	_	_
+13	تَحریٖک	تٔحریٖک	NOUN	_	_	0	root	_	SpaceAfter=No
+14	"	"	PUNCT	_	_	13	punct	_	SpaceAfter=No
+15	۔	۔	PUNCT	_	_	13	punct	_	_
+
+# sent_id = ks_nehru_053
+# text = 1912-13 سٕنٛدؠ بَلقَن جَنٛگَن مَنٛز اوس یوٗنان، سَربِیا، مانٹینیٖگرٛو تہٕ بَلغاریا مُلکَن یِکہٕ وَٹہٕ تُرکی یَس پؠٹھ حَملہٕ کۆرمُت۔
+# original_text = 1912-13 سٕنٛدؠ بَلقَن جَنٛگَن مَنٛز اوس یوٗنان، سَربِیا، مانٹینیٖگرٛو تہٕ بَلغاریا مُلکَن یِکہٕ وَٹہٕ تُرکی یَس پؠٹھ حَملہٕ کۆرمُت۔
+# translit = 1912-13 sụndʲ balqan jangan manz ōs yūnān, sarbiyā, mānṭenīgrō tụ balghāryā mulkan yikụ vaṭụ turkī yas pʲṭh hamlụ kormut.
+# translation = In the Balkan Wars of 1912-13, Greece, Serbia, Montenegro and Bulgaria had together attacked Turkey.
+# rtl = yes
+1	1912-13	1912-13	NUM	_	NumType=Card	4	nmod	_	_
+2	سٕنٛدؠ	سُنٛد	ADP	_	_	1	case	_	_
+3	بَلقَن	بَلقَن	PROPN	_	_	4	compound	_	_
+4	جَنٛگَن	جَنٛگ	NOUN	_	_	21	obl	_	_
+5	مَنٛز	مَنٛز	ADP	_	_	4	case	_	_
+6	اوس	آسُن	AUX	_	Mood=Ind|Tense=Past|VerbForm=Fin	21	aux	_	_
+7	یوٗنان	یوٗنان	PROPN	_	_	21	nsubj	_	SpaceAfter=No
+8	،	،	PUNCT	_	_	9	punct	_	_
+9	سَربِیا	سَربِیا	PROPN	_	_	7	conj	_	SpaceAfter=No
+10	،	،	PUNCT	_	_	11	punct	_	_
+11	مانٹینیٖگرٛو	مانٹینیٖگرٛو	PROPN	_	_	7	conj	_	_
+12	تہٕ	تہٕ	CCONJ	_	_	13	cc	_	_
+13	بَلغاریا	بَلغاریا	PROPN	_	_	7	conj	_	_
+14	مُلکَن	مُلکھ	NOUN	_	_	7	appos	_	_
+15	یِکہٕ	یِکہٕ	ADV	_	_	16	compound	_	_
+16	وَٹہٕ	وَٹہٕ	ADV	_	_	21	advmod	_	_
+17	تُرکی	تُرکی	PROPN	_	_	21	obl	_	_
+18	یَس	یَس	ADP	_	_	17	case	_	_
+19	پؠٹھ	پؠٹھ	ADP	_	_	17	case	_	_
+20	حَملہٕ	حَملہٕ	NOUN	_	_	21	compound	_	_
+21	کۆرمُت	کَرُن	VERB	_	VerbForm=Part	0	root	_	SpaceAfter=No
+22	۔	۔	PUNCT	_	_	21	punct	_	_
+
+# sent_id = ks_nehru_054
+# text = تِکیٛازِ أسؠ ہِندوستٲنؠ مُسَلمان تُرکی کِس سُلطانَس اِسلامُک خٔلیٖفہٕ مانان تہٕ گۄڈنٕکِس عٔظیٖم جَنٛگَس مَنٛز اوس تُرکی بَرطانَس خٕلاف، مَرکٔزی طاقتَن سٟتؠ لَڑان، اَمہِ کِنؠ اوس نہٕ ہِندوستانَس مَنٛز اِتِحٲدی طاقتَن خٲطرٕ تیٛوٗتاہ سٕہارٕ۔
+# original_text = تِکیٛازِ أسؠ ہِندوستٲنؠ مُسَلمان تُرکی کِس سُلطانَس اِسلامُک خٔلیٖفہٕ مانان تہٕ گۄڈنٕکِس عٔظیٖم جَنٛگَس مَنٛز اوس تُرکی بَرطانَس خٕلاف، مَرکٔزی طاقتَن سٟتؠ لَڑان، اَمہِ کِنؠ اوس نہٕ ہِندوستانَس مَنٛز اِتِحٲدی طاقتَن خٲطرٕ تیٛوٗتاہ سٕہارٕ۔
+# translit = tikyāzi ạsʲ hindōstạ̄nʲ musalmān turkī kis sultānas islāmuk khạlīfụ mānān tụ gọḍnụkis ạzīm jangas manz ōs turkī bartānas khụlāf, markạzī tāqtan sụ̄tʲ laṛān, ami kinʲ ōs nụ hindōstānas manz itihạ̄dī tāqtan khạ̄trụ tyūtāh sụhārụ.
+# translation = Because Indian Muslims regarded the Sultan of Turkey as the Islamic Caliph, and in the First World War Turkey fought against Britain alongside the Central Powers, for this reason there was little support in India for the Allied powers.
+# rtl = yes
+1	تِکیٛازِ	تِکیٛازِ	SCONJ	_	_	10	mark	_	_
+2	أسؠ	آسُن	AUX	_	Mood=Ind|Tense=Past|VerbForm=Fin	10	aux	_	_
+3	ہِندوستٲنؠ	ہِندوستٲنؠ	ADJ	_	_	4	amod	_	_
+4	مُسَلمان	مُسَلمان	NOUN	_	_	10	nsubj	_	_
+5	تُرکی	تُرکی	PROPN	_	_	7	nmod	_	_
+6	کِس	کِس	ADP	_	_	5	case	_	_
+7	سُلطانَس	سُلطان	NOUN	_	_	10	obj	_	_
+8	اِسلامُک	اِسلام	PROPN	_	_	9	nmod	_	_
+9	خٔلیٖفہٕ	خٔلیٖفہٕ	NOUN	_	_	10	xcomp	_	_
+10	مانان	مانُن	VERB	_	VerbForm=Part	36	advcl	_	_
+11	تہٕ	تہٕ	CCONJ	_	_	24	cc	_	_
+12	گۄڈنٕکِس	گۄڈنُیٛک	ADJ	_	_	14	amod	_	_
+13	عٔظیٖم	عٔظیٖم	ADJ	_	_	14	amod	_	_
+14	جَنٛگَس	جَنٛگ	NOUN	_	_	24	obl	_	_
+15	مَنٛز	مَنٛز	ADP	_	_	14	case	_	_
+16	اوس	آسُن	AUX	_	Mood=Ind|Tense=Past|VerbForm=Fin	24	aux	_	_
+17	تُرکی	تُرکی	PROPN	_	_	24	nsubj	_	_
+18	بَرطانَس	بَرطان	PROPN	_	_	24	obl	_	_
+19	خٕلاف	خَلاف	ADP	_	_	18	case	_	SpaceAfter=No
+20	،	،	PUNCT	_	_	22	punct	_	_
+21	مَرکٔزی	مَرکٔزی	ADJ	_	_	22	amod	_	_
+22	طاقتَن	طاقَتھ	NOUN	_	_	24	obl	_	_
+23	سٟتؠ	سٟتؠ	ADP	_	_	22	case	_	_
+24	لَڑان	لَڑُن	VERB	_	VerbForm=Part	10	conj	_	SpaceAfter=No
+25	،	،	PUNCT	_	_	36	punct	_	_
+26	اَمہِ	یہِ	PRON	_	PronType=Dem	36	obl	_	_
+27	کِنؠ	کِنؠ	ADP	_	_	26	case	_	_
+28	اوس	آسُن	AUX	_	Mood=Ind|Tense=Past|VerbForm=Fin	36	cop	_	_
+29	نہٕ	نہٕ	PART	_	_	36	advmod	_	_
+30	ہِندوستانَس	ہِندوستان	PROPN	_	_	36	obl	_	_
+31	مَنٛز	مَنٛز	ADP	_	_	30	case	_	_
+32	اِتِحٲدی	اِتِحٲدی	ADJ	_	_	33	amod	_	_
+33	طاقتَن	طاقَتھ	NOUN	_	_	36	obl	_	_
+34	خٲطرٕ	خٲطرٕ	ADP	_	_	33	case	_	_
+35	تیٛوٗتاہ	تیٛوٗتاہ	ADJ	_	_	36	amod	_	_
+36	سٕہارٕ	سٕہارٕ	NOUN	_	_	0	root	_	SpaceAfter=No
+37	۔	۔	PUNCT	_	_	36	punct	_	_
+
+# sent_id = ks_nehru_055
+# text = مُسلِم لیٖگ کِس مظهرُل حَقَن وۆن: "یہِ چھُ اَکھ سؠٹھا خَراب چیٖز؛ کہِ سون خٔلیٖفہٕ چھُ سٲنِس بادشاہَس خٕلاف یۆد کَران"۔
+# original_text = مُسلِم لیٖگ کِس مظهرُل حَقَن وۆن: "یہِ چھُ اَکھ سؠٹھا خَراب چیٖز؛ کہِ سون خٔلیٖفہٕ چھُ سٲنِس بادشاہَس خٕلاف یۆد کَران"۔
+# translit = muslim līg kis mzhrul haqan von: "yi chhu akh sʲṭhā kharāb chīz; ki sōn khạlīfụ chhu sạ̄nis bādshāhas khụlāf yod karān".
+# translation = The Muslim League's Mazharul Haq said: 'This is a very bad thing, that our Caliph is at war against our king'.
+# rtl = yes
+1	مُسلِم	مُسلِم	ADJ	_	_	2	amod	_	_
+2	لیٖگ	لیٖگ	NOUN	_	_	4	nmod	_	_
+3	کِس	کِس	ADP	_	_	2	case	_	_
+4	مظهرُل	مظہرُل	PROPN	_	_	6	nsubj	_	CorrectForm=مظہرُل
+5	حَقَن	حَق	PROPN	_	_	4	flat	_	_
+6	وۆن	وَنُن	VERB	_	Mood=Ind|Tense=Past|VerbForm=Fin	0	root	_	SpaceAfter=No
+7	:	:	PUNCT	_	_	14	punct	_	_
+8	"	"	PUNCT	_	_	14	punct	_	SpaceAfter=No
+9	یہِ	یہِ	PRON	_	PronType=Dem	14	nsubj	_	_
+10	چھُ	آسُن	AUX	_	Mood=Ind|Tense=Pres|VerbForm=Fin	14	cop	_	_
+11	اَکھ	اَکھ	DET	_	PronType=Ind	14	det	_	_
+12	سؠٹھا	سؠٹھا	ADV	_	_	13	advmod	_	_
+13	خَراب	خَراب	ADJ	_	_	14	amod	_	_
+14	چیٖز	چیٖز	NOUN	_	_	6	ccomp	_	SpaceAfter=No
+15	؛	؛	PUNCT	_	_	24	punct	_	_
+16	کہِ	کہِ	SCONJ	_	_	24	mark	_	_
+17	سون	سون	PRON	_	Number=Plur|Person=1|Poss=Yes|PronType=Prs	18	nmod	_	_
+18	خٔلیٖفہٕ	خٔلیٖفہٕ	NOUN	_	_	24	nsubj	_	_
+19	چھُ	آسُن	AUX	_	Mood=Ind|Tense=Pres|VerbForm=Fin	24	aux	_	_
+20	سٲنِس	سون	PRON	_	Number=Plur|Person=1|Poss=Yes|PronType=Prs	21	nmod	_	_
+21	بادشاہَس	بادشاہ	NOUN	_	_	24	obl	_	_
+22	خٕلاف	خَلاف	ADP	_	_	21	case	_	_
+23	یۆد	یۆد	NOUN	_	_	24	compound	_	_
+24	کَران	کَرُن	VERB	_	VerbForm=Part	14	acl	_	SpaceAfter=No
+25	"	"	PUNCT	_	_	14	punct	_	SpaceAfter=No
+26	۔	۔	PUNCT	_	_	6	punct	_	_
+
+# sent_id = ks_nehru_056
+# text = نِہروٗ اوس پانہٕ صِرِف فرانس کِس طَرَف، ییٚمؠ اُک تٔحذیٖب اوس تٔمِس اَصٕل باسان۔
+# original_text = نِہروٗ اوس پانہٕ صِرِف فرانس کِس طَرَف، ییٚمؠ اُک تٔحذیٖب اوس تٔمِس اَصٕل باسان۔
+# translit = nihrū ōs pānụ sirif frāns kis taraf, yemʲ uk tạhzīb ōs tạmis asụl bāsān.
+# translation = Nehru himself was only on the side of France, whose civilization felt to him to be his true affinity.
+# rtl = yes
+1	نِہروٗ	نِہروٗ	PROPN	_	_	7	nsubj	_	_
+2	اوس	آسُن	AUX	_	Mood=Ind|Tense=Past|VerbForm=Fin	7	cop	_	_
+3	پانہٕ	پان	PRON	_	PronType=Prs|Reflex=Yes	7	obl	_	_
+4	صِرِف	صِرِف	ADV	_	_	7	advmod	_	_
+5	فرانس	فرانس	PROPN	_	_	7	nmod	_	_
+6	کِس	کِس	ADP	_	_	5	case	_	_
+7	طَرَف	طَرَف	NOUN	_	_	0	root	_	SpaceAfter=No
+8	،	،	PUNCT	_	_	15	punct	_	_
+9	ییٚمؠ	یُس	PRON	_	PronType=Rel	11	nmod	_	_
+10	اُک	اُک	ADP	_	_	9	case	_	_
+11	تٔحذیٖب	تٔہذیٖب	NOUN	_	_	15	nsubj	_	CorrectForm=تٔہذیٖب
+12	اوس	آسُن	AUX	_	Mood=Ind|Tense=Past|VerbForm=Fin	15	aux	_	_
+13	تٔمِس	سُہ	PRON	_	Gender=Masc|Number=Sing|Person=3|PronType=Prs	15	obl	_	_
+14	اَصٕل	اَصٕل	ADJ	_	_	15	xcomp	_	_
+15	باسان	باسُن	VERB	_	VerbForm=Part	7	acl:relcl	_	SpaceAfter=No
+16	۔	۔	PUNCT	_	_	7	punct	_	_
+
+# sent_id = ks_nehru_057
+# text = گوکھَلےموٗد ۱۹۱۵ عیٖسوی یَس مَنٛز۔
+# original_text = گوکھَلےموٗد ۱۹۱۵ عیٖسوی یَس مَنٛز۔
+# translit = gōkhale mūd 1915 īsvī yas manz.
+# translation = Gokhale died in 1915.
+# rtl = yes
+1	گوکھَلے	گوکھَلے	PROPN	_	_	2	nsubj	_	CorrectSpaceAfter=Yes|SpaceAfter=No
+2	موٗد	مَرُن	VERB	_	Mood=Ind|Tense=Past|VerbForm=Fin	0	root	_	_
+3	۱۹۱۵	1915	NUM	_	NumType=Card	4	nummod	_	_
+4	عیٖسوی	عیٖسوی	NOUN	_	_	2	obl	_	_
+5	یَس	یَس	ADP	_	_	4	case	_	_
+6	مَنٛز	مَنٛز	ADP	_	_	4	case	_	SpaceAfter=No
+7	۔	۔	PUNCT	_	_	2	punct	_	_
+
+# sent_id = ks_nehru_058
+# text = یَتھ پَتہٕ بَنییہِ "شِدَتھ وٲدی" کانٛگرٛیسَس مَنٛز زیٛادٕ طاقَتھ وَر، تہٕ اینی بێسَنٹ تہٕ بال گَنٛگادھَر تِلَکَن کۆر "ہوم روٗل" اَس کِژھ تٔحریٖک کَرنٕچ کوٗشِش، مَگَر سۄ گٔیہِ ناکام تِکیٛازِ کانٛگرٛیسٕکؠ دَرمِیٲنی (سُرینٛدَر ناتھ بینَرجی بیترِ) رَہنُما أسؠ نہٕ مانان۔
+# original_text = یَتھ پَتہٕ بَنییہِ "شِدَتھ وٲدی" کانٛگرٛیسَس مَنٛز زیٛادٕ طاقَتھ وَر، تہٕ اینی بێسَنٹ تہٕ بال گَنٛگادھَر تِلَکَن کۆر "ہوم روٗل" اَس کِژھ تٔحریٖک کَرنٕچ کوٗشِش، مَگَر سۄ گٔیہِ ناکام تِکیٛازِ کانٛگرٛیسٕکؠ دَرمِیٲنی (سُرینٛدَر ناتھ بینَرجی بیترِ) رَہنُما أسؠ نہٕ مانان۔
+# translit = yath patụ baneyi "shidath vạ̄dī" kāngresas manz zyādụ tāqath var, tụ enī besanṭ tụ bāl gangādhar tilakan kor "hōm rūl" as kitsh tạhrīk karnụch kūshish, magar sọ gạyi nākām tikyāzi kāngresụkʲ darmiyạ̄nī (surendar nāth benarjī betri) rahnumā ạsʲ nụ mānān.
+# translation = After this the 'extremists' became more powerful in the Congress, and Annie Besant and Bal Gangadhar Tilak made an effort for a 'Home Rule' movement, but it failed because the moderate Congress leaders (Surendranath Banerjee and others) did not agree.
+# rtl = yes
+1	یَتھ	یہِ	PRON	_	PronType=Dem	3	obl	_	_
+2	پَتہٕ	پَتہٕ	ADP	_	_	1	case	_	_
+3	بَنییہِ	بَنُن	VERB	_	Mood=Ind|Tense=Past|VerbForm=Fin	0	root	_	_
+4	"	"	PUNCT	_	_	6	punct	_	SpaceAfter=No
+5	شِدَتھ	شِدَتھ	NOUN	_	_	6	compound	_	_
+6	وٲدی	وٲدی	NOUN	_	_	3	nsubj	_	SpaceAfter=No
+7	"	"	PUNCT	_	_	6	punct	_	_
+8	کانٛگرٛیسَس	کانٛگرٛیس	PROPN	_	_	3	obl	_	_
+9	مَنٛز	مَنٛز	ADP	_	_	8	case	_	_
+10	زیٛادٕ	زیٛادٕ	ADJ	_	_	12	amod	_	_
+11	طاقَتھ	طاقَتھ	NOUN	_	_	12	compound	_	_
+12	وَر	وَر	ADJ	_	_	3	xcomp	_	SpaceAfter=No
+13	،	،	PUNCT	_	_	21	punct	_	_
+14	تہٕ	تہٕ	CCONJ	_	_	21	cc	_	_
+15	اینی	اینی	PROPN	_	_	21	nsubj	_	_
+16	بێسَنٹ	بێسَنٹ	PROPN	_	_	15	flat	_	_
+17	تہٕ	تہٕ	CCONJ	_	_	18	cc	_	_
+18	بال	بال	PROPN	_	_	15	conj	_	_
+19	گَنٛگادھَر	گَنٛگادھَر	PROPN	_	_	18	flat	_	_
+20	تِلَکَن	تِلَک	PROPN	_	_	18	flat	_	_
+21	کۆر	کَرُن	VERB	_	Mood=Ind|Tense=Past|VerbForm=Fin	3	conj	_	_
+22	"	"	PUNCT	_	_	24	punct	_	SpaceAfter=No
+23	ہوم	ہوم	NOUN	_	_	24	compound	_	_
+24	روٗل	روٗل	NOUN	_	_	29	obl	_	SpaceAfter=No
+25	"	"	PUNCT	_	_	24	punct	_	_
+26	اَس	اَس	ADP	_	_	24	case	_	_
+27	کِژھ	کِژھ	ADP	_	_	24	case	_	_
+28	تٔحریٖک	تٔحریٖک	NOUN	_	_	29	compound	_	_
+29	کَرنٕچ	کَرُن	VERB	_	VerbForm=Inf	30	acl	_	_
+30	کوٗشِش	کوٗشِش	NOUN	_	_	21	compound	_	SpaceAfter=No
+31	،	،	PUNCT	_	_	34	punct	_	_
+32	مَگَر	مَگَر	CCONJ	_	_	34	cc	_	_
+33	سۄ	سۄ	PRON	_	Gender=Fem|Number=Sing|Person=3|PronType=Prs	34	nsubj	_	_
+34	گٔیہِ	گَژُن	VERB	_	Mood=Ind|Tense=Past|VerbForm=Fin	3	conj	_	_
+35	ناکام	ناکام	ADJ	_	_	34	xcomp	_	_
+36	تِکیٛازِ	تِکیٛازِ	SCONJ	_	_	48	mark	_	_
+37	کانٛگرٛیسٕکؠ	کانٛگرٛیس	PROPN	_	_	45	nmod	_	_
+38	دَرمِیٲنی	دَرمِیٲنی	ADJ	_	_	45	amod	_	_
+39	(	(	PUNCT	_	_	40	punct	_	SpaceAfter=No
+40	سُرینٛدَر	سُرینٛدَر	PROPN	_	_	45	parataxis	_	_
+41	ناتھ	ناتھ	PROPN	_	_	40	flat	_	_
+42	بینَرجی	بینَرجی	PROPN	_	_	40	flat	_	_
+43	بیترِ	بیترِ	ADV	_	_	40	advmod	_	SpaceAfter=No
+44	)	)	PUNCT	_	_	40	punct	_	_
+45	رَہنُما	رَہنُما	NOUN	_	_	48	nsubj	_	_
+46	أسؠ	آسُن	AUX	_	Mood=Ind|Tense=Past|VerbForm=Fin	48	aux	_	_
+47	نہٕ	نہٕ	PART	_	_	48	advmod	_	_
+48	مانان	مانُن	VERB	_	VerbForm=Part	34	advcl	_	SpaceAfter=No
+49	۔	۔	PUNCT	_	_	3	punct	_	_
+
+# sent_id = ks_nehru_059
+# text = نِہروٗ وَن کۆر کَمَلا نِہروٗ وَس سٟتؠ 8 فَرؤری 1916 اَس مَنٛز دِل شَہَر کِس ہَکسَر ہَویلی یَس مَنٛز کھانٛدَر۔
+# original_text = نِہروٗ وَن کۆر کَمَلا نِہروٗ وَس سٟتؠ 8 فَرؤری 1916 اَس مَنٛز دِل شَہَر کِس ہَکسَر ہَویلی یَس مَنٛز کھانٛدَر۔
+# translit = nihrū van kor kamalā nihrū vas sụ̄tʲ 8 farvạrī 1916 as manz dil shahar kis haksar havelī yas manz khāndar.
+# translation = Nehru married Kamala Nehru on 8 February 1916 at the Haksar Haveli in the city of Delhi.
+# rtl = yes
+1	نِہروٗ	نِہروٗ	PROPN	_	_	3	nsubj	_	_
+2	وَن	وَن	ADP	_	_	1	case	_	_
+3	کۆر	کَرُن	VERB	_	Mood=Ind|Tense=Past|VerbForm=Fin	0	root	_	_
+4	کَمَلا	کَمَلا	PROPN	_	_	3	obl	_	_
+5	نِہروٗ	نِہروٗ	PROPN	_	_	4	flat	_	_
+6	وَس	وَس	ADP	_	_	4	case	_	_
+7	سٟتؠ	سٟتؠ	ADP	_	_	4	case	_	_
+8	8	8	NUM	_	NumType=Card	9	nummod	_	_
+9	فَرؤری	فَرؤری	PROPN	_	_	3	obl	_	_
+10	1916	1916	NUM	_	NumType=Card	9	nummod	_	_
+11	اَس	اَس	ADP	_	_	9	case	_	_
+12	مَنٛز	مَنٛز	ADP	_	_	9	case	_	_
+13	دِل	دِل	PROPN	_	_	14	compound	_	_
+14	شَہَر	شَہَر	NOUN	_	_	17	nmod	_	_
+15	کِس	کِس	ADP	_	_	14	case	_	_
+16	ہَکسَر	ہَکسَر	PROPN	_	_	17	compound	_	_
+17	ہَویلی	ہَویلی	NOUN	_	_	3	obl	_	_
+18	یَس	یَس	ADP	_	_	17	case	_	_
+19	مَنٛز	مَنٛز	ADP	_	_	17	case	_	_
+20	کھانٛدَر	کھانٛدَر	NOUN	_	_	3	compound	_	SpaceAfter=No
+21	۔	۔	PUNCT	_	_	3	punct	_	_
+
+# sent_id = ks_nehru_060
+# text = سۄ تہِ أس اَکھ دِلہِ روزَن وٲلؠ کٲشِرؠ خاندانٕچ۔
+# original_text = سۄ تہِ أس اَکھ دِلہِ روزَن وٲلؠ کٲشِرؠ خاندانٕچ۔
+# translit = sọ ti ạs akh dili rōzan vạ̄lʲ kạ̄shirʲ khāndānụch.
+# translation = She too was from a Kashmiri family living in Delhi.
+# rtl = yes
+1	سۄ	سۄ	PRON	_	Gender=Fem|Number=Sing|Person=3|PronType=Prs	9	nsubj	_	_
+2	تہِ	تہِ	PART	_	_	1	advmod	_	_
+3	أس	آسُن	AUX	_	Mood=Ind|Tense=Past|VerbForm=Fin	9	cop	_	_
+4	اَکھ	اَکھ	DET	_	PronType=Ind	9	det	_	_
+5	دِلہِ	دِل	PROPN	_	_	6	obl	_	_
+6	روزَن	رۆزُن	VERB	_	VerbForm=Part	9	acl	_	_
+7	وٲلؠ	وول	PART	_	_	6	mark	_	_
+8	کٲشِرؠ	کٲشُر	ADJ	_	_	9	amod	_	_
+9	خاندانٕچ	خاندان	NOUN	_	_	0	root	_	SpaceAfter=No
+10	۔	۔	PUNCT	_	_	9	punct	_	_
+
+# sent_id = ks_nehru_061
+# text = یَتھ پَتہٕ گۆو سُہ ہِمالیَہ پَہاڑَن کیٚنٛہہ ہَفتَن خٲطرٕ۔
+# original_text = یَتھ پَتہٕ گۆو سُہ ہِمالیَہ پَہاڑَن کیٚنٛہہ ہَفتَن خٲطرٕ۔
+# translit = yath patụ gov suh himālyah pahāṛan kenh haftan khạ̄trụ.
+# translation = After this he went to the Himalaya mountains for a few weeks.
+# rtl = yes
+1	یَتھ	یہِ	PRON	_	PronType=Dem	3	obl	_	_
+2	پَتہٕ	پَتہٕ	ADP	_	_	1	case	_	_
+3	گۆو	گَژُن	VERB	_	Mood=Ind|Tense=Past|VerbForm=Fin	0	root	_	_
+4	سُہ	سُہ	PRON	_	Gender=Masc|Number=Sing|Person=3|PronType=Prs	3	nsubj	_	_
+5	ہِمالیَہ	ہِمالیَہ	PROPN	_	_	6	compound	_	_
+6	پَہاڑَن	پَہاڑ	NOUN	_	_	3	obl	_	_
+7	کیٚنٛہہ	کیٚنٛہہ	DET	_	PronType=Ind	8	det	_	_
+8	ہَفتَن	ہَفتہ	NOUN	_	_	3	obl	_	_
+9	خٲطرٕ	خٲطرٕ	ADP	_	_	8	case	_	SpaceAfter=No
+10	۔	۔	PUNCT	_	_	3	punct	_	_
+
+# sent_id = ks_nehru_062
+# text = دَسَمبَر 1916 اَس مَنٛز گۆو تٔمؠ سُنٛد گۄڈنٕچہِ لَٹہِ گانٛدھی سٟتؠ مُلاکاتھ، کانٛگرٛیس کِس لَکھنَو سَبایہِ مَنٛز؛ توتہِ اوس تَتیٚن تِلکُن زیٛادٕ اَثَر۔
+# original_text = دَسَمبَر 1916 اَس مَنٛز گۆو تٔمؠ سُنٛد گۄڈنٕچہِ لَٹہِ گانٛدھی سٟتؠ مُلاکاتھ، کانٛگرٛیس کِس لَکھنَو سَبایہِ مَنٛز؛ توتہِ اوس تَتیٚن تِلکُن زیٛادٕ اَثَر۔
+# translit = dasambar 1916 as manz gov tạmʲ sund gọḍnụchi laṭi gāndhī sụ̄tʲ mulākāth, kāngres kis lakhnav sabāyi manz; tōti ōs taten tilkun zyādụ asar.
+# translation = In December 1916 he had his first meeting with Gandhi, at the Congress's Lucknow session; yet there Tilak had the greater influence.
+# rtl = yes
+1	دَسَمبَر	دَسَمبَر	PROPN	_	_	5	obl	_	_
+2	1916	1916	NUM	_	NumType=Card	1	nummod	_	_
+3	اَس	اَس	ADP	_	_	1	case	_	_
+4	مَنٛز	مَنٛز	ADP	_	_	1	case	_	_
+5	گۆو	گَژُن	VERB	_	Mood=Ind|Tense=Past|VerbForm=Fin	0	root	_	_
+6	تٔمؠ	سُہ	PRON	_	Gender=Masc|Number=Sing|Person=3|PronType=Prs	12	nmod	_	_
+7	سُنٛد	سُنٛد	ADP	_	_	6	case	_	_
+8	گۄڈنٕچہِ	گۄڈنُیٛک	ADJ	_	_	9	amod	_	_
+9	لَٹہِ	لَٹ	NOUN	_	_	5	obl	_	_
+10	گانٛدھی	گانٛدھی	PROPN	_	_	5	obl	_	_
+11	سٟتؠ	سٟتؠ	ADP	_	_	10	case	_	_
+12	مُلاکاتھ	مُلاکاتھ	NOUN	_	_	5	nsubj	_	SpaceAfter=No
+13	،	،	PUNCT	_	_	17	punct	_	_
+14	کانٛگرٛیس	کانٛگرٛیس	PROPN	_	_	17	nmod	_	_
+15	کِس	کِس	ADP	_	_	14	case	_	_
+16	لَکھنَو	لَکھنَو	PROPN	_	_	17	compound	_	_
+17	سَبایہِ	سَبا	NOUN	_	_	5	obl	_	_
+18	مَنٛز	مَنٛز	ADP	_	_	17	case	_	SpaceAfter=No
+19	؛	؛	PUNCT	_	_	25	punct	_	_
+20	توتہِ	توتہِ	ADV	_	_	25	advmod	_	_
+21	اوس	آسُن	AUX	_	Mood=Ind|Tense=Past|VerbForm=Fin	25	cop	_	_
+22	تَتیٚن	تَتیٚن	ADV	_	_	25	advmod	_	_
+23	تِلکُن	تِلَک	PROPN	_	_	25	nmod	_	_
+24	زیٛادٕ	زیٛادٕ	ADJ	_	_	25	amod	_	_
+25	اَثَر	اَثَر	NOUN	_	_	5	conj	_	SpaceAfter=No
+26	۔	۔	PUNCT	_	_	5	punct	_	_
+
+# sent_id = ks_nehru_063
+# text = تَتھ سَباہَس مَنٛز گۆو کانٛگرٛیس تہٕ مُسلِم لیٖگَن مَنٛز لَکھنَو اِطِفاق، یَتھ مَنٛز آو ہیٛێنٛدؠن تہٕ مُسَلمانَن مَنٛز ایکَتا۔
+# original_text = تَتھ سَباہَس مَنٛز گۆو کانٛگرٛیس تہٕ مُسلِم لیٖگَن مَنٛز لَکھنَو اِطِفاق، یَتھ مَنٛز آو ہیٛێنٛدؠن تہٕ مُسَلمانَن مَنٛز ایکَتا۔
+# translit = tath sabāhas manz gov kāngres tụ muslim līgan manz lakhnav itifāq, yath manz āv hyendʲn tụ musalmānan manz ekatā.
+# translation = At that session the Lucknow Pact was made between the Congress and the Muslim League, through which unity came about between Hindus and Muslims.
+# rtl = yes
+1	تَتھ	سُہ	DET	_	PronType=Dem	2	det	_	_
+2	سَباہَس	سَبا	NOUN	_	_	4	obl	_	_
+3	مَنٛز	مَنٛز	ADP	_	_	2	case	_	_
+4	گۆو	گَژُن	VERB	_	Mood=Ind|Tense=Past|VerbForm=Fin	0	root	_	_
+5	کانٛگرٛیس	کانٛگرٛیس	PROPN	_	_	4	obl	_	_
+6	تہٕ	تہٕ	CCONJ	_	_	8	cc	_	_
+7	مُسلِم	مُسلِم	ADJ	_	_	8	amod	_	_
+8	لیٖگَن	لیٖگ	NOUN	_	_	5	conj	_	_
+9	مَنٛز	مَنٛز	ADP	_	_	5	case	_	_
+10	لَکھنَو	لَکھنَو	PROPN	_	_	11	compound	_	_
+11	اِطِفاق	اِطِفاق	NOUN	_	_	4	nsubj	_	SpaceAfter=No
+12	،	،	PUNCT	_	_	15	punct	_	_
+13	یَتھ	یُس	PRON	_	PronType=Rel	15	obl	_	_
+14	مَنٛز	مَنٛز	ADP	_	_	13	case	_	_
+15	آو	یُن	VERB	_	Mood=Ind|Tense=Past|VerbForm=Fin	11	acl:relcl	_	_
+16	ہیٛێنٛدؠن	ہیٛۆنٛد	NOUN	_	_	15	obl	_	CorrectForm=ہیٛیٚنٛدؠن
+17	تہٕ	تہٕ	CCONJ	_	_	18	cc	_	_
+18	مُسَلمانَن	مُسَلمان	NOUN	_	_	16	conj	_	_
+19	مَنٛز	مَنٛز	ADP	_	_	16	case	_	_
+20	ایکَتا	ایکَتا	NOUN	_	_	15	nsubj	_	SpaceAfter=No
+21	۔	۔	PUNCT	_	_	4	punct	_	_
+
+# sent_id = ks_nehru_064
+# text = 1916 اَس مَنٛز کَرِ تِلکَن تہٕ اینی بێسَنٹَن ہوم روٗلَس کِژھِ پانہٕ پانہٕ جَمٲژ شۆروٗ۔
+# original_text = 1916 اَس مَنٛز کَرِ تِلکَن تہٕ اینی بێسَنٹَن ہوم روٗلَس کِژھِ پانہٕ پانہٕ جَمٲژ شۆروٗ۔
+# translit = 1916 as manz kari tilkan tụ enī besanṭan hōm rūlas kitshi pānụ pānụ jamạ̄ts shorū.
+# translation = In 1916 Tilak and Annie Besant each started separate Home Rule movements.
+# rtl = yes
+1	1916	1916	NUM	_	NumType=Card	4	obl	_	_
+2	اَس	اَس	ADP	_	_	1	case	_	_
+3	مَنٛز	مَنٛز	ADP	_	_	1	case	_	_
+4	کَرِ	کَرُن	VERB	_	Mood=Ind|Tense=Past|VerbForm=Fin	0	root	_	_
+5	تِلکَن	تِلَک	PROPN	_	_	4	nsubj	_	_
+6	تہٕ	تہٕ	CCONJ	_	_	7	cc	_	_
+7	اینی	اینی	PROPN	_	_	5	conj	_	_
+8	بێسَنٹَن	بێسَنٹ	PROPN	_	_	7	flat	_	_
+9	ہوم	ہوم	PROPN	_	_	10	compound	_	_
+10	روٗلَس	روٗل	NOUN	_	_	4	obl	_	_
+11	کِژھِ	کِژھِ	ADP	_	_	10	case	_	_
+12	پانہٕ	پان	PRON	_	PronType=Prs|Reflex=Yes	14	nmod	_	_
+13	پانہٕ	پان	PRON	_	PronType=Prs|Reflex=Yes	12	compound:redup	_	_
+14	جَمٲژ	جَماتھ	NOUN	_	_	4	obj	_	_
+15	شۆروٗ	شۆروٗ	NOUN	_	_	4	compound	_	SpaceAfter=No
+16	۔	۔	PUNCT	_	_	4	punct	_	_
+
+# sent_id = ks_nehru_065
+# text = نِہروٗ وَن کۆر پانَس دۄشوؠن مَنٛز بٔرتی مَگَر کٔر خاص کٔرِتھ بیٚسَنٹَس خٲطرٕ کٲم۔
+# original_text = نِہروٗ وَن کۆر پانَس دۄشوؠن مَنٛز بٔرتی مَگَر کٔر خاص کٔرِتھ بیٚسَنٹَس خٲطرٕ کٲم۔
+# translit = nihrū van kor pānas dọshvʲn manz bạrtī magar kạr khās kạrith besanṭas khạ̄trụ kạ̄m.
+# translation = Nehru enrolled himself in both, but worked especially for Besant.
+# rtl = yes
+1	نِہروٗ	نِہروٗ	PROPN	_	_	3	nsubj	_	_
+2	وَن	وَن	ADP	_	_	1	case	_	_
+3	کۆر	کَرُن	VERB	_	Mood=Ind|Tense=Past|VerbForm=Fin	0	root	_	_
+4	پانَس	پان	PRON	_	PronType=Prs|Reflex=Yes	3	obj	_	_
+5	دۄشوؠن	دۄشوؠ	PRON	_	PronType=Tot	3	obl	_	_
+6	مَنٛز	مَنٛز	ADP	_	_	5	case	_	_
+7	بٔرتی	بٔرتی	NOUN	_	_	3	compound	_	_
+8	مَگَر	مَگَر	CCONJ	_	_	9	cc	_	_
+9	کٔر	کَرُن	VERB	_	Mood=Ind|Tense=Past|VerbForm=Fin	3	conj	_	_
+10	خاص	خاص	ADJ	_	_	11	xcomp	_	_
+11	کٔرِتھ	کَرُن	VERB	_	VerbForm=Conv	9	advcl	_	_
+12	بیٚسَنٹَس	بێسَنٹ	PROPN	_	_	9	obl	_	_
+13	خٲطرٕ	خٲطرٕ	ADP	_	_	12	case	_	_
+14	کٲم	کٲم	NOUN	_	_	9	compound	_	SpaceAfter=No
+15	۔	۔	PUNCT	_	_	3	punct	_	_
+
+# sent_id = ks_nehru_066
+# text = تٔمؠ وۆن بیٚسَنٹَس مُتعلِق: اینی بێسَنٹ ہُنٛد اوس مےٚ پؠٹھ لۄکچارَس مَنٛز سؠٹھا زیٛادٕ اَثَر... یێلہِ آس بہٕ سِیٲسی زِنٛدَگی یَس مَنٛز تێلہِ تہِ تِہُنٛد اَثَر روٗد۔
+# original_text = تٔمؠ وۆن بیٚسَنٹَس مُتعلِق: اینی بێسَنٹ ہُنٛد اوس مےٚ پؠٹھ لۄکچارَس مَنٛز سؠٹھا زیٛادٕ اَثَر... یێلہِ آس بہٕ سِیٲسی زِنٛدَگی یَس مَنٛز تێلہِ تہِ تِہُنٛد اَثَر روٗد۔
+# translit = tạmʲ von besanṭas mutliq: enī besanṭ hund ōs me pʲṭh lọkchāras manz sʲṭhā zyādụ asar... yeli ās bụ siyạ̄sī zindagī yas manz teli ti tihund asar rūd.
+# translation = He said of Besant: Annie Besant had a great influence on me in my childhood... and when I was in political life her influence remained.
+# rtl = yes
+1	تٔمؠ	سُہ	PRON	_	Gender=Masc|Number=Sing|Person=3|PronType=Prs	2	nsubj	_	_
+2	وۆن	وَنُن	VERB	_	Mood=Ind|Tense=Past|VerbForm=Fin	0	root	_	_
+3	بیٚسَنٹَس	بێسَنٹ	PROPN	_	_	2	obl	_	_
+4	مُتعلِق	مُتعلِق	ADP	_	_	3	case	_	SpaceAfter=No
+5	:	:	PUNCT	_	_	16	punct	_	_
+6	اینی	اینی	PROPN	_	_	16	nmod	_	_
+7	بێسَنٹ	بێسَنٹ	PROPN	_	_	6	flat	_	_
+8	ہُنٛد	ہُنٛد	ADP	_	_	6	case	_	_
+9	اوس	آسُن	AUX	_	Mood=Ind|Tense=Past|VerbForm=Fin	16	cop	_	_
+10	مےٚ	بہِ	PRON	_	Number=Sing|Person=1|PronType=Prs	16	obl	_	_
+11	پؠٹھ	پؠٹھ	ADP	_	_	10	case	_	_
+12	لۄکچارَس	لۄکچار	NOUN	_	_	16	obl	_	_
+13	مَنٛز	مَنٛز	ADP	_	_	12	case	_	_
+14	سؠٹھا	سؠٹھا	ADV	_	_	15	advmod	_	_
+15	زیٛادٕ	زیٛادٕ	ADJ	_	_	16	amod	_	_
+16	اَثَر	اَثَر	NOUN	_	_	2	parataxis	_	SpaceAfter=No
+17	...	...	PUNCT	_	_	16	punct	_	_
+18	یێلہِ	ییٚلہِ	ADV	_	_	22	advmod	_	CorrectForm=ییٚلہِ
+19	آس	آسُن	AUX	_	Mood=Ind|Tense=Past|VerbForm=Fin	22	cop	_	_
+20	بہٕ	بہِ	PRON	_	Number=Sing|Person=1|PronType=Prs	22	nsubj	_	_
+21	سِیٲسی	سِیٲسی	ADJ	_	_	22	amod	_	_
+22	زِنٛدَگی	زِنٛدَگی	NOUN	_	_	29	advcl	_	_
+23	یَس	یَس	ADP	_	_	22	case	_	_
+24	مَنٛز	مَنٛز	ADP	_	_	22	case	_	_
+25	تێلہِ	تیٚلہِ	ADV	_	_	29	advmod	_	CorrectForm=تیٚلہِ
+26	تہِ	تہِ	PART	_	_	25	advmod	_	_
+27	تِہُنٛد	تِہُنٛد	PRON	_	Person=3|Poss=Yes|PronType=Prs	28	nmod	_	_
+28	اَثَر	اَثَر	NOUN	_	_	29	nsubj	_	_
+29	روٗد	رۆزُن	VERB	_	Mood=Ind|Tense=Past|VerbForm=Fin	16	parataxis	_	SpaceAfter=No
+30	۔	۔	PUNCT	_	_	2	punct	_	_
+
+# sent_id = ks_nehru_066b
+# text = جوٗن 1917 اَس مَنٛز کۆر انٛگرٛیٖزی سَرکارَن بیٚسَنٛٹَس گِرَفتار۔
+# original_text = جوٗن 1917 اَس مَنٛز کۆر انٛگرٛیٖزی سَرکارَن بیٚسَنٛٹَس گِرَفتار۔
+# translit = jūn 1917 as manz kor angrīzī sarkāran besanṭas giraftār.
+# translation = In June 1917 the British government arrested Besant.
+# rtl = yes
+1	جوٗن	جوٗن	PROPN	_	_	5	obl	_	_
+2	1917	1917	NUM	_	NumType=Card	1	nummod	_	_
+3	اَس	اَس	ADP	_	_	1	case	_	_
+4	مَنٛز	مَنٛز	ADP	_	_	1	case	_	_
+5	کۆر	کَرُن	VERB	_	Mood=Ind|Tense=Past|VerbForm=Fin	0	root	_	_
+6	انٛگرٛیٖزی	انٛگرٛیٖزی	ADJ	_	_	7	amod	_	_
+7	سَرکارَن	سَرکار	NOUN	_	_	5	nsubj	_	_
+8	بیٚسَنٛٹَس	بێسَنٹ	PROPN	_	_	5	obj	_	_
+9	گِرَفتار	گِرَفتار	NOUN	_	_	5	compound	_	SpaceAfter=No
+10	۔	۔	PUNCT	_	_	5	punct	_	_
+
+# sent_id = ks_nehru_067
+# text = نِہروٗ تہٕ کانٛگرٛیس والؠن دِژ سَرکارَس دَمکی زِ اَگَر سَرکارَن ترٛوو نہٕ تَس جیلہِ تیٚلہِ گَژھِ ایٚحتِجاج شۆروٗ۔
+# original_text = نِہروٗ تہٕ کانٛگرٛیس والؠن دِژ سَرکارَس دَمکی زِ اَگَر سَرکارَن ترٛوو نہٕ تَس جیلہِ تیٚلہِ گَژھِ ایٚحتِجاج شۆروٗ۔
+# translit = nihrū tụ kāngres vālʲn dits sarkāras damkī zi agar sarkāran trōv nụ tas jeli teli gatshi ehtijāj shorū.
+# translation = Nehru and the Congress members threatened the government that if it did not release her, protests would begin.
+# rtl = yes
+1	نِہروٗ	نِہروٗ	PROPN	_	_	5	nsubj	_	_
+2	تہٕ	تہٕ	CCONJ	_	_	4	cc	_	_
+3	کانٛگرٛیس	کانٛگرٛیس	PROPN	_	_	4	compound	_	_
+4	والؠن	وول	NOUN	_	_	1	conj	_	_
+5	دِژ	دِیُن	VERB	_	Mood=Ind|Tense=Past|VerbForm=Fin	0	root	_	_
+6	سَرکارَس	سَرکار	NOUN	_	_	5	iobj	_	_
+7	دَمکی	دَمکی	NOUN	_	_	5	obj	_	_
+8	زِ	زِ	SCONJ	_	_	16	mark	_	_
+9	اَگَر	اَگَر	SCONJ	_	_	11	mark	_	_
+10	سَرکارَن	سَرکار	NOUN	_	_	11	nsubj	_	_
+11	ترٛوو	ترٛاوُن	VERB	_	Mood=Ind|Tense=Past|VerbForm=Fin	16	advcl	_	_
+12	نہٕ	نہٕ	PART	_	_	11	advmod	_	_
+13	تَس	سُہ	PRON	_	Number=Sing|Person=3|PronType=Prs	11	obj	_	_
+14	جیلہِ	جیل	NOUN	_	_	11	obl	_	_
+15	تیٚلہِ	تیٚلہِ	ADV	_	_	16	advmod	_	_
+16	گَژھِ	گَژُن	VERB	_	Mood=Ind|Tense=Fut|VerbForm=Fin	5	ccomp	_	_
+17	ایٚحتِجاج	ایٚحتِجاج	NOUN	_	_	16	nsubj	_	_
+18	شۆروٗ	شۆروٗ	NOUN	_	_	16	compound	_	SpaceAfter=No
+19	۔	۔	PUNCT	_	_	5	punct	_	_
+
+# sent_id = ks_nehru_068
+# text = 1917 اَس مَنٛز سَرکارَن کٔر اَکھ کٔمیٖٹی بُنؠیاد ییٚمیُٛک مَقصَد اوس سَرکارَس مُخالفَتھ کَرَن والؠن لوٗکَن ہٕنٛدؠ سَوالُک حَل ژھانٛڈُن۔
+# original_text = 1917 اَس مَنٛز سَرکارَن کٔر اَکھ کٔمیٖٹی بُنؠ یاد ییٚمیُٛک مَقصَد اوس سَرکارَس مُخالفَتھ کَرَن والؠن لوٗکَن ہٕنٛدؠ سَوالُک حَل ژھانٛڈُن۔
+# translit = 1917 as manz sarkāran kạr akh kạmīṭī bunʲyād yemyuk maqsad ōs sarkāras mukhālfath karan vālʲn lūkan hụndʲ savāluk hal tshānḍun.
+# translation = In 1917 the government formed a committee whose aim was to find a solution to the question of the people who opposed the government.
+# rtl = yes
+1	1917	1917	NUM	_	NumType=Card	5	obl	_	_
+2	اَس	اَس	ADP	_	_	1	case	_	_
+3	مَنٛز	مَنٛز	ADP	_	_	1	case	_	_
+4	سَرکارَن	سَرکار	NOUN	_	_	5	nsubj	_	_
+5	کٔر	کَرُن	VERB	_	Mood=Ind|Tense=Past|VerbForm=Fin	0	root	_	_
+6	اَکھ	اَکھ	DET	_	PronType=Ind	7	det	_	_
+7	کٔمیٖٹی	کٔمیٖٹی	NOUN	_	_	5	obj	_	_
+8	بُنؠیاد	بُنؠیاد	NOUN	_	_	5	compound	_	_
+9	ییٚمیُٛک	یُس	PRON	_	PronType=Rel	10	nmod	_	_
+10	مَقصَد	مَقصَد	NOUN	_	_	20	nsubj	_	_
+11	اوس	آسُن	AUX	_	Mood=Ind|Tense=Past|VerbForm=Fin	20	cop	_	_
+12	سَرکارَس	سَرکار	NOUN	_	_	14	obj	_	_
+13	مُخالفَتھ	مُخٲلَفتھ	NOUN	_	_	14	compound	_	_
+14	کَرَن	کَرُن	VERB	_	VerbForm=Part	16	acl	_	_
+15	والؠن	وول	PART	_	_	14	mark	_	_
+16	لوٗکَن	لوٗکھ	NOUN	_	_	18	nmod	_	_
+17	ہٕنٛدؠ	ہُنٛد	ADP	_	_	16	case	_	_
+18	سَوالُک	سَوال	NOUN	_	_	19	nmod	_	_
+19	حَل	حَل	NOUN	_	_	20	obj	_	_
+20	ژھانٛڈُن	ژھانٛڈُن	VERB	_	VerbForm=Inf	7	acl:relcl	_	SpaceAfter=No
+21	۔	۔	PUNCT	_	_	5	punct	_	_
+
+# sent_id = ks_nehru_069
+# text = کٔمیٖٹی یُک سَربَرٕ اوس سِڈنی رولَٹ تہٕ ناو روٗد "رولَٹ کٔمیٖٹی"۔
+# original_text = کٔمیٖٹی یُک سَربَرٕ اوس سِڈنی رولَٹ تہٕ ناو روٗد "رولَٹ کٔمیٖٹی"۔
+# translit = kạmīṭī yuk sarbarụ ōs siḍnī rōlaṭ tụ nāv rūd "rōlaṭ kạmīṭī".
+# translation = The head of the committee was Sidney Rowlatt and it was named the 'Rowlatt Committee'.
+# rtl = yes
+1	کٔمیٖٹی	کٔمیٖٹی	NOUN	_	_	3	nmod	_	_
+2	یُک	یُک	ADP	_	_	1	case	_	_
+3	سَربَرٕ	سَربَرٕ	NOUN	_	_	5	nsubj	_	_
+4	اوس	آسُن	AUX	_	Mood=Ind|Tense=Past|VerbForm=Fin	5	cop	_	_
+5	سِڈنی	سِڈنی	PROPN	_	_	0	root	_	_
+6	رولَٹ	رولَٹ	PROPN	_	_	5	flat	_	_
+7	تہٕ	تہٕ	CCONJ	_	_	9	cc	_	_
+8	ناو	ناو	NOUN	_	_	9	nsubj	_	_
+9	روٗد	رۆزُن	VERB	_	Mood=Ind|Tense=Past|VerbForm=Fin	5	conj	_	_
+10	"	"	PUNCT	_	_	12	punct	_	SpaceAfter=No
+11	رولَٹ	رولَٹ	PROPN	_	_	12	compound	_	_
+12	کٔمیٖٹی	کٔمیٖٹی	NOUN	_	_	9	xcomp	_	SpaceAfter=No
+13	"	"	PUNCT	_	_	12	punct	_	SpaceAfter=No
+14	۔	۔	PUNCT	_	_	5	punct	_	_
+
+# sent_id = ks_nehru_069b
+# text = تٔمیُٛک صَلاح اوس زِ صوٗبَن ہٕنٛدؠن سَرکارَن میلَن زیٛادٕ طاقَتھ۔
+# original_text = تٔمیُٛک صَلاح اوس زِ صوٗبَن ہٕنٛدؠن سَرکارَن میلَن زیٛادٕ طاقَتھ۔
+# translit = tạmyuk salāh ōs zi sūban hụndʲn sarkāran melan zyādụ tāqath.
+# translation = Its recommendation was that the provincial governments should get more power.
+# rtl = yes
+1	تٔمیُٛک	سُہ	PRON	_	Person=3|Poss=Yes|PronType=Prs	2	nmod	_	_
+2	صَلاح	صَلاح	NOUN	_	_	0	root	_	_
+3	اوس	آسُن	AUX	_	Mood=Ind|Tense=Past|VerbForm=Fin	2	cop	_	_
+4	زِ	زِ	SCONJ	_	_	8	mark	_	_
+5	صوٗبَن	صوٗبہٕ	NOUN	_	_	7	nmod	_	_
+6	ہٕنٛدؠن	ہُنٛد	ADP	_	_	5	case	_	_
+7	سَرکارَن	سَرکار	NOUN	_	_	8	obl	_	_
+8	میلَن	میلُن	VERB	_	Mood=Ind|Tense=Fut|VerbForm=Fin	2	ccomp	_	_
+9	زیٛادٕ	زیٛادٕ	ADJ	_	_	10	amod	_	_
+10	طاقَتھ	طاقَتھ	NOUN	_	_	8	nsubj	_	SpaceAfter=No
+11	۔	۔	PUNCT	_	_	2	punct	_	_
+
+# sent_id = ks_nehru_070
+# text = مَگَر یہِ اوس نہٕ گانٛدھی تہٕ کانٛگرٛیس لیٖڈرَن مَقبوٗل۔
+# original_text = مَگَر یہِ اوس نہٕ گانٛدھی تہٕ کانٛگرٛیس لیٖڈرَن مَقبوٗل۔
+# translit = magar yi ōs nụ gāndhī tụ kāngres līḍran maqbūl.
+# translation = But this was not acceptable to Gandhi and the Congress leaders.
+# rtl = yes
+1	مَگَر	مَگَر	CCONJ	_	_	9	cc	_	_
+2	یہِ	یہِ	PRON	_	PronType=Dem	9	nsubj	_	_
+3	اوس	آسُن	AUX	_	Mood=Ind|Tense=Past|VerbForm=Fin	9	cop	_	_
+4	نہٕ	نہٕ	PART	_	_	9	advmod	_	_
+5	گانٛدھی	گانٛدھی	PROPN	_	_	9	obl	_	_
+6	تہٕ	تہٕ	CCONJ	_	_	8	cc	_	_
+7	کانٛگرٛیس	کانٛگرٛیس	PROPN	_	_	8	compound	_	_
+8	لیٖڈرَن	لیٖڈر	NOUN	_	_	5	conj	_	_
+9	مَقبوٗل	مَقبوٗل	ADJ	_	_	0	root	_	SpaceAfter=No
+10	۔	۔	PUNCT	_	_	9	punct	_	_
+
+# sent_id = ks_nehru_071
+# text = فَرؤری 1919 اَس مَنٛز میٛوٗل عَوامَس بِلَن ہُنٛد مَتَن۔
+# original_text = فَرؤری 1919 اَس مَنٛز میٛوٗل عَوامَس بِلَن ہُنٛد مَتَن۔
+# translit = farvạrī 1919 as manz myūl avāmas bilan hund matan.
+# translation = In February 1919 the bills were placed before the public.
+# rtl = yes
+1	فَرؤری	فَرؤری	PROPN	_	_	5	obl	_	_
+2	1919	1919	NUM	_	NumType=Card	1	nummod	_	_
+3	اَس	اَس	ADP	_	_	1	case	_	_
+4	مَنٛز	مَنٛز	ADP	_	_	1	case	_	_
+5	میٛوٗل	میلُن	VERB	_	Mood=Ind|Tense=Past|VerbForm=Fin	0	root	_	_
+6	عَوامَس	عَوام	NOUN	_	_	5	obl	_	_
+7	بِلَن	بِل	NOUN	_	_	9	nmod	_	_
+8	ہُنٛد	ہُنٛد	ADP	_	_	7	case	_	_
+9	مَتَن	مَتَن	NOUN	_	_	5	nsubj	_	SpaceAfter=No
+10	۔	۔	PUNCT	_	_	5	punct	_	_
+
+# sent_id = ks_nehru_072
+# text = یِمَن بِلَن لۆگ ناو "کرُٛہٕنؠ قونوٗن"۔
+# original_text = یِمَن بِلَن لۆگ ناو "کرُٛہٕنؠ قونوٗن"۔
+# translit = yiman bilan log nāv "kruhụnʲ qōnūn".
+# translation = These bills were named the 'Black Act' (kruhun qanun).
+# rtl = yes
+1	یِمَن	یِم	DET	_	Number=Plur|PronType=Dem	2	det	_	_
+2	بِلَن	بِل	NOUN	_	_	3	obl	_	_
+3	لۆگ	لَگُن	VERB	_	Mood=Ind|Tense=Past|VerbForm=Fin	0	root	_	_
+4	ناو	ناو	NOUN	_	_	3	nsubj	_	_
+5	"	"	PUNCT	_	_	7	punct	_	SpaceAfter=No
+6	کرُٛہٕنؠ	کرُٛہُن	ADJ	_	_	7	amod	_	_
+7	قونوٗن	قونوٗن	NOUN	_	_	4	appos	_	SpaceAfter=No
+8	"	"	PUNCT	_	_	7	punct	_	SpaceAfter=No
+9	۔	۔	PUNCT	_	_	3	punct	_	_
+
+# sent_id = ks_nehru_073
+# text = یَتھ پَتہٕ بَنیٛوو گانٛدھی مُلکَس مَنٛز اَکھ اَہَم رَہنُما۔
+# original_text = یَتھ پَتہٕ بَنیٛوو گانٛدھی مُلکَس مَنٛز اَکھ اَہَم رَہنُما۔
+# translit = yath patụ banyōv gāndhī mulkas manz akh aham rahnumā.
+# translation = After this Gandhi became an important leader in the country.
+# rtl = yes
+1	یَتھ	یہِ	PRON	_	PronType=Dem	3	obl	_	_
+2	پَتہٕ	پَتہٕ	ADP	_	_	1	case	_	_
+3	بَنیٛوو	بَنُن	VERB	_	Mood=Ind|Tense=Past|VerbForm=Fin	0	root	_	_
+4	گانٛدھی	گانٛدھی	PROPN	_	_	3	nsubj	_	_
+5	مُلکَس	مُلکھ	NOUN	_	_	3	obl	_	_
+6	مَنٛز	مَنٛز	ADP	_	_	5	case	_	_
+7	اَکھ	اَکھ	DET	_	PronType=Ind	9	det	_	_
+8	اَہَم	اَہَم	ADJ	_	_	9	amod	_	_
+9	رَہنُما	رَہنُما	NOUN	_	_	3	xcomp	_	SpaceAfter=No
+10	۔	۔	PUNCT	_	_	3	punct	_	_
+
+# sent_id = ks_nehru_074
+# text = موتی لال نِہروٗ، جَواہرُن مول تہِ اوس یِمَو قونوٗنَن خٕلاف، تِکیٛازِ أسؠ تِم "غٲر قونوٗن قونوٗن"۔
+# original_text = موتی لال نِہروٗ، جَواہرُن مول تہِ اوس یِمَو قونوٗنَن خٕلاف، تِکیٛازِ أسؠ تِم "غٲر قونوٗن قونوٗن"۔
+# translit = mōtī lāl nihrū, javāhrun mōl ti ōs yimav qōnūnan khụlāf, tikyāzi ạsʲ tim "ghạ̄r qōnūn qōnūn".
+# translation = Motilal Nehru, Jawaharlal's father, was also against these laws, because to them they were 'lawless laws'.
+# rtl = yes
+1	موتی	موتی	PROPN	_	_	10	nsubj	_	_
+2	لال	لال	PROPN	_	_	1	flat	_	_
+3	نِہروٗ	نِہروٗ	PROPN	_	_	1	flat	_	SpaceAfter=No
+4	،	،	PUNCT	_	_	6	punct	_	_
+5	جَواہرُن	جَواہَر	PROPN	_	_	6	nmod	_	_
+6	مول	مول	NOUN	_	_	1	appos	_	_
+7	تہِ	تہِ	PART	_	_	6	advmod	_	_
+8	اوس	آسُن	AUX	_	Mood=Ind|Tense=Past|VerbForm=Fin	10	cop	_	_
+9	یِمَو	یِم	DET	_	Number=Plur|PronType=Dem	10	det	_	_
+10	قونوٗنَن	قونوٗن	NOUN	_	_	0	root	_	_
+11	خٕلاف	خَلاف	ADP	_	_	10	case	_	SpaceAfter=No
+12	،	،	PUNCT	_	_	19	punct	_	_
+13	تِکیٛازِ	تِکیٛازِ	SCONJ	_	_	19	mark	_	_
+14	أسؠ	آسُن	AUX	_	Mood=Ind|Tense=Past|VerbForm=Fin	19	cop	_	_
+15	تِم	تِم	PRON	_	Number=Plur|Person=3|PronType=Prs	19	nsubj	_	_
+16	"	"	PUNCT	_	_	19	punct	_	SpaceAfter=No
+17	غٲر	غٲر	ADJ	_	_	19	amod	_	_
+18	قونوٗن	قونوٗن	NOUN	_	_	19	compound	_	_
+19	قونوٗن	قونوٗن	NOUN	_	_	10	advcl	_	SpaceAfter=No
+20	"	"	PUNCT	_	_	19	punct	_	SpaceAfter=No
+21	۔	۔	PUNCT	_	_	10	punct	_	_
+
+# sent_id = ks_nehru_075
+# text = گانٛدھی یَن وۆن زِ سَتیٛاگرَہ تٔحریٖک أس ضۆروٗری۔
+# original_text = گانٛدھی یَن وۆن زِ سَتیٛاگرَہ تٔحریٖک أس ضۆروٗری۔
+# translit = gāndhī yan von zi satyāgrah tạhrīk ạs zorūrī.
+# translation = Gandhi said that the satyagraha movement was necessary.
+# rtl = yes
+1	گانٛدھی	گانٛدھی	PROPN	_	_	3	nsubj	_	_
+2	یَن	یَن	ADP	_	_	1	case	_	_
+3	وۆن	وَنُن	VERB	_	Mood=Ind|Tense=Past|VerbForm=Fin	0	root	_	_
+4	زِ	زِ	SCONJ	_	_	8	mark	_	_
+5	سَتیٛاگرَہ	سَتیٛاگرَہ	PROPN	_	_	6	compound	_	_
+6	تٔحریٖک	تٔحریٖک	NOUN	_	_	8	nsubj	_	_
+7	أس	آسُن	AUX	_	Mood=Ind|Tense=Past|VerbForm=Fin	8	cop	_	_
+8	ضۆروٗری	ضۆروٗری	ADJ	_	_	3	ccomp	_	SpaceAfter=No
+9	۔	۔	PUNCT	_	_	3	punct	_	_
+
+# sent_id = ks_nehru_076
+# text = توتہِ 18 مارٕچ 1919 اَس آۆن بَرطٲنوی سَرکارَن رولَٹ اؠکٹ۔
+# original_text = توتہِ 18 مارٕچ 1919 اَس آۆن بَرطٲنوی سَرکارَن رولَٹ اؠکٹ۔
+# translit = tōti 18 mārụch 1919 as āon bartạ̄nvī sarkāran rōlaṭ aʲkṭ.
+# translation = Yet on 18 March 1919 the British government brought in the Rowlatt Act.
+# rtl = yes
+1	توتہِ	توتہِ	ADV	_	_	6	advmod	_	_
+2	18	18	NUM	_	NumType=Card	3	nummod	_	_
+3	مارٕچ	مارٕچ	PROPN	_	_	6	obl	_	_
+4	1919	1919	NUM	_	NumType=Card	3	nummod	_	_
+5	اَس	اَس	ADP	_	_	3	case	_	_
+6	آۆن	اَنُن	VERB	_	Mood=Ind|Tense=Past|VerbForm=Fin	0	root	_	_
+7	بَرطٲنوی	بَرطٲنوی	ADJ	_	_	8	amod	_	_
+8	سَرکارَن	سَرکار	NOUN	_	_	6	nsubj	_	_
+9	رولَٹ	رولَٹ	PROPN	_	_	10	compound	_	_
+10	اؠکٹ	اؠکٹ	NOUN	_	_	6	obj	_	SpaceAfter=No
+11	۔	۔	PUNCT	_	_	6	punct	_	_
+
+# sent_id = ks_nehru_077
+# text = 1920 پؠٹھٕ 1922 تام کِس غٲر تعاوُن تٔحریٖکَس مَنٛزٕے نیُٛو نِہروٗ وَن گۄڈنٕچہِ لَٹہِ قومی آزٲدی تٔحریٖکَس مَنٛز اَکھ اَہَم حِصہٕ۔
+# original_text = 1920 پؠٹھٕ 1922 تام کِس غٲر تعاوُن تٔحریٖکَس مَنٛزٕے نیُٛو نِہروٗ وَن گۄڈنٕچہِ لَٹہِ قومی آزٲدی تٔحریٖکَس مَنٛز اَکھ اَہَم حِصہٕ۔
+# translit = 1920 pʲṭhụ 1922 tām kis ghạ̄r tāun tạhrīkas manzụe nyuv nihrū van gọḍnụchi laṭi qōmī āzạ̄dī tạhrīkas manz akh aham hisụ.
+# translation = From 1920 to 1922, through the Non-Cooperation Movement, Nehru took an important part in the national freedom movement for the first time.
+# rtl = yes
+1	1920	1920	NUM	_	NumType=Card	8	nmod	_	_
+2	پؠٹھٕ	پؠٹھٕ	ADP	_	_	1	case	_	_
+3	1922	1922	NUM	_	NumType=Card	8	nmod	_	_
+4	تام	تام	ADP	_	_	3	case	_	_
+5	کِس	کِس	ADP	_	_	1	case	_	_
+6	غٲر	غٲر	ADJ	_	_	7	amod	_	_
+7	تعاوُن	تعاوُن	NOUN	_	_	8	compound	_	_
+8	تٔحریٖکَس	تٔحریٖک	NOUN	_	_	10	obl	_	_
+9	مَنٛزٕے	مَنٛز	ADP	_	_	8	case	_	_
+10	نیُٛو	نیُن	VERB	_	Mood=Ind|Tense=Past|VerbForm=Fin	0	root	_	_
+11	نِہروٗ	نِہروٗ	PROPN	_	_	10	nsubj	_	_
+12	وَن	وَن	ADP	_	_	11	case	_	_
+13	گۄڈنٕچہِ	گۄڈنُیٛک	ADJ	_	_	14	amod	_	_
+14	لَٹہِ	لَٹ	NOUN	_	_	10	obl	_	_
+15	قومی	قومی	ADJ	_	_	17	amod	_	_
+16	آزٲدی	آزٲدی	NOUN	_	_	17	compound	_	_
+17	تٔحریٖکَس	تٔحریٖک	NOUN	_	_	10	obl	_	_
+18	مَنٛز	مَنٛز	ADP	_	_	17	case	_	_
+19	اَکھ	اَکھ	DET	_	PronType=Ind	21	det	_	_
+20	اَہَم	اَہَم	ADJ	_	_	21	amod	_	_
+21	حِصہٕ	حِصہٕ	NOUN	_	_	10	obj	_	SpaceAfter=No
+22	۔	۔	PUNCT	_	_	10	punct	_	_
+
+# sent_id = ks_nehru_078
+# text = 20 دَسَمبَر 1920 کِس کانٛگرٛیس سَبایہِ مَنٛز آیہِ تٔحریٖک شۆروٗ کَرنہٕ، بَرطٲنوی حۆکوٗمتَس خٕلاف تہٕ خٔلیٖفہٕ سُنٛد طاقَتھ بَچاونہٕ۔
+# original_text = 20 دَسَمبَر 1920 کِس کانٛگرٛیس سَبایہِ مَنٛز آیہِ تٔحریٖک شۆروٗ کَرنہٕ، بَرطٲنوی حۆکوٗمتَس خٕلاف تہٕ خٔلیٖفہٕ سُنٛد طاقَتھ بَچاونہٕ۔
+# translit = 20 dasambar 1920 kis kāngres sabāyi manz āyi tạhrīk shorū karnụ, bartạ̄nvī hokūmtas khụlāf tụ khạlīfụ sund tāqath bachāvnụ.
+# translation = At the Congress session of 20 December 1920 the movement was begun, against the British government and to protect the power of the Caliph.
+# rtl = yes
+1	20	20	NUM	_	NumType=Card	2	nummod	_	_
+2	دَسَمبَر	دَسَمبَر	PROPN	_	_	6	nmod	_	_
+3	1920	1920	NUM	_	NumType=Card	2	nummod	_	_
+4	کِس	کِس	ADP	_	_	2	case	_	_
+5	کانٛگرٛیس	کانٛگرٛیس	PROPN	_	_	6	compound	_	_
+6	سَبایہِ	سَبا	NOUN	_	_	11	obl	_	_
+7	مَنٛز	مَنٛز	ADP	_	_	6	case	_	_
+8	آیہِ	یُن	AUX	_	Mood=Ind|Tense=Past|VerbForm=Fin	11	aux:pass	_	_
+9	تٔحریٖک	تٔحریٖک	NOUN	_	_	11	nsubj:pass	_	_
+10	شۆروٗ	شۆروٗ	NOUN	_	_	11	compound	_	_
+11	کَرنہٕ	کَرُن	VERB	_	VerbForm=Inf	0	root	_	SpaceAfter=No
+12	،	،	PUNCT	_	_	14	punct	_	_
+13	بَرطٲنوی	بَرطٲنوی	ADJ	_	_	14	amod	_	_
+14	حۆکوٗمتَس	حۆکوٗمَتھ	NOUN	_	_	11	obl	_	_
+15	خٕلاف	خَلاف	ADP	_	_	14	case	_	_
+16	تہٕ	تہٕ	CCONJ	_	_	20	cc	_	_
+17	خٔلیٖفہٕ	خٔلیٖفہٕ	NOUN	_	_	19	nmod	_	_
+18	سُنٛد	سُنٛد	ADP	_	_	17	case	_	_
+19	طاقَتھ	طاقَتھ	NOUN	_	_	20	obj	_	_
+20	بَچاونہٕ	بَچاوُن	VERB	_	VerbForm=Inf	11	advcl	_	SpaceAfter=No
+21	۔	۔	PUNCT	_	_	11	punct	_	_
+
+# sent_id = ks_grammar_001
+# text = یُس کوٹھ ژٚ ہؠۆتُتھ سُہ
+# translit = yus kōṭh tse hʲvotuth suh
+# gloss = Rel coat you.Erg bought Cor
+# translation = The coat which you bought
+# rtl = yes
+1	یُس	یُس	DET	_	PronType=Rel	2	det	_	_
+2	کوٹھ	کوٹھ	NOUN	_	_	4	obj	_	_
+3	ژٚ	ژہِ	PRON	_	Number=Sing|Person=2|PronType=Prs	4	nsubj	_	_
+4	ہؠۆتُتھ	ہیُن	VERB	_	Mood=Ind|Tense=Past|VerbForm=Fin	5	acl:relcl	_	_
+5	سُہ	سُہ	PRON	_	Gender=Masc|Number=Sing|Person=3|PronType=Prs	0	root	_	_
+
+# sent_id = ks_grammar_002
+# text = یۄس کِتاب تَمہِ ٲنؠ سۄ
+# translit = yọs kitāb tami ạ̄nʲ sọ
+# gloss = Rel book she.Erg brought-fs Cor-fs
+# translation = The book which she brought
+# rtl = yes
+1	یۄس	یُس	DET	_	PronType=Rel	2	det	_	_
+2	کِتاب	کِتاب	NOUN	_	_	4	obj	_	_
+3	تَمہِ	سۄ	PRON	_	Gender=Fem|Number=Sing|Person=3|PronType=Prs	4	nsubj	_	_
+4	ٲنؠ	اَنُن	VERB	_	Mood=Ind|Tense=Past|VerbForm=Fin	5	acl:relcl	_	_
+5	سۄ	سۄ	PRON	_	Gender=Fem|Number=Sing|Person=3|PronType=Prs	0	root	_	_
+
+# sent_id = ks_grammar_003
+# text = یہِ چھُ سؠٹھا بۆڈ کُل
+# translit = yi chhu sʲṭhā boḍ kul
+# gloss = this is very big tree
+# translation = This is a very big tree.
+# rtl = yes
+1	یہِ	یہِ	PRON	_	PronType=Dem	5	nsubj	_	_
+2	چھُ	آسُن	AUX	_	Mood=Ind|Tense=Pres|VerbForm=Fin	5	cop	_	_
+3	سؠٹھا	سؠٹھا	ADV	_	_	4	advmod	_	_
+4	بۆڈ	بۆڈ	ADJ	_	_	5	amod	_	_
+5	کُل	کُل	NOUN	_	_	0	root	_	_
+
+# sent_id = ks_grammar_004
+# text = شُر چھُ تێز دوران
+# translit = shur chhu tez dōrān
+# gloss = child is fast run.Pr
+# translation = The child runs very fast.
+# rtl = yes
+1	شُر	شُر	NOUN	_	_	4	nsubj	_	_
+2	چھُ	آسُن	AUX	_	Mood=Ind|Tense=Pres|VerbForm=Fin	4	aux	_	_
+3	تێز	تێز	ADV	_	_	4	advmod	_	_
+4	دوران	دۆرُن	VERB	_	VerbForm=Part	0	root	_	_
+
+# sent_id = ks_grammar_005
+# text = سُہ چھُ سؠٹھا زورہِ زورہِ کَتھہِ کَران
+# translit = suh chhu sʲṭhā zōri zōri kathi karān
+# gloss = he is very loudly loudly talk do.Pr
+# translation = He talks very loudly.
+# rtl = yes
+1	سُہ	سُہ	PRON	_	Gender=Masc|Number=Sing|Person=3|PronType=Prs	7	nsubj	_	_
+2	چھُ	آسُن	AUX	_	Mood=Ind|Tense=Pres|VerbForm=Fin	7	aux	_	_
+3	سؠٹھا	سؠٹھا	ADV	_	_	4	advmod	_	_
+4	زورہِ	زورہِ	ADV	_	_	7	advmod	_	_
+5	زورہِ	زورہِ	ADV	_	_	4	compound:redup	_	_
+6	کَتھہِ	کَتھ	NOUN	_	_	7	compound	_	_
+7	کَران	کَرُن	VERB	_	VerbForm=Part	0	root	_	_
+
+# sent_id = ks_grammar_006
+# text = مےٚ ٲنؠ نٔوؠ پَلَو شُرٚن کِتھؠ
+# translit = me ạ̄nʲ nạvʲ palav shuren kithʲ
+# gloss = I.Erg brought new clothes children.Dat for
+# translation = I brought new clothes for the children.
+# rtl = yes
+1	مےٚ	بہِ	PRON	_	Number=Sing|Person=1|PronType=Prs	2	nsubj	_	_
+2	ٲنؠ	اَنُن	VERB	_	Mood=Ind|Tense=Past|VerbForm=Fin	0	root	_	_
+3	نٔوؠ	نٔو	ADJ	_	_	4	amod	_	_
+4	پَلَو	پَلَو	NOUN	_	_	2	obj	_	_
+5	شُرٚن	شُر	NOUN	_	_	2	obl	_	_
+6	کِتھؠ	کِتھؠ	ADP	_	_	5	case	_	_
+
+# sent_id = ks_grammar_007
+# text = سُہ چھُ شران کَرِنَے دَفتَر گَژھان
+# translit = suh chhu shrān karinay daftar gatshān
+# gloss = he is bath do.Neg office go.Pr
+# translation = He goes to office without having his bath.
+# rtl = yes
+1	سُہ	سُہ	PRON	_	Gender=Masc|Number=Sing|Person=3|PronType=Prs	6	nsubj	_	_
+2	چھُ	آسُن	AUX	_	Mood=Ind|Tense=Pres|VerbForm=Fin	6	aux	_	_
+3	شران	شران	NOUN	_	_	4	compound	_	_
+4	کَرِنَے	کَرُن	VERB	_	VerbForm=Conv	6	advcl	_	_
+5	دَفتَر	دَفتَر	NOUN	_	_	6	obl	_	_
+6	گَژھان	گَژُن	VERB	_	VerbForm=Part	0	root	_	_
+
+# sent_id = ks_grammar_008
+# text = سُہ آو واپَس چِٹھؠ ہاوِنَے
+# translit = suh āv vāpas chiṭhʲ hāvinay
+# gloss = he came back letter show-without
+# translation = He came back without showing the letter.
+# rtl = yes
+1	سُہ	سُہ	PRON	_	Gender=Masc|Number=Sing|Person=3|PronType=Prs	2	nsubj	_	_
+2	آو	یُن	VERB	_	Mood=Ind|Tense=Past|VerbForm=Fin	0	root	_	_
+3	واپَس	واپَس	ADV	_	_	2	advmod	_	_
+4	چِٹھؠ	چِٹھ	NOUN	_	_	5	obj	_	_
+5	ہاوِنَے	ہاوُن	VERB	_	VerbForm=Conv	2	advcl	_	_
+
+# sent_id = ks_grammar_009
+# text = اَسلَم تہٕ مۆہنہِ چھِ ڈاکٹَر
+# translit = aslam tụ mohni chhi ḍākṭar
+# gloss = Aslam and Mohan are doctors
+# translation = Aslam and Mohan are doctors.
+# rtl = yes
+1	اَسلَم	اَسلَم	PROPN	_	_	5	nsubj	_	_
+2	تہٕ	تہٕ	CCONJ	_	_	3	cc	_	_
+3	مۆہنہِ	مۆہَن	PROPN	_	_	1	conj	_	_
+4	چھِ	آسُن	AUX	_	Mood=Ind|Tense=Pres|VerbForm=Fin	5	cop	_	_
+5	ڈاکٹَر	ڈاکٹَر	NOUN	_	_	0	root	_	_
+
+# sent_id = ks_grammar_010
+# text = اَسلَم چھُ ڈاکٹَر تہٕ مۆہنہِ تہِ
+# translit = aslam chhu ḍākṭar tụ mohni ti
+# gloss = Aslam is doctor and Mohan also
+# translation = Aslam is a doctor and so is Mohan.
+# rtl = yes
+1	اَسلَم	اَسلَم	PROPN	_	_	3	nsubj	_	_
+2	چھُ	آسُن	AUX	_	Mood=Ind|Tense=Pres|VerbForm=Fin	3	cop	_	_
+3	ڈاکٹَر	ڈاکٹَر	NOUN	_	_	0	root	_	_
+4	تہٕ	تہٕ	CCONJ	_	_	5	cc	_	_
+5	مۆہنہِ	مۆہَن	PROPN	_	_	3	conj	_	_
+6	تہِ	تہِ	PART	_	_	5	advmod	_	_
+
+# sent_id = ks_grammar_011
+# text = نَہ چھُ اَسلَم ؤکیٖل تہٕ نَہ مۆہنہِ
+# translit = nah chhu aslam vạkīl tụ nah mohni
+# gloss = not is Aslam lawyer and not Mohan
+# translation = Neither Aslam nor Mohan are lawyers.
+# rtl = yes
+1	نَہ	نَہ	PART	_	_	4	advmod	_	_
+2	چھُ	آسُن	AUX	_	Mood=Ind|Tense=Pres|VerbForm=Fin	4	cop	_	_
+3	اَسلَم	اَسلَم	PROPN	_	_	4	nsubj	_	_
+4	ؤکیٖل	ؤکیٖل	NOUN	_	_	0	root	_	_
+5	تہٕ	تہٕ	CCONJ	_	_	7	cc	_	_
+6	نَہ	نَہ	PART	_	_	7	advmod	_	_
+7	مۆہنہِ	مۆہَن	PROPN	_	_	4	conj	_	_
+
+# sent_id = ks_grammar_012
+# text = اَزکَل چھُ سِرِیہِ جَلِد کھَسان
+# translit = azkal chhu siriyi jalid khasān
+# gloss = now-a-days is sun quick climb.Pr
+# translation = The sun rises early in the morning these days.
+# rtl = yes
+1	اَزکَل	اَزکَل	NOUN	_	_	5	obl	_	_
+2	چھُ	آسُن	AUX	_	Mood=Ind|Tense=Pres|VerbForm=Fin	5	aux	_	_
+3	سِرِیہِ	سِری	NOUN	_	_	5	nsubj	_	_
+4	جَلِد	جَلِد	ADV	_	_	5	advmod	_	_
+5	کھَسان	کھَسُن	VERB	_	VerbForm=Part	0	root	_	_
+
+# sent_id = ks_grammar_013
+# text = دۄہ کھۄتہٕ دۄہ چھُ گَژھان وَقٕت کرُوتھ
+# translit = dọh khọtụ dọh chhu gatshān vaqụt krūth
+# gloss = day more day is go-ing time difficult
+# translation = Times are becoming more difficult day by day.
+# rtl = yes
+1	دۄہ	دۄہ	NOUN	_	_	3	nmod	_	_
+2	کھۄتہٕ	کھۄتہٕ	ADP	_	_	1	case	_	_
+3	دۄہ	دۄہ	NOUN	_	_	5	obl	_	_
+4	چھُ	آسُن	AUX	_	Mood=Ind|Tense=Pres|VerbForm=Fin	5	aux	_	_
+5	گَژھان	گَژُن	VERB	_	VerbForm=Part	0	root	_	_
+6	وَقٕت	وَقتھ	NOUN	_	_	5	nsubj	_	_
+7	کرُوتھ	کرُوتھ	ADJ	_	_	5	xcomp	_	_
+
+# sent_id = ks_grammar_014
+# text = اَسلَمَن دِژ کِتاب مۆہنَس رامِنہِ خاطرہِ رات گَرہِ
+# translit = aslaman dits kitāb mohnas rāmini khātri rāt gari
+# gloss = Aslam.Erg gave book Mohan.Dat Ram.Gen for yesterday home.Abl
+# translation = Aslam gave Mohan a book at home for Ram yesterday.
+# rtl = yes
+1	اَسلَمَن	اَسلَم	PROPN	_	_	2	nsubj	_	_
+2	دِژ	دِیُن	VERB	_	Mood=Ind|Tense=Past|VerbForm=Fin	0	root	_	_
+3	کِتاب	کِتاب	NOUN	_	_	2	obj	_	_
+4	مۆہنَس	مۆہَن	PROPN	_	_	2	iobj	_	_
+5	رامِنہِ	رام	PROPN	_	_	2	obl	_	_
+6	خاطرہِ	خٲطرٕ	ADP	_	_	5	case	_	_
+7	رات	رات	NOUN	_	_	2	obl	_	_
+8	گَرہِ	گَر	NOUN	_	_	2	obl	_	_
+
+# sent_id = ks_grammar_015
+# text = مۆہنَن دؠُت نسیمَس قَلَم
+# translit = mohnan dʲut nsemas qalam
+# gloss = Mohan.Erg gave Nasim.Dat pen
+# translation = Mohan gave Nasim a pen.
+# rtl = yes
+1	مۆہنَن	مۆہَن	PROPN	_	_	2	nsubj	_	_
+2	دؠُت	دِیُن	VERB	_	Mood=Ind|Tense=Past|VerbForm=Fin	0	root	_	_
+3	نسیمَس	نسیم	PROPN	_	_	2	iobj	_	_
+4	قَلَم	قَلَم	NOUN	_	_	2	obj	_	_
+
+# sent_id = ks_grammar_016
+# text = پَلَو آیہِ نہٕ مینِنہِ ذَرِیہِ چھَلنہِ
+# translit = palav āyi nụ menini zariyi chhalni
+# gloss = clothes came.Pass.Neg Meena.by wash.Inf
+# translation = The clothes were not washed by Meena.
+# rtl = yes
+1	پَلَو	پَلَو	NOUN	_	_	6	nsubj:pass	_	_
+2	آیہِ	یُن	AUX	_	Mood=Ind|Tense=Past|VerbForm=Fin	6	aux:pass	_	_
+3	نہٕ	نہٕ	PART	_	_	6	advmod	_	_
+4	مینِنہِ	مینہ	PROPN	_	_	6	obl:agent	_	_
+5	ذَرِیہِ	ذَرِیہ	ADP	_	_	4	case	_	_
+6	چھَلنہِ	چھَلُن	VERB	_	VerbForm=Inf	0	root	_	_
+
+# sent_id = ks_grammar_017
+# text = بہٕ چھُسَتھ ژہِ پَرٕناوان
+# translit = bụ chhusath tsi parụnāvān
+# gloss = I am.2Sg you teach.Pr
+# translation = I am teaching you.
+# rtl = yes
+1	بہٕ	بہِ	PRON	_	Number=Sing|Person=1|PronType=Prs	4	nsubj	_	_
+2	چھُسَتھ	آسُن	AUX	_	Mood=Ind|Tense=Pres|VerbForm=Fin	4	aux	_	_
+3	ژہِ	ژہِ	PRON	_	Number=Sing|Person=2|PronType=Prs	4	obj	_	_
+4	پَرٕناوان	پَرِناوُن	VERB	_	VerbForm=Part	0	root	_	_
+
+# sent_id = ks_grammar_018
+# text = سُہ چھُ تٔمِس پَرٕناوان
+# translit = suh chhu tạmis parụnāvān
+# gloss = he is him.Dat teach.Pr
+# translation = He is teaching him/her.
+# rtl = yes
+1	سُہ	سُہ	PRON	_	Gender=Masc|Number=Sing|Person=3|PronType=Prs	4	nsubj	_	_
+2	چھُ	آسُن	AUX	_	Mood=Ind|Tense=Pres|VerbForm=Fin	4	aux	_	_
+3	تٔمِس	سُہ	PRON	_	Gender=Masc|Number=Sing|Person=3|PronType=Prs	4	obj	_	_
+4	پَرٕناوان	پَرِناوُن	VERB	_	VerbForm=Part	0	root	_	_
+
+# sent_id = ks_grammar_019
+# text = تٔمؠ دؠُت مےٚ اخبار
+# translit = tạmʲ dʲut me akhbār
+# gloss = he.Erg gave I.Dat newspaper
+# translation = He gave me a newspaper.
+# rtl = yes
+1	تٔمؠ	سُہ	PRON	_	Gender=Masc|Number=Sing|Person=3|PronType=Prs	2	nsubj	_	_
+2	دؠُت	دِیُن	VERB	_	Mood=Ind|Tense=Past|VerbForm=Fin	0	root	_	_
+3	مےٚ	بہِ	PRON	_	Number=Sing|Person=1|PronType=Prs	2	iobj	_	_
+4	اخبار	اخبار	NOUN	_	_	2	obj	_	_
+
+# sent_id = ks_grammar_020
+# text = ژہِ لێکھِکھا اَز چِٹھؠ
+# translit = tsi lekhikhā az chiṭhʲ
+# gloss = Q you write.Fut.Q today letter
+# translation = Will you write the letter today?
+# rtl = yes
+1	ژہِ	ژہِ	PRON	_	Number=Sing|Person=2|PronType=Prs	2	nsubj	_	_
+2	لێکھِکھا	لیکھُن	VERB	_	Mood=Ind|Tense=Fut|VerbForm=Fin	0	root	_	_
+3	اَز	اَز	NOUN	_	_	2	obl	_	_
+4	چِٹھؠ	چِٹھ	NOUN	_	_	2	obj	_	_
+
+# sent_id = ks_grammar_021
+# text = ژہِ ما گَژھَکھ پَگاہ بازار
+# translit = tsi mā gatshakh pagāh bāzār
+# gloss = you neg.Q go.Fut tomorrow market
+# translation = Are you going to go to the market tomorrow?
+# rtl = yes
+1	ژہِ	ژہِ	PRON	_	Number=Sing|Person=2|PronType=Prs	3	nsubj	_	_
+2	ما	ما	PART	_	_	3	advmod	_	_
+3	گَژھَکھ	گَژُن	VERB	_	Mood=Ind|Tense=Fut|VerbForm=Fin	0	root	_	_
+4	پَگاہ	پَگاہ	NOUN	_	_	3	obl	_	_
+5	بازار	بازار	NOUN	_	_	3	obl	_	_
+
+# sent_id = ks_grammar_022
+# text = ژہِ ما نێرَکھ اَز
+# translit = tsi mā nerakh az
+# gloss = Q you neg.Q leave.Fut today
+# translation = Aren't you leaving today?
+# rtl = yes
+1	ژہِ	ژہِ	PRON	_	Number=Sing|Person=2|PronType=Prs	3	nsubj	_	_
+2	ما	ما	PART	_	_	3	advmod	_	_
+3	نێرَکھ	نیرُن	VERB	_	Mood=Ind|Tense=Fut|VerbForm=Fin	0	root	_	_
+4	اَز	اَز	NOUN	_	_	3	obl	_	_
+
+# sent_id = ks_grammar_023
+# text = اَز چھَ گَرمی، چھَ نَہ
+# translit = az chha garmī, chha nah
+# gloss = today is hot, is Neg.Q
+# translation = It is hot today, isn't it?
+# rtl = yes
+1	اَز	اَز	NOUN	_	_	3	obl	_	_
+2	چھَ	آسُن	AUX	_	Mood=Ind|Tense=Pres|VerbForm=Fin	3	cop	_	_
+3	گَرمی	گَرمی	NOUN	_	_	0	root	_	SpaceAfter=No
+4	،	،	PUNCT	_	_	3	punct	_	_
+5	چھَ	آسُن	AUX	_	Mood=Ind|Tense=Pres|VerbForm=Fin	3	parataxis	_	_
+6	نَہ	نَہ	PART	_	_	5	advmod	_	_
+
+# sent_id = ks_grammar_024
+# text = ژہِ یِکھا اَز کِنہِ پَگاہ
+# translit = tsi yikhā az kini pagāh
+# gloss = you come.Fut.Q today or tomorrow
+# translation = Will you come today or tomorrow?
+# rtl = yes
+1	ژہِ	ژہِ	PRON	_	Number=Sing|Person=2|PronType=Prs	2	nsubj	_	_
+2	یِکھا	یُن	VERB	_	Mood=Ind|Tense=Fut|VerbForm=Fin	0	root	_	_
+3	اَز	اَز	NOUN	_	_	2	obl	_	_
+4	کِنہِ	کِنہِ	CCONJ	_	_	5	cc	_	_
+5	پَگاہ	پَگاہ	NOUN	_	_	3	conj	_	_
+
+# sent_id = ks_grammar_025
+# text = مےٚ چھُ نہٕ پَتا زِ سُہ چٚیا دۄد یا نَہ
+# translit = me chhu nụ patā zi suh cheyā dọd yā nah
+# gloss = I.Dat not know that he drink.Fut.Q milk or not
+# translation = I don't know whether he will take milk or not.
+# rtl = yes
+1	مےٚ	بہِ	PRON	_	Number=Sing|Person=1|PronType=Prs	4	obl	_	_
+2	چھُ	آسُن	AUX	_	Mood=Ind|Tense=Pres|VerbForm=Fin	4	cop	_	_
+3	نہٕ	نہٕ	PART	_	_	4	advmod	_	_
+4	پَتا	پَتا	NOUN	_	_	0	root	_	_
+5	زِ	زِ	SCONJ	_	_	7	mark	_	_
+6	سُہ	سُہ	PRON	_	Gender=Masc|Number=Sing|Person=3|PronType=Prs	7	nsubj	_	_
+7	چٚیا	چیُن	VERB	_	Mood=Ind|Tense=Fut|VerbForm=Fin	4	ccomp	_	_
+8	دۄد	دۄد	NOUN	_	_	7	obj	_	_
+9	یا	یا	CCONJ	_	_	10	cc	_	_
+10	نَہ	نَہ	PART	_	_	7	conj	_	_
+
+# sent_id = ks_grammar_026
+# text = مۆہنَن کَمِس لیٖچھ چِٹھؠ رات دَفتَرَس مَنٛز
+# translit = mohnan kamis līchh chiṭhʲ rāt daftaras manz
+# gloss = Mohan.Erg who.Dat wrote letter yesterday office.Dat in
+# translation = Who did Mohan write a letter to in the office yesterday?
+# rtl = yes
+1	مۆہنَن	مۆہَن	PROPN	_	_	3	nsubj	_	_
+2	کَمِس	کُس	PRON	_	PronType=Int	3	iobj	_	_
+3	لیٖچھ	لیکھُن	VERB	_	Mood=Ind|Tense=Past|VerbForm=Fin	0	root	_	_
+4	چِٹھؠ	چِٹھ	NOUN	_	_	3	obj	_	_
+5	رات	رات	NOUN	_	_	3	obl	_	_
+6	دَفتَرَس	دَفتَر	NOUN	_	_	3	obl	_	_
+7	مَنٛز	مَنٛز	ADP	_	_	6	case	_	_
+
+# sent_id = ks_grammar_027
+# text = مۆہنَن کَمِس کؠا دؠُت باغَس مَنٛز
+# translit = mohnan kamis kʲā dʲut bāghas manz
+# gloss = Mohan.Erg who.Dat what gave garden.Dat in
+# translation = What did Mohan give to whom in the garden?
+# rtl = yes
+1	مۆہنَن	مۆہَن	PROPN	_	_	4	nsubj	_	_
+2	کَمِس	کُس	PRON	_	PronType=Int	4	iobj	_	_
+3	کؠا	کؠا	PRON	_	PronType=Int	4	obj	_	_
+4	دؠُت	دِیُن	VERB	_	Mood=Ind|Tense=Past|VerbForm=Fin	0	root	_	_
+5	باغَس	باغ	NOUN	_	_	4	obl	_	_
+6	مَنٛز	مَنٛز	ADP	_	_	5	case	_	_
+
+# sent_id = ks_grammar_028
+# text = کَمؠ کَمِس کؠا دؠُت باغَس مَنٛز
+# translit = kamʲ kamis kʲā dʲut bāghas manz
+# gloss = who.Erg who.Dat what gave garden.Dat in
+# translation = Who gave what to whom in the garden?
+# rtl = yes
+1	کَمؠ	کُس	PRON	_	PronType=Int	4	nsubj	_	_
+2	کَمِس	کُس	PRON	_	PronType=Int	4	iobj	_	_
+3	کؠا	کؠا	PRON	_	PronType=Int	4	obj	_	_
+4	دؠُت	دِیُن	VERB	_	Mood=Ind|Tense=Past|VerbForm=Fin	0	root	_	_
+5	باغَس	باغ	NOUN	_	_	4	obl	_	_
+6	مَنٛز	مَنٛز	ADP	_	_	5	case	_	_
+
+# sent_id = ks_grammar_029
+# text = دۆیِمہِ وَرِیہِ کُس کُس یِیہِ یور
+# translit = doyimi variyi kus kus yiyi yōr
+# gloss = next year.Abl who who come.Fut here
+# translation = Next year who will come here?
+# rtl = yes
+1	دۆیِمہِ	دۆیُم	ADJ	_	_	2	amod	_	_
+2	وَرِیہِ	وَری	NOUN	_	_	5	obl	_	_
+3	کُس	کُس	PRON	_	PronType=Int	5	nsubj	_	_
+4	کُس	کُس	PRON	_	PronType=Int	3	compound:redup	_	_
+5	یِیہِ	یُن	VERB	_	Mood=Ind|Tense=Fut|VerbForm=Fin	0	root	_	_
+6	یور	یور	ADV	_	_	5	advmod	_	_
+
+# sent_id = ks_grammar_030
+# text = مۆہنَن کؠا کؠا ہؠۄت شُرٚن ہِندہِ خاطرہِ
+# translit = mohnan kʲā kʲā hʲọt shuren hindi khātri
+# gloss = Mohan.Erg what what bought children for
+# translation = What are the items Mohan bought for his children?
+# rtl = yes
+1	مۆہنَن	مۆہَن	PROPN	_	_	4	nsubj	_	_
+2	کؠا	کؠا	PRON	_	PronType=Int	4	obj	_	_
+3	کؠا	کؠا	PRON	_	PronType=Int	2	compound:redup	_	_
+4	ہؠۄت	ہیُن	VERB	_	Mood=Ind|Tense=Past|VerbForm=Fin	0	root	_	_
+5	شُرٚن	شُر	NOUN	_	_	4	obl	_	_
+6	ہِندہِ	ہُنٛد	ADP	_	_	5	case	_	_
+7	خاطرہِ	خٲطرٕ	ADP	_	_	5	case	_	_
+
+# sent_id = ks_grammar_031
+# text = اَز کوتاہ جان دۄہ چھُ
+# translit = az kōtāh jān dọh chhu
+# gloss = today how good day is
+# translation = What a pleasant day it is!
+# rtl = yes
+1	اَز	اَز	NOUN	_	_	4	obl	_	_
+2	کوتاہ	کوتاہ	ADV	_	_	3	advmod	_	_
+3	جان	جان	ADJ	_	_	4	amod	_	_
+4	دۄہ	دۄہ	NOUN	_	_	0	root	_	_
+5	چھُ	آسُن	AUX	_	Mood=Ind|Tense=Pres|VerbForm=Fin	4	cop	_	_
+
+# sent_id = ks_grammar_032
+# text = مےٚ چھُ پَتا کہِ تٔمؠ ہؠۄت نۆو کوٹھ بازرہِ
+# translit = me chhu patā ki tạmʲ hʲọt nov kōṭh bāzri
+# gloss = I.Dat is knowledge that he.Erg bought new coat market
+# translation = I know that he bought a new coat in the market.
+# rtl = yes
+1	مےٚ	بہِ	PRON	_	Number=Sing|Person=1|PronType=Prs	3	obl	_	_
+2	چھُ	آسُن	AUX	_	Mood=Ind|Tense=Pres|VerbForm=Fin	3	cop	_	_
+3	پَتا	پَتا	NOUN	_	_	0	root	_	_
+4	کہِ	کہِ	SCONJ	_	_	6	mark	_	_
+5	تٔمؠ	سُہ	PRON	_	Gender=Masc|Number=Sing|Person=3|PronType=Prs	6	nsubj	_	_
+6	ہؠۄت	ہیُن	VERB	_	Mood=Ind|Tense=Past|VerbForm=Fin	3	ccomp	_	_
+7	نۆو	نٔو	ADJ	_	_	8	amod	_	_
+8	کوٹھ	کوٹھ	NOUN	_	_	6	obj	_	_
+9	بازرہِ	بازار	NOUN	_	_	6	obl	_	_
+
+# sent_id = ks_grammar_033
+# text = بہٕ چھُس یَژھان مۆہنَس سَمکھُن
+# translit = bụ chhus yatshān mohnas samkhun
+# gloss = I am want.Pr Mohan.Dat meet.Inf
+# translation = I want to see Mohan.
+# rtl = yes
+1	بہٕ	بہِ	PRON	_	Number=Sing|Person=1|PronType=Prs	3	nsubj	_	_
+2	چھُس	آسُن	AUX	_	Mood=Ind|Tense=Pres|VerbForm=Fin	3	aux	_	_
+3	یَژھان	یَژھُن	VERB	_	VerbForm=Part	0	root	_	_
+4	مۆہنَس	مۆہَن	PROPN	_	_	5	obj	_	_
+5	سَمکھُن	سَمکھُن	VERB	_	VerbForm=Inf	3	xcomp	_	_
+
+# sent_id = ks_grammar_034
+# text = تٔمؠ سُنٛد دِلہِ گَژھُن چھُ مُمکِن
+# translit = tạmʲ sund dili gatshun chhu mumkin
+# gloss = he.Erg Gen Delhi go.Inf is possible
+# translation = His going to Delhi is possible.
+# rtl = yes
+1	تٔمؠ	سُہ	PRON	_	Gender=Masc|Number=Sing|Person=3|PronType=Prs	4	nmod	_	_
+2	سُنٛد	سُنٛد	ADP	_	_	1	case	_	_
+3	دِلہِ	دِل	PROPN	_	_	4	obl	_	_
+4	گَژھُن	گَژُن	VERB	_	VerbForm=Inf	6	csubj	_	_
+5	چھُ	آسُن	AUX	_	Mood=Ind|Tense=Pres|VerbForm=Fin	6	cop	_	_
+6	مُمکِن	مُمکِن	ADJ	_	_	0	root	_	_
+
+# sent_id = ks_grammar_035
+# text = کَمِس گَیہِ سٔلیٖمَس کِتاب دِنؠ مٔشِتھ
+# translit = kamis gayi sạlīmas kitāb dinʲ mạshith
+# gloss = who.Dat did Salim.Dat book give.Inf forgot.Cp
+# translation = Whom did Salim forget to give the book to?
+# rtl = yes
+1	کَمِس	کُس	PRON	_	PronType=Int	5	iobj	_	_
+2	گَیہِ	گَژُن	VERB	_	Mood=Ind|Tense=Past|VerbForm=Fin	6	compound	_	_
+3	سٔلیٖمَس	سٔلیٖم	PROPN	_	_	6	nsubj	_	_
+4	کِتاب	کِتاب	NOUN	_	_	5	obj	_	_
+5	دِنؠ	دِیُن	VERB	_	VerbForm=Inf	6	xcomp	_	_
+6	مٔشِتھ	مٔشُن	VERB	_	VerbForm=Conv	0	root	_	_
+
+# sent_id = ks_grammar_036
+# text = یۄس کُور دِلہِ چھَ روزان سۄ چھَ زٔوِج
+# translit = yọs kūr dili chha rōzān sọ chha zạvij
+# gloss = Rel girl Delhi.Abl is live.Pr Cor is slim
+# translation = The girl who lives in Delhi is slim.
+# rtl = yes
+1	یۄس	یُس	DET	_	PronType=Rel	2	det	_	_
+2	کُور	کُور	NOUN	_	_	5	nsubj	_	_
+3	دِلہِ	دِل	PROPN	_	_	5	obl	_	_
+4	چھَ	آسُن	AUX	_	Mood=Ind|Tense=Pres|VerbForm=Fin	5	aux	_	_
+5	روزان	رۆزُن	VERB	_	VerbForm=Part	6	acl:relcl	_	_
+6	سۄ	سۄ	PRON	_	Gender=Fem|Number=Sing|Person=3|PronType=Prs	8	nsubj	_	_
+7	چھَ	آسُن	AUX	_	Mood=Ind|Tense=Pres|VerbForm=Fin	8	cop	_	_
+8	زٔوِج	زٔوِج	ADJ	_	_	0	root	_	_
+
+# sent_id = ks_grammar_037
+# text = دِلہِ مَنٛز روزَن واجیٚنؠ کُور چھَ زٔوِج
+# translit = dili manz rōzan vājenʲ kūr chha zạvij
+# gloss = Delhi.Dat in live.Inf girl is slim
+# translation = The girl who lives in Delhi is slim.
+# rtl = yes
+1	دِلہِ	دِل	PROPN	_	_	3	obl	_	_
+2	مَنٛز	مَنٛز	ADP	_	_	1	case	_	_
+3	روزَن	رۆزُن	VERB	_	VerbForm=Part	5	acl	_	_
+4	واجیٚنؠ	وول	PART	_	_	3	mark	_	_
+5	کُور	کُور	NOUN	_	_	7	nsubj	_	_
+6	چھَ	آسُن	AUX	_	Mood=Ind|Tense=Pres|VerbForm=Fin	7	cop	_	_
+7	زٔوِج	زٔوِج	ADJ	_	_	0	root	_	_
+
+# sent_id = ks_grammar_038
+# text = یۄس کُور ژٚ پَسَنٛد چھَے سۄ کُور چھَ مےٚ تہِ پَسَنٛد
+# translit = yọs kūr tse pasand chhay sọ kūr chha me ti pasand
+# gloss = Rel girl you.Dat like is Cor girl is me too like
+# translation = The girl who you like, I like her too.
+# rtl = yes
+1	یۄس	یُس	DET	_	PronType=Rel	2	det	_	_
+2	کُور	کُور	NOUN	_	_	4	nsubj	_	_
+3	ژٚ	ژہِ	PRON	_	Number=Sing|Person=2|PronType=Prs	4	obl	_	_
+4	پَسَنٛد	پَسَنٛد	ADJ	_	_	7	acl:relcl	_	_
+5	چھَے	آسُن	AUX	_	Mood=Ind|Tense=Pres|VerbForm=Fin	4	cop	_	_
+6	سۄ	سۄ	DET	_	PronType=Dem	7	det	_	_
+7	کُور	کُور	NOUN	_	_	11	nsubj	_	_
+8	چھَ	آسُن	AUX	_	Mood=Ind|Tense=Pres|VerbForm=Fin	11	cop	_	_
+9	مےٚ	بہِ	PRON	_	Number=Sing|Person=1|PronType=Prs	11	obl	_	_
+10	تہِ	تہِ	PART	_	_	9	advmod	_	_
+11	پَسَنٛد	پَسَنٛد	ADJ	_	_	0	root	_	_
+
+# sent_id = ks_grammar_039
+# text = پَشَس پؠٹھ کھۆتمُت نَفَر
+# translit = pashas pʲṭh khotmut nafar
+# gloss = roof.Dat on climb.Pastp person
+# translation = the person who has climbed the roof
+# rtl = yes
+1	پَشَس	پَش	NOUN	_	_	3	obl	_	_
+2	پؠٹھ	پؠٹھ	ADP	_	_	1	case	_	_
+3	کھۆتمُت	کھَسُن	VERB	_	VerbForm=Part	4	acl	_	_
+4	نَفَر	نَفَر	NOUN	_	_	0	root	_	_
+
+# sent_id = ks_grammar_040
+# text = جٚمہِ روزَن وول لَڑکہِ چھُ مؠون دوس
+# translit = jemi rōzan vōl laṛki chhu mʲvn dōs
+# gloss = Jammu.Abl live.Ptcp.MSg boy is my friend
+# translation = The boy who lives in Jammu is my friend.
+# rtl = yes
+1	جٚمہِ	جۆم	PROPN	_	_	2	obl	_	_
+2	روزَن	رۆزُن	VERB	_	VerbForm=Part	4	acl	_	_
+3	وول	وول	PART	_	_	2	mark	_	_
+4	لَڑکہِ	لَڑکہ	NOUN	_	_	7	nsubj	_	_
+5	چھُ	آسُن	AUX	_	Mood=Ind|Tense=Pres|VerbForm=Fin	7	cop	_	_
+6	مؠون	مؠون	PRON	_	Person=1|Poss=Yes|PronType=Prs	7	nmod	_	_
+7	دوس	دوس	NOUN	_	_	0	root	_	_
+
+# sent_id = ks_grammar_041
+# text = ییٚلہِ بہٕ چھُس گَژھان تیٚلہِ چھُ سُہ تہِ گَژھان
+# translit = yeli bụ chhus gatshān teli chhu suh ti gatshān
+# gloss = when I am go.Pr then is he too go.Pr
+# translation = When I go, then he goes too.
+# rtl = yes
+1	ییٚلہِ	ییٚلہِ	ADV	_	_	4	advmod	_	_
+2	بہٕ	بہِ	PRON	_	Number=Sing|Person=1|PronType=Prs	4	nsubj	_	_
+3	چھُس	آسُن	AUX	_	Mood=Ind|Tense=Pres|VerbForm=Fin	4	aux	_	_
+4	گَژھان	گَژُن	VERB	_	VerbForm=Part	9	advcl	_	_
+5	تیٚلہِ	تیٚلہِ	ADV	_	_	9	advmod	_	_
+6	چھُ	آسُن	AUX	_	Mood=Ind|Tense=Pres|VerbForm=Fin	9	aux	_	_
+7	سُہ	سُہ	PRON	_	Gender=Masc|Number=Sing|Person=3|PronType=Prs	9	nsubj	_	_
+8	تہِ	تہِ	PART	_	_	7	advmod	_	_
+9	گَژھان	گَژُن	VERB	_	VerbForm=Part	0	root	_	_
+
+# sent_id = ks_grammar_042
+# text = یَنہِ سُہ یور آو تَنہِ چھِ اَسؠ یِکوَتہِ کٲم کَران
+# translit = yani suh yōr āv tani chhi asʲ yikvati kạ̄m karān
+# gloss = since he here came then are we together work do.Pr
+# translation = Since he came here, we have been working together.
+# rtl = yes
+1	یَنہِ	یَنہِ	ADV	_	_	4	advmod	_	_
+2	سُہ	سُہ	PRON	_	Gender=Masc|Number=Sing|Person=3|PronType=Prs	4	nsubj	_	_
+3	یور	یور	ADV	_	_	4	advmod	_	_
+4	آو	یُن	VERB	_	Mood=Ind|Tense=Past|VerbForm=Fin	5	advcl	_	_
+5	تَنہِ	تَنہِ	ADV	_	_	10	advmod	_	_
+6	چھِ	آسُن	AUX	_	Mood=Ind|Tense=Pres|VerbForm=Fin	10	aux	_	_
+7	اَسؠ	اَسؠ	PRON	_	Number=Plur|Person=1|PronType=Prs	10	nsubj	_	_
+8	یِکوَتہِ	یِکوَتہِ	ADV	_	_	10	advmod	_	_
+9	کٲم	کٲم	NOUN	_	_	10	compound	_	_
+10	کَران	کَرُن	VERB	_	VerbForm=Part	0	root	_	_
+
+# sent_id = ks_grammar_043
+# text = تَم پرُژھ کُرسی پؠٹھ بِہِتھ
+# translit = tam prutsh kursī pʲṭh bihith
+# gloss = he.Erg asked chair.Obl on sit.Cp
+# translation = He asked sitting on the chair.
+# rtl = yes
+1	تَم	سُہ	PRON	_	Gender=Masc|Number=Sing|Person=3|PronType=Prs	2	nsubj	_	_
+2	پرُژھ	پرٛژھُن	VERB	_	Mood=Ind|Tense=Past|VerbForm=Fin	0	root	_	_
+3	کُرسی	کُرسی	NOUN	_	_	5	obl	_	_
+4	پؠٹھ	پؠٹھ	ADP	_	_	3	case	_	_
+5	بِہِتھ	بِہُن	VERB	_	VerbForm=Conv	2	advcl	_	_
+
+# sent_id = ks_grammar_044
+# text = گَرہِ واتِتھ کۆر تَمہِ ٹیلیٖفون
+# translit = gari vātith kor tami ṭelīfōn
+# gloss = home reach.Cp did she.Erg telephone
+# translation = She telephoned after reaching home.
+# rtl = yes
+1	گَرہِ	گَر	NOUN	_	_	2	obl	_	_
+2	واتِتھ	واتُن	VERB	_	VerbForm=Conv	3	advcl	_	_
+3	کۆر	کَرُن	VERB	_	Mood=Ind|Tense=Past|VerbForm=Fin	0	root	_	_
+4	تَمہِ	سۄ	PRON	_	Gender=Fem|Number=Sing|Person=3|PronType=Prs	3	nsubj	_	_
+5	ٹیلیٖفون	ٹیلیٖفون	NOUN	_	_	3	compound	_	_
+
+# sent_id = ks_grammar_045
+# text = سُہ آو تَمہِ ساتہِ یٚمہِ ساتہِ سُہ دوران اوس
+# translit = suh āv tami sāti emi sāti suh dōrān ōs
+# gloss = he came at that time when he run.Pr was
+# translation = He came in at that time when he was running.
+# rtl = yes
+1	سُہ	سُہ	PRON	_	Gender=Masc|Number=Sing|Person=3|PronType=Prs	2	nsubj	_	_
+2	آو	یُن	VERB	_	Mood=Ind|Tense=Past|VerbForm=Fin	0	root	_	_
+3	تَمہِ	سُہ	DET	_	PronType=Dem	4	det	_	_
+4	ساتہِ	سات	NOUN	_	_	2	obl	_	_
+5	یٚمہِ	یُس	DET	_	PronType=Rel	6	det	_	_
+6	ساتہِ	سات	NOUN	_	_	8	obl	_	_
+7	سُہ	سُہ	PRON	_	Gender=Masc|Number=Sing|Person=3|PronType=Prs	8	nsubj	_	_
+8	دوران	دۆرُن	VERB	_	VerbForm=Part	4	acl:relcl	_	_
+9	اوس	آسُن	AUX	_	Mood=Ind|Tense=Past|VerbForm=Fin	8	aux	_	_
+
+# sent_id = ks_grammar_046
+# text = تٔمؠ سٕنٛدِ یِنہٕ بروہ یِیہِ نہٕ کاہ
+# translit = tạmʲ sụndi yinụ brōh yiyi nụ kāh
+# gloss = he.Erg Gen.Obl come.Inf.Obl before come.Fut.Neg none
+# translation = No one will come before he comes.
+# rtl = yes
+1	تٔمؠ	سُہ	PRON	_	Person=3|PronType=Prs	3	nmod	_	_
+2	سٕنٛدِ	سُنٛد	ADP	_	_	1	case	_	_
+3	یِنہٕ	یُن	VERB	_	VerbForm=Inf	5	advcl	_	_
+4	بروہ	بروہ	ADP	_	_	3	mark	_	_
+5	یِیہِ	یُن	VERB	_	Mood=Ind|Tense=Fut|VerbForm=Fin	0	root	_	_
+6	نہٕ	نہٕ	PART	_	_	5	advmod	_	_
+7	کاہ	کاہ	PRON	_	PronType=Ind	5	nsubj	_	_
+
+# sent_id = ks_grammar_047
+# text = تٔمؠ سٕنٛدِ نێرنہِ پَتہٕ گَژھہِ بہٕ
+# translit = tạmʲ sụndi nerni patụ gatshi bụ
+# gloss = he.Erg Gen.Obl departure after go.Fut I
+# translation = I'll go after his departure.
+# rtl = yes
+1	تٔمؠ	سُہ	PRON	_	Person=3|PronType=Prs	3	nmod	_	_
+2	سٕنٛدِ	سُنٛد	ADP	_	_	1	case	_	_
+3	نێرنہِ	نیرُن	VERB	_	VerbForm=Inf	5	advcl	_	_
+4	پَتہٕ	پَتہٕ	ADP	_	_	3	mark	_	_
+5	گَژھہِ	گَژُن	VERB	_	Mood=Ind|Tense=Fut|VerbForm=Fin	0	root	_	_
+6	بہٕ	بہِ	PRON	_	Number=Sing|Person=1|PronType=Prs	5	nsubj	_	_
+
+# sent_id = ks_grammar_048
+# text = یِتھِکِنؠ بہٕ وَنَے تِتھِکِنؠ کَر
+# translit = yithikinʲ bụ vanay tithikinʲ kar
+# gloss = as.Rel I tell.2sg the-same-way.Cor do
+# translation = Do as I tell you.
+# rtl = yes
+1	یِتھِکِنؠ	یِتھِکِنؠ	ADV	_	_	3	advmod	_	_
+2	بہٕ	بہِ	PRON	_	Number=Sing|Person=1|PronType=Prs	3	nsubj	_	_
+3	وَنَے	وَنُن	VERB	_	Mood=Ind|VerbForm=Fin	5	advcl	_	_
+4	تِتھِکِنؠ	تِتھِکِنؠ	ADV	_	_	5	advmod	_	_
+5	کَر	کَرُن	VERB	_	Mood=Imp|VerbForm=Fin	0	root	_	_
+
+# sent_id = ks_grammar_049
+# text = تٔمؠ سُنٛد نَژُن چھُ مےٚ پَسَنٛد
+# translit = tạmʲ sund natsun chhu me pasand
+# gloss = (s)he.Erg Gen dance.Inf is I.Dat like
+# translation = I like his/her dance.
+# rtl = yes
+1	تٔمؠ	سُہ	PRON	_	Person=3|PronType=Prs	3	nmod	_	_
+2	سُنٛد	سُنٛد	ADP	_	_	1	case	_	_
+3	نَژُن	نَژُن	VERB	_	VerbForm=Inf	6	csubj	_	_
+4	چھُ	آسُن	AUX	_	Mood=Ind|Tense=Pres|VerbForm=Fin	6	cop	_	_
+5	مےٚ	بہِ	PRON	_	Number=Sing|Person=1|PronType=Prs	6	obl	_	_
+6	پَسَنٛد	پَسَنٛد	ADJ	_	_	0	root	_	_
+
+# sent_id = ks_grammar_050
+# text = سُہ گَو ناٹَکھ وُچھنہِ خاطرہِ
+# translit = suh gav nāṭakh vuchhni khātri
+# gloss = he went play see.Inf.Abl for
+# translation = He went to see a play.
+# rtl = yes
+1	سُہ	سُہ	PRON	_	Gender=Masc|Number=Sing|Person=3|PronType=Prs	2	nsubj	_	_
+2	گَو	گَژُن	VERB	_	Mood=Ind|Tense=Past|VerbForm=Fin	0	root	_	_
+3	ناٹَکھ	ناٹَکھ	NOUN	_	_	4	obj	_	_
+4	وُچھنہِ	وُچھُن	VERB	_	VerbForm=Inf	2	advcl	_	_
+5	خاطرہِ	خٲطرٕ	ADP	_	_	4	mark	_	_
+
+# sent_id = ks_grammar_051
+# text = مےٚ وۆن تٔمِس کِتاب پَرنہِ خاطرہِ
+# translit = me von tạmis kitāb parni khātri
+# gloss = I.Erg said him book read.Inf.Abl for
+# translation = I told him to read the book.
+# rtl = yes
+1	مےٚ	بہِ	PRON	_	Number=Sing|Person=1|PronType=Prs	2	nsubj	_	_
+2	وۆن	وَنُن	VERB	_	Mood=Ind|Tense=Past|VerbForm=Fin	0	root	_	_
+3	تٔمِس	سُہ	PRON	_	Gender=Masc|Number=Sing|Person=3|PronType=Prs	2	obj	_	_
+4	کِتاب	کِتاب	NOUN	_	_	5	obj	_	_
+5	پَرنہِ	پَرُن	VERB	_	VerbForm=Inf	2	xcomp	_	_
+6	خاطرہِ	خٲطرٕ	ADP	_	_	5	mark	_	_
+
+# sent_id = ks_grammar_052
+# text = تِکیٛازِ اَز اوس گَرِم اَمِکِنؠ گوس نہٕ بہٕ بازار
+# translit = tikyāzi az ōs garim amikinʲ gōs nụ bụ bāzār
+# gloss = because today was hot therefore went not I market
+# translation = Because it was hot, I didn't go to market.
+# rtl = yes
+1	تِکیٛازِ	تِکیٛازِ	SCONJ	_	_	4	mark	_	_
+2	اَز	اَز	NOUN	_	_	4	obl	_	_
+3	اوس	آسُن	AUX	_	Mood=Ind|Tense=Past|VerbForm=Fin	4	cop	_	_
+4	گَرِم	گَرِم	ADJ	_	_	6	advcl	_	_
+5	اَمِکِنؠ	اَمِکِنؠ	ADV	_	_	6	advmod	_	_
+6	گوس	گَژُن	VERB	_	Mood=Ind|Tense=Past|VerbForm=Fin	0	root	_	_
+7	نہٕ	نہٕ	PART	_	_	6	advmod	_	_
+8	بہٕ	بہِ	PRON	_	Number=Sing|Person=1|PronType=Prs	6	nsubj	_	_
+9	بازار	بازار	NOUN	_	_	6	obl	_	_
+
+# sent_id = ks_grammar_053
+# text = سُہ ہٚکہِ نہٕ پَرِتھ تِکیٛازِ سُہ چھُ مُڈہِ
+# translit = suh heki nụ parith tikyāzi suh chhu muḍi
+# gloss = he able not read.Cp because he is illiterate
+# translation = He cannot read, because he is illiterate.
+# rtl = yes
+1	سُہ	سُہ	PRON	_	Gender=Masc|Number=Sing|Person=3|PronType=Prs	2	nsubj	_	_
+2	ہٚکہِ	ہیکُن	VERB	_	Mood=Ind|VerbForm=Fin	0	root	_	_
+3	نہٕ	نہٕ	PART	_	_	2	advmod	_	_
+4	پَرِتھ	پَرُن	VERB	_	VerbForm=Conv	2	xcomp	_	_
+5	تِکیٛازِ	تِکیٛازِ	SCONJ	_	_	8	mark	_	_
+6	سُہ	سُہ	PRON	_	Gender=Masc|Number=Sing|Person=3|PronType=Prs	8	nsubj	_	_
+7	چھُ	آسُن	AUX	_	Mood=Ind|Tense=Pres|VerbForm=Fin	8	cop	_	_
+8	مُڈہِ	مُڈہِ	ADJ	_	_	2	advcl	_	_
+
+# sent_id = ks_grammar_054
+# text = پَکان پَکان تھۄک سُہ تہٕ بُتھ پَتھَر
+# translit = pakān pakān thọk suh tụ buth pathar
+# gloss = walk.Pr walk.Pr tired he and sat down
+# translation = Because of walking constantly he was tired and sat down.
+# rtl = yes
+1	پَکان	پَکُن	VERB	_	VerbForm=Part	3	advcl	_	_
+2	پَکان	پَکُن	VERB	_	VerbForm=Part	1	compound:redup	_	_
+3	تھۄک	تھۄکُن	VERB	_	Mood=Ind|Tense=Past|VerbForm=Fin	0	root	_	_
+4	سُہ	سُہ	PRON	_	Gender=Masc|Number=Sing|Person=3|PronType=Prs	3	nsubj	_	_
+5	تہٕ	تہٕ	CCONJ	_	_	6	cc	_	_
+6	بُتھ	بِہُن	VERB	_	Mood=Ind|Tense=Past|VerbForm=Fin	3	conj	_	_
+7	پَتھَر	پَتھَر	ADV	_	_	6	advmod	_	_
+
+# sent_id = ks_grammar_055
+# text = دوا کھٚتھؠ گَو سُہ ٹھیٖکھ
+# translit = dvā khethʲ gav suh ṭhīkh
+# gloss = medicine eat.Cp.Emp went he alright
+# translation = Immediately on taking medicine, he recovered.
+# rtl = yes
+1	دوا	دوا	NOUN	_	_	2	obj	_	_
+2	کھٚتھؠ	کھیُن	VERB	_	VerbForm=Conv	3	advcl	_	_
+3	گَو	گَژُن	VERB	_	Mood=Ind|Tense=Past|VerbForm=Fin	0	root	_	_
+4	سُہ	سُہ	PRON	_	Gender=Masc|Number=Sing|Person=3|PronType=Prs	3	nsubj	_	_
+5	ٹھیٖکھ	ٹھیٖکھ	ADJ	_	_	3	xcomp	_	_
+
+# sent_id = ks_grammar_056
+# text = شُر سٕنٛدِ یِنہٕ سٟتؠ گَیہِ سٲری خوش
+# translit = shur sụndi yinụ sụ̄tʲ gayi sạ̄rī khōsh
+# gloss = child.Obl.Gen come.Inf.Obl with went all happy
+# translation = Because of the arrival of the child, all were happy.
+# rtl = yes
+1	شُر	شُر	NOUN	_	_	3	nmod	_	_
+2	سٕنٛدِ	سُنٛد	ADP	_	_	1	case	_	_
+3	یِنہٕ	یُن	VERB	_	VerbForm=Inf	5	advcl	_	_
+4	سٟتؠ	سٟتؠ	ADP	_	_	3	mark	_	_
+5	گَیہِ	گَژُن	VERB	_	Mood=Ind|Tense=Past|VerbForm=Fin	0	root	_	_
+6	سٲری	سٲری	PRON	_	PronType=Tot	5	nsubj	_	_
+7	خوش	خوش	ADJ	_	_	5	xcomp	_	_
+
+# sent_id = ks_grammar_057
+# text = اَگَر رُود پٚیہِ تیٚلہِ بَنہِ جان فَصٕل
+# translit = agar rūd peyi teli bani jān fasụl
+# gloss = if rain fall.Fut then get good crop
+# translation = If it rains, the crops will be good.
+# rtl = yes
+1	اَگَر	اَگَر	SCONJ	_	_	3	mark	_	_
+2	رُود	رُود	NOUN	_	_	3	nsubj	_	_
+3	پٚیہِ	پؠۆن	VERB	_	Mood=Ind|Tense=Fut|VerbForm=Fin	5	advcl	_	_
+4	تیٚلہِ	تیٚلہِ	ADV	_	_	5	advmod	_	_
+5	بَنہِ	بَنُن	VERB	_	Mood=Ind|Tense=Fut|VerbForm=Fin	0	root	_	_
+6	جان	جان	ADJ	_	_	5	xcomp	_	_
+7	فَصٕل	فَصٕل	NOUN	_	_	5	nsubj	_	_
+
+# sent_id = ks_grammar_058
+# text = پَگاہ یِزہِ جَلِد نَتہِ گَژھہِ بہٕ کُنُے زۄن
+# translit = pagāh yizi jalid nati gatshi bụ kunue zọn
+# gloss = tomorrow come.Mod.Imp soon otherwise go.Fut I alone
+# translation = Come early tomorrow, otherwise I will go alone.
+# rtl = yes
+1	پَگاہ	پَگاہ	NOUN	_	_	2	obl	_	_
+2	یِزہِ	یُن	VERB	_	Mood=Imp|VerbForm=Fin	0	root	_	_
+3	جَلِد	جَلِد	ADV	_	_	2	advmod	_	_
+4	نَتہِ	نَتہِ	CCONJ	_	_	5	cc	_	_
+5	گَژھہِ	گَژُن	VERB	_	Mood=Ind|Tense=Fut|VerbForm=Fin	2	conj	_	_
+6	بہٕ	بہِ	PRON	_	Number=Sing|Person=1|PronType=Prs	5	nsubj	_	_
+7	کُنُے	کُنُے	ADV	_	_	5	advmod	_	_
+8	زۄن	زۄن	ADV	_	_	5	advmod	_	_
+
+# sent_id = ks_grammar_059
+# text = اَگَرچہِ سۄ سؠٹھا أمیٖر چھَ، توتہِ چھَ کَنجوٗس
+# translit = agarchi sọ sʲṭhā ạmīr chha, tōti chha kanjūs
+# gloss = although she very rich is, still is miser
+# translation = Although she is very rich, she is a miser.
+# rtl = yes
+1	اَگَرچہِ	اَگَرچہِ	SCONJ	_	_	4	mark	_	_
+2	سۄ	سۄ	PRON	_	Gender=Fem|Number=Sing|Person=3|PronType=Prs	4	nsubj	_	_
+3	سؠٹھا	سؠٹھا	ADV	_	_	4	advmod	_	_
+4	أمیٖر	أمیٖر	ADJ	_	_	9	advcl	_	_
+5	چھَ	آسُن	AUX	_	Mood=Ind|Tense=Pres|VerbForm=Fin	4	cop	_	SpaceAfter=No
+6	،	،	PUNCT	_	_	4	punct	_	_
+7	توتہِ	توتہِ	ADV	_	_	9	advmod	_	_
+8	چھَ	آسُن	AUX	_	Mood=Ind|Tense=Pres|VerbForm=Fin	9	cop	_	_
+9	کَنجوٗس	کَنجوٗس	ADJ	_	_	0	root	_	_
+
+# sent_id = ks_grammar_060
+# text = سُہ کؠازہِ کَرہِ نہٕ مےٚ زارہِ پارہِ، بہٕ گَژھہِ نہٕ تور
+# translit = suh kʲāzi kari nụ me zāri pāri, bụ gatshi nụ tōr
+# gloss = he why do not me beg I go.Fut not there
+# translation = Even if he begs me, I'll not go there.
+# rtl = yes
+1	سُہ	سُہ	PRON	_	Gender=Masc|Number=Sing|Person=3|PronType=Prs	3	nsubj	_	_
+2	کؠازہِ	کؠازہِ	ADV	_	_	3	advmod	_	_
+3	کَرہِ	کَرُن	VERB	_	Mood=Ind|VerbForm=Fin	10	advcl	_	_
+4	نہٕ	نہٕ	PART	_	_	3	advmod	_	_
+5	مےٚ	بہِ	PRON	_	Number=Sing|Person=1|PronType=Prs	3	obl	_	_
+6	زارہِ	زار	NOUN	_	_	3	compound	_	_
+7	پارہِ	پار	NOUN	_	_	6	compound	_	SpaceAfter=No
+8	،	،	PUNCT	_	_	10	punct	_	_
+9	بہٕ	بہِ	PRON	_	Number=Sing|Person=1|PronType=Prs	10	nsubj	_	_
+10	گَژھہِ	گَژُن	VERB	_	Mood=Ind|Tense=Fut|VerbForm=Fin	0	root	_	_
+11	نہٕ	نہٕ	PART	_	_	10	advmod	_	_
+12	تور	تور	ADV	_	_	10	advmod	_	_
+
+# sent_id = ks_grammar_061
+# text = رُود پٚنہِ کہِ وَجَہ ہؠوکُس نہٕ بہٕ بازار گَژھِتھ
+# translit = rūd peni ki vajah hʲvkus nụ bụ bāzār gatshith
+# gloss = rain fall.Inf.Obl reason able.1sg not I market go.Cp
+# translation = I could not go to market because of the rain.
+# rtl = yes
+1	رُود	رُود	NOUN	_	_	2	nsubj	_	_
+2	پٚنہِ	پؠۆن	VERB	_	VerbForm=Inf	4	acl	_	_
+3	کہِ	کہِ	ADP	_	_	2	mark	_	_
+4	وَجَہ	وَجَہ	NOUN	_	_	5	obl	_	_
+5	ہؠوکُس	ہیکُن	VERB	_	Mood=Ind|Tense=Past|VerbForm=Fin	0	root	_	_
+6	نہٕ	نہٕ	PART	_	_	5	advmod	_	_
+7	بہٕ	بہِ	PRON	_	Number=Sing|Person=1|PronType=Prs	5	nsubj	_	_
+8	بازار	بازار	NOUN	_	_	9	obl	_	_
+9	گَژھِتھ	گَژُن	VERB	_	VerbForm=Conv	5	xcomp	_	_
+
+# sent_id = ks_grammar_062
+# text = رات اوس جان موٗسِم، اَمہِ کِنؠ گوس بہٕ چَکرَس
+# translit = rāt ōs jān mūsim, ami kinʲ gōs bụ chakras
+# gloss = yesterday was good weather therefore went I walk.Dat
+# translation = The weather was fine yesterday, therefore I went for a walk.
+# rtl = yes
+1	رات	رات	NOUN	_	_	3	obl	_	_
+2	اوس	آسُن	AUX	_	Mood=Ind|Tense=Past|VerbForm=Fin	3	cop	_	_
+3	جان	جان	ADJ	_	_	8	advcl	_	_
+4	موٗسِم	موٗسِم	NOUN	_	_	3	nsubj	_	SpaceAfter=No
+5	،	،	PUNCT	_	_	3	punct	_	_
+6	اَمہِ	یہِ	PRON	_	PronType=Dem	8	obl	_	_
+7	کِنؠ	کِنؠ	ADP	_	_	6	case	_	_
+8	گوس	گَژُن	VERB	_	Mood=Ind|Tense=Past|VerbForm=Fin	0	root	_	_
+9	بہٕ	بہِ	PRON	_	Number=Sing|Person=1|PronType=Prs	8	nsubj	_	_
+10	چَکرَس	چَکر	NOUN	_	_	8	obl	_	_
+
+# sent_id = ks_grammar_063
+# text = بہٕ گوس دِلہِ تہٕ مؠون دوس گَو جۆم
+# translit = bụ gōs dili tụ mʲvn dōs gav jom
+# gloss = I went Delhi and my friend went Jammu
+# translation = I went to Delhi and my friend went to Jammu.
+# rtl = yes
+1	بہٕ	بہِ	PRON	_	Number=Sing|Person=1|PronType=Prs	2	nsubj	_	_
+2	گوس	گَژُن	VERB	_	Mood=Ind|Tense=Past|VerbForm=Fin	0	root	_	_
+3	دِلہِ	دِل	PROPN	_	_	2	obl	_	_
+4	تہٕ	تہٕ	CCONJ	_	_	6	cc	_	_
+5	مؠون	مؠون	PRON	_	Person=1|Poss=Yes|PronType=Prs	6	nmod	_	_
+6	دوس	دوس	NOUN	_	_	7	nsubj	_	_
+7	گَو	گَژُن	VERB	_	Mood=Ind|Tense=Past|VerbForm=Fin	2	conj	_	_
+8	جۆم	جۆم	PROPN	_	_	7	obl	_	_
+
+# sent_id = ks_grammar_064
+# text = سۆہنہِ گَو تُہُنٛد گَرہِ مَگَر تۆہؠ آسِوہِ نہٕ گَرہِ
+# translit = sohni gav tuhund gari magar tohʲ āsivi nụ gari
+# gloss = Sohan went your home but you were not home.Abl
+# translation = Sohan went to your home but you were not at home.
+# rtl = yes
+1	سۆہنہِ	سۆہَن	PROPN	_	_	2	nsubj	_	_
+2	گَو	گَژُن	VERB	_	Mood=Ind|Tense=Past|VerbForm=Fin	0	root	_	_
+3	تُہُنٛد	تُہُنٛد	PRON	_	Person=2|Poss=Yes|PronType=Prs	4	nmod	_	_
+4	گَرہِ	گَر	NOUN	_	_	2	obl	_	_
+5	مَگَر	مَگَر	CCONJ	_	_	9	cc	_	_
+6	تۆہؠ	تۄہہِ	PRON	_	Number=Plur|Person=2|PronType=Prs	9	nsubj	_	_
+7	آسِوہِ	آسُن	AUX	_	Mood=Ind|Tense=Past|VerbForm=Fin	9	cop	_	_
+8	نہٕ	نہٕ	PART	_	_	9	advmod	_	_
+9	گَرہِ	گَر	NOUN	_	_	2	conj	_	_
+
+# sent_id = ks_grammar_065
+# text = اَسلَم گَژھہِ پَگاہ دِلہِ تہٕ مۆہنہِ تہِ گَژھہِ
+# translit = aslam gatshi pagāh dili tụ mohni ti gatshi
+# gloss = Aslam go.Fut tomorrow Delhi and Mohan also go.Fut
+# translation = Aslam will go to Delhi tomorrow and Mohan will also go.
+# rtl = yes
+1	اَسلَم	اَسلَم	PROPN	_	_	2	nsubj	_	_
+2	گَژھہِ	گَژُن	VERB	_	Mood=Ind|Tense=Fut|VerbForm=Fin	0	root	_	_
+3	پَگاہ	پَگاہ	NOUN	_	_	2	obl	_	_
+4	دِلہِ	دِل	PROPN	_	_	2	obl	_	_
+5	تہٕ	تہٕ	CCONJ	_	_	8	cc	_	_
+6	مۆہنہِ	مۆہَن	PROPN	_	_	8	nsubj	_	_
+7	تہِ	تہِ	PART	_	_	6	advmod	_	_
+8	گَژھہِ	گَژُن	VERB	_	Mood=Ind|Tense=Fut|VerbForm=Fin	2	conj	_	_
+
+# sent_id = ks_grammar_066
+# text = یا پٚیہِ اَز رُود یا پٚیہِ اَز شین
+# translit = yā peyi az rūd yā peyi az shen
+# gloss = or fall.Fut today rain or fall.Fut today snow
+# translation = Either it rains today or it will snow.
+# rtl = yes
+1	یا	یا	CCONJ	_	_	2	cc	_	_
+2	پٚیہِ	پؠۆن	VERB	_	Mood=Ind|Tense=Fut|VerbForm=Fin	0	root	_	_
+3	اَز	اَز	NOUN	_	_	2	obl	_	_
+4	رُود	رُود	NOUN	_	_	2	nsubj	_	_
+5	یا	یا	CCONJ	_	_	6	cc	_	_
+6	پٚیہِ	پؠۆن	VERB	_	Mood=Ind|Tense=Fut|VerbForm=Fin	2	conj	_	_
+7	اَز	اَز	NOUN	_	_	6	obl	_	_
+8	شین	شین	NOUN	_	_	6	nsubj	_	_
+
+# sent_id = ks_grammar_067
+# text = اَسلَم چھُ کِتاب پَران تہٕ نَذیٖر چھُ چِٹھؠ لێکھان
+# translit = aslam chhu kitāb parān tụ nazīr chhu chiṭhʲ lekhān
+# gloss = Aslam is book reading and Nazir is letter writing
+# translation = Aslam is reading a book and Nazir is writing a letter.
+# rtl = yes
+1	اَسلَم	اَسلَم	PROPN	_	_	4	nsubj	_	_
+2	چھُ	آسُن	AUX	_	Mood=Ind|Tense=Pres|VerbForm=Fin	4	aux	_	_
+3	کِتاب	کِتاب	NOUN	_	_	4	obj	_	_
+4	پَران	پَرُن	VERB	_	VerbForm=Part	0	root	_	_
+5	تہٕ	تہٕ	CCONJ	_	_	9	cc	_	_
+6	نَذیٖر	نَذیٖر	PROPN	_	_	9	nsubj	_	_
+7	چھُ	آسُن	AUX	_	Mood=Ind|Tense=Pres|VerbForm=Fin	9	aux	_	_
+8	چِٹھؠ	چِٹھ	NOUN	_	_	9	obj	_	_
+9	لێکھان	لیکھُن	VERB	_	VerbForm=Part	4	conj	_	_
+
+# sent_id = ks_grammar_068
+# text = راجہِ چھَ گؠَوان، اُما چھَ نَژان تہٕ اُشا چھَ اَسان
+# translit = rāji chha gʲavān, umā chha natsān tụ ushā chha asān
+# gloss = Raja is singing, Uma is dancing and Usha is laughing
+# translation = Raja is singing, Uma is dancing, and Usha is laughing.
+# rtl = yes
+1	راجہِ	راجہ	PROPN	_	_	3	nsubj	_	_
+2	چھَ	آسُن	AUX	_	Mood=Ind|Tense=Pres|VerbForm=Fin	3	aux	_	_
+3	گؠَوان	گؠَوُن	VERB	_	VerbForm=Part	0	root	_	SpaceAfter=No
+4	،	،	PUNCT	_	_	7	punct	_	_
+5	اُما	اُما	PROPN	_	_	7	nsubj	_	_
+6	چھَ	آسُن	AUX	_	Mood=Ind|Tense=Pres|VerbForm=Fin	7	aux	_	_
+7	نَژان	نَژُن	VERB	_	VerbForm=Part	3	conj	_	_
+8	تہٕ	تہٕ	CCONJ	_	_	11	cc	_	_
+9	اُشا	اُشا	PROPN	_	_	11	nsubj	_	_
+10	چھَ	آسُن	AUX	_	Mood=Ind|Tense=Pres|VerbForm=Fin	11	aux	_	_
+11	اَسان	اَسُن	VERB	_	VerbForm=Part	3	conj	_	_
+
+# sent_id = ks_grammar_069
+# text = یہِ لَڑکہِ چھُ دانا تہٕ ہُ لَڑکہِ چھُ بێکِل
+# translit = yi laṛki chhu dānā tụ hu laṛki chhu bekil
+# gloss = this boy is intelligent and that boy is stupid
+# translation = This boy is intelligent and that boy is stupid.
+# rtl = yes
+1	یہِ	یہِ	DET	_	PronType=Dem	2	det	_	_
+2	لَڑکہِ	لَڑکہ	NOUN	_	_	4	nsubj	_	_
+3	چھُ	آسُن	AUX	_	Mood=Ind|Tense=Pres|VerbForm=Fin	4	cop	_	_
+4	دانا	دانا	ADJ	_	_	0	root	_	_
+5	تہٕ	تہٕ	CCONJ	_	_	9	cc	_	_
+6	ہُ	ہُ	DET	_	PronType=Dem	7	det	_	_
+7	لَڑکہِ	لَڑکہ	NOUN	_	_	9	nsubj	_	_
+8	چھُ	آسُن	AUX	_	Mood=Ind|Tense=Pres|VerbForm=Fin	9	cop	_	_
+9	بێکِل	بێکِل	ADJ	_	_	4	conj	_	_
+
+# sent_id = ks_grammar_070
+# text = رامہِ چھُ جان شُر مَگَر سۆہنہِ چھُنہٕ جان
+# translit = rāmi chhu jān shur magar sohni chhunụ jān
+# gloss = Ram is good boy but Sohan is not good
+# translation = Ram is a good boy but Sohan is not.
+# rtl = yes
+1	رامہِ	رام	PROPN	_	_	4	nsubj	_	_
+2	چھُ	آسُن	AUX	_	Mood=Ind|Tense=Pres|VerbForm=Fin	4	cop	_	_
+3	جان	جان	ADJ	_	_	4	amod	_	_
+4	شُر	شُر	NOUN	_	_	0	root	_	_
+5	مَگَر	مَگَر	CCONJ	_	_	8	cc	_	_
+6	سۆہنہِ	سۆہَن	PROPN	_	_	8	nsubj	_	_
+7	چھُنہٕ	آسُن	AUX	_	Mood=Ind|Polarity=Neg|Tense=Pres|VerbForm=Fin	8	cop	_	_
+8	جان	جان	ADJ	_	_	4	conj	_	_
+
+# sent_id = ks_grammar_071
+# text = اَسلَم نَے یِیہِ مَگَر بہٕ یِمہِ ضَروٗر
+# translit = aslam nay yiyi magar bụ yimi zarūr
+# gloss = Aslam Neg.Emp come.Fut but I come.Fut definitely
+# translation = Aslam may not come, but I'll definitely come.
+# rtl = yes
+1	اَسلَم	اَسلَم	PROPN	_	_	3	nsubj	_	_
+2	نَے	نہٕ	PART	_	_	3	advmod	_	_
+3	یِیہِ	یُن	VERB	_	Mood=Ind|Tense=Fut|VerbForm=Fin	0	root	_	_
+4	مَگَر	مَگَر	CCONJ	_	_	6	cc	_	_
+5	بہٕ	بہِ	PRON	_	Number=Sing|Person=1|PronType=Prs	6	nsubj	_	_
+6	یِمہِ	یُن	VERB	_	Mood=Ind|VerbForm=Fin	3	conj	_	_
+7	ضَروٗر	ضَروٗر	ADV	_	_	6	advmod	_	_
+
+# sent_id = ks_grammar_072
+# text = یا گَژھہِ سُہ دِلہِ، یا گَژھہِ سُہ آگرا
+# translit = yā gatshi suh dili, yā gatshi suh āgrā
+# gloss = either go.Fut he Delhi or go.Fut he Agra
+# translation = Either he will go to Delhi or to Agra.
+# rtl = yes
+1	یا	یا	CCONJ	_	_	2	cc	_	_
+2	گَژھہِ	گَژُن	VERB	_	Mood=Ind|Tense=Fut|VerbForm=Fin	0	root	_	_
+3	سُہ	سُہ	PRON	_	Gender=Masc|Number=Sing|Person=3|PronType=Prs	2	nsubj	_	_
+4	دِلہِ	دِل	PROPN	_	_	2	obl	_	SpaceAfter=No
+5	،	،	PUNCT	_	_	7	punct	_	_
+6	یا	یا	CCONJ	_	_	7	cc	_	_
+7	گَژھہِ	گَژُن	VERB	_	Mood=Ind|Tense=Fut|VerbForm=Fin	2	conj	_	_
+8	سُہ	سُہ	PRON	_	Gender=Masc|Number=Sing|Person=3|PronType=Prs	7	nsubj	_	_
+9	آگرا	آگرا	PROPN	_	_	7	obl	_	_
+
+# sent_id = ks_grammar_073
+# text = یا گَژھہِ شیلہِ یا رامہِ پوش ژَتِنہِ
+# translit = yā gatshi sheli yā rāmi pōsh tsatini
+# gloss = or go.Fut Shiela or Ram flower pluck.Inf.Abl
+# translation = Either Shiela or Ram will go to pluck flowers.
+# rtl = yes
+1	یا	یا	CCONJ	_	_	2	cc	_	_
+2	گَژھہِ	گَژُن	VERB	_	Mood=Ind|Tense=Fut|VerbForm=Fin	0	root	_	_
+3	شیلہِ	شیلہ	PROPN	_	_	2	nsubj	_	_
+4	یا	یا	CCONJ	_	_	5	cc	_	_
+5	رامہِ	رام	PROPN	_	_	3	conj	_	_
+6	پوش	پوش	NOUN	_	_	7	obj	_	_
+7	ژَتِنہِ	ژَتُن	VERB	_	VerbForm=Inf	2	advcl	_	_
+
+# sent_id = ks_grammar_074
+# text = نَہ کھٚیہِ سُہ پانہٕ نَہ دِیہِ مےٚ کھٚنہِ
+# translit = nah kheyi suh pānụ nah diyi me kheni
+# gloss = not eat.Fut he himself not give.Fut me eat.Inf.Abl
+# translation = He will neither eat himself nor will he let me eat.
+# rtl = yes
+1	نَہ	نَہ	PART	_	_	2	advmod	_	_
+2	کھٚیہِ	کھیُن	VERB	_	Mood=Ind|VerbForm=Fin	0	root	_	_
+3	سُہ	سُہ	PRON	_	Gender=Masc|Number=Sing|Person=3|PronType=Prs	2	nsubj	_	_
+4	پانہٕ	پان	PRON	_	PronType=Prs|Reflex=Yes	2	obl	_	_
+5	نَہ	نَہ	PART	_	_	6	advmod	_	_
+6	دِیہِ	دِیُن	VERB	_	Mood=Ind|VerbForm=Fin	2	conj	_	_
+7	مےٚ	بہِ	PRON	_	Number=Sing|Person=1|PronType=Prs	6	obj	_	_
+8	کھٚنہِ	کھیُن	VERB	_	VerbForm=Inf	6	xcomp	_	_
+
+# sent_id = ks_grammar_075
+# text = سۄ چھَ خوٗبصوٗرَتھ تہٕ گاتِج کُور
+# translit = sọ chha khūbsūrath tụ gātij kūr
+# gloss = she is beautiful and intelligent girl
+# translation = She is a beautiful and an intelligent girl.
+# rtl = yes
+1	سۄ	سۄ	PRON	_	Gender=Fem|Number=Sing|Person=3|PronType=Prs	6	nsubj	_	_
+2	چھَ	آسُن	AUX	_	Mood=Ind|Tense=Pres|VerbForm=Fin	6	cop	_	_
+3	خوٗبصوٗرَتھ	خوٗبصوٗرَتھ	ADJ	_	_	6	amod	_	_
+4	تہٕ	تہٕ	CCONJ	_	_	5	cc	_	_
+5	گاتِج	گاتُج	ADJ	_	_	3	conj	_	_
+6	کُور	کُور	NOUN	_	_	0	root	_	_
+
+# sent_id = ks_grammar_076
+# text = سٔلیٖم چھُ یِوان پَرِناونہِ
+# translit = sạlīm chhu yivān parināvni
+# gloss = Salim is come.Pr teach.Pass
+# translation = Salim is being taught.
+# rtl = yes
+1	سٔلیٖم	سٔلیٖم	PROPN	_	_	4	nsubj:pass	_	_
+2	چھُ	آسُن	AUX	_	Mood=Ind|Tense=Pres|VerbForm=Fin	4	aux	_	_
+3	یِوان	یُن	AUX	_	VerbForm=Part	4	aux:pass	_	_
+4	پَرِناونہِ	پَرِناوُن	VERB	_	VerbForm=Inf	0	root	_	_
+
+# sent_id = ks_grammar_077
+# text = سٔلیٖمَس آو لاینہِ لورہِ سٟتؠ مۆہنہِ ذَرِیہِ
+# translit = sạlīmas āv lāyni lōri sụ̄tʲ mohni zariyi
+# gloss = Salim.Dat came.Pass beat stick.Abl with Mohan.Abl by
+# translation = Salim was beaten by Mohan with a stick.
+# rtl = yes
+1	سٔلیٖمَس	سٔلیٖم	PROPN	_	_	3	nsubj:pass	_	_
+2	آو	یُن	AUX	_	Mood=Ind|Tense=Past|VerbForm=Fin	3	aux:pass	_	_
+3	لاینہِ	لایُن	VERB	_	VerbForm=Inf	0	root	_	_
+4	لورہِ	لور	NOUN	_	_	3	obl	_	_
+5	سٟتؠ	سٟتؠ	ADP	_	_	4	case	_	_
+6	مۆہنہِ	مۆہَن	PROPN	_	_	3	obl:agent	_	_
+7	ذَرِیہِ	ذَرِیہ	ADP	_	_	6	case	_	_
+
+# sent_id = ks_grammar_078
+# text = مۆہنَن لیٖچھ رادھایہِ چِٹھؠ
+# translit = mohnan līchh rādhāyi chiṭhʲ
+# gloss = Mohan.Erg wrote Radha.Dat letter
+# translation = Mohan wrote a letter to Radha.
+# rtl = yes
+1	مۆہنَن	مۆہَن	PROPN	_	_	2	nsubj	_	_
+2	لیٖچھ	لیکھُن	VERB	_	Mood=Ind|Tense=Past|VerbForm=Fin	0	root	_	_
+3	رادھایہِ	رادھا	PROPN	_	_	2	iobj	_	_
+4	چِٹھؠ	چِٹھ	NOUN	_	_	2	obj	_	_
+
+# sent_id = ks_grammar_079
+# text = رادھایہِ آیہِ چِٹھؠ لێکھنہِ
+# translit = rādhāyi āyi chiṭhʲ lekhni
+# gloss = Radha.Dat came.Pass letter write.Inf
+# translation = A letter was written to Radha.
+# rtl = yes
+1	رادھایہِ	رادھا	PROPN	_	_	4	obl	_	_
+2	آیہِ	یُن	AUX	_	Mood=Ind|Tense=Past|VerbForm=Fin	4	aux:pass	_	_
+3	چِٹھؠ	چِٹھ	NOUN	_	_	4	nsubj:pass	_	_
+4	لێکھنہِ	لیکھُن	VERB	_	VerbForm=Inf	0	root	_	_
+
+# sent_id = ks_grammar_080
+# text = تٔمؠ ہٚچ نہٕ کَتھ کَرِتھ
+# translit = tạmʲ hech nụ kath karith
+# gloss = he.Erg could neg talk do.Cp
+# translation = He could not talk.
+# rtl = yes
+1	تٔمؠ	سُہ	PRON	_	Gender=Masc|Number=Sing|Person=3|PronType=Prs	2	nsubj	_	_
+2	ہٚچ	ہیکُن	VERB	_	Mood=Ind|Tense=Past|VerbForm=Fin	0	root	_	_
+3	نہٕ	نہٕ	PART	_	_	2	advmod	_	_
+4	کَتھ	کَتھ	NOUN	_	_	5	compound	_	_
+5	کَرِتھ	کَرُن	VERB	_	VerbForm=Conv	2	xcomp	_	_
+
+# sent_id = ks_grammar_081
+# text = بہٕ چھُس نہٕ اخبار پَران
+# translit = bụ chhus nụ akhbār parān
+# gloss = I am Neg newspaper read.Pr
+# translation = I don't read the newspaper.
+# rtl = yes
+1	بہٕ	بہِ	PRON	_	Number=Sing|Person=1|PronType=Prs	5	nsubj	_	_
+2	چھُس	آسُن	AUX	_	Mood=Ind|Tense=Pres|VerbForm=Fin	5	aux	_	_
+3	نہٕ	نہٕ	PART	_	_	5	advmod	_	_
+4	اخبار	اخبار	NOUN	_	_	5	obj	_	_
+5	پَران	پَرُن	VERB	_	VerbForm=Part	0	root	_	_
+
+# sent_id = ks_grammar_082
+# text = مۆہنہِ گَو سکُول کتابَو رۆس
+# translit = mohni gav skūl ktābav ros
+# gloss = Mohan went school books.Abl without
+# translation = Mohan went to school without his books.
+# rtl = yes
+1	مۆہنہِ	مۆہَن	PROPN	_	_	2	nsubj	_	_
+2	گَو	گَژُن	VERB	_	Mood=Ind|Tense=Past|VerbForm=Fin	0	root	_	_
+3	سکُول	سکُول	NOUN	_	_	2	obl	_	_
+4	کتابَو	کِتاب	NOUN	_	_	2	obl	_	_
+5	رۆس	رۆس	ADP	_	_	4	case	_	_
+
+# sent_id = ks_grammar_083
+# text = تٔمِس سٟتؠ کَرہِ نہٕ کاہ کَتھ
+# translit = tạmis sụ̄tʲ kari nụ kāh kath
+# gloss = he.Dat with do.Fut neg someone talk
+# translation = No one will talk to him.
+# rtl = yes
+1	تٔمِس	سُہ	PRON	_	Gender=Masc|Number=Sing|Person=3|PronType=Prs	3	obl	_	_
+2	سٟتؠ	سٟتؠ	ADP	_	_	1	case	_	_
+3	کَرہِ	کَرُن	VERB	_	Mood=Ind|Tense=Fut|VerbForm=Fin	0	root	_	_
+4	نہٕ	نہٕ	PART	_	_	3	advmod	_	_
+5	کاہ	کاہ	PRON	_	PronType=Ind	3	nsubj	_	_
+6	کَتھ	کَتھ	NOUN	_	_	3	compound	_	_
+
+# sent_id = ks_grammar_084
+# text = سُہ کَرہِ نہٕ دوستَن ہِندہِ خاطرہِ کٚہ
+# translit = suh kari nụ dōstan hindi khātri keh
+# gloss = he do.Fut neg friends.Dat.Gen for something
+# translation = He will do nothing for his friends.
+# rtl = yes
+1	سُہ	سُہ	PRON	_	Gender=Masc|Number=Sing|Person=3|PronType=Prs	2	nsubj	_	_
+2	کَرہِ	کَرُن	VERB	_	Mood=Ind|Tense=Fut|VerbForm=Fin	0	root	_	_
+3	نہٕ	نہٕ	PART	_	_	2	advmod	_	_
+4	دوستَن	دوس	NOUN	_	_	2	obl	_	_
+5	ہِندہِ	ہُنٛد	ADP	_	_	4	case	_	_
+6	خاطرہِ	خٲطرٕ	ADP	_	_	4	case	_	_
+7	کٚہ	کٚہ	PRON	_	PronType=Ind	2	obj	_	_
+
+# sent_id = ks_grammar_085
+# text = تٔمؠ چھَنہٕ زاہ زِنٛدَگی مَنٛز چِٹھؠ لیچھمِژ
+# translit = tạmʲ chhanụ zāh zindagī manz chiṭhʲ lechhmits
+# gloss = he.Erg neg.is ever life.Dat in letter write.Pastp
+# translation = He has never written a letter in his life.
+# rtl = yes
+1	تٔمؠ	سُہ	PRON	_	Gender=Masc|Number=Sing|Person=3|PronType=Prs	7	nsubj	_	_
+2	چھَنہٕ	آسُن	AUX	_	Mood=Ind|Polarity=Neg|Tense=Pres|VerbForm=Fin	7	aux	_	_
+3	زاہ	زاہ	ADV	_	_	7	advmod	_	_
+4	زِنٛدَگی	زِنٛدَگی	NOUN	_	_	7	obl	_	_
+5	مَنٛز	مَنٛز	ADP	_	_	4	case	_	_
+6	چِٹھؠ	چِٹھ	NOUN	_	_	7	obj	_	_
+7	لیچھمِژ	لیکھُن	VERB	_	VerbForm=Part	0	root	_	_
+
+# sent_id = ks_grammar_086
+# text = شیلہِ گَیہِ نہٕ کُن رات
+# translit = sheli gayi nụ kun rāt
+# gloss = Shiela went Neg anywhere yesterday
+# translation = Shiela went nowhere yesterday.
+# rtl = yes
+1	شیلہِ	شیلہ	PROPN	_	_	2	nsubj	_	_
+2	گَیہِ	گَژُن	VERB	_	Mood=Ind|Tense=Past|VerbForm=Fin	0	root	_	_
+3	نہٕ	نہٕ	PART	_	_	2	advmod	_	_
+4	کُن	کُن	ADV	_	_	2	advmod	_	_
+5	رات	رات	NOUN	_	_	2	obl	_	_
+
+# sent_id = ks_grammar_087
+# text = مۆہنَن وُچھ پَنُن پان ٲنَس مَنٛز
+# translit = mohnan vuchh panun pān ạ̄nas manz
+# gloss = Mohan.Erg saw self's body mirror.Dat in
+# translation = Mohan saw himself in the mirror.
+# rtl = yes
+1	مۆہنَن	مۆہَن	PROPN	_	_	2	nsubj	_	_
+2	وُچھ	وُچھُن	VERB	_	Mood=Ind|Tense=Past|VerbForm=Fin	0	root	_	_
+3	پَنُن	پَنُن	PRON	_	Poss=Yes|PronType=Prs|Reflex=Yes	4	nmod	_	_
+4	پان	پان	PRON	_	PronType=Prs|Reflex=Yes	2	obj	_	_
+5	ٲنَس	ٲنہ	NOUN	_	_	2	obl	_	_
+6	مَنٛز	مَنٛز	ADP	_	_	5	case	_	_
+
+# sent_id = ks_grammar_088
+# text = مۆہنَن وۆن اَسلَمَس پانَس مُتعلِق
+# translit = mohnan von aslamas pānas mutliq
+# gloss = Mohan.Erg told Aslam.Dat self.Dat about
+# translation = Mohan told Aslam about himself.
+# rtl = yes
+1	مۆہنَن	مۆہَن	PROPN	_	_	2	nsubj	_	_
+2	وۆن	وَنُن	VERB	_	Mood=Ind|Tense=Past|VerbForm=Fin	0	root	_	_
+3	اَسلَمَس	اَسلَم	PROPN	_	_	2	obj	_	_
+4	پانَس	پان	PRON	_	PronType=Prs|Reflex=Yes	2	obl	_	_
+5	مُتعلِق	مُتعلِق	ADP	_	_	4	case	_	_
+
+# sent_id = ks_grammar_089
+# text = اَسلَمَس چھُ پَنُن پان پَسَنٛد
+# translit = aslamas chhu panun pān pasand
+# gloss = Aslam.Dat has self's self like
+# translation = Aslam likes himself.
+# rtl = yes
+1	اَسلَمَس	اَسلَم	PROPN	_	_	5	obl	_	_
+2	چھُ	آسُن	AUX	_	Mood=Ind|Tense=Pres|VerbForm=Fin	5	cop	_	_
+3	پَنُن	پَنُن	PRON	_	Poss=Yes|PronType=Prs|Reflex=Yes	4	nmod	_	_
+4	پان	پان	PRON	_	PronType=Prs|Reflex=Yes	5	nsubj	_	_
+5	پَسَنٛد	پَسَنٛد	ADJ	_	_	0	root	_	_
+
+# sent_id = ks_grammar_090
+# text = مۆہنَن وۆن زِ سُہ واتہِ وَقتَس پؠٹھ
+# translit = mohnan von zi suh vāti vaqtas pʲṭh
+# gloss = Mohan.Erg said that he reach.Fut time.Dat at
+# translation = Mohan said that he would reach in time.
+# rtl = yes
+1	مۆہنَن	مۆہَن	PROPN	_	_	2	nsubj	_	_
+2	وۆن	وَنُن	VERB	_	Mood=Ind|Tense=Past|VerbForm=Fin	0	root	_	_
+3	زِ	زِ	SCONJ	_	_	5	mark	_	_
+4	سُہ	سُہ	PRON	_	Gender=Masc|Number=Sing|Person=3|PronType=Prs	5	nsubj	_	_
+5	واتہِ	واتُن	VERB	_	Mood=Ind|Tense=Fut|VerbForm=Fin	2	ccomp	_	_
+6	وَقتَس	وَقتھ	NOUN	_	_	5	obl	_	_
+7	پؠٹھ	پؠٹھ	ADP	_	_	6	case	_	_
+
+# sent_id = ks_grammar_091
+# text = مۆہنَن پرُژھ کہِ تٔمؠ سٕنٛز زَنان کَر یِیہِ
+# translit = mohnan prutsh ki tạmʲ sụnz zanān kar yiyi
+# gloss = Mohan.Erg asked that he.Erg Gen wife when come.Fut
+# translation = Mohan asked when his wife would come.
+# rtl = yes
+1	مۆہنَن	مۆہَن	PROPN	_	_	2	nsubj	_	_
+2	پرُژھ	پرٛژھُن	VERB	_	Mood=Ind|Tense=Past|VerbForm=Fin	0	root	_	_
+3	کہِ	کہِ	SCONJ	_	_	8	mark	_	_
+4	تٔمؠ	سُہ	PRON	_	Person=3|PronType=Prs	6	nmod	_	_
+5	سٕنٛز	سُنٛد	ADP	_	_	4	case	_	_
+6	زَنان	زَنان	NOUN	_	_	8	nsubj	_	_
+7	کَر	کَر	ADV	_	_	8	advmod	_	_
+8	یِیہِ	یُن	VERB	_	Mood=Ind|Tense=Fut|VerbForm=Fin	2	ccomp	_	_
+
+# sent_id = ks_grammar_092
+# text = اَسلَمَن وۆن سٔلیٖمَس پانَس کِژھ چاے اَنِنہِ خاطرہِ
+# translit = aslaman von sạlīmas pānas kitsh chāy anini khātri
+# gloss = Aslam.Erg told Salim.Dat self.Dat for tea bring.Abl for
+# translation = Aslam told Salim to bring tea for himself.
+# rtl = yes
+1	اَسلَمَن	اَسلَم	PROPN	_	_	2	nsubj	_	_
+2	وۆن	وَنُن	VERB	_	Mood=Ind|Tense=Past|VerbForm=Fin	0	root	_	_
+3	سٔلیٖمَس	سٔلیٖم	PROPN	_	_	2	obj	_	_
+4	پانَس	پان	PRON	_	PronType=Prs|Reflex=Yes	7	obl	_	_
+5	کِژھ	کِژھ	ADP	_	_	4	case	_	_
+6	چاے	چاے	NOUN	_	_	7	obj	_	_
+7	اَنِنہِ	اَنُن	VERB	_	VerbForm=Inf	2	xcomp	_	_
+8	خاطرہِ	خٲطرٕ	ADP	_	_	7	mark	_	_
+
+# sent_id = ks_grammar_093
+# text = اَسلَم چھُ مۆہنَس پَنُن دُشمَن مانان
+# translit = aslam chhu mohnas panun dushman mānān
+# gloss = Aslam is Mohan.Dat refl enemy considering
+# translation = Aslam considers Mohan his enemy.
+# rtl = yes
+1	اَسلَم	اَسلَم	PROPN	_	_	6	nsubj	_	_
+2	چھُ	آسُن	AUX	_	Mood=Ind|Tense=Pres|VerbForm=Fin	6	aux	_	_
+3	مۆہنَس	مۆہَن	PROPN	_	_	6	obj	_	_
+4	پَنُن	پَنُن	PRON	_	Poss=Yes|PronType=Prs|Reflex=Yes	5	nmod	_	_
+5	دُشمَن	دُشمَن	NOUN	_	_	6	xcomp	_	_
+6	مانان	مانُن	VERB	_	VerbForm=Part	0	root	_	_
+
+# sent_id = ks_grammar_094
+# text = بہٕ چھُس پَنُن کَمرہِ صاف کَران
+# translit = bụ chhus panun kamri sāf karān
+# gloss = I am refl room clean do.Pr
+# translation = I am cleaning my room.
+# rtl = yes
+1	بہٕ	بہِ	PRON	_	Number=Sing|Person=1|PronType=Prs	6	nsubj	_	_
+2	چھُس	آسُن	AUX	_	Mood=Ind|Tense=Pres|VerbForm=Fin	6	aux	_	_
+3	پَنُن	پَنُن	PRON	_	Poss=Yes|PronType=Prs|Reflex=Yes	4	nmod	_	_
+4	کَمرہِ	کَمرہِ	NOUN	_	_	6	obj	_	_
+5	صاف	صاف	ADJ	_	_	6	xcomp	_	_
+6	کَران	کَرُن	VERB	_	VerbForm=Part	0	root	_	_
+
+# sent_id = ks_grammar_095
+# text = تِمَو کۆر اَکھ اَکِس سؠٹھا مَدَتھ
+# translit = timav kor akh akis sʲṭhā madath
+# gloss = they.Erg did one another.Dat very help
+# translation = They helped each other very much.
+# rtl = yes
+1	تِمَو	تِم	PRON	_	Number=Plur|Person=3|PronType=Prs	2	nsubj	_	_
+2	کۆر	کَرُن	VERB	_	Mood=Ind|Tense=Past|VerbForm=Fin	0	root	_	_
+3	اَکھ	اَکھ	DET	_	PronType=Ind	4	det	_	_
+4	اَکِس	اَکؠ	PRON	_	PronType=Ind	2	obl	_	_
+5	سؠٹھا	سؠٹھا	ADV	_	_	2	advmod	_	_
+6	مَدَتھ	مَدَتھ	NOUN	_	_	2	compound	_	_
+
+# sent_id = ks_grammar_096
+# text = تِم سَمِکھؠ اَکھ اَکِس واریاہہِ کال
+# translit = tim samikhʲ akh akis vāryāhi kāl
+# gloss = they.Erg met one another.Dat lot.Abl period of time
+# translation = They met each other after a long time.
+# rtl = yes
+1	تِم	تِم	PRON	_	Number=Plur|Person=3|PronType=Prs	2	nsubj	_	_
+2	سَمِکھؠ	سَمکھُن	VERB	_	Mood=Ind|Tense=Past|VerbForm=Fin	0	root	_	_
+3	اَکھ	اَکھ	DET	_	PronType=Ind	4	det	_	_
+4	اَکِس	اَکؠ	PRON	_	PronType=Ind	2	obj	_	_
+5	واریاہہِ	واریاہ	ADJ	_	_	6	amod	_	_
+6	کال	کال	NOUN	_	_	2	obl	_	_
+
+# sent_id = ks_grammar_097
+# text = اَسؠ چھِ نہٕ اَکھ اَکؠ سُنٛد گَرہِ گَژھان
+# translit = asʲ chhi nụ akh akʲ sund gari gatshān
+# gloss = we are not one one.Erg Gen home go.Pr
+# translation = We don't visit each other's house.
+# rtl = yes
+1	اَسؠ	اَسؠ	PRON	_	Number=Plur|Person=1|PronType=Prs	8	nsubj	_	_
+2	چھِ	آسُن	AUX	_	Mood=Ind|Tense=Pres|VerbForm=Fin	8	aux	_	_
+3	نہٕ	نہٕ	PART	_	_	8	advmod	_	_
+4	اَکھ	اَکھ	DET	_	PronType=Ind	5	det	_	_
+5	اَکؠ	اَکؠ	PRON	_	PronType=Ind	7	nmod	_	_
+6	سُنٛد	سُنٛد	ADP	_	_	5	case	_	_
+7	گَرہِ	گَر	NOUN	_	_	8	obl	_	_
+8	گَژھان	گَژُن	VERB	_	VerbForm=Part	0	root	_	_
+
+# sent_id = ks_grammar_098
+# text = تِم چھِ نہٕ پانہِوانؠ کَتھ کَران
+# translit = tim chhi nụ pānhivānʲ kath karān
+# gloss = they are not each-other talk do.Pr
+# translation = They do not talk to each other.
+# rtl = yes
+1	تِم	تِم	PRON	_	Number=Plur|Person=3|PronType=Prs	6	nsubj	_	_
+2	چھِ	آسُن	AUX	_	Mood=Ind|Tense=Pres|VerbForm=Fin	6	aux	_	_
+3	نہٕ	نہٕ	PART	_	_	6	advmod	_	_
+4	پانہِوانؠ	پانہِوانؠ	PRON	_	PronType=Prs|Reflex=Yes	6	obl	_	_
+5	کَتھ	کَتھ	NOUN	_	_	6	compound	_	_
+6	کَران	کَرُن	VERB	_	VerbForm=Part	0	root	_	_
+
+# sent_id = ks_grammar_099
+# text = ییٚلہِ سُہ بازار گَو سۆہنَن ہؠَژ پانَس کِژھ ٹوٗپ
+# translit = yeli suh bāzār gav sohnan hʲats pānas kitsh ṭūp
+# gloss = Rel he market went Sohan bought.Fsg refl.Dat for cap
+# translation = When he went to the market, Sohan bought a cap for himself.
+# rtl = yes
+1	ییٚلہِ	ییٚلہِ	ADV	_	_	4	advmod	_	_
+2	سُہ	سُہ	PRON	_	Gender=Masc|Number=Sing|Person=3|PronType=Prs	4	nsubj	_	_
+3	بازار	بازار	NOUN	_	_	4	obl	_	_
+4	گَو	گَژُن	VERB	_	Mood=Ind|Tense=Past|VerbForm=Fin	6	advcl	_	_
+5	سۆہنَن	سۆہَن	PROPN	_	_	6	nsubj	_	_
+6	ہؠَژ	ہیُن	VERB	_	Mood=Ind|Tense=Past|VerbForm=Fin	0	root	_	_
+7	پانَس	پان	PRON	_	PronType=Prs|Reflex=Yes	6	obl	_	_
+8	کِژھ	کِژھ	ADP	_	_	7	case	_	_
+9	ٹوٗپ	ٹوٗپ	NOUN	_	_	6	obj	_	_
+
+# sent_id = ks_grammar_100
+# text = ییٚلہِ سۆہَن بازار گَو پانَس کِژھ ہٚژِن ٹوٗپ
+# translit = yeli sohan bāzār gav pānas kitsh hetsin ṭūp
+# gloss = Rel Sohan market went refl.Dat for bought cap
+# translation = When Sohan went to the market, he bought a cap for himself.
+# rtl = yes
+1	ییٚلہِ	ییٚلہِ	ADV	_	_	4	advmod	_	_
+2	سۆہَن	سۆہَن	PROPN	_	_	4	nsubj	_	_
+3	بازار	بازار	NOUN	_	_	4	obl	_	_
+4	گَو	گَژُن	VERB	_	Mood=Ind|Tense=Past|VerbForm=Fin	7	advcl	_	_
+5	پانَس	پان	PRON	_	PronType=Prs|Reflex=Yes	7	obl	_	_
+6	کِژھ	کِژھ	ADP	_	_	5	case	_	_
+7	ہٚژِن	ہیُن	VERB	_	Mood=Ind|Tense=Past|VerbForm=Fin	0	root	_	_
+8	ٹوٗپ	ٹوٗپ	NOUN	_	_	7	obj	_	_

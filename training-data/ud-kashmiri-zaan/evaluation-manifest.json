@@ -1,0 +1,16 @@
+{
+  "source": "https://github.com/UniversalDependencies/UD_Kashmiri-Zaan/tree/064e9a065f6de45e5a21295910458d62c7e60016",
+  "license": "CC BY-SA 4.0",
+  "sourceRows": 180,
+  "evaluationRows": 180,
+  "excludedTrainingOverlap": [],
+  "trainingFilesChecked": [
+    "/workspace/scratch/cipher/training-data/approved-parallel.jsonl",
+    "/workspace/scratch/cipher/training-data/hadith-corrections/approved-passages.jsonl",
+    "/workspace/scratch/cipher/training-data/opus-en-ks/train-silver.jsonl",
+    "/workspace/scratch/cipher/training-data/combined-parallel.jsonl"
+  ],
+  "trainingBpccChecked": null,
+  "trainingUse": false,
+  "note": "Evaluation-only. Review Kashmiri quality before reporting model scores; do not train on this file."
+}

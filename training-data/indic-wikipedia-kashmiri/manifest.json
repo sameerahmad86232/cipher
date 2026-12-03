@@ -1,0 +1,22 @@
+{
+  "dataset": "Indic Wikipedia Text Corpus: 20 Languages",
+  "source": "https://www.kaggle.com/datasets/mansiaggarwal88/indian-language-wikipedia-corpus-20-languages",
+  "attribution": "Mansi Aggarwal",
+  "license": "CC BY-SA 4.0",
+  "underlyingContent": "Kashmiri Wikipedia articles; each row retains its article URL",
+  "sourceKashmiriRows": 760,
+  "retainedRows": 685,
+  "retainedWords": 33691,
+  "filters": {
+    "minimumWords": 5,
+    "minimumPersoArabicLetterShare": 0.9,
+    "deduplicateExactText": true
+  },
+  "excluded": {
+    "tooShort": 8,
+    "scriptShare": 67,
+    "duplicateText": 0
+  },
+  "trainingUse": "monolingual experimentation only; never treat as English-Kashmiri parallel pairs",
+  "output": "articles.jsonl"
+}
