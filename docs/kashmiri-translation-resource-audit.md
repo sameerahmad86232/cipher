@@ -13,6 +13,12 @@ Checked 3 December 2026 while preparing additional translation resources for Cip
 | [Aagarnamah](https://archive.org/details/Aagarnamah) | Kashmiri epic poem by Ghulam Mohammad Lone, 1989 | CC BY 4.0 in Archive.org metadata | Already listed in scripts/public-books-manifest.json. Archive OCR identifies Urdu and sample text contains substantial recognition errors. Do not use raw OCR as translation or ASR gold data. Re-OCR and review with a Kashmiri reader first. |
 | [Wade, A Grammar of the Kashmiri Language](https://archive.org/details/in.ernet.dli.2015.458430) | Historical grammar, published 1888, romanized examples | Public domain based on publication date and catalog metadata | Keep as a structural reference for grammar. It is not modern Perso-Arabic parallel-text training data. |
 
+## Open diacritic-restoration candidate
+
+[Aju360/kathe-r11-restorer](https://huggingface.co/Aju360/kathe-r11-restorer) is an Apache-2.0, 3.3M-parameter character tagger for inserting Kashmiri kasra, damma, and fatha into Perso-Arabic text. Its publisher says the released `r11b_dense.pt` checkpoint was trained only on BPCC CC BY 4.0/CC0 data and the Apache-2.0 Kashmiri-Language-Corpus; other checkpoints from the same project used CC BY-NC-SA material and were not published. The model is a post-editor, not a translator, and its reported scores come from the publisher's KATHE system, so they are not an independent quality result for Cipher.
+
+The related [KATHE 2026 competition](https://www.kaggle.com/competitions/kathe-2026/overview) is closed, and its hidden evaluation material is not an approved Cipher resource. Do not copy its test data, test references, or competition lexicon. The small restorer checkpoint is a promising separately licensed candidate for a future offline comparison on Cipher's approved held-out data; keep it optional until that comparison and runtime integration are reviewed. Its reported held-out micro-F1 is 60.63 (precision 73.18, recall 51.76), and it only addresses three short-vowel marks.
+
 ## Valuable sources that need permission or terms review
 
 | Source | Material | Stated terms | Decision |
