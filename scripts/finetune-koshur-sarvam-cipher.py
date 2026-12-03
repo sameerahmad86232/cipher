@@ -106,7 +106,9 @@ OUT.mkdir(parents=True, exist_ok=True)
 tok = AutoTokenizer.from_pretrained(MODEL_ID)
 if tok.pad_token is None:
     tok.pad_token = tok.eos_token
-bf16 = torch.cuda.is_bf16_supported()
+# Kaggle's T4 exposes CUDA 13 at runtime but has only FP16 hardware support;
+# choose BF16 only for Ampere-class devices and newer.
+bf16 = torch.cuda.get_device_capability(0)[0] >= 8 and torch.cuda.is_bf16_supported()
 compute_dtype = torch.bfloat16 if bf16 else torch.float16
 bnb = BitsAndBytesConfig(load_in_4bit=True, bnb_4bit_quant_type="nf4",
                          bnb_4bit_use_double_quant=True, bnb_4bit_compute_dtype=compute_dtype)
@@ -152,6 +154,7 @@ trainer = Trainer(model=model, args=args, train_dataset=train_ds,
                   eval_dataset=eval_ds, data_collator=collator)
 
 def generate(text):
+    model.eval()
     prompt = tok.apply_chat_template([{"role": "system", "content": SYSTEM},
                                       {"role": "user", "content": text}],
                                      tokenize=False, add_generation_prompt=True)
