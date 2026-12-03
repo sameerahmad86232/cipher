@@ -14,6 +14,7 @@ import {
   reviewLabel
 } from '../lib/hybridTranslator';
 import { normalizeTranslationText } from '../lib/hybridTranslator';
+import { restoreKashmiriDiacritics } from '../lib/kashmiriDiacriticRestorer';
 import {
   serverTranslate,
   offlineTranslate,
@@ -37,7 +38,7 @@ interface TranslatorViewProps {
 }
 
 const INITIAL_NOTE =
-  'Online mode sends text to the public translator. Offline mode downloads a quantized NLLB-200 model once, then runs on this device. The model is large and translation may be slower on phones; review important text with a fluent speaker.';
+  'Online mode sends text to the public translator. Generated Kashmiri output gets a separate short-vowel restoration pass on this device. Offline mode downloads a quantized NLLB-200 model once. Models may take time to download on phones; review important text with a fluent speaker.';
 
 export const TranslatorView: React.FC<TranslatorViewProps> = ({ words, englishTokens }) => {
   const [direction, setDirection] = useState<'ks-en' | 'en-ks'>('ks-en');
@@ -294,8 +295,18 @@ export const TranslatorView: React.FC<TranslatorViewProps> = ({ words, englishTo
 
         const grammarOutput = applyGrammarOutput(serverOutput, text, direction);
         const fallback = applyUnknownEnglishFallback(text, grammarOutput);
+        let finalOutput = fallback.text;
+        let restoredVowels = false;
+        if (direction === 'en-ks') {
+          try {
+            finalOutput = await restoreKashmiriDiacritics(finalOutput);
+            restoredVowels = true;
+          } catch (error) {
+            console.warn('Kashmiri diacritic restorer unavailable:', error);
+          }
+        }
 
-        setTranslatedText(fallback.text);
+        setTranslatedText(finalOutput);
         setGrammarNote(grammar || analyzeSentence(text, direction).summary);
         setDictionaryContext(
           dictCtx || 'No exact dictionary entry found; the neural model supplied the translation.'
@@ -306,7 +317,7 @@ export const TranslatorView: React.FC<TranslatorViewProps> = ({ words, englishTo
             fallback.words.length
               ? `Unknown English words were rendered in Kashmiri script: ${fallback.words.join(', ')}. `
               : ''
-          }Automatic translation—check grammar, names and meaning with a fluent speaker.`
+          }${restoredVowels ? 'Kashmiri short-vowel marks were added as a best-effort pass. ' : ''}Automatic translation—check grammar, names and meaning with a fluent speaker.`
         );
       } catch (err: any) {
         if (err.name === 'AbortError') {

@@ -111,7 +111,7 @@ def main():
             best=metrics['micro']['f1']; best_state={k:v.detach().cpu().clone() for k,v in model.state_dict().items()}
     model.load_state_dict(best_state); model.eval()
     args.out.mkdir(parents=True,exist_ok=True)
-    meta={**baseline_blob.get('meta',{}),'fine_tune':{'seed':args.seed,'epochs':args.epochs,'learning_rate':args.lr,'training_articles':len(train_rows),'heldout_articles':len(dev_rows),'corpus_license':'CC BY-SA 4.0','corpus_source':'Cipher filtered Indic Wikipedia Kashmiri subset','baseline_heldout':baseline,'history':history,'selected_checkpoint':'best held-out micro-F1; domain-specific validation only'}}
+    meta={**baseline_blob.get('meta',{}),'fine_tune':{'seed':args.seed,'epochs':args.epochs,'learning_rate':args.lr,'training_articles':len(train_rows),'heldout_articles':len(dev_rows),'corpus_license':'CC BY-SA 4.0','corpus_source':'Cipher filtered Indic Wikipedia Kashmiri subset','base_checkpoint':'Aju360/kathe-r11-restorer r11b_dense.pt','base_checkpoint_sha256':hashlib.sha256(args.checkpoint.read_bytes()).hexdigest(),'upstream_code_commit':'6e290e922454439c0d0e8132070fa87cd355260f','baseline_heldout':baseline,'history':history,'selected_checkpoint':'best held-out micro-F1; domain-specific validation only'}}
     checkpoint=args.out/'restorer_finetuned.pt'; save_checkpoint(checkpoint,model,vocab,meta)
     (args.out/'report.json').write_text(json.dumps(meta,ensure_ascii=False,indent=2),encoding='utf-8')
     (args.out/'vocab.json').write_text(json.dumps(vocab.to_json(),ensure_ascii=False),encoding='utf-8')

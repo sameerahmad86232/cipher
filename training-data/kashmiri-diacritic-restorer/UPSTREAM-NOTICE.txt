@@ -1,0 +1,124 @@
+KATHE 2026 — English to Kashmiri Machine Translation
+Copyright 2026 Azhad Arshad
+
+This product includes software developed for the KATHE 2026 shared task
+(Gaash Lab, NIT Srinagar / Bureau of Indian Standards).
+
+Licensed under the Apache License, Version 2.0. See LICENSE.
+
+================================================================================
+THIRD-PARTY DATA
+================================================================================
+
+Bharat Parallel Corpus Collection (BPCC)
+AI4Bharat, IIT Madras — https://huggingface.co/datasets/ai4bharat/BPCC
+
+  Training data for this project is derived from the English-Kashmiri
+  (eng_Latn -> kas_Arab) portion of BPCC. BPCC releases its constituent
+  corpora under two different licenses, and both apply here:
+
+    CC-BY-4.0   BPCC-Human seed corpora
+                https://creativecommons.org/licenses/by/4.0/
+                Used here: bpcc-seed-v1, bpcc-seed-v2, bpcc-seed-latest, daily
+                ATTRIBUTION REQUIRED — this notice satisfies that obligation.
+
+    CC0 1.0     Existing mined and seed corpora (NLLB)
+                https://creativecommons.org/share-your-work/public-domain/cc0/
+                Used here: nllb_filtered, nllb_seed
+                Public domain dedication; no obligations.
+
+  AI4Bharat does not own the underlying mined content and has waived all
+  copyright and related rights to the CC0 portions.
+
+  Cite:
+
+    @article{gala2023indictrans,
+      title   = {IndicTrans2: Towards High-Quality and Accessible Machine
+                 Translation Models for all 22 Scheduled Indian Languages},
+      author  = {Jay Gala and Pranjal A. Chitale and Raghavan AK and
+                 Sumanth Doddapaneni and Varun Gumma and Aswanth Kumar and
+                 Janki Nawale and Anupama Sujatha and Ratish Puduppully and
+                 Vivek Raghavan and Pratyush Kumar and Mitesh M. Khapra and
+                 Raj Dabre and Anoop Kunchukuttan},
+      journal = {Transactions on Machine Learning Research},
+      year    = {2023}
+    }
+
+Kashmiri-Language-Corpus
+Nawab Hussain — https://huggingface.co/datasets/nawabhussain/Kashmiri-Language-Corpus
+Apache License 2.0
+
+  47,344 monolingual Kashmiri sentences. Used for post-processing only: it
+  builds the diacritic-restoration lexicon (src/data/diacritize.py) and is part
+  of the training text for the R11 character-level restorer (src/restore/). No
+  TRANSLATION weight is derived from it. Apache-2.0 permits both uses with
+  attribution, which this notice provides.
+
+Kashmiri-English Parallel Corpus ("HuggingFace 30K/Kashmiri.txt")
+S. M. U. Qamar et al. — https://huggingface.co/datasets/SMUQamar/Kashmiri-English-Parallel-Corpus
+DOI 10.57967/hf/3061
+CC-BY-NC-SA-4.0 — https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+  29,999 sentences; the Kashmiri side only, used monolingually, 16,505 retained
+  after deduplication against the corpora above. Part of the training text for
+  the R11 character-level diacritic restorer (src/restore/). No TRANSLATION
+  weight is derived from it.
+
+  ShareAlike: any restorer checkpoint trained on this corpus is a derivative
+  work and must be distributed under CC-BY-NC-SA-4.0 with the NonCommercial
+  term intact — NOT under this repository's Apache-2.0 licence. The Apache-2.0
+  grant covers the source code in this repository; it does not and cannot cover
+  weights derived from NC-SA data. See MODEL_CARD.md for the full chain.
+
+FLORES-200
+Meta AI — https://huggingface.co/datasets/facebook/flores
+CC-BY-SA-4.0 — https://creativecommons.org/licenses/by-sa/4.0/
+
+  Used ONLY as a held-out development set for evaluation. Not included in
+  training data and not redistributed in this repository (see .gitignore).
+  No model weights are derived from it, so its ShareAlike term does not
+  attach to any artifact released here.
+
+================================================================================
+THIRD-PARTY MODELS
+================================================================================
+
+IndicTrans2 (ai4bharat/indictrans2-en-indic-1B,
+             ai4bharat/indictrans2-en-indic-dist-200M,
+             ai4bharat/indictrans2-indic-en-1B)
+AI4Bharat, IIT Madras — MIT License
+https://github.com/ai4bharat/IndicTrans2/blob/main/LICENSE
+
+  Base checkpoints fine-tuned by this project. MIT permits redistribution of
+  derivative weights under Apache-2.0 provided the MIT notice is retained.
+
+IndicTransToolkit
+AI4Bharat, IIT Madras — MIT License
+  Provides IndicProcessor, required for IndicTrans2 pre/post-processing.
+
+LaBSE (sentence-transformers/LaBSE)
+Google / sentence-transformers — Apache-2.0
+
+  Used only for parallel-corpus quality filtering. Does not contribute to
+  released model weights.
+
+KashmiriNormalizer (pinned ==0.1.0)
+  The official KATHE 2026 scorer's normalizer, used for evaluation and for
+  normalizing training targets.
+
+================================================================================
+NOT USED IN RELEASED ARTIFACTS
+================================================================================
+
+facebook/nllb-200-distilled-1.3B is CC-BY-NC-4.0 (non-commercial).
+
+  The KATHE 2026 organizers ruled on 2026-08-08 that any open-source model may
+  be used "even if it is not allowed to commercially use licences like GPL",
+  so this licence is not a bar to entry. NLLB is nonetheless not used by this
+  project, on cost grounds: a second full fine-tune is a large share of the
+  available GPU budget for uncertain gain.
+
+  No NLLB-derived weights are included in any artifact released here. If that
+  changes, the derived weights must be published under NLLB's own licence
+  rather than Apache-2.0 — a non-commercial term cannot be relicensed away —
+  and both this notice and MODEL_CARD.md must be updated to say so.

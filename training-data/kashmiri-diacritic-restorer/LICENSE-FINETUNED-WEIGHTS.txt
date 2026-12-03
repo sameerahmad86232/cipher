@@ -1,0 +1,18 @@
+The fine-tuned weights in this directory and the matching ONNX weights in
+public/models/kashmiri-diacritic-restorer are licensed under the Creative
+Commons Attribution-ShareAlike 4.0 International License (CC BY-SA 4.0):
+https://creativecommons.org/licenses/by-sa/4.0/
+
+Attribution for fine-tuning data:
+Mansi Aggarwal, Indic Wikipedia Text Corpus: 20 Languages, Kaggle,
+https://www.kaggle.com/datasets/mansiaggarwal88/indian-language-wikipedia-corpus-20-languages
+(CC BY-SA 4.0). The filtered source rows and Kashmiri Wikipedia article URLs
+are preserved in training-data/indic-wikipedia-kashmiri/articles.jsonl.
+
+Base checkpoint:
+Aju360/kathe-r11-restorer, r11b_dense.pt,
+https://huggingface.co/Aju360/kathe-r11-restorer (Apache-2.0).
+The original upstream license and notice are retained in
+UPSTREAM-LICENSE.txt and UPSTREAM-NOTICE.txt. This file applies CC BY-SA 4.0 to
+the fine-tuned weights; it does not replace the Apache-2.0 terms or attribution
+for the original base checkpoint and code.

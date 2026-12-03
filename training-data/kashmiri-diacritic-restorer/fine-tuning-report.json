@@ -1,0 +1,2475 @@
+{
+  "epoch": 60,
+  "dev_loss": 0.1025163318018784,
+  "dev_prf": {
+    "kasra": {
+      "gold": 9529,
+      "predicted": 8569,
+      "correct": 7154,
+      "precision": 83.49,
+      "recall": 75.08,
+      "f1": 79.06
+    },
+    "damma": {
+      "gold": 4261,
+      "predicted": 3840,
+      "correct": 2884,
+      "precision": 75.1,
+      "recall": 67.68,
+      "f1": 71.2
+    },
+    "fatha": {
+      "gold": 4187,
+      "predicted": 3437,
+      "correct": 2484,
+      "precision": 72.27,
+      "recall": 59.33,
+      "f1": 65.16
+    },
+    "MICRO": {
+      "gold": 17977,
+      "predicted": 15846,
+      "correct": 12522,
+      "precision": 79.02,
+      "recall": 69.66,
+      "f1": 74.04
+    }
+  },
+  "sources": {
+    "bpcc:bpcc-seed-v1": 15467,
+    "bpcc:daily": 3059,
+    "external": 41187
+  },
+  "corpus": "data/processed/restore_text.jsonl",
+  "train_examples": 56728,
+  "heldout_examples": 2985,
+  "args": {
+    "cmd": "fit",
+    "corpus": "data/processed/restore_text.jsonl",
+    "out": "models/restore/r11_dense.pt",
+    "sources": [
+      "bpcc:daily",
+      "bpcc:bpcc-seed-v1",
+      "external"
+    ],
+    "refs": "data/dev/r0/r0.kas_Arab",
+    "epochs": 60,
+    "batch_size": 64,
+    "lr": 0.0003,
+    "label_smoothing": 0.0,
+    "dropout": 0.1,
+    "d_model": 256,
+    "heads": 4,
+    "layers": 4,
+    "d_ff": 1024,
+    "max_len": 384,
+    "vocab_min_count": 5,
+    "heldout": 5000,
+    "seed": 0,
+    "device": "cuda",
+    "log_every": 200,
+    "none_bias_sweep": [
+      0.0,
+      -0.5,
+      -1.0,
+      -1.5
+    ],
+    "lexicon": "data/processed/lexicon_clean_all.json"
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "dev_loss": 0.27198516433757014,
+      "dev_prf": {
+        "kasra": {
+          "gold": 9529,
+          "predicted": 144,
+          "correct": 109,
+          "precision": 75.69,
+          "recall": 1.14,
+          "f1": 2.25
+        },
+        "damma": {
+          "gold": 4261,
+          "predicted": 4,
+          "correct": 4,
+          "precision": 100.0,
+          "recall": 0.09,
+          "f1": 0.19
+        },
+        "fatha": {
+          "gold": 4187,
+          "predicted": 231,
+          "correct": 106,
+          "precision": 45.89,
+          "recall": 2.53,
+          "f1": 4.8
+        },
+        "MICRO": {
+          "gold": 17977,
+          "predicted": 379,
+          "correct": 219,
+          "precision": 57.78,
+          "recall": 1.22,
+          "f1": 2.39
+        }
+      }
+    },
+    {
+      "epoch": 2,
+      "dev_loss": 0.2647651930363604,
+      "dev_prf": {
+        "kasra": {
+          "gold": 9529,
+          "predicted": 272,
+          "correct": 186,
+          "precision": 68.38,
+          "recall": 1.95,
+          "f1": 3.8
+        },
+        "damma": {
+          "gold": 4261,
+          "predicted": 84,
+          "correct": 38,
+          "precision": 45.24,
+          "recall": 0.89,
+          "f1": 1.75
+        },
+        "fatha": {
+          "gold": 4187,
+          "predicted": 826,
+          "correct": 342,
+          "precision": 41.4,
+          "recall": 8.17,
+          "f1": 13.64
+        },
+        "MICRO": {
+          "gold": 17977,
+          "predicted": 1182,
+          "correct": 566,
+          "precision": 47.88,
+          "recall": 3.15,
+          "f1": 5.91
+        }
+      }
+    },
+    {
+      "epoch": 3,
+      "dev_loss": 0.2572003297106813,
+      "dev_prf": {
+        "kasra": {
+          "gold": 9529,
+          "predicted": 421,
+          "correct": 299,
+          "precision": 71.02,
+          "recall": 3.14,
+          "f1": 6.01
+        },
+        "damma": {
+          "gold": 4261,
+          "predicted": 63,
+          "correct": 40,
+          "precision": 63.49,
+          "recall": 0.94,
+          "f1": 1.85
+        },
+        "fatha": {
+          "gold": 4187,
+          "predicted": 243,
+          "correct": 172,
+          "precision": 70.78,
+          "recall": 4.11,
+          "f1": 7.77
+        },
+        "MICRO": {
+          "gold": 17977,
+          "predicted": 727,
+          "correct": 511,
+          "precision": 70.29,
+          "recall": 2.84,
+          "f1": 5.46
+        }
+      }
+    },
+    {
+      "epoch": 4,
+      "dev_loss": 0.2516490885701469,
+      "dev_prf": {
+        "kasra": {
+          "gold": 9529,
+          "predicted": 725,
+          "correct": 501,
+          "precision": 69.1,
+          "recall": 5.26,
+          "f1": 9.77
+        },
+        "damma": {
+          "gold": 4261,
+          "predicted": 162,
+          "correct": 92,
+          "precision": 56.79,
+          "recall": 2.16,
+          "f1": 4.16
+        },
+        "fatha": {
+          "gold": 4187,
+          "predicted": 432,
+          "correct": 305,
+          "precision": 70.6,
+          "recall": 7.28,
+          "f1": 13.21
+        },
+        "MICRO": {
+          "gold": 17977,
+          "predicted": 1319,
+          "correct": 898,
+          "precision": 68.08,
+          "recall": 5.0,
+          "f1": 9.31
+        }
+      }
+    },
+    {
+      "epoch": 5,
+      "dev_loss": 0.2502027424210704,
+      "dev_prf": {
+        "kasra": {
+          "gold": 9529,
+          "predicted": 737,
+          "correct": 551,
+          "precision": 74.76,
+          "recall": 5.78,
+          "f1": 10.73
+        },
+        "damma": {
+          "gold": 4261,
+          "predicted": 217,
+          "correct": 136,
+          "precision": 62.67,
+          "recall": 3.19,
+          "f1": 6.07
+        },
+        "fatha": {
+          "gold": 4187,
+          "predicted": 434,
+          "correct": 289,
+          "precision": 66.59,
+          "recall": 6.9,
+          "f1": 12.51
+        },
+        "MICRO": {
+          "gold": 17977,
+          "predicted": 1388,
+          "correct": 976,
+          "precision": 70.32,
+          "recall": 5.43,
+          "f1": 10.08
+        }
+      }
+    },
+    {
+      "epoch": 6,
+      "dev_loss": 0.24617118714153977,
+      "dev_prf": {
+        "kasra": {
+          "gold": 9529,
+          "predicted": 1052,
+          "correct": 725,
+          "precision": 68.92,
+          "recall": 7.61,
+          "f1": 13.7
+        },
+        "damma": {
+          "gold": 4261,
+          "predicted": 249,
+          "correct": 155,
+          "precision": 62.25,
+          "recall": 3.64,
+          "f1": 6.87
+        },
+        "fatha": {
+          "gold": 4187,
+          "predicted": 426,
+          "correct": 297,
+          "precision": 69.72,
+          "recall": 7.09,
+          "f1": 12.88
+        },
+        "MICRO": {
+          "gold": 17977,
+          "predicted": 1727,
+          "correct": 1177,
+          "precision": 68.15,
+          "recall": 6.55,
+          "f1": 11.95
+        }
+      }
+    },
+    {
+      "epoch": 7,
+      "dev_loss": 0.2381953755308063,
+      "dev_prf": {
+        "kasra": {
+          "gold": 9529,
+          "predicted": 1284,
+          "correct": 913,
+          "precision": 71.11,
+          "recall": 9.58,
+          "f1": 16.89
+        },
+        "damma": {
+          "gold": 4261,
+          "predicted": 302,
+          "correct": 208,
+          "precision": 68.87,
+          "recall": 4.88,
+          "f1": 9.12
+        },
+        "fatha": {
+          "gold": 4187,
+          "predicted": 558,
+          "correct": 399,
+          "precision": 71.51,
+          "recall": 9.53,
+          "f1": 16.82
+        },
+        "MICRO": {
+          "gold": 17977,
+          "predicted": 2144,
+          "correct": 1520,
+          "precision": 70.9,
+          "recall": 8.46,
+          "f1": 15.11
+        }
+      }
+    },
+    {
+      "epoch": 8,
+      "dev_loss": 0.22453835805384306,
+      "dev_prf": {
+        "kasra": {
+          "gold": 9529,
+          "predicted": 2542,
+          "correct": 1759,
+          "precision": 69.2,
+          "recall": 18.46,
+          "f1": 29.14
+        },
+        "damma": {
+          "gold": 4261,
+          "predicted": 736,
+          "correct": 438,
+          "precision": 59.51,
+          "recall": 10.28,
+          "f1": 17.53
+        },
+        "fatha": {
+          "gold": 4187,
+          "predicted": 634,
+          "correct": 481,
+          "precision": 75.87,
+          "recall": 11.49,
+          "f1": 19.95
+        },
+        "MICRO": {
+          "gold": 17977,
+          "predicted": 3912,
+          "correct": 2678,
+          "precision": 68.46,
+          "recall": 14.9,
+          "f1": 24.47
+        }
+      }
+    },
+    {
+      "epoch": 9,
+      "dev_loss": 0.20397046797395454,
+      "dev_prf": {
+        "kasra": {
+          "gold": 9529,
+          "predicted": 3813,
+          "correct": 2773,
+          "precision": 72.72,
+          "recall": 29.1,
+          "f1": 41.57
+        },
+        "damma": {
+          "gold": 4261,
+          "predicted": 900,
+          "correct": 571,
+          "precision": 63.44,
+          "recall": 13.4,
+          "f1": 22.13
+        },
+        "fatha": {
+          "gold": 4187,
+          "predicted": 1012,
+          "correct": 723,
+          "precision": 71.44,
+          "recall": 17.27,
+          "f1": 27.81
+        },
+        "MICRO": {
+          "gold": 17977,
+          "predicted": 5725,
+          "correct": 4067,
+          "precision": 71.04,
+          "recall": 22.62,
+          "f1": 34.32
+        }
+      }
+    },
+    {
+      "epoch": 10,
+      "dev_loss": 0.18490483843461358,
+      "dev_prf": {
+        "kasra": {
+          "gold": 9529,
+          "predicted": 5702,
+          "correct": 4079,
+          "precision": 71.54,
+          "recall": 42.81,
+          "f1": 53.56
+        },
+        "damma": {
+          "gold": 4261,
+          "predicted": 1677,
+          "correct": 1055,
+          "precision": 62.91,
+          "recall": 24.76,
+          "f1": 35.53
+        },
+        "fatha": {
+          "gold": 4187,
+          "predicted": 1439,
+          "correct": 1034,
+          "precision": 71.86,
+          "recall": 24.7,
+          "f1": 36.76
+        },
+        "MICRO": {
+          "gold": 17977,
+          "predicted": 8818,
+          "correct": 6168,
+          "precision": 69.95,
+          "recall": 34.31,
+          "f1": 46.04
+        }
+      }
+    },
+    {
+      "epoch": 11,
+      "dev_loss": 0.1665127252838681,
+      "dev_prf": {
+        "kasra": {
+          "gold": 9529,
+          "predicted": 6229,
+          "correct": 4650,
+          "precision": 74.65,
+          "recall": 48.8,
+          "f1": 59.02
+        },
+        "damma": {
+          "gold": 4261,
+          "predicted": 2281,
+          "correct": 1452,
+          "precision": 63.66,
+          "recall": 34.08,
+          "f1": 44.39
+        },
+        "fatha": {
+          "gold": 4187,
+          "predicted": 1845,
+          "correct": 1279,
+          "precision": 69.32,
+          "recall": 30.55,
+          "f1": 42.41
+        },
+        "MICRO": {
+          "gold": 17977,
+          "predicted": 10355,
+          "correct": 7381,
+          "precision": 71.28,
+          "recall": 41.06,
+          "f1": 52.1
+        }
+      }
+    },
+    {
+      "epoch": 12,
+      "dev_loss": 0.15545133285743692,
+      "dev_prf": {
+        "kasra": {
+          "gold": 9529,
+          "predicted": 6776,
+          "correct": 5130,
+          "precision": 75.71,
+          "recall": 53.84,
+          "f1": 62.93
+        },
+        "damma": {
+          "gold": 4261,
+          "predicted": 2334,
+          "correct": 1601,
+          "precision": 68.59,
+          "recall": 37.57,
+          "f1": 48.55
+        },
+        "fatha": {
+          "gold": 4187,
+          "predicted": 1485,
+          "correct": 1168,
+          "precision": 78.65,
+          "recall": 27.9,
+          "f1": 41.18
+        },
+        "MICRO": {
+          "gold": 17977,
+          "predicted": 10595,
+          "correct": 7899,
+          "precision": 74.55,
+          "recall": 43.94,
+          "f1": 55.29
+        }
+      }
+    },
+    {
+      "epoch": 13,
+      "dev_loss": 0.14800828088272716,
+      "dev_prf": {
+        "kasra": {
+          "gold": 9529,
+          "predicted": 6559,
+          "correct": 5198,
+          "precision": 79.25,
+          "recall": 54.55,
+          "f1": 64.62
+        },
+        "damma": {
+          "gold": 4261,
+          "predicted": 2872,
+          "correct": 1875,
+          "precision": 65.29,
+          "recall": 44.0,
+          "f1": 52.57
+        },
+        "fatha": {
+          "gold": 4187,
+          "predicted": 2208,
+          "correct": 1528,
+          "precision": 69.2,
+          "recall": 36.49,
+          "f1": 47.79
+        },
+        "MICRO": {
+          "gold": 17977,
+          "predicted": 11639,
+          "correct": 8601,
+          "precision": 73.9,
+          "recall": 47.84,
+          "f1": 58.08
+        }
+      }
+    },
+    {
+      "epoch": 14,
+      "dev_loss": 0.1412451421178683,
+      "dev_prf": {
+        "kasra": {
+          "gold": 9529,
+          "predicted": 7025,
+          "correct": 5534,
+          "precision": 78.78,
+          "recall": 58.08,
+          "f1": 66.86
+        },
+        "damma": {
+          "gold": 4261,
+          "predicted": 3090,
+          "correct": 2032,
+          "precision": 65.76,
+          "recall": 47.69,
+          "f1": 55.28
+        },
+        "fatha": {
+          "gold": 4187,
+          "predicted": 2182,
+          "correct": 1560,
+          "precision": 71.49,
+          "recall": 37.26,
+          "f1": 48.99
+        },
+        "MICRO": {
+          "gold": 17977,
+          "predicted": 12297,
+          "correct": 9126,
+          "precision": 74.21,
+          "recall": 50.76,
+          "f1": 60.29
+        }
+      }
+    },
+    {
+      "epoch": 15,
+      "dev_loss": 0.13648980316812068,
+      "dev_prf": {
+        "kasra": {
+          "gold": 9529,
+          "predicted": 7143,
+          "correct": 5709,
+          "precision": 79.92,
+          "recall": 59.91,
+          "f1": 68.49
+        },
+        "damma": {
+          "gold": 4261,
+          "predicted": 2933,
+          "correct": 2037,
+          "precision": 69.45,
+          "recall": 47.81,
+          "f1": 56.63
+        },
+        "fatha": {
+          "gold": 4187,
+          "predicted": 2238,
+          "correct": 1627,
+          "precision": 72.7,
+          "recall": 38.86,
+          "f1": 50.65
+        },
+        "MICRO": {
+          "gold": 17977,
+          "predicted": 12314,
+          "correct": 9373,
+          "precision": 76.12,
+          "recall": 52.14,
+          "f1": 61.89
+        }
+      }
+    },
+    {
+      "epoch": 16,
+      "dev_loss": 0.13129492575949925,
+      "dev_prf": {
+        "kasra": {
+          "gold": 9529,
+          "predicted": 7054,
+          "correct": 5737,
+          "precision": 81.33,
+          "recall": 60.21,
+          "f1": 69.19
+        },
+        "damma": {
+          "gold": 4261,
+          "predicted": 2474,
+          "correct": 1881,
+          "precision": 76.03,
+          "recall": 44.14,
+          "f1": 55.86
+        },
+        "fatha": {
+          "gold": 4187,
+          "predicted": 2382,
+          "correct": 1682,
+          "precision": 70.61,
+          "recall": 40.17,
+          "f1": 51.21
+        },
+        "MICRO": {
+          "gold": 17977,
+          "predicted": 11910,
+          "correct": 9300,
+          "precision": 78.09,
+          "recall": 51.73,
+          "f1": 62.23
+        }
+      }
+    },
+    {
+      "epoch": 17,
+      "dev_loss": 0.1266534026834133,
+      "dev_prf": {
+        "kasra": {
+          "gold": 9529,
+          "predicted": 7438,
+          "correct": 5990,
+          "precision": 80.53,
+          "recall": 62.86,
+          "f1": 70.61
+        },
+        "damma": {
+          "gold": 4261,
+          "predicted": 3316,
+          "correct": 2290,
+          "precision": 69.06,
+          "recall": 53.74,
+          "f1": 60.45
+        },
+        "fatha": {
+          "gold": 4187,
+          "predicted": 2583,
+          "correct": 1834,
+          "precision": 71.0,
+          "recall": 43.8,
+          "f1": 54.18
+        },
+        "MICRO": {
+          "gold": 17977,
+          "predicted": 13337,
+          "correct": 10114,
+          "precision": 75.83,
+          "recall": 56.26,
+          "f1": 64.6
+        }
+      }
+    },
+    {
+      "epoch": 18,
+      "dev_loss": 0.12418042396810124,
+      "dev_prf": {
+        "kasra": {
+          "gold": 9529,
+          "predicted": 7634,
+          "correct": 6152,
+          "precision": 80.59,
+          "recall": 64.56,
+          "f1": 71.69
+        },
+        "damma": {
+          "gold": 4261,
+          "predicted": 3401,
+          "correct": 2378,
+          "precision": 69.92,
+          "recall": 55.81,
+          "f1": 62.07
+        },
+        "fatha": {
+          "gold": 4187,
+          "predicted": 2422,
+          "correct": 1774,
+          "precision": 73.25,
+          "recall": 42.37,
+          "f1": 53.68
+        },
+        "MICRO": {
+          "gold": 17977,
+          "predicted": 13457,
+          "correct": 10304,
+          "precision": 76.57,
+          "recall": 57.32,
+          "f1": 65.56
+        }
+      }
+    },
+    {
+      "epoch": 19,
+      "dev_loss": 0.12105282925686923,
+      "dev_prf": {
+        "kasra": {
+          "gold": 9529,
+          "predicted": 7321,
+          "correct": 6092,
+          "precision": 83.21,
+          "recall": 63.93,
+          "f1": 72.31
+        },
+        "damma": {
+          "gold": 4261,
+          "predicted": 3406,
+          "correct": 2422,
+          "precision": 71.11,
+          "recall": 56.84,
+          "f1": 63.18
+        },
+        "fatha": {
+          "gold": 4187,
+          "predicted": 2472,
+          "correct": 1803,
+          "precision": 72.94,
+          "recall": 43.06,
+          "f1": 54.15
+        },
+        "MICRO": {
+          "gold": 17977,
+          "predicted": 13199,
+          "correct": 10317,
+          "precision": 78.17,
+          "recall": 57.39,
+          "f1": 66.19
+        }
+      }
+    },
+    {
+      "epoch": 20,
+      "dev_loss": 0.12016300408533366,
+      "dev_prf": {
+        "kasra": {
+          "gold": 9529,
+          "predicted": 8150,
+          "correct": 6457,
+          "precision": 79.23,
+          "recall": 67.76,
+          "f1": 73.05
+        },
+        "damma": {
+          "gold": 4261,
+          "predicted": 3343,
+          "correct": 2405,
+          "precision": 71.94,
+          "recall": 56.44,
+          "f1": 63.26
+        },
+        "fatha": {
+          "gold": 4187,
+          "predicted": 2751,
+          "correct": 1940,
+          "precision": 70.52,
+          "recall": 46.33,
+          "f1": 55.92
+        },
+        "MICRO": {
+          "gold": 17977,
+          "predicted": 14244,
+          "correct": 10802,
+          "precision": 75.84,
+          "recall": 60.09,
+          "f1": 67.05
+        }
+      }
+    },
+    {
+      "epoch": 21,
+      "dev_loss": 0.11697923783671438,
+      "dev_prf": {
+        "kasra": {
+          "gold": 9529,
+          "predicted": 7714,
+          "correct": 6348,
+          "precision": 82.29,
+          "recall": 66.62,
+          "f1": 73.63
+        },
+        "damma": {
+          "gold": 4261,
+          "predicted": 3613,
+          "correct": 2542,
+          "precision": 70.36,
+          "recall": 59.66,
+          "f1": 64.57
+        },
+        "fatha": {
+          "gold": 4187,
+          "predicted": 2683,
+          "correct": 1953,
+          "precision": 72.79,
+          "recall": 46.64,
+          "f1": 56.86
+        },
+        "MICRO": {
+          "gold": 17977,
+          "predicted": 14010,
+          "correct": 10843,
+          "precision": 77.39,
+          "recall": 60.32,
+          "f1": 67.8
+        }
+      }
+    },
+    {
+      "epoch": 22,
+      "dev_loss": 0.11485288403532694,
+      "dev_prf": {
+        "kasra": {
+          "gold": 9529,
+          "predicted": 7742,
+          "correct": 6387,
+          "precision": 82.5,
+          "recall": 67.03,
+          "f1": 73.96
+        },
+        "damma": {
+          "gold": 4261,
+          "predicted": 3423,
+          "correct": 2504,
+          "precision": 73.15,
+          "recall": 58.77,
+          "f1": 65.17
+        },
+        "fatha": {
+          "gold": 4187,
+          "predicted": 2879,
+          "correct": 2025,
+          "precision": 70.34,
+          "recall": 48.36,
+          "f1": 57.32
+        },
+        "MICRO": {
+          "gold": 17977,
+          "predicted": 14044,
+          "correct": 10916,
+          "precision": 77.73,
+          "recall": 60.72,
+          "f1": 68.18
+        }
+      }
+    },
+    {
+      "epoch": 23,
+      "dev_loss": 0.11359990183537799,
+      "dev_prf": {
+        "kasra": {
+          "gold": 9529,
+          "predicted": 7793,
+          "correct": 6440,
+          "precision": 82.64,
+          "recall": 67.58,
+          "f1": 74.36
+        },
+        "damma": {
+          "gold": 4261,
+          "predicted": 3361,
+          "correct": 2484,
+          "precision": 73.91,
+          "recall": 58.3,
+          "f1": 65.18
+        },
+        "fatha": {
+          "gold": 4187,
+          "predicted": 2762,
+          "correct": 2008,
+          "precision": 72.7,
+          "recall": 47.96,
+          "f1": 57.79
+        },
+        "MICRO": {
+          "gold": 17977,
+          "predicted": 13916,
+          "correct": 10932,
+          "precision": 78.56,
+          "recall": 60.81,
+          "f1": 68.55
+        }
+      }
+    },
+    {
+      "epoch": 24,
+      "dev_loss": 0.11310264990956959,
+      "dev_prf": {
+        "kasra": {
+          "gold": 9529,
+          "predicted": 8287,
+          "correct": 6655,
+          "precision": 80.31,
+          "recall": 69.84,
+          "f1": 74.71
+        },
+        "damma": {
+          "gold": 4261,
+          "predicted": 3566,
+          "correct": 2588,
+          "precision": 72.57,
+          "recall": 60.74,
+          "f1": 66.13
+        },
+        "fatha": {
+          "gold": 4187,
+          "predicted": 3154,
+          "correct": 2176,
+          "precision": 68.99,
+          "recall": 51.97,
+          "f1": 59.28
+        },
+        "MICRO": {
+          "gold": 17977,
+          "predicted": 15007,
+          "correct": 11419,
+          "precision": 76.09,
+          "recall": 63.52,
+          "f1": 69.24
+        }
+      }
+    },
+    {
+      "epoch": 25,
+      "dev_loss": 0.1128925840631269,
+      "dev_prf": {
+        "kasra": {
+          "gold": 9529,
+          "predicted": 8265,
+          "correct": 6675,
+          "precision": 80.76,
+          "recall": 70.05,
+          "f1": 75.03
+        },
+        "damma": {
+          "gold": 4261,
+          "predicted": 3641,
+          "correct": 2613,
+          "precision": 71.77,
+          "recall": 61.32,
+          "f1": 66.14
+        },
+        "fatha": {
+          "gold": 4187,
+          "predicted": 3166,
+          "correct": 2192,
+          "precision": 69.24,
+          "recall": 52.35,
+          "f1": 59.62
+        },
+        "MICRO": {
+          "gold": 17977,
+          "predicted": 15072,
+          "correct": 11480,
+          "precision": 76.17,
+          "recall": 63.86,
+          "f1": 69.47
+        }
+      }
+    },
+    {
+      "epoch": 26,
+      "dev_loss": 0.11189429113118962,
+      "dev_prf": {
+        "kasra": {
+          "gold": 9529,
+          "predicted": 8186,
+          "correct": 6672,
+          "precision": 81.51,
+          "recall": 70.02,
+          "f1": 75.33
+        },
+        "damma": {
+          "gold": 4261,
+          "predicted": 3575,
+          "correct": 2606,
+          "precision": 72.9,
+          "recall": 61.16,
+          "f1": 66.51
+        },
+        "fatha": {
+          "gold": 4187,
+          "predicted": 3354,
+          "correct": 2274,
+          "precision": 67.8,
+          "recall": 54.31,
+          "f1": 60.31
+        },
+        "MICRO": {
+          "gold": 17977,
+          "predicted": 15115,
+          "correct": 11552,
+          "precision": 76.43,
+          "recall": 64.26,
+          "f1": 69.82
+        }
+      }
+    },
+    {
+      "epoch": 27,
+      "dev_loss": 0.10928957067672139,
+      "dev_prf": {
+        "kasra": {
+          "gold": 9529,
+          "predicted": 8089,
+          "correct": 6693,
+          "precision": 82.74,
+          "recall": 70.24,
+          "f1": 75.98
+        },
+        "damma": {
+          "gold": 4261,
+          "predicted": 3780,
+          "correct": 2716,
+          "precision": 71.85,
+          "recall": 63.74,
+          "f1": 67.55
+        },
+        "fatha": {
+          "gold": 4187,
+          "predicted": 3211,
+          "correct": 2255,
+          "precision": 70.23,
+          "recall": 53.86,
+          "f1": 60.96
+        },
+        "MICRO": {
+          "gold": 17977,
+          "predicted": 15080,
+          "correct": 11664,
+          "precision": 77.35,
+          "recall": 64.88,
+          "f1": 70.57
+        }
+      }
+    },
+    {
+      "epoch": 28,
+      "dev_loss": 0.10866667901691276,
+      "dev_prf": {
+        "kasra": {
+          "gold": 9529,
+          "predicted": 8183,
+          "correct": 6719,
+          "precision": 82.11,
+          "recall": 70.51,
+          "f1": 75.87
+        },
+        "damma": {
+          "gold": 4261,
+          "predicted": 3533,
+          "correct": 2624,
+          "precision": 74.27,
+          "recall": 61.58,
+          "f1": 67.33
+        },
+        "fatha": {
+          "gold": 4187,
+          "predicted": 2891,
+          "correct": 2074,
+          "precision": 71.74,
+          "recall": 49.53,
+          "f1": 58.6
+        },
+        "MICRO": {
+          "gold": 17977,
+          "predicted": 14607,
+          "correct": 11417,
+          "precision": 78.16,
+          "recall": 63.51,
+          "f1": 70.08
+        }
+      }
+    },
+    {
+      "epoch": 29,
+      "dev_loss": 0.10714860002036905,
+      "dev_prf": {
+        "kasra": {
+          "gold": 9529,
+          "predicted": 8138,
+          "correct": 6740,
+          "precision": 82.82,
+          "recall": 70.73,
+          "f1": 76.3
+        },
+        "damma": {
+          "gold": 4261,
+          "predicted": 3807,
+          "correct": 2773,
+          "precision": 72.84,
+          "recall": 65.08,
+          "f1": 68.74
+        },
+        "fatha": {
+          "gold": 4187,
+          "predicted": 3182,
+          "correct": 2250,
+          "precision": 70.71,
+          "recall": 53.74,
+          "f1": 61.07
+        },
+        "MICRO": {
+          "gold": 17977,
+          "predicted": 15127,
+          "correct": 11763,
+          "precision": 77.76,
+          "recall": 65.43,
+          "f1": 71.07
+        }
+      }
+    },
+    {
+      "epoch": 30,
+      "dev_loss": 0.10703898387627057,
+      "dev_prf": {
+        "kasra": {
+          "gold": 9529,
+          "predicted": 7747,
+          "correct": 6552,
+          "precision": 84.57,
+          "recall": 68.76,
+          "f1": 75.85
+        },
+        "damma": {
+          "gold": 4261,
+          "predicted": 3340,
+          "correct": 2572,
+          "precision": 77.01,
+          "recall": 60.36,
+          "f1": 67.68
+        },
+        "fatha": {
+          "gold": 4187,
+          "predicted": 3131,
+          "correct": 2226,
+          "precision": 71.1,
+          "recall": 53.16,
+          "f1": 60.84
+        },
+        "MICRO": {
+          "gold": 17977,
+          "predicted": 14218,
+          "correct": 11350,
+          "precision": 79.83,
+          "recall": 63.14,
+          "f1": 70.51
+        }
+      }
+    },
+    {
+      "epoch": 31,
+      "dev_loss": 0.10655963936992531,
+      "dev_prf": {
+        "kasra": {
+          "gold": 9529,
+          "predicted": 7946,
+          "correct": 6667,
+          "precision": 83.9,
+          "recall": 69.97,
+          "f1": 76.3
+        },
+        "damma": {
+          "gold": 4261,
+          "predicted": 3735,
+          "correct": 2727,
+          "precision": 73.01,
+          "recall": 64.0,
+          "f1": 68.21
+        },
+        "fatha": {
+          "gold": 4187,
+          "predicted": 3121,
+          "correct": 2225,
+          "precision": 71.29,
+          "recall": 53.14,
+          "f1": 60.89
+        },
+        "MICRO": {
+          "gold": 17977,
+          "predicted": 14802,
+          "correct": 11619,
+          "precision": 78.5,
+          "recall": 64.63,
+          "f1": 70.89
+        }
+      }
+    },
+    {
+      "epoch": 32,
+      "dev_loss": 0.10621556008461654,
+      "dev_prf": {
+        "kasra": {
+          "gold": 9529,
+          "predicted": 8744,
+          "correct": 7009,
+          "precision": 80.16,
+          "recall": 73.55,
+          "f1": 76.71
+        },
+        "damma": {
+          "gold": 4261,
+          "predicted": 3685,
+          "correct": 2741,
+          "precision": 74.38,
+          "recall": 64.33,
+          "f1": 68.99
+        },
+        "fatha": {
+          "gold": 4187,
+          "predicted": 3123,
+          "correct": 2234,
+          "precision": 71.53,
+          "recall": 53.36,
+          "f1": 61.12
+        },
+        "MICRO": {
+          "gold": 17977,
+          "predicted": 15552,
+          "correct": 11984,
+          "precision": 77.06,
+          "recall": 66.66,
+          "f1": 71.48
+        }
+      }
+    },
+    {
+      "epoch": 33,
+      "dev_loss": 0.10753069996345092,
+      "dev_prf": {
+        "kasra": {
+          "gold": 9529,
+          "predicted": 8228,
+          "correct": 6806,
+          "precision": 82.72,
+          "recall": 71.42,
+          "f1": 76.66
+        },
+        "damma": {
+          "gold": 4261,
+          "predicted": 3866,
+          "correct": 2789,
+          "precision": 72.14,
+          "recall": 65.45,
+          "f1": 68.64
+        },
+        "fatha": {
+          "gold": 4187,
+          "predicted": 2867,
+          "correct": 2135,
+          "precision": 74.47,
+          "recall": 50.99,
+          "f1": 60.53
+        },
+        "MICRO": {
+          "gold": 17977,
+          "predicted": 14961,
+          "correct": 11730,
+          "precision": 78.4,
+          "recall": 65.25,
+          "f1": 71.22
+        }
+      }
+    },
+    {
+      "epoch": 34,
+      "dev_loss": 0.10520480956665075,
+      "dev_prf": {
+        "kasra": {
+          "gold": 9529,
+          "predicted": 8211,
+          "correct": 6836,
+          "precision": 83.25,
+          "recall": 71.74,
+          "f1": 77.07
+        },
+        "damma": {
+          "gold": 4261,
+          "predicted": 3703,
+          "correct": 2741,
+          "precision": 74.02,
+          "recall": 64.33,
+          "f1": 68.83
+        },
+        "fatha": {
+          "gold": 4187,
+          "predicted": 3026,
+          "correct": 2200,
+          "precision": 72.7,
+          "recall": 52.54,
+          "f1": 61.0
+        },
+        "MICRO": {
+          "gold": 17977,
+          "predicted": 14940,
+          "correct": 11777,
+          "precision": 78.83,
+          "recall": 65.51,
+          "f1": 71.56
+        }
+      }
+    },
+    {
+      "epoch": 35,
+      "dev_loss": 0.10494089433830055,
+      "dev_prf": {
+        "kasra": {
+          "gold": 9529,
+          "predicted": 8123,
+          "correct": 6815,
+          "precision": 83.9,
+          "recall": 71.52,
+          "f1": 77.22
+        },
+        "damma": {
+          "gold": 4261,
+          "predicted": 3682,
+          "correct": 2728,
+          "precision": 74.09,
+          "recall": 64.02,
+          "f1": 68.69
+        },
+        "fatha": {
+          "gold": 4187,
+          "predicted": 3145,
+          "correct": 2262,
+          "precision": 71.92,
+          "recall": 54.02,
+          "f1": 61.7
+        },
+        "MICRO": {
+          "gold": 17977,
+          "predicted": 14950,
+          "correct": 11805,
+          "precision": 78.96,
+          "recall": 65.67,
+          "f1": 71.7
+        }
+      }
+    },
+    {
+      "epoch": 36,
+      "dev_loss": 0.10356398899904931,
+      "dev_prf": {
+        "kasra": {
+          "gold": 9529,
+          "predicted": 8297,
+          "correct": 6902,
+          "precision": 83.19,
+          "recall": 72.43,
+          "f1": 77.44
+        },
+        "damma": {
+          "gold": 4261,
+          "predicted": 3570,
+          "correct": 2701,
+          "precision": 75.66,
+          "recall": 63.39,
+          "f1": 68.98
+        },
+        "fatha": {
+          "gold": 4187,
+          "predicted": 3035,
+          "correct": 2223,
+          "precision": 73.25,
+          "recall": 53.09,
+          "f1": 61.56
+        },
+        "MICRO": {
+          "gold": 17977,
+          "predicted": 14902,
+          "correct": 11826,
+          "precision": 79.36,
+          "recall": 65.78,
+          "f1": 71.94
+        }
+      }
+    },
+    {
+      "epoch": 37,
+      "dev_loss": 0.10509578754038659,
+      "dev_prf": {
+        "kasra": {
+          "gold": 9529,
+          "predicted": 8636,
+          "correct": 7036,
+          "precision": 81.47,
+          "recall": 73.84,
+          "f1": 77.47
+        },
+        "damma": {
+          "gold": 4261,
+          "predicted": 3621,
+          "correct": 2729,
+          "precision": 75.37,
+          "recall": 64.05,
+          "f1": 69.25
+        },
+        "fatha": {
+          "gold": 4187,
+          "predicted": 3425,
+          "correct": 2389,
+          "precision": 69.75,
+          "recall": 57.06,
+          "f1": 62.77
+        },
+        "MICRO": {
+          "gold": 17977,
+          "predicted": 15682,
+          "correct": 12154,
+          "precision": 77.5,
+          "recall": 67.61,
+          "f1": 72.22
+        }
+      }
+    },
+    {
+      "epoch": 38,
+      "dev_loss": 0.10335160044786537,
+      "dev_prf": {
+        "kasra": {
+          "gold": 9529,
+          "predicted": 8226,
+          "correct": 6918,
+          "precision": 84.1,
+          "recall": 72.6,
+          "f1": 77.93
+        },
+        "damma": {
+          "gold": 4261,
+          "predicted": 3692,
+          "correct": 2766,
+          "precision": 74.92,
+          "recall": 64.91,
+          "f1": 69.56
+        },
+        "fatha": {
+          "gold": 4187,
+          "predicted": 3364,
+          "correct": 2389,
+          "precision": 71.02,
+          "recall": 57.06,
+          "f1": 63.28
+        },
+        "MICRO": {
+          "gold": 17977,
+          "predicted": 15282,
+          "correct": 12073,
+          "precision": 79.0,
+          "recall": 67.16,
+          "f1": 72.6
+        }
+      }
+    },
+    {
+      "epoch": 39,
+      "dev_loss": 0.10439050284424682,
+      "dev_prf": {
+        "kasra": {
+          "gold": 9529,
+          "predicted": 8527,
+          "correct": 7004,
+          "precision": 82.14,
+          "recall": 73.5,
+          "f1": 77.58
+        },
+        "damma": {
+          "gold": 4261,
+          "predicted": 3668,
+          "correct": 2762,
+          "precision": 75.3,
+          "recall": 64.82,
+          "f1": 69.67
+        },
+        "fatha": {
+          "gold": 4187,
+          "predicted": 3530,
+          "correct": 2447,
+          "precision": 69.32,
+          "recall": 58.44,
+          "f1": 63.42
+        },
+        "MICRO": {
+          "gold": 17977,
+          "predicted": 15725,
+          "correct": 12213,
+          "precision": 77.67,
+          "recall": 67.94,
+          "f1": 72.48
+        }
+      }
+    },
+    {
+      "epoch": 40,
+      "dev_loss": 0.10464775159446946,
+      "dev_prf": {
+        "kasra": {
+          "gold": 9529,
+          "predicted": 8285,
+          "correct": 6951,
+          "precision": 83.9,
+          "recall": 72.95,
+          "f1": 78.04
+        },
+        "damma": {
+          "gold": 4261,
+          "predicted": 3635,
+          "correct": 2748,
+          "precision": 75.6,
+          "recall": 64.49,
+          "f1": 69.6
+        },
+        "fatha": {
+          "gold": 4187,
+          "predicted": 3523,
+          "correct": 2455,
+          "precision": 69.68,
+          "recall": 58.63,
+          "f1": 63.68
+        },
+        "MICRO": {
+          "gold": 17977,
+          "predicted": 15443,
+          "correct": 12154,
+          "precision": 78.7,
+          "recall": 67.61,
+          "f1": 72.73
+        }
+      }
+    },
+    {
+      "epoch": 41,
+      "dev_loss": 0.10395862687290841,
+      "dev_prf": {
+        "kasra": {
+          "gold": 9529,
+          "predicted": 8633,
+          "correct": 7053,
+          "precision": 81.7,
+          "recall": 74.02,
+          "f1": 77.67
+        },
+        "damma": {
+          "gold": 4261,
+          "predicted": 3919,
+          "correct": 2831,
+          "precision": 72.24,
+          "recall": 66.44,
+          "f1": 69.22
+        },
+        "fatha": {
+          "gold": 4187,
+          "predicted": 3255,
+          "correct": 2344,
+          "precision": 72.01,
+          "recall": 55.98,
+          "f1": 62.99
+        },
+        "MICRO": {
+          "gold": 17977,
+          "predicted": 15807,
+          "correct": 12228,
+          "precision": 77.36,
+          "recall": 68.02,
+          "f1": 72.39
+        }
+      }
+    },
+    {
+      "epoch": 42,
+      "dev_loss": 0.10276264628175855,
+      "dev_prf": {
+        "kasra": {
+          "gold": 9529,
+          "predicted": 8665,
+          "correct": 7096,
+          "precision": 81.89,
+          "recall": 74.47,
+          "f1": 78.0
+        },
+        "damma": {
+          "gold": 4261,
+          "predicted": 3861,
+          "correct": 2834,
+          "precision": 73.4,
+          "recall": 66.51,
+          "f1": 69.79
+        },
+        "fatha": {
+          "gold": 4187,
+          "predicted": 3492,
+          "correct": 2446,
+          "precision": 70.05,
+          "recall": 58.42,
+          "f1": 63.71
+        },
+        "MICRO": {
+          "gold": 17977,
+          "predicted": 16018,
+          "correct": 12376,
+          "precision": 77.26,
+          "recall": 68.84,
+          "f1": 72.81
+        }
+      }
+    },
+    {
+      "epoch": 43,
+      "dev_loss": 0.10408598144702132,
+      "dev_prf": {
+        "kasra": {
+          "gold": 9529,
+          "predicted": 8586,
+          "correct": 7083,
+          "precision": 82.49,
+          "recall": 74.33,
+          "f1": 78.2
+        },
+        "damma": {
+          "gold": 4261,
+          "predicted": 3636,
+          "correct": 2755,
+          "precision": 75.77,
+          "recall": 64.66,
+          "f1": 69.77
+        },
+        "fatha": {
+          "gold": 4187,
+          "predicted": 3290,
+          "correct": 2382,
+          "precision": 72.4,
+          "recall": 56.89,
+          "f1": 63.72
+        },
+        "MICRO": {
+          "gold": 17977,
+          "predicted": 15512,
+          "correct": 12220,
+          "precision": 78.78,
+          "recall": 67.98,
+          "f1": 72.98
+        }
+      }
+    },
+    {
+      "epoch": 44,
+      "dev_loss": 0.1035072151964491,
+      "dev_prf": {
+        "kasra": {
+          "gold": 9529,
+          "predicted": 8597,
+          "correct": 7070,
+          "precision": 82.24,
+          "recall": 74.19,
+          "f1": 78.01
+        },
+        "damma": {
+          "gold": 4261,
+          "predicted": 3775,
+          "correct": 2810,
+          "precision": 74.44,
+          "recall": 65.95,
+          "f1": 69.94
+        },
+        "fatha": {
+          "gold": 4187,
+          "predicted": 3270,
+          "correct": 2384,
+          "precision": 72.91,
+          "recall": 56.94,
+          "f1": 63.94
+        },
+        "MICRO": {
+          "gold": 17977,
+          "predicted": 15642,
+          "correct": 12264,
+          "precision": 78.4,
+          "recall": 68.22,
+          "f1": 72.96
+        }
+      }
+    },
+    {
+      "epoch": 45,
+      "dev_loss": 0.10282119975258333,
+      "dev_prf": {
+        "kasra": {
+          "gold": 9529,
+          "predicted": 8681,
+          "correct": 7129,
+          "precision": 82.12,
+          "recall": 74.81,
+          "f1": 78.3
+        },
+        "damma": {
+          "gold": 4261,
+          "predicted": 3773,
+          "correct": 2827,
+          "precision": 74.93,
+          "recall": 66.35,
+          "f1": 70.38
+        },
+        "fatha": {
+          "gold": 4187,
+          "predicted": 3448,
+          "correct": 2448,
+          "precision": 71.0,
+          "recall": 58.47,
+          "f1": 64.13
+        },
+        "MICRO": {
+          "gold": 17977,
+          "predicted": 15902,
+          "correct": 12404,
+          "precision": 78.0,
+          "recall": 69.0,
+          "f1": 73.23
+        }
+      }
+    },
+    {
+      "epoch": 46,
+      "dev_loss": 0.10375552303778411,
+      "dev_prf": {
+        "kasra": {
+          "gold": 9529,
+          "predicted": 8620,
+          "correct": 7095,
+          "precision": 82.31,
+          "recall": 74.46,
+          "f1": 78.19
+        },
+        "damma": {
+          "gold": 4261,
+          "predicted": 3850,
+          "correct": 2836,
+          "precision": 73.66,
+          "recall": 66.56,
+          "f1": 69.93
+        },
+        "fatha": {
+          "gold": 4187,
+          "predicted": 3259,
+          "correct": 2376,
+          "precision": 72.91,
+          "recall": 56.75,
+          "f1": 63.82
+        },
+        "MICRO": {
+          "gold": 17977,
+          "predicted": 15729,
+          "correct": 12307,
+          "precision": 78.24,
+          "recall": 68.46,
+          "f1": 73.03
+        }
+      }
+    },
+    {
+      "epoch": 47,
+      "dev_loss": 0.10268861651432513,
+      "dev_prf": {
+        "kasra": {
+          "gold": 9529,
+          "predicted": 8456,
+          "correct": 7052,
+          "precision": 83.4,
+          "recall": 74.01,
+          "f1": 78.42
+        },
+        "damma": {
+          "gold": 4261,
+          "predicted": 3613,
+          "correct": 2770,
+          "precision": 76.67,
+          "recall": 65.01,
+          "f1": 70.36
+        },
+        "fatha": {
+          "gold": 4187,
+          "predicted": 3575,
+          "correct": 2509,
+          "precision": 70.18,
+          "recall": 59.92,
+          "f1": 64.65
+        },
+        "MICRO": {
+          "gold": 17977,
+          "predicted": 15644,
+          "correct": 12331,
+          "precision": 78.82,
+          "recall": 68.59,
+          "f1": 73.35
+        }
+      }
+    },
+    {
+      "epoch": 48,
+      "dev_loss": 0.10234149323715089,
+      "dev_prf": {
+        "kasra": {
+          "gold": 9529,
+          "predicted": 8712,
+          "correct": 7161,
+          "precision": 82.2,
+          "recall": 75.15,
+          "f1": 78.52
+        },
+        "damma": {
+          "gold": 4261,
+          "predicted": 3765,
+          "correct": 2835,
+          "precision": 75.3,
+          "recall": 66.53,
+          "f1": 70.65
+        },
+        "fatha": {
+          "gold": 4187,
+          "predicted": 3563,
+          "correct": 2507,
+          "precision": 70.36,
+          "recall": 59.88,
+          "f1": 64.7
+        },
+        "MICRO": {
+          "gold": 17977,
+          "predicted": 16040,
+          "correct": 12503,
+          "precision": 77.95,
+          "recall": 69.55,
+          "f1": 73.51
+        }
+      }
+    },
+    {
+      "epoch": 49,
+      "dev_loss": 0.10196372492267375,
+      "dev_prf": {
+        "kasra": {
+          "gold": 9529,
+          "predicted": 8227,
+          "correct": 6970,
+          "precision": 84.72,
+          "recall": 73.15,
+          "f1": 78.51
+        },
+        "damma": {
+          "gold": 4261,
+          "predicted": 3949,
+          "correct": 2906,
+          "precision": 73.59,
+          "recall": 68.2,
+          "f1": 70.79
+        },
+        "fatha": {
+          "gold": 4187,
+          "predicted": 3337,
+          "correct": 2423,
+          "precision": 72.61,
+          "recall": 57.87,
+          "f1": 64.41
+        },
+        "MICRO": {
+          "gold": 17977,
+          "predicted": 15513,
+          "correct": 12299,
+          "precision": 79.28,
+          "recall": 68.42,
+          "f1": 73.45
+        }
+      }
+    },
+    {
+      "epoch": 50,
+      "dev_loss": 0.10302297211685081,
+      "dev_prf": {
+        "kasra": {
+          "gold": 9529,
+          "predicted": 8635,
+          "correct": 7130,
+          "precision": 82.57,
+          "recall": 74.82,
+          "f1": 78.51
+        },
+        "damma": {
+          "gold": 4261,
+          "predicted": 3897,
+          "correct": 2890,
+          "precision": 74.16,
+          "recall": 67.82,
+          "f1": 70.85
+        },
+        "fatha": {
+          "gold": 4187,
+          "predicted": 3752,
+          "correct": 2563,
+          "precision": 68.31,
+          "recall": 61.21,
+          "f1": 64.57
+        },
+        "MICRO": {
+          "gold": 17977,
+          "predicted": 16284,
+          "correct": 12583,
+          "precision": 77.27,
+          "recall": 69.99,
+          "f1": 73.45
+        }
+      }
+    },
+    {
+      "epoch": 51,
+      "dev_loss": 0.10157877977461043,
+      "dev_prf": {
+        "kasra": {
+          "gold": 9529,
+          "predicted": 8446,
+          "correct": 7075,
+          "precision": 83.77,
+          "recall": 74.25,
+          "f1": 78.72
+        },
+        "damma": {
+          "gold": 4261,
+          "predicted": 3879,
+          "correct": 2906,
+          "precision": 74.92,
+          "recall": 68.2,
+          "f1": 71.4
+        },
+        "fatha": {
+          "gold": 4187,
+          "predicted": 3454,
+          "correct": 2475,
+          "precision": 71.66,
+          "recall": 59.11,
+          "f1": 64.78
+        },
+        "MICRO": {
+          "gold": 17977,
+          "predicted": 15779,
+          "correct": 12456,
+          "precision": 78.94,
+          "recall": 69.29,
+          "f1": 73.8
+        }
+      }
+    },
+    {
+      "epoch": 52,
+      "dev_loss": 0.1028896154879141,
+      "dev_prf": {
+        "kasra": {
+          "gold": 9529,
+          "predicted": 8518,
+          "correct": 7106,
+          "precision": 83.42,
+          "recall": 74.57,
+          "f1": 78.75
+        },
+        "damma": {
+          "gold": 4261,
+          "predicted": 3898,
+          "correct": 2901,
+          "precision": 74.42,
+          "recall": 68.08,
+          "f1": 71.11
+        },
+        "fatha": {
+          "gold": 4187,
+          "predicted": 3267,
+          "correct": 2411,
+          "precision": 73.8,
+          "recall": 57.58,
+          "f1": 64.69
+        },
+        "MICRO": {
+          "gold": 17977,
+          "predicted": 15683,
+          "correct": 12418,
+          "precision": 79.18,
+          "recall": 69.08,
+          "f1": 73.78
+        }
+      }
+    },
+    {
+      "epoch": 53,
+      "dev_loss": 0.10184207879260902,
+      "dev_prf": {
+        "kasra": {
+          "gold": 9529,
+          "predicted": 8703,
+          "correct": 7183,
+          "precision": 82.53,
+          "recall": 75.38,
+          "f1": 78.8
+        },
+        "damma": {
+          "gold": 4261,
+          "predicted": 3726,
+          "correct": 2832,
+          "precision": 76.01,
+          "recall": 66.46,
+          "f1": 70.92
+        },
+        "fatha": {
+          "gold": 4187,
+          "predicted": 3401,
+          "correct": 2455,
+          "precision": 72.18,
+          "recall": 58.63,
+          "f1": 64.71
+        },
+        "MICRO": {
+          "gold": 17977,
+          "predicted": 15830,
+          "correct": 12470,
+          "precision": 78.77,
+          "recall": 69.37,
+          "f1": 73.77
+        }
+      }
+    },
+    {
+      "epoch": 54,
+      "dev_loss": 0.10254143152579273,
+      "dev_prf": {
+        "kasra": {
+          "gold": 9529,
+          "predicted": 8588,
+          "correct": 7138,
+          "precision": 83.12,
+          "recall": 74.91,
+          "f1": 78.8
+        },
+        "damma": {
+          "gold": 4261,
+          "predicted": 3799,
+          "correct": 2845,
+          "precision": 74.89,
+          "recall": 66.77,
+          "f1": 70.6
+        },
+        "fatha": {
+          "gold": 4187,
+          "predicted": 3533,
+          "correct": 2516,
+          "precision": 71.21,
+          "recall": 60.09,
+          "f1": 65.18
+        },
+        "MICRO": {
+          "gold": 17977,
+          "predicted": 15920,
+          "correct": 12499,
+          "precision": 78.51,
+          "recall": 69.53,
+          "f1": 73.75
+        }
+      }
+    },
+    {
+      "epoch": 55,
+      "dev_loss": 0.1018889467864737,
+      "dev_prf": {
+        "kasra": {
+          "gold": 9529,
+          "predicted": 8556,
+          "correct": 7128,
+          "precision": 83.31,
+          "recall": 74.8,
+          "f1": 78.83
+        },
+        "damma": {
+          "gold": 4261,
+          "predicted": 3849,
+          "correct": 2877,
+          "precision": 74.75,
+          "recall": 67.52,
+          "f1": 70.95
+        },
+        "fatha": {
+          "gold": 4187,
+          "predicted": 3467,
+          "correct": 2481,
+          "precision": 71.56,
+          "recall": 59.25,
+          "f1": 64.83
+        },
+        "MICRO": {
+          "gold": 17977,
+          "predicted": 15872,
+          "correct": 12486,
+          "precision": 78.67,
+          "recall": 69.46,
+          "f1": 73.77
+        }
+      }
+    },
+    {
+      "epoch": 56,
+      "dev_loss": 0.1026306109928558,
+      "dev_prf": {
+        "kasra": {
+          "gold": 9529,
+          "predicted": 8591,
+          "correct": 7153,
+          "precision": 83.26,
+          "recall": 75.07,
+          "f1": 78.95
+        },
+        "damma": {
+          "gold": 4261,
+          "predicted": 3816,
+          "correct": 2858,
+          "precision": 74.9,
+          "recall": 67.07,
+          "f1": 70.77
+        },
+        "fatha": {
+          "gold": 4187,
+          "predicted": 3514,
+          "correct": 2501,
+          "precision": 71.17,
+          "recall": 59.73,
+          "f1": 64.95
+        },
+        "MICRO": {
+          "gold": 17977,
+          "predicted": 15921,
+          "correct": 12512,
+          "precision": 78.59,
+          "recall": 69.6,
+          "f1": 73.82
+        }
+      }
+    },
+    {
+      "epoch": 57,
+      "dev_loss": 0.10251010494653659,
+      "dev_prf": {
+        "kasra": {
+          "gold": 9529,
+          "predicted": 8575,
+          "correct": 7157,
+          "precision": 83.46,
+          "recall": 75.11,
+          "f1": 79.07
+        },
+        "damma": {
+          "gold": 4261,
+          "predicted": 3805,
+          "correct": 2866,
+          "precision": 75.32,
+          "recall": 67.26,
+          "f1": 71.06
+        },
+        "fatha": {
+          "gold": 4187,
+          "predicted": 3528,
+          "correct": 2512,
+          "precision": 71.2,
+          "recall": 60.0,
+          "f1": 65.12
+        },
+        "MICRO": {
+          "gold": 17977,
+          "predicted": 15908,
+          "correct": 12535,
+          "precision": 78.8,
+          "recall": 69.73,
+          "f1": 73.99
+        }
+      }
+    },
+    {
+      "epoch": 58,
+      "dev_loss": 0.10189093444171207,
+      "dev_prf": {
+        "kasra": {
+          "gold": 9529,
+          "predicted": 8503,
+          "correct": 7112,
+          "precision": 83.64,
+          "recall": 74.64,
+          "f1": 78.88
+        },
+        "damma": {
+          "gold": 4261,
+          "predicted": 3812,
+          "correct": 2875,
+          "precision": 75.42,
+          "recall": 67.47,
+          "f1": 71.23
+        },
+        "fatha": {
+          "gold": 4187,
+          "predicted": 3401,
+          "correct": 2473,
+          "precision": 72.71,
+          "recall": 59.06,
+          "f1": 65.18
+        },
+        "MICRO": {
+          "gold": 17977,
+          "predicted": 15716,
+          "correct": 12460,
+          "precision": 79.28,
+          "recall": 69.31,
+          "f1": 73.96
+        }
+      }
+    },
+    {
+      "epoch": 59,
+      "dev_loss": 0.10235767713511852,
+      "dev_prf": {
+        "kasra": {
+          "gold": 9529,
+          "predicted": 8486,
+          "correct": 7121,
+          "precision": 83.91,
+          "recall": 74.73,
+          "f1": 79.06
+        },
+        "damma": {
+          "gold": 4261,
+          "predicted": 3771,
+          "correct": 2855,
+          "precision": 75.71,
+          "recall": 67.0,
+          "f1": 71.09
+        },
+        "fatha": {
+          "gold": 4187,
+          "predicted": 3381,
+          "correct": 2455,
+          "precision": 72.61,
+          "recall": 58.63,
+          "f1": 64.88
+        },
+        "MICRO": {
+          "gold": 17977,
+          "predicted": 15638,
+          "correct": 12431,
+          "precision": 79.49,
+          "recall": 69.15,
+          "f1": 73.96
+        }
+      }
+    },
+    {
+      "epoch": 60,
+      "dev_loss": 0.1025163318018784,
+      "dev_prf": {
+        "kasra": {
+          "gold": 9529,
+          "predicted": 8569,
+          "correct": 7154,
+          "precision": 83.49,
+          "recall": 75.08,
+          "f1": 79.06
+        },
+        "damma": {
+          "gold": 4261,
+          "predicted": 3840,
+          "correct": 2884,
+          "precision": 75.1,
+          "recall": 67.68,
+          "f1": 71.2
+        },
+        "fatha": {
+          "gold": 4187,
+          "predicted": 3437,
+          "correct": 2484,
+          "precision": 72.27,
+          "recall": 59.33,
+          "f1": 65.16
+        },
+        "MICRO": {
+          "gold": 17977,
+          "predicted": 15846,
+          "correct": 12522,
+          "precision": 79.02,
+          "recall": 69.66,
+          "f1": 74.04
+        }
+      }
+    }
+  ],
+  "wall_seconds": 3043.4,
+  "fine_tune": {
+    "seed": 42,
+    "epochs": 2,
+    "learning_rate": 1e-05,
+    "training_articles": 603,
+    "heldout_articles": 82,
+    "corpus_license": "CC BY-SA 4.0",
+    "corpus_source": "Cipher filtered Indic Wikipedia Kashmiri subset",
+    "baseline_heldout": {
+      "kasra": {
+        "precision": 0.4987,
+        "recall": 0.4312,
+        "f1": 0.4625,
+        "predicted": 371,
+        "gold": 429
+      },
+      "damma": {
+        "precision": 0.4643,
+        "recall": 0.5603,
+        "f1": 0.5078,
+        "predicted": 280,
+        "gold": 232
+      },
+      "fatha": {
+        "precision": 0.5586,
+        "recall": 0.4443,
+        "f1": 0.4949,
+        "predicted": 478,
+        "gold": 601
+      },
+      "micro": {
+        "precision": 0.5155,
+        "recall": 0.4612,
+        "f1": 0.4868,
+        "predicted": 1129,
+        "gold": 1262
+      }
+    },
+    "history": [
+      {
+        "epoch": 1,
+        "loss": 0.17130179989796418,
+        "metrics": {
+          "kasra": {
+            "precision": 0.5994,
+            "recall": 0.4359,
+            "f1": 0.5047,
+            "predicted": 312,
+            "gold": 429
+          },
+          "damma": {
+            "precision": 0.5217,
+            "recall": 0.5172,
+            "f1": 0.5195,
+            "predicted": 230,
+            "gold": 232
+          },
+          "fatha": {
+            "precision": 0.6967,
+            "recall": 0.4626,
+            "f1": 0.556,
+            "predicted": 399,
+            "gold": 601
+          },
+          "micro": {
+            "precision": 0.6217,
+            "recall": 0.4635,
+            "f1": 0.5311,
+            "predicted": 941,
+            "gold": 1262
+          }
+        }
+      },
+      {
+        "epoch": 2,
+        "loss": 0.15911004119194472,
+        "metrics": {
+          "kasra": {
+            "precision": 0.6129,
+            "recall": 0.4872,
+            "f1": 0.5429,
+            "predicted": 341,
+            "gold": 429
+          },
+          "damma": {
+            "precision": 0.5502,
+            "recall": 0.4957,
+            "f1": 0.5215,
+            "predicted": 209,
+            "gold": 232
+          },
+          "fatha": {
+            "precision": 0.7113,
+            "recall": 0.5125,
+            "f1": 0.5957,
+            "predicted": 433,
+            "gold": 601
+          },
+          "micro": {
+            "precision": 0.6429,
+            "recall": 0.5008,
+            "f1": 0.563,
+            "predicted": 983,
+            "gold": 1262
+          }
+        }
+      }
+    ],
+    "selected_checkpoint": "best held-out micro-F1; domain-specific validation only",
+    "base_checkpoint": "Aju360/kathe-r11-restorer r11b_dense.pt",
+    "base_checkpoint_sha256": "c74531297b4df3f35c33a4b36f23163c11f246ff4c31eae38a23feb91cb8dae2",
+    "upstream_code_commit": "6e290e922454439c0d0e8132070fa87cd355260f"
+  }
+}
