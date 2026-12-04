@@ -15,6 +15,7 @@ import {
 } from '../lib/hybridTranslator';
 import { normalizeTranslationText } from '../lib/hybridTranslator';
 import { restoreKashmiriDiacritics } from '../lib/kashmiriDiacriticRestorer';
+import { TranslationServiceError } from '../lib/gradioTranslation.js';
 import {
   serverTranslate,
   offlineTranslate,
@@ -45,7 +46,7 @@ export const TranslatorView: React.FC<TranslatorViewProps> = ({ words, englishTo
   const [sourceText, setSourceText] = useState('');
   const [translatedText, setTranslatedText] = useState('');
   const [isTranslating, setIsTranslating] = useState(false);
-  const [liveTranslateEnabled, setLiveTranslateEnabled] = useState(true);
+  const [liveTranslateEnabled, setLiveTranslateEnabled] = useState(false);
   const [liveStatus, setLiveStatus] = useState('Ready');
   const [useOfflineModel, setUseOfflineModel] = useState(false);
   const [offlineStatus, setOfflineStatus] = useState('Not downloaded · first download is large');
@@ -188,7 +189,8 @@ export const TranslatorView: React.FC<TranslatorViewProps> = ({ words, englishTo
   const translateCurrent = useCallback(
     async (automatic = false) => {
       const text = sourceText.trim();
-      if (!text) return;
+      if (!text || abortControllerRef.current) return;
+      clearTimeout(liveTimerRef.current);
 
       if (direction === 'ks-en' && !/\p{Script=Arabic}/u.test(text)) {
         setTranslationNote(
@@ -207,6 +209,7 @@ export const TranslatorView: React.FC<TranslatorViewProps> = ({ words, englishTo
       try {
         // 1. Check reviewed memory first
         const memory = await getTranslationMemory();
+        controller.signal.throwIfAborted();
         if (memory) {
           const memoryMatch = findMemoryMatch(memory, text, direction);
           if (memoryMatch) {
@@ -257,6 +260,7 @@ export const TranslatorView: React.FC<TranslatorViewProps> = ({ words, englishTo
             console.warn('OPUS exact-match memory unavailable:', error);
           }
         }
+        controller.signal.throwIfAborted();
         const opusIndex = direction === 'en-ks'
           ? opusMemoryRef.current?.englishToKashmiri
           : opusMemoryRef.current?.kashmiriToEnglish;
@@ -280,6 +284,7 @@ export const TranslatorView: React.FC<TranslatorViewProps> = ({ words, englishTo
           if (!isOfflineModelReady()) {
             await loadOfflineTranslator(setOfflineStatus);
           }
+          controller.signal.throwIfAborted();
           serverOutput = await offlineTranslate(text, direction, setOfflineStatus);
           grammar = analyzeSentence(text, direction).summary;
           dictCtx = 'Offline model result. Dictionary matches remain available on this device.';
@@ -293,6 +298,7 @@ export const TranslatorView: React.FC<TranslatorViewProps> = ({ words, englishTo
           [serverOutput, normalized, romanized, grammar, dictCtx] = res;
         }
 
+        controller.signal.throwIfAborted();
         const grammarOutput = applyGrammarOutput(serverOutput, text, direction);
         const fallback = applyUnknownEnglishFallback(text, grammarOutput);
         let finalOutput = fallback.text;
@@ -306,6 +312,7 @@ export const TranslatorView: React.FC<TranslatorViewProps> = ({ words, englishTo
           }
         }
 
+        controller.signal.throwIfAborted();
         setTranslatedText(finalOutput);
         setGrammarNote(grammar || analyzeSentence(text, direction).summary);
         setDictionaryContext(
@@ -320,11 +327,14 @@ export const TranslatorView: React.FC<TranslatorViewProps> = ({ words, englishTo
           }${restoredVowels ? 'Kashmiri short-vowel marks were added as a best-effort pass. ' : ''}Automatic translation—check grammar, names and meaning with a fluent speaker.`
         );
       } catch (err: any) {
-        if (err.name === 'AbortError') {
-          setTranslationNote('The server request timed out or was stopped. Try again.');
+        if (controller.signal.aborted) return;
+        if (err instanceof TranslationServiceError && err.code === 'RATE_LIMITED') {
+          setTranslatedText('');
+          setTranslationNote(err.message);
         } else {
           // Attempt dictionary draft fallback
           const memory = await getTranslationMemory().catch(() => null);
+          if (controller.signal.aborted) return;
           const draft = memory ? dictionaryDraft(memory, text, direction) : null;
           if (draft) {
             setTranslatedText(draft.output);
@@ -334,7 +344,7 @@ export const TranslatorView: React.FC<TranslatorViewProps> = ({ words, englishTo
               }`
             );
             setTranslationNote(
-              'Server unavailable. This is a dictionary-assisted word draft, not a grammatical sentence translation; have a fluent speaker review it.'
+              'Neural translation unavailable. This is a dictionary-assisted word draft, not a grammatical sentence translation; have a fluent speaker review it.'
             );
           } else {
             setTranslatedText('');
@@ -342,9 +352,11 @@ export const TranslatorView: React.FC<TranslatorViewProps> = ({ words, englishTo
           }
         }
       } finally {
-        abortControllerRef.current = null;
-        setIsTranslating(false);
-        setLiveStatus('Ready');
+        if (abortControllerRef.current === controller) {
+          abortControllerRef.current = null;
+          setIsTranslating(false);
+          setLiveStatus('Ready');
+        }
       }
     },
     [sourceText, direction, useOfflineModel, englishTokens, getTranslationMemory]
@@ -377,7 +389,7 @@ export const TranslatorView: React.FC<TranslatorViewProps> = ({ words, englishTo
     }
     setIsTranslating(false);
     setLiveStatus('Ready');
-    setTranslationNote('Stopped. The server request was cancelled.');
+    setTranslationNote('Stopped waiting for this translation.');
   };
 
   const handleSwapLanguages = () => {

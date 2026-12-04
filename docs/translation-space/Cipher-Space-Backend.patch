@@ -1,0 +1,61 @@
+--- a/server.py
++++ b/server.py
+@@ -1,4 +1,6 @@
+ import json
++import logging
++from threading import Lock
+ import os
+ import re
+ import unicodedata
+@@ -217,6 +219,11 @@
+ 
+ # NLLB-200 is public and supports both kas_Arab and eng_Latn in one model.
+ tokenizer, model = load_model(MODEL_REPO)
++# The translate endpoint and both chat events reach this same NLLB pipeline.
++# lru_cache does not serialize concurrent misses. Guard the mutable src_lang,
++# fast tokenizer's internal settings, generation, and decoding as one operation.
++NLLB_INFERENCE_LOCK = Lock()
++TRANSLATION_LOG = logging.getLogger("koshur_lughat.translation")
+ 
+ def split_for_model(text: str, max_chars: int = 280):
+     """Keep long requests inside NLLB's context without silent truncation."""
+@@ -241,16 +248,19 @@
+     """Translate with a bounded cache so repeated live requests stay responsive."""
+     outputs = []
+     for chunk in split_for_model(text):
+-        tokenizer.src_lang = source
+-        inputs = tokenizer([chunk], truncation=False, padding="longest", return_tensors="pt", return_attention_mask=True).to(DEVICE)
+-        forced_bos = tokenizer.convert_tokens_to_ids(target)
+-        with torch.no_grad():
+-            generated = model.generate(**inputs, forced_bos_token_id=forced_bos, use_cache=True, max_new_tokens=256, num_beams=3, num_return_sequences=1)
+-        outputs.append(tokenizer.batch_decode(generated, skip_special_tokens=True, clean_up_tokenization_spaces=True)[0].strip())
++        with NLLB_INFERENCE_LOCK:
++            tokenizer.src_lang = source
++            inputs = tokenizer([chunk], truncation=False, padding="longest", return_tensors="pt", return_attention_mask=True).to(DEVICE)
++            forced_bos = tokenizer.convert_tokens_to_ids(target)
++            with torch.no_grad():
++                generated = model.generate(**inputs, forced_bos_token_id=forced_bos, use_cache=True, max_new_tokens=256, num_beams=3, num_return_sequences=1)
++            outputs.append(tokenizer.batch_decode(generated, skip_special_tokens=True, clean_up_tokenization_spaces=True)[0].strip())
+     return " ".join(part for part in outputs if part).strip()
+ 
+ def _translate_impl(text: str, direction: str):
+     """Translate one sentence with real normalization, grammar review and output repair."""
++    if direction not in ("Kashmiri → English", "English → Kashmiri"):
++        raise gr.Error("Choose a supported translation direction.")
+     if not text or not text.strip():
+         return "", "", "", "", ""
+     if len(text) > 1000:
+@@ -271,8 +281,12 @@
+ def translate(text: str, direction: str):
+     try:
+         return _translate_impl(text, direction)
++    except gr.Error:
++        raise
+     except Exception as exc:
+-        return f"Translation error: {type(exc).__name__}: {exc}", "", "", "", ""
++        # Never put exception text into a success response or log user input.
++        TRANSLATION_LOG.warning("NLLB translation failed (%s)", type(exc).__name__)
++        raise gr.Error("Translation is temporarily unavailable. Please try again.") from None
+ 
+ # ---------------------------------------------------------
+ # KoshurGPT (Qwen 2.5 + Bolbosh Speech) Extension
