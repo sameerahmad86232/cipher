@@ -8,6 +8,7 @@ to govern resulting weights; the output adapter is not an MIT model release.
 import hashlib
 import json
 import os
+import re
 import shutil
 from collections import Counter
 from pathlib import Path
@@ -25,7 +26,7 @@ DATA = Path(os.getenv("CIPHER_DATA_DIR", ROOT / "training-data"))
 OUT = Path(os.getenv("OUTPUT_DIR", "/kaggle/working/cipher-koshur-sarvam"))
 MODEL_ID = os.getenv("BASE_MODEL", "Jibby1729/Koshur-Sarvam-4B")
 SEED = 2603
-EVAL_MAX = int(os.getenv("EVAL_MAX", "16"))
+EVAL_MAX = int(os.getenv("EVAL_MAX", "64"))
 
 if not torch.cuda.is_available():
     raise SystemExit("CUDA GPU required; no training was started.")
@@ -38,13 +39,23 @@ def normalize(s):
 def script_ok(s):
     return any("\u0600" <= c <= "\u06ff" or "\u0750" <= c <= "\u077f" for c in s)
 
-def hash_group(text):
-    return int(hashlib.sha256(normalize(text).casefold().encode()).hexdigest()[:8], 16) % 10
-
 def is_pair(en, ks):
     en, ks = normalize(en), normalize(ks)
     return (3 <= len(en.split()) <= 100 and 2 <= len(ks.split()) <= 120
             and script_ok(ks) and en.casefold() != ks.casefold())
+
+def is_clean_pair(en, ks):
+    """Reject markup and template fragments that caused degenerate generations."""
+    en, ks = normalize(en), normalize(ks)
+    if not is_pair(en, ks):
+        return False
+    if "{" in en or "}" in en or "{" in ks or "}" in ks:
+        return False
+    if re.search(r"</?[A-Za-z][^>]*>", en) or re.search(r"</?[A-Za-z][^>]*>", ks):
+        return False
+    if "http://" in en.casefold() or "https://" in en.casefold():
+        return False
+    return True
 
 # Keep only source-attested licensed parallel data. No OCR, auto-translated,
 # gated BPCC/Qamar rows, dictionary glosses, or monolingual corpus are included.
@@ -59,7 +70,7 @@ for line in silver_file.read_text(encoding="utf-8").splitlines():
     if row.get("license") not in {"CC BY-SA 4.0", "CC BY 3.0", "CC0 1.0", "CC0"}:
         continue
     en, ks = normalize(row.get("english")), normalize(row.get("kashmiri"))
-    if is_pair(en, ks):
+    if is_clean_pair(en, ks):
         silver.append({"english": en, "kashmiri": ks, "tier": "licensed-silver",
                        "source": row.get("source"), "license": row["license"]})
 
@@ -74,13 +85,12 @@ if gold_file.exists():
         if row.get("humanReview") != "approved-by-project-owner" or row.get("status") != "user-reviewed":
             continue
         en, ks = normalize(row.get("english")), normalize(row.get("kashmiri"))
-        if is_pair(en, ks):
+        if is_clean_pair(en, ks):
             src = row.get("source") or {}
             gold.append({"english": en, "kashmiri": ks, "tier": "owner-approved",
                          "source": src.get("name"), "license": src.get("license")})
 
-# Deduplicate repeated translation strings, reserve a deterministic 10% English
-# group holdout, and ensure evaluation English doesn't leak into train.
+# Deduplicate repeated translation strings.
 seen = set()
 def unique(rows):
     result = []
@@ -91,17 +101,32 @@ def unique(rows):
             result.append(row)
     return result
 silver, gold = unique(silver), unique(gold)
-eval_rows = [r for r in silver + gold if hash_group(r["english"]) == 0]
-eval_sources = {r["english"].casefold() for r in eval_rows}
-train_rows = [r for r in silver + gold if hash_group(r["english"]) != 0
-              and r["english"].casefold() not in eval_sources]
+train_rows = silver + gold
 gold_train = [r for r in train_rows if r["tier"] == "owner-approved"]
 silver_train = [r for r in train_rows if r["tier"] == "licensed-silver"]
 # Repeat human-approved pairs to give them influence without misrepresenting
 # them as a large corpus. Keep total human share capped at approximately 20%.
 gold_repeat = min(8, max(1, len(silver_train) // max(1, len(gold_train)) // 4))
 train_rows = silver_train + gold_train * gold_repeat
-if len(silver_train) < 500 or len(gold_train) < 20 or len(eval_rows) < 50:
+
+# Use the corpus's separately reserved evaluation file, never the training split.
+eval_file = DATA / "opus-en-ks/evaluation-silver.jsonl"
+if not eval_file.exists():
+    raise SystemExit(f"Missing independent evaluation file: {eval_file}")
+train_english = {r["english"].casefold() for r in train_rows}
+eval_rows = []
+for line in eval_file.read_text(encoding="utf-8").splitlines():
+    if not line.strip():
+        continue
+    row = json.loads(line)
+    if row.get("license") not in {"CC BY-SA 4.0", "CC BY 3.0", "CC0 1.0", "CC0"}:
+        continue
+    en, ks = normalize(row.get("english")), normalize(row.get("kashmiri"))
+    if is_clean_pair(en, ks) and en.casefold() not in train_english:
+        eval_rows.append({"english": en, "kashmiri": ks, "tier": "independent-evaluation",
+                          "source": row.get("source"), "license": row["license"]})
+eval_rows = unique(eval_rows)
+if len(silver_train) < 500 or len(gold_train) < 20 or len(eval_rows) < EVAL_MAX:
     raise SystemExit(f"Insufficient clean data: silver={len(silver_train)}, gold={len(gold_train)}, eval={len(eval_rows)}")
 
 OUT.mkdir(parents=True, exist_ok=True)
@@ -166,11 +191,21 @@ def generate(text):
     stop_ids = list(dict.fromkeys([int(end_of_turn), int(tok.eos_token_id)]))
     with torch.no_grad():
         output = model.generate(**inputs, max_new_tokens=192, num_beams=1, do_sample=False,
+                                repetition_penalty=1.1, no_repeat_ngram_size=3,
                                 eos_token_id=stop_ids, pad_token_id=tok.pad_token_id)
     return tok.decode(output[0, inputs["input_ids"].shape[1]:], skip_special_tokens=True).strip()
 
 # Measure before/after with the same deterministic held-out examples.
-scored_eval = eval_rows[:EVAL_MAX]
+# Deterministic source-stratified subset from the independent evaluation split.
+by_source = {}
+for row in eval_rows:
+    by_source.setdefault(row["source"], []).append(row)
+scored_eval = []
+for source in sorted(by_source):
+    quota = max(1, round(EVAL_MAX * len(by_source[source]) / len(eval_rows)))
+    rows = sorted(by_source[source], key=lambda r: hashlib.sha256(r["english"].casefold().encode()).hexdigest())
+    scored_eval.extend(rows[:quota])
+scored_eval = scored_eval[:EVAL_MAX]
 before = [generate(r["english"]) for r in scored_eval]
 before_chrf = sacrebleu.corpus_chrf(before, [[r["kashmiri"] for r in scored_eval]]).score
 trainer.train()
@@ -180,20 +215,25 @@ after_bleu = sacrebleu.corpus_bleu(post, [[r["kashmiri"] for r in scored_eval]])
 model.save_pretrained(OUT / "adapter")
 tok.save_pretrained(OUT / "tokenizer")
 base_snapshot = snapshot_download(MODEL_ID, allow_patterns=["LICENSE", "NOTICE", "Gemma_Terms_of_Use.txt", "Gemma_Prohibited_Use_Policy.txt"])
-for name in os.listdir(base_snapshot):
-    shutil.copy2(Path(base_snapshot) / name, OUT / name)
+for name in ["LICENSE", "NOTICE", "Gemma_Terms_of_Use.txt", "Gemma_Prohibited_Use_Policy.txt"]:
+    source = Path(base_snapshot) / name
+    if source.is_file():
+        shutil.copy2(source, OUT / name)
+shutil.rmtree(OUT / "checkpoints", ignore_errors=True)
 
 report = {
     "candidate": MODEL_ID, "method": "4-bit NF4 QLoRA", "seed": SEED,
     "trainingRowsSilver": len(silver_train), "trainingRowsOwnerApprovedUnique": len(gold_train),
     "ownerApprovedRepeatFactor": gold_repeat, "trainingRowsTotal": len(train_rows),
-    "heldOutRows": len(eval_rows), "scoredHeldOutRows": len(scored_eval),
+    "independentHeldOutRows": len(eval_rows), "scoredHeldOutRows": len(scored_eval),
     "silverLicenses": dict(Counter(r["license"] for r in silver_train)),
     "metrics": {"heldoutChrF_before": before_chrf, "heldoutChrF_after": after_chrf,
                 "heldoutBLEU_after": after_bleu},
     "samples": [{"english": r["english"], "reference": r["kashmiri"],
-                 "before": b, "after": a}
-                for r, b, a in zip(scored_eval[:40], before[:40], post[:40])],
+                 "before": b, "after": a, "source": r["source"], "license": r["license"]}
+                for r, b, a in zip(scored_eval[:64], before[:64], post[:64])],
+    "generationControls": {"repetitionPenalty": 1.1, "noRepeatNgramSize": 3,
+                           "evaluationSourceCounts": dict(Counter(r["source"] for r in scored_eval))},
     "license": "GPL-3.0 plus Gemma Terms of Use, inherited from the base model",
     "productionDeployed": False,
     "humanReviewRequired": True,
