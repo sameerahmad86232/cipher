@@ -1,0 +1,2 @@
+AI4Bharat Rasa, https://huggingface.co/datasets/ai4bharat/Rasa, CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
+Female Kashmiri clips; 48 kHz source resampled to 22,050 Hz mono PCM to match Bolbosh. Source transcript retained in manifest. 3 owner-matched preview clips are in the test set; all other clip transcriptions are source-provided, not owner-reviewed. Do not train on test.txt.
