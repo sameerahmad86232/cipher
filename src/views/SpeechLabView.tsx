@@ -2,8 +2,9 @@ import React, { useEffect, useRef, useState } from 'react';
 import { normalizeKashmiriTranscript } from '../lib/kashmiriText';
 
 type ServiceState = 'checking' | 'ready' | 'offline';
-type SpeechModel = 'v2' | 'v4';
+type SpeechModel = 'v2' | 'v4' | 'indic';
 const MODEL_REPOS: Record<SpeechModel, string> = {
+  indic: 'ai4bharat/indic-conformer-600m-multilingual (ks, rnnt)',
   v2: 'Sameer0313/kashmiri-whisper-lora-v2',
   v4: 'Sameer0313/kashmiri-whisper-lora-v4-candidate',
 };
@@ -15,8 +16,10 @@ export const SpeechLabView: React.FC = () => {
     return stored.includes('hf.space') || stored.includes('huggingface.co') ? '' : stored;
   });
   const [service, setService] = useState<ServiceState>('checking');
-  const [serviceMessage, setServiceMessage] = useState('Checking the Whisper service…');
-  const [speechModel, setSpeechModel] = useState<SpeechModel>('v4');
+  const [serviceMessage, setServiceMessage] = useState('Checking speech services…');
+  const [speechModel, setSpeechModel] = useState<SpeechModel>('indic');
+  const [indicAvailable, setIndicAvailable] = useState(false);
+  const [v2Available, setV2Available] = useState(false);
   const [v4Available, setV4Available] = useState(false);
   const [audio, setAudio] = useState<File | null>(null);
   const [audioUrl, setAudioUrl] = useState('');
@@ -39,17 +42,19 @@ export const SpeechLabView: React.FC = () => {
   };
 
   const checkService = async () => {
-    setService('checking'); setServiceMessage('Checking the Whisper service…');
+    setService('checking'); setServiceMessage('Checking speech services…');
+    setIndicAvailable(false); setV2Available(false); setV4Available(false);
     try {
       const ep = endpoint.trim().replace(/\/$/, '');
       if (isGradio()) {
         const response = await fetch(`${ep}/gradio_api/info`, { signal: AbortSignal.timeout(15000) });
         const data = await response.json();
         const hasEndpoint = Boolean(data?.named_endpoints?.['/transcribe_kashmiri']);
-        if (!hasEndpoint) throw new Error('Colab server missing /transcribe_kashmiri endpoint');
+        const indicReady = Boolean(data?.named_endpoints?.['/transcribe_indicconformer']);
         const v4Ready = Boolean(data?.named_endpoints?.['/transcribe_kashmiri_v4']);
-        setV4Available(v4Ready);
-        setSpeechModel(v4Ready ? 'v4' : 'v2');
+        if (!hasEndpoint && !v4Ready && !indicReady) throw new Error('No supported speech endpoint found');
+        setIndicAvailable(indicReady); setV2Available(hasEndpoint); setV4Available(v4Ready);
+        setSpeechModel(indicReady ? 'indic' : v4Ready ? 'v4' : 'v2');
         setService('ready'); setServiceMessage('Google Colab Kashmiri AI GPU Server is ready');
         return;
       }
@@ -57,8 +62,9 @@ export const SpeechLabView: React.FC = () => {
       const data = await response.json();
       if (!response.ok || !data.ready) throw new Error(data.detail || 'Model is not ready');
       const v4Ready = Boolean(data.models?.v4);
-      setV4Available(v4Ready);
-      setSpeechModel(v4Ready ? 'v4' : 'v2');
+      const indicReady = Boolean(data.models?.indic);
+      setIndicAvailable(indicReady); setV2Available(Boolean(data.models?.v2)); setV4Available(v4Ready);
+      setSpeechModel(indicReady ? 'indic' : v4Ready ? 'v4' : 'v2');
       setService('ready'); setServiceMessage(`${data.model || 'Kashmiri Whisper'} is ready`);
     } catch (reason) {
       setService('offline'); setServiceMessage(reason instanceof Error ? reason.message : 'Speech service is offline');
@@ -147,7 +153,7 @@ export const SpeechLabView: React.FC = () => {
         const serverPath = upJson?.[0];
         if (!serverPath) throw new Error('Colab server rejected audio upload');
 
-        const gradioEndpoint = speechModel === 'v4' ? 'transcribe_kashmiri_v4' : 'transcribe_kashmiri';
+        const gradioEndpoint = speechModel === 'indic' ? 'transcribe_indicconformer' : speechModel === 'v4' ? 'transcribe_kashmiri_v4' : 'transcribe_kashmiri';
         const queueRes = await fetch(`${ep}/gradio_api/call/${gradioEndpoint}`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
@@ -179,6 +185,7 @@ export const SpeechLabView: React.FC = () => {
         text = String(data.text || '').trim();
       }
 
+      if (speechModel === 'indic' && /[\u0900-\u097f]/u.test(text)) throw new Error('The model returned non-Kashmiri script. No transliteration was applied.');
       text = normalizeKashmiriTranscript(text);
       setTranscript(text); setModelTranscript(text);
       setEnglishTranslation('');
@@ -207,7 +214,7 @@ export const SpeechLabView: React.FC = () => {
 
   return <section className="speech-lab" aria-labelledby="speech-lab-title">
     <div className="speech-hero">
-      <div><p className="eyebrow">Kashmiri speech recognition</p><h1 id="speech-lab-title">Large V3 Turbo speech lab</h1><p className="speech-intro">Compare the stable v2 adapter with the experimental v4 real-speech candidate. Your audio is sent only to the configured inference service.</p></div>
+      <div><p className="eyebrow">Kashmiri speech recognition</p><h1 id="speech-lab-title">Kashmiri Speech Lab</h1><p className="speech-intro">Speak or upload audio and receive native Kashmiri Perso-Arabic text. IndicConformer 600M uses RNNT decoding; Whisper models remain available when their service is online. Audio is sent to the selected inference service.</p></div>
       <div className={`service-pill ${service}`} role="status"><span aria-hidden="true"/><div><strong>{service === 'ready' ? 'Model online' : service === 'checking' ? 'Checking model' : 'Model offline'}</strong><small>{serviceMessage}</small></div></div>
     </div>
     <div className="speech-grid">
@@ -215,8 +222,9 @@ export const SpeechLabView: React.FC = () => {
         <span className="step-number">01</span><h2>Provide a voice sample</h2><p>Speak naturally in Kashmiri. Clear recordings between 3 and 30 seconds work best.</p>
         <fieldset className="speech-model-picker">
           <legend>Model to test</legend>
-          <label><input type="radio" name="speech-model" value="v2" checked={speechModel === 'v2'} onChange={() => { setSpeechModel('v2'); setTranscript(''); setModelTranscript(''); }}/><span><strong>v2 fallback</strong><small>Previous production model</small></span></label>
-          <label className={!v4Available ? 'is-disabled' : ''}><input type="radio" name="speech-model" value="v4" checked={speechModel === 'v4'} disabled={!v4Available} onChange={() => { setSpeechModel('v4'); setTranscript(''); setModelTranscript(''); }}/><span><strong>v4 recommended</strong><small>{v4Available ? 'Best controlled WER and CER' : 'Model service starting'}</small></span></label>
+          <label className={!indicAvailable ? 'is-disabled' : ''}><input type="radio" name="speech-model" value="indic" checked={speechModel === 'indic'} disabled={!indicAvailable || transcribing} onChange={() => { setSpeechModel('indic'); setTranscript(''); setModelTranscript(''); setEnglishTranslation(''); }}/><span><strong>IndicConformer 600M · RNNT</strong><small>{indicAvailable ? 'Native Kashmiri (ks-Arab)' : 'Inference service not yet available'}</small></span></label>
+          <label className={!v2Available ? 'is-disabled' : ''}><input type="radio" name="speech-model" value="v2" disabled={!v2Available || transcribing} checked={speechModel === 'v2'} onChange={() => { setSpeechModel('v2'); setTranscript(''); setModelTranscript(''); }}/><span><strong>v2 fallback</strong><small>Previous production model</small></span></label>
+          <label className={!v4Available ? 'is-disabled' : ''}><input type="radio" name="speech-model" value="v4" checked={speechModel === 'v4'} disabled={!v4Available || transcribing} onChange={() => { setSpeechModel('v4'); setTranscript(''); setModelTranscript(''); }}/><span><strong>v4 recommended</strong><small>{v4Available ? 'Best controlled WER and CER' : 'Model service starting'}</small></span></label>
         </fieldset>
         <div className={`record-orbit ${recording ? 'is-recording' : ''}`}><button className="record-button" type="button" onClick={recording ? stopRecording : startRecording} aria-label={recording ? 'Stop recording' : 'Start recording'}><span>{recording ? '■' : '●'}</span></button><strong>{recording ? clock(seconds) : 'Record'}</strong></div>
         <div className="audio-divider"><span>or upload audio</span></div>
@@ -237,7 +245,7 @@ export const SpeechLabView: React.FC = () => {
           spellCheck={false}
         />
         {error && <div className="speech-error" role="alert">{error}</div>}
-        <button className="transcribe-button" type="button" onClick={transcribe} disabled={!audio || transcribing || service !== 'ready'}>{transcribing ? `Transcribing with ${speechModel}…` : `Transcribe with ${speechModel}`}</button>
+        <button className="transcribe-button" type="button" onClick={transcribe} disabled={!audio || transcribing || service !== 'ready' || (speechModel === 'indic' ? !indicAvailable : speechModel === 'v4' ? !v4Available : !v2Available)}>{transcribing ? `Transcribing with ${speechModel === 'indic' ? 'IndicConformer' : speechModel}…` : `Transcribe with ${speechModel === 'indic' ? 'IndicConformer' : speechModel}`}</button>
         {transcript && <button className="copy-transcript" type="button" onClick={() => navigator.clipboard.writeText(transcript)}>Copy transcription</button>}
         {modelTranscript && transcript.trim() !== modelTranscript.trim() && (
           <button className="copy-transcript" type="button" onClick={downloadCorrection}>Download correction for retraining</button>

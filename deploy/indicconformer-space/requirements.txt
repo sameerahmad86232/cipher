@@ -1,0 +1,8 @@
+gradio>=5.49,<6
+transformers>=4.49,<5
+torch>=2.5,<3
+torchaudio>=2.5,<3
+onnxruntime==1.20.1
+onnx==1.20.1
+numpy>=1.26,<2
+sentencepiece
