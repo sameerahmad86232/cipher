@@ -1,6 +1,8 @@
 import { normalizeWhisperTranscript } from './_kashmiriSpeech.js';
 
 const SPACE = 'https://sameer0313-koshur-lughat.hf.space';
+// Separate public Space; no authentication token is forwarded to a configurable URL.
+const INDIC_SPACE = 'https://sameer0313-cipher-kashmiri-stt.hf.space';
 const MAX_BYTES = 3 * 1024 * 1024;
 export const config = { maxDuration: 300 };
 
@@ -12,10 +14,10 @@ const spaceHeaders = (extra = {}) => ({
   ...extra,
 });
 
-async function readEventResult(eventId, endpoint) {
+async function readEventResult(eventId, endpoint, space = SPACE) {
   const upstream = await fetch(
-    `${SPACE}/gradio_api/call/${endpoint}/${encodeURIComponent(eventId)}`,
-    { headers: spaceHeaders(), signal: timeoutSignal(285000) }
+    `${space}/gradio_api/call/${endpoint}/${encodeURIComponent(eventId)}`,
+    { headers: space === SPACE ? spaceHeaders() : {}, signal: timeoutSignal(285000) }
   );
   if (!upstream.ok) throw new Error(`Inference queue returned ${upstream.status}`);
   const stream = await upstream.text();
@@ -36,12 +38,12 @@ async function readEventResult(eventId, endpoint) {
   return String(payload?.[0] || '').trim();
 }
 
-async function transcribe(bytes, mimeType, fileName, endpoint) {
+async function transcribe(bytes, mimeType, fileName, endpoint, space = SPACE) {
   const upload = new FormData();
   upload.append('files', new Blob([bytes], { type: mimeType }), fileName);
-  const uploadResponse = await fetch(`${SPACE}/gradio_api/upload`, {
+  const uploadResponse = await fetch(`${space}/gradio_api/upload`, {
     method: 'POST',
-    headers: spaceHeaders(),
+    headers: space === SPACE ? spaceHeaders() : {},
     body: upload,
     signal: timeoutSignal(60000),
   });
@@ -50,9 +52,9 @@ async function transcribe(bytes, mimeType, fileName, endpoint) {
   const path = uploaded?.[0];
   if (!path) throw new Error('The speech service did not accept the audio file');
 
-  const queueResponse = await fetch(`${SPACE}/gradio_api/call/${endpoint}`, {
+  const queueResponse = await fetch(`${space}/gradio_api/call/${endpoint}`, {
     method: 'POST',
-    headers: spaceHeaders({ 'Content-Type': 'application/json' }),
+    headers: space === SPACE ? spaceHeaders({ 'Content-Type': 'application/json' }) : { 'Content-Type': 'application/json' },
     body: JSON.stringify({
       data: [{
         path,
@@ -66,38 +68,41 @@ async function transcribe(bytes, mimeType, fileName, endpoint) {
   if (!queueResponse.ok) throw new Error(`Inference request returned ${queueResponse.status}`);
   const queued = await queueResponse.json();
   if (!queued?.event_id) throw new Error('The speech service did not queue the request');
-  return readEventResult(queued.event_id, endpoint);
+  return readEventResult(queued.event_id, endpoint, space);
 }
 
 export default async function handler(request, response) {
   response.setHeader('Cache-Control', 'no-store');
   if (request.method === 'GET') {
-    try {
-      const upstream = await fetch(`${SPACE}/gradio_api/info`, {
-        headers: spaceHeaders(),
-        signal: timeoutSignal(15000),
-      });
-      const data = await upstream.json();
-      const ready = Boolean(data?.named_endpoints?.['/transcribe_kashmiri']);
-      const v4Ready = Boolean(data?.named_endpoints?.['/transcribe_kashmiri_v4']);
-      return response.status(ready ? 200 : 503).json({
-        ready,
-        model: 'Kashmiri Whisper v4 · held-out CER 37.16% · WER 76.99%',
-        models: { v2: ready, v4: v4Ready },
-      });
-    } catch (error) {
-      return response.status(503).json({
-        ready: false,
-        detail: error instanceof Error ? error.message : 'GPU service unavailable',
-      });
-    }
+    const getInfo = async (space) => {
+      try {
+        const upstream = await fetch(`${space}/gradio_api/info`, {
+          headers: space === SPACE ? spaceHeaders() : {},
+          signal: timeoutSignal(15000),
+        });
+        if (!upstream.ok) return {};
+        return (await upstream.json())?.named_endpoints || {};
+      } catch { return {}; }
+    };
+    const [whisper, indic] = await Promise.all([getInfo(SPACE), getInfo(INDIC_SPACE)]);
+    const models = {
+      v2: Boolean(whisper['/transcribe_kashmiri']),
+      v4: Boolean(whisper['/transcribe_kashmiri_v4']),
+      indic: Boolean(indic['/transcribe_indicconformer']),
+    };
+    const ready = Object.values(models).some(Boolean);
+    return response.status(ready ? 200 : 503).json({
+      ready, models,
+      model: models.indic ? 'IndicConformer 600M · RNNT' : 'Kashmiri Whisper',
+      ...(!ready ? { detail: 'Speech inference services are unavailable' } : {}),
+    });
   }
   if (request.method !== 'POST') return response.status(405).json({ error: 'Method not allowed' });
 
   try {
     const { audioBase64, mimeType = 'audio/webm', fileName = 'recording.webm', model = 'v2', fast = false } = request.body || {};
-    if (!['v2', 'v4'].includes(model)) return response.status(400).json({ error: 'Unknown speech model' });
-    const endpoint = model === 'v4'
+    if (!['v2', 'v4', 'indic'].includes(model)) return response.status(400).json({ error: 'Unknown speech model' });
+    const endpoint = model === 'indic' ? 'transcribe_indicconformer' : model === 'v4'
       ? fast ? 'transcribe_kashmiri_v4_fast' : 'transcribe_kashmiri_v4'
       : fast ? 'transcribe_kashmiri_fast' : 'transcribe_kashmiri';
     if (typeof audioBase64 !== 'string' || !audioBase64) return response.status(400).json({ error: 'Audio is required' });
@@ -108,7 +113,8 @@ export default async function handler(request, response) {
     let lastError;
     for (let attempt = 1; attempt <= MAX_QUEUE_ATTEMPTS; attempt += 1) {
       try {
-        const rawText = await transcribe(bytes, mimeType, fileName, endpoint);
+        const rawText = await transcribe(bytes, mimeType, fileName, endpoint, model === 'indic' ? INDIC_SPACE : SPACE);
+        if (model === 'indic' && /[\u0900-\u097f]/u.test(rawText)) throw new Error('IndicConformer returned non-Kashmiri script. No transliteration was applied.');
         const text = normalizeWhisperTranscript(rawText);
         return response.status(200).json({ text, rawText, normalized: text !== rawText, language: 'ks-Arab', fileName, model, fast: Boolean(fast), attempts: attempt });
       } catch (error) {
