@@ -325,27 +325,38 @@ def _detect_columns(column_names: list[str]) -> tuple[str | None, str | None, st
 
 
 def prepare_dataset(args: argparse.Namespace) -> dict[str, Any]:
+    import shutil
     import numpy as np
     import soundfile as sf
     from datasets import Audio, load_dataset
 
     output = args.output.resolve()
     wav_dir = output / "wavs"
+    replay_pool_dir = output / "wavs_replay_pool"
     wav_dir.mkdir(parents=True, exist_ok=True)
+    replay_pool_dir.mkdir(parents=True, exist_ok=True)
 
     studio_set = {int(s.strip()) for s in args.studio_speakers.split(",") if s.strip()}
     excluded_styles = {s.strip() for s in args.exclude_styles.split(",") if s.strip()}
+    max_replay_pool = args.max_replay_pool
+    if args.max_studio_clips:
+        max_replay_pool = min(
+            max_replay_pool,
+            max(100, int(args.max_studio_clips * max(args.replay_ratio, 0.0) * 2)),
+        )
 
     studio_candidates: list[dict[str, Any]] = []
     replay_candidates: list[dict[str, Any]] = []
     rejections: Counter[str] = Counter()
     seen_hashes: set[str] = set()
     speaker_raw_counts: Counter[str] = Counter()
+    clip_counter = 0
 
     def iter_hf_splits():
         for rev in (args.revision, "main"):
             rev_loaded = False
-            for split_name in ("train", "validation", "val", "test"):
+            # Never ingest held-out "test" split into training/validation preparation.
+            for split_name in ("train", "validation", "val"):
                 try:
                     ds = load_dataset(
                         args.dataset_id,
@@ -371,7 +382,9 @@ def prepare_dataset(args: argparse.Namespace) -> dict[str, Any]:
         ds = ds.cast_column(audio_col, Audio(decode=False))
 
         for row in ds:
-            if args.max_studio_clips and len(studio_candidates) >= args.max_studio_clips and args.replay_ratio <= 0:
+            if args.max_studio_clips and len(studio_candidates) >= args.max_studio_clips and (
+                args.replay_ratio <= 0 or len(replay_candidates) >= max_replay_pool
+            ):
                 break
             spk = infer_speaker_id(row, speaker_col=speaker_col, audio_col=audio_col)
             speaker_raw_counts[str(spk)] += 1
@@ -385,7 +398,8 @@ def prepare_dataset(args: argparse.Namespace) -> dict[str, Any]:
             if is_studio and args.max_studio_clips and len(studio_candidates) >= args.max_studio_clips:
                 rejections["studio_cap_reached"] += 1
                 continue
-            if not is_studio and args.max_studio_clips and len(replay_candidates) >= max(100, int(args.max_studio_clips * args.replay_ratio * 2)):
+            if not is_studio and len(replay_candidates) >= max_replay_pool:
+                rejections["replay_pool_full"] += 1
                 continue
             if is_excluded_style(row, audio_col=audio_col, excluded_styles=excluded_styles):
                 rejections["excluded_style"] += 1
@@ -416,11 +430,18 @@ def prepare_dataset(args: argparse.Namespace) -> dict[str, Any]:
                 continue
             seen_hashes.add(dedup_key)
 
+            stem = f"bolbosh_{'s' if is_studio else 'r'}_{spk:03d}_{clip_counter:05d}"
+            clip_counter += 1
+            target_dir = wav_dir if is_studio else replay_pool_dir
+            wav_path = target_dir / f"{stem}.wav"
+            sf.write(wav_path, np.clip(clean_audio, -1.0, 1.0), SAMPLE_RATE, subtype="PCM_16")
+
             item = {
+                "stem": stem,
+                "wav_path": wav_path,
                 "speaker": spk,
                 "is_studio": is_studio,
                 "text": text,
-                "audio": clean_audio,
                 "duration": duration,
                 "contrast_db": contrast_db,
                 "digest": audio_digest,
@@ -437,12 +458,19 @@ def prepare_dataset(args: argparse.Namespace) -> dict[str, Any]:
             break
 
     if not loaded_any or not studio_candidates:
+        shutil.rmtree(replay_pool_dir, ignore_errors=True)
         raise SystemExit(f"No studio utterances collected from {args.dataset_id}. Rejections: {dict(rejections)}")
 
-    # Sort replay candidates by highest contrast/cleanliness and keep configured ratio
+    # Sort replay candidates by highest contrast/cleanliness, move winners to wav_dir, and delete pool
     replay_target = int(len(studio_candidates) * max(0.0, args.replay_ratio))
     replay_candidates.sort(key=lambda x: x["contrast_db"], reverse=True)
     selected_replay = replay_candidates[:replay_target]
+    for item in selected_replay:
+        dest = wav_dir / f"{item['stem']}.wav"
+        shutil.move(str(item["wav_path"]), str(dest))
+        item["wav_path"] = dest
+    shutil.rmtree(replay_pool_dir, ignore_errors=True)
+
     selected = studio_candidates + selected_replay
 
     splits: dict[str, list[str]] = {"train": [], "val": [], "test": []}
@@ -452,11 +480,9 @@ def prepare_dataset(args: argparse.Namespace) -> dict[str, Any]:
     durations: list[float] = []
     diacritic_count = 0
 
-    for idx, item in enumerate(selected):
-        stem = f"bolbosh_{'s' if item['is_studio'] else 'r'}_{item['speaker']:03d}_{idx:05d}"
-        wav_path = wav_dir / f"{stem}.wav"
-        sf.write(wav_path, np.clip(item["audio"], -1.0, 1.0), SAMPLE_RATE, subtype="PCM_16")
-
+    for item in selected:
+        stem = item["stem"]
+        wav_path = item["wav_path"]
         split = stable_split(item["text"], item["digest"])
         line = f"{wav_path}|{item['speaker']}|{item['text']}"
         splits[split].append(line)
@@ -516,6 +542,7 @@ def main() -> None:
     parser.add_argument("--repo-dir", type=Path, default=None, help="Bolbosh repository root")
     parser.add_argument("--studio-speakers", default="422,423")
     parser.add_argument("--replay-ratio", type=float, default=0.15)
+    parser.add_argument("--max-replay-pool", type=int, default=3000)
     parser.add_argument("--exclude-styles", default="")
     parser.add_argument("--min-seconds", type=float, default=1.2)
     parser.add_argument("--max-seconds", type=float, default=16.0)

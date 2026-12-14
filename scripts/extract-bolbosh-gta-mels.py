@@ -17,22 +17,26 @@ from pathlib import Path
 from typing import Any
 
 
-def parse_filelist(paths: list[Path]) -> list[tuple[Path, int, str]]:
+def parse_filelist_grouped(paths: list[Path]) -> tuple[list[tuple[Path, int, str]], list[list[tuple[str, str]]]]:
     entries: list[tuple[Path, int, str]] = []
+    grouped: list[list[tuple[str, str]]] = []
     seen_stems: set[str] = set()
     for path in paths:
         if not path.is_file():
             raise FileNotFoundError(f"Filelist not found: {path}")
+        group: list[tuple[str, str]] = []
         for line in path.read_text(encoding="utf-8").splitlines():
             if not line.strip():
                 continue
             wav_str, spk_str, text = line.split("|", 2)
             wav_path = Path(wav_str)
+            group.append((wav_path.stem, text))
             if wav_path.stem in seen_stems:
                 continue
             seen_stems.add(wav_path.stem)
             entries.append((wav_path, int(spk_str), text))
-    return entries
+        grouped.append(group)
+    return entries, grouped
 
 
 def extract_gta_mels(args: argparse.Namespace) -> dict[str, Any]:
@@ -60,7 +64,7 @@ def extract_gta_mels(args: argparse.Namespace) -> dict[str, Any]:
     output_dir = args.output_mels_dir.resolve()
     output_dir.mkdir(parents=True, exist_ok=True)
 
-    entries = parse_filelist(args.filelists)
+    entries, grouped = parse_filelist_grouped(args.filelists)
     if args.max_clips > 0:
         entries = entries[: args.max_clips]
     if not entries:
@@ -70,6 +74,7 @@ def extract_gta_mels(args: argparse.Namespace) -> dict[str, Any]:
     skipped_existing = 0
     failed: list[dict[str, str]] = []
     l1_diffs: list[float] = []
+    verified_stems: set[str] = set()
 
     n_fft = 1024
     n_mels = 80
@@ -83,6 +88,7 @@ def extract_gta_mels(args: argparse.Namespace) -> dict[str, Any]:
         out_path = output_dir / f"{wav_path.stem}.npy"
         if out_path.is_file() and not args.overwrite:
             skipped_existing += 1
+            verified_stems.add(wav_path.stem)
             continue
         try:
             audio, sr = sf.read(wav_path, dtype="float32", always_2d=False)
@@ -168,6 +174,7 @@ def extract_gta_mels(args: argparse.Namespace) -> dict[str, Any]:
             tmp_path = out_path.with_suffix(".tmp.npy")
             np.save(tmp_path, gta_np.astype(np.float32))
             tmp_path.replace(out_path)
+            verified_stems.add(wav_path.stem)
             processed += 1
             if processed % 250 == 0 or idx == len(entries):
                 print(
@@ -177,6 +184,26 @@ def extract_gta_mels(args: argparse.Namespace) -> dict[str, Any]:
         except Exception as exc:
             failed.append({"wav": str(wav_path), "error": repr(exc)})
 
+    first_parent = args.filelists[0].resolve().parent
+    if args.write_bigvgan_lists is not None:
+        lists_dir = args.write_bigvgan_lists.resolve()
+    elif (first_parent / "bigvgan-train.txt").is_file() or (first_parent / "bigvgan-val.txt").is_file():
+        lists_dir = first_parent
+    else:
+        lists_dir = output_dir
+    lists_dir.mkdir(parents=True, exist_ok=True)
+
+    train_lines = [f"{stem}|{text}" for stem, text in grouped[0] if stem in verified_stems]
+    (lists_dir / "bigvgan-gta-train.txt").write_text(
+        "\n".join(train_lines) + ("\n" if train_lines else ""), encoding="utf-8"
+    )
+    val_lines: list[str] = []
+    if len(grouped) >= 2:
+        val_lines = [f"{stem}|{text}" for stem, text in grouped[1] if stem in verified_stems]
+        (lists_dir / "bigvgan-gta-val.txt").write_text(
+            "\n".join(val_lines) + ("\n" if val_lines else ""), encoding="utf-8"
+        )
+
     report = {
         "checkpoint": str(args.checkpoint),
         "steps": args.steps,
@@ -184,6 +211,10 @@ def extract_gta_mels(args: argparse.Namespace) -> dict[str, Any]:
         "totalEntries": len(entries),
         "processed": processed,
         "skippedExisting": skipped_existing,
+        "verifiedStems": len(verified_stems),
+        "bigvganTrainCount": len(train_lines),
+        "bigvganValCount": len(val_lines),
+        "listsDir": str(lists_dir),
         "failedCount": len(failed),
         "failedExamples": failed[:20],
         "meanMelL1VsGroundTruth": round(sum(l1_diffs) / len(l1_diffs), 5) if l1_diffs else None,
@@ -203,6 +234,7 @@ def main() -> None:
     parser.add_argument("--checkpoint", type=Path, required=True)
     parser.add_argument("--filelists", nargs="+", type=Path, required=True)
     parser.add_argument("--output-mels-dir", type=Path, default=Path("/content/bolbosh-pro-data/gta_mels"))
+    parser.add_argument("--write-bigvgan-lists", type=Path, default=None)
     parser.add_argument("--steps", type=int, default=20)
     parser.add_argument("--temperature", type=float, default=0.667)
     parser.add_argument("--device", default="")

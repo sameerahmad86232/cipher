@@ -31,6 +31,7 @@ prep_data = load_module("prepare_bolbosh_pro_data", "prepare-bolbosh-pro-data.py
 patch_bolbosh = load_module("patch_bolbosh_pro", "patch-bolbosh-pro.py")
 patch_bigvgan = load_module("patch_bigvgan_colab", "patch-bigvgan-colab.py")
 infer_mod = load_module("bolbosh_pro_infer", "bolbosh_pro_infer.py")
+kaggle_runner = load_module("kaggle_api_runner", "kaggle_api_runner.py")
 
 
 class SyntaxAndNotebookTests(unittest.TestCase):
@@ -42,6 +43,7 @@ class SyntaxAndNotebookTests(unittest.TestCase):
             SCRIPTS / "extract-bolbosh-gta-mels.py",
             SCRIPTS / "patch-bigvgan-colab.py",
             SCRIPTS / "bolbosh_pro_infer.py",
+            SCRIPTS / "kaggle_api_runner.py",
             SCRIPTS / "test-bolbosh-pro-pipeline.py",
         ]
         for path in targets:
@@ -344,6 +346,55 @@ class InferAndReportTests(unittest.TestCase):
         )
         self.assertIn("<audio controls", html_doc)
         self.assertIn("01_stock_hifigan", html_doc)
+
+
+class KaggleKernelAndRunnerTests(unittest.TestCase):
+    def test_kaggle_kernels_metadata_and_notebooks(self) -> None:
+        expected_kernels = [
+            ("kaggle-bolbosh-pro-quickwin-eval", "sameerahmadnajar/bolbosh-pro-quickwin-eval", "Bolbosh Pro QuickWin Eval"),
+            ("kaggle-bolbosh-pro-acoustic-train", "sameerahmadnajar/bolbosh-pro-acoustic-train", "Bolbosh Pro Acoustic Train"),
+            ("kaggle-bolbosh-pro-bigvgan-gta", "sameerahmadnajar/bolbosh-pro-bigvgan-gta", "Bolbosh Pro BigVGAN GTA"),
+        ]
+        for folder_name, expected_id, expected_title in expected_kernels:
+            kdir = ROOT / folder_name
+            meta = json.loads((kdir / "kernel-metadata.json").read_text(encoding="utf-8"))
+            self.assertEqual(meta["id"], expected_id)
+            self.assertEqual(meta["title"], expected_title)
+            self.assertEqual(expected_title.lower().replace(" ", "-"), expected_id.split("/", 1)[1])
+            self.assertTrue(meta["enable_gpu"])
+            self.assertTrue(meta["enable_internet"])
+            self.assertEqual(meta["kernel_type"], "notebook")
+
+            nb = json.loads((kdir / meta["code_file"]).read_text(encoding="utf-8"))
+            self.assertEqual(nb.get("nbformat"), 4)
+            code_cells = [c for c in nb.get("cells", []) if c.get("cell_type") == "code"]
+            self.assertGreaterEqual(len(code_cells), 4)
+            for idx, cell in enumerate(code_cells, 1):
+                src = "".join(cell["source"])
+                self.assertTrue(src.strip())
+                ast.parse(src, filename=f"{folder_name}_cell_{idx}.py")
+
+            payload = kaggle_runner.build_push_payload(kdir)
+            self.assertEqual(payload["slug"], expected_id)
+            self.assertEqual(payload["newTitle"], expected_title)
+            self.assertTrue(payload["enableGpu"])
+            self.assertTrue(payload["enableInternet"])
+            pushed_nb = json.loads(payload["text"])
+            for cell in pushed_nb["cells"]:
+                self.assertIsInstance(cell["source"], str)
+
+    def test_kaggle_log_parser_and_ref_parser(self) -> None:
+        self.assertEqual(
+            kaggle_runner.parse_user_slug("sameerahmadnajar/bolbosh-pro-quickwin-eval"),
+            ("sameerahmadnajar", "bolbosh-pro-quickwin-eval"),
+        )
+        raw_log = json.dumps({"stream_name": "stdout", "time": 1.2, "data": "hello\nworld\n"})
+        parsed = kaggle_runner.parse_kaggle_log(raw_log)
+        self.assertEqual(parsed, ["[stdout] hello", "[stdout] world"])
+
+    def test_prepare_excludes_hf_test_split(self) -> None:
+        src = (SCRIPTS / "prepare-bolbosh-pro-data.py").read_text(encoding="utf-8")
+        self.assertIn('for split_name in ("train", "validation", "val"):', src)
 
 
 if __name__ == "__main__":

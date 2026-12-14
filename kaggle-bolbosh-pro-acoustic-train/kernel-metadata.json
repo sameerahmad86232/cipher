@@ -1,0 +1,14 @@
+{
+  "id": "sameerahmadnajar/bolbosh-pro-acoustic-train",
+  "title": "Bolbosh Pro Acoustic Train",
+  "code_file": "kaggle-bolbosh-pro-acoustic-train.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_internet": true,
+  "dataset_sources": [],
+  "competition_sources": [],
+  "kernel_sources": [],
+  "model_sources": []
+}
