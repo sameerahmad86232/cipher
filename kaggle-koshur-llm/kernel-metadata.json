@@ -1,0 +1,14 @@
+{
+  "id": "sameerahmadnajar/koshur-qwen3-llm",
+  "title": "Koshur Qwen3 Kashmiri LLM",
+  "code_file": "kaggle-koshur-llm.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_internet": true,
+  "dataset_sources": [],
+  "competition_sources": [],
+  "kernel_sources": [],
+  "model_sources": []
+}
