@@ -179,6 +179,46 @@ def classify_by_centroids(
     return None
 
 
+def compute_centroid_thresholds(
+    inter_cos: float,
+    male_sims: list[float],
+    female_sims: list[float],
+) -> tuple[float, float, dict[str, float]]:
+    """Validate Male/Female centroid separation and derive adaptive cosine thresholds."""
+    if not male_sims or not female_sims:
+        raise ValueError("Insufficient similarity samples to compute centroid thresholds")
+
+    male_sorted = sorted(float(x) for x in male_sims)
+    female_sorted = sorted(float(x) for x in female_sims)
+    male_intra = sum(male_sorted) / len(male_sorted)
+    female_intra = sum(female_sorted) / len(female_sorted)
+    male_p10 = male_sorted[int(0.10 * (len(male_sorted) - 1))]
+    female_p10 = female_sorted[int(0.10 * (len(female_sorted) - 1))]
+    inter = float(inter_cos)
+    separation = min(male_intra, female_intra) - inter
+
+    if inter >= 0.92 or separation < 0.08:
+        raise ValueError(
+            f"RASA Male/Female centroids not separated: inter_cos={inter:.3f}, "
+            f"male_intra={male_intra:.3f}, female_intra={female_intra:.3f}, "
+            f"separation={separation:.3f}"
+        )
+
+    male_thr = min(male_intra - 0.02, max(0.75, inter + 0.04, min(0.88, male_p10 - 0.02)))
+    female_thr = min(female_intra - 0.02, max(0.75, inter + 0.04, min(0.88, female_p10 - 0.02)))
+    stats = {
+        "interCos": round(inter, 4),
+        "separation": round(separation, 4),
+        "maleIntraCos": round(male_intra, 4),
+        "femaleIntraCos": round(female_intra, 4),
+        "maleP10": round(male_p10, 4),
+        "femaleP10": round(female_p10, 4),
+        "maleThr": round(male_thr, 4),
+        "femaleThr": round(female_thr, 4),
+    }
+    return male_thr, female_thr, stats
+
+
 def _decode_audio_bytes(audio_obj: Any) -> tuple[Any, int]:
     import numpy as np
     import soundfile as sf
@@ -363,13 +403,10 @@ def _compute_wavlm_embedding(feat_extractor: Any, wavlm_model: Any, y_22k: Any, 
 
     # 22050 -> 16000 exact ratio 320 / 441
     y_16k = resample_poly(y_22k, 320, 441).astype(np.float32)
-    inputs = feat_extractor(y_16k, sampling_rate=16000, return_tensors="pt", padding=True)
+    inputs = feat_extractor(y_16k, sampling_rate=16000, return_tensors="pt", padding=False)
     input_values = inputs.input_values.to(device)
-    attn_mask = inputs.get("attention_mask")
-    if attn_mask is not None:
-        attn_mask = attn_mask.to(device)
     with torch.inference_mode():
-        emb = wavlm_model(input_values=input_values, attention_mask=attn_mask).embeddings.squeeze(0)
+        emb = wavlm_model(input_values=input_values).embeddings.squeeze(0)
     vec = emb.float().cpu().numpy()
     norm = float(np.linalg.norm(vec))
     return (vec / max(norm, 1e-8)).astype(np.float32)
@@ -423,7 +460,10 @@ def prepare_dataset_centroid(
     tmp_shards = output / "tmp_shards"
     replay_pool_dir = output / "wavs_replay_pool"
     wav_dir.mkdir(parents=True, exist_ok=True)
+    for stale_wav in wav_dir.glob("bolbosh_*.wav"):
+        stale_wav.unlink(missing_ok=True)
     tmp_shards.mkdir(parents=True, exist_ok=True)
+    shutil.rmtree(replay_pool_dir, ignore_errors=True)
     replay_pool_dir.mkdir(parents=True, exist_ok=True)
 
     val_shards = sorted(f for f in all_files if f.startswith("data/validation-") and f.endswith(".parquet"))
@@ -522,29 +562,59 @@ def prepare_dataset_centroid(
 
     male_embs = np.stack([c["emb"] for c in male_seed], axis=0)
     female_embs = np.stack([c["emb"] for c in female_seed], axis=0)
+    male_c0 = male_embs.mean(axis=0)
+    male_c0 = male_c0 / max(float(np.linalg.norm(male_c0)), 1e-8)
+    female_c0 = female_embs.mean(axis=0)
+    female_c0 = female_c0 / max(float(np.linalg.norm(female_c0)), 1e-8)
+
+    male_refined = sorted(
+        [c for c in val_candidates if float(np.dot(c["emb"], male_c0) - np.dot(c["emb"], female_c0)) > 0.0],
+        key=lambda c: float(np.dot(c["emb"], male_c0) - np.dot(c["emb"], female_c0)),
+        reverse=True,
+    )[:250]
+    female_refined = sorted(
+        [c for c in val_candidates if float(np.dot(c["emb"], female_c0) - np.dot(c["emb"], male_c0)) > 0.0],
+        key=lambda c: float(np.dot(c["emb"], female_c0) - np.dot(c["emb"], male_c0)),
+        reverse=True,
+    )[:250]
+    if len(male_refined) < 25 or len(female_refined) < 25:
+        raise SystemExit(
+            f"Insufficient refined RASA centroids in validation split: male={len(male_refined)} female={len(female_refined)}"
+        )
+
+    male_embs = np.stack([c["emb"] for c in male_refined], axis=0)
+    female_embs = np.stack([c["emb"] for c in female_refined], axis=0)
     male_centroid = male_embs.mean(axis=0)
-    male_centroid = male_centroid / np.linalg.norm(male_centroid)
+    male_centroid = male_centroid / max(float(np.linalg.norm(male_centroid)), 1e-8)
     female_centroid = female_embs.mean(axis=0)
-    female_centroid = female_centroid / np.linalg.norm(female_centroid)
+    female_centroid = female_centroid / max(float(np.linalg.norm(female_centroid)), 1e-8)
 
     inter_cos = float(np.dot(male_centroid, female_centroid))
-    male_sims = male_embs @ male_centroid
-    female_sims = female_embs @ female_centroid
-    male_thr = max(0.65, min(0.76, float(np.percentile(male_sims, 10)) - 0.03))
-    female_thr = max(0.65, min(0.76, float(np.percentile(female_sims, 10)) - 0.03))
+    all_male_sims: list[float] = []
+    all_female_sims: list[float] = []
+    for c in val_candidates:
+        cos_m = float(np.dot(c["emb"], male_centroid))
+        cos_f = float(np.dot(c["emb"], female_centroid))
+        if cos_m >= cos_f:
+            all_male_sims.append(cos_m)
+        else:
+            all_female_sims.append(cos_f)
+
+    try:
+        male_thr, female_thr, thr_stats = compute_centroid_thresholds(inter_cos, all_male_sims, all_female_sims)
+    except ValueError as exc:
+        raise SystemExit(str(exc))
+
     centroid_stats = {
         "maleSeeds": len(male_seed),
         "femaleSeeds": len(female_seed),
-        "interCos": round(inter_cos, 4),
-        "maleIntraCos": round(float(np.mean(male_sims)), 4),
-        "femaleIntraCos": round(float(np.mean(female_sims)), 4),
-        "maleThr": round(male_thr, 4),
-        "femaleThr": round(female_thr, 4),
+        "valCleanCount": len(val_candidates),
+        "valMaleNearest": len(all_male_sims),
+        "valFemaleNearest": len(all_female_sims),
         "margin": args.centroid_margin,
+        **thr_stats,
     }
-    print("[centroid] Validation centroids:", json.dumps(centroid_stats))
-    if inter_cos >= 0.70:
-        raise SystemExit(f"RASA Male/Female centroids too close: inter_cos={inter_cos:.3f}")
+    print("[centroid] Validation centroids:", json.dumps(centroid_stats), flush=True)
 
     val_selected: list[dict[str, Any]] = []
     val_counts: Counter[int] = Counter()
@@ -562,7 +632,7 @@ def prepare_dataset_centroid(
         c["is_studio"] = True
         val_selected.append(c)
 
-    del val_candidates, male_seed, female_seed, male_embs, female_embs
+    del val_candidates, male_seed, female_seed, male_refined, female_refined, male_embs, female_embs, male_c0, female_c0
     gc.collect()
 
     # Pass 2: Train shards (extract Studio RASA 422 & 423 + optional clean multi-speaker replay)

@@ -177,6 +177,30 @@ class DataPrepTests(unittest.TestCase):
         # Low-cosine IndicVoices speaker rejected
         self.assertIsNone(prep_data.classify_by_centroids(0.55, 0.30, 0.70, 0.70, 0.08))
 
+    def test_compute_centroid_thresholds(self) -> None:
+        inter_cos = 0.7761
+        male_sims = [0.94 + 0.004 * i for i in range(11)]
+        female_sims = [0.89 + 0.007 * i for i in range(11)]
+        male_thr, female_thr, stats = prep_data.compute_centroid_thresholds(
+            inter_cos, male_sims, female_sims
+        )
+        self.assertGreater(male_thr, inter_cos)
+        self.assertGreater(female_thr, inter_cos)
+        self.assertLess(male_thr, stats["maleIntraCos"])
+        self.assertLess(female_thr, stats["femaleIntraCos"])
+        self.assertGreater(stats["separation"], 0.10)
+
+        self.assertEqual(prep_data.classify_by_centroids(0.96, 0.77, male_thr, female_thr, 0.08), 422)
+        self.assertEqual(prep_data.classify_by_centroids(0.76, 0.93, male_thr, female_thr, 0.08), 423)
+        # Ambiguous / non-RASA clip below adaptive threshold or margin rejected
+        self.assertIsNone(prep_data.classify_by_centroids(0.84, 0.78, male_thr, female_thr, 0.08))
+        self.assertIsNone(prep_data.classify_by_centroids(0.78, 0.62, male_thr, female_thr, 0.08))
+
+        with self.assertRaises(ValueError):
+            prep_data.compute_centroid_thresholds(0.93, male_sims, female_sims)
+        with self.assertRaises(ValueError):
+            prep_data.compute_centroid_thresholds(0.86, [0.91, 0.92], [0.90, 0.91])
+
 
 class UpstreamPatcherTests(unittest.TestCase):
     def test_patch_bolbosh_pro_and_idempotency(self) -> None:
