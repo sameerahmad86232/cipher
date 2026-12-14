@@ -1,0 +1,15 @@
+{
+  "id": "sameerahmadnajar/kashmiri-svara-studio-tts-v1",
+  "title": "Kashmiri Svara Studio TTS v1",
+  "code_file": "kaggle-kashmiri-svara-studio-v1.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": true,
+  "machine_shape": "NvidiaTeslaT4",
+  "enable_internet": true,
+  "dataset_sources": [],
+  "competition_sources": [],
+  "kernel_sources": [],
+  "model_sources": []
+}
