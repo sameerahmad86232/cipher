@@ -278,18 +278,22 @@ def _load_bigvgan_vocoder(
             raise FileNotFoundError(
                 f"BigVGAN config.json required alongside local checkpoint: {cfg_file}"
             )
-        h = AttrDict(_json.loads(cfg_file.read_text(encoding="utf-8")))
-        model = BigVGAN(h, use_cuda_kernel=use_cuda_kernel).to(device)
-        state = torch.load(candidate, map_location=device, weights_only=False)
-        model.load_state_dict(state["generator"] if "generator" in state else state)
-        model.eval()
-        try:
-            model.remove_weight_norm()
-        except ValueError:
-            pass
-        return model
+        weights_file = candidate
+    else:
+        from huggingface_hub import hf_hub_download
 
-    model = BigVGAN.from_pretrained(ckpt_or_repo, use_cuda_kernel=use_cuda_kernel).to(device)
+        cfg_file = Path(hf_hub_download(repo_id=ckpt_or_repo, filename="config.json"))
+        weights_file = Path(hf_hub_download(repo_id=ckpt_or_repo, filename="bigvgan_generator.pt"))
+
+    h = AttrDict(_json.loads(cfg_file.read_text(encoding="utf-8")))
+    model = BigVGAN(h, use_cuda_kernel=use_cuda_kernel).to(device)
+    state = torch.load(weights_file, map_location=device, weights_only=False)
+    state_dict = state["generator"] if "generator" in state else state
+    try:
+        model.load_state_dict(state_dict)
+    except RuntimeError:
+        model.remove_weight_norm()
+        model.load_state_dict(state_dict)
     model.eval()
     try:
         model.remove_weight_norm()
