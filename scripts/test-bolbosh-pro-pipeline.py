@@ -169,6 +169,14 @@ class DataPrepTests(unittest.TestCase):
         self.assertEqual(s1, s2)
         self.assertIn(s1, {"train", "val", "test"})
 
+    def test_classify_by_centroids(self) -> None:
+        self.assertEqual(prep_data.classify_by_centroids(0.84, 0.42, 0.70, 0.70, 0.08), 422)
+        self.assertEqual(prep_data.classify_by_centroids(0.41, 0.85, 0.70, 0.70, 0.08), 423)
+        # Ambiguous margin rejected
+        self.assertIsNone(prep_data.classify_by_centroids(0.75, 0.71, 0.70, 0.70, 0.08))
+        # Low-cosine IndicVoices speaker rejected
+        self.assertIsNone(prep_data.classify_by_centroids(0.55, 0.30, 0.70, 0.70, 0.08))
+
 
 class UpstreamPatcherTests(unittest.TestCase):
     def test_patch_bolbosh_pro_and_idempotency(self) -> None:

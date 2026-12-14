@@ -164,6 +164,21 @@ def stable_split(text: str, audio_digest: str) -> str:
     return "train"
 
 
+def classify_by_centroids(
+    cos_m: float,
+    cos_f: float,
+    male_thr: float,
+    female_thr: float,
+    margin: float = 0.08,
+) -> int | None:
+    """Classify an utterance to Studio RASA Male (422) or Female (423) using cosine thresholds."""
+    if cos_m >= male_thr and (cos_m - cos_f) >= margin:
+        return 422
+    if cos_f >= female_thr and (cos_f - cos_m) >= margin:
+        return 423
+    return None
+
+
 def _decode_audio_bytes(audio_obj: Any) -> tuple[Any, int]:
     import numpy as np
     import soundfile as sf
@@ -324,11 +339,441 @@ def _detect_columns(column_names: list[str]) -> tuple[str | None, str | None, st
     return audio_col, text_col, speaker_col
 
 
+def _extract_f0_median(y_22k: Any, sample_rate: int = SAMPLE_RATE) -> float | None:
+    import librosa
+    import numpy as np
+
+    if len(y_22k) < 2048:
+        return None
+    f0 = librosa.yin(y_22k, fmin=60.0, fmax=400.0, sr=sample_rate, frame_length=2048, hop_length=512)
+    rms = librosa.feature.rms(y=y_22k, frame_length=2048, hop_length=512)[0]
+    n = min(len(f0), len(rms))
+    f0, rms = f0[:n], rms[:n]
+    peak_rms = float(np.max(rms)) if n else 0.0
+    voiced = f0[(rms >= 0.15 * peak_rms) & (f0 >= 65.0) & (f0 <= 380.0)]
+    if voiced.size < 5:
+        return None
+    return float(np.median(voiced))
+
+
+def _compute_wavlm_embedding(feat_extractor: Any, wavlm_model: Any, y_22k: Any, device: Any) -> Any:
+    import numpy as np
+    import torch
+    from scipy.signal import resample_poly
+
+    # 22050 -> 16000 exact ratio 320 / 441
+    y_16k = resample_poly(y_22k, 320, 441).astype(np.float32)
+    inputs = feat_extractor(y_16k, sampling_rate=16000, return_tensors="pt", padding=True)
+    input_values = inputs.input_values.to(device)
+    attn_mask = inputs.get("attention_mask")
+    if attn_mask is not None:
+        attn_mask = attn_mask.to(device)
+    with torch.inference_mode():
+        emb = wavlm_model(input_values=input_values, attention_mask=attn_mask).embeddings.squeeze(0)
+    vec = emb.float().cpu().numpy()
+    norm = float(np.linalg.norm(vec))
+    return (vec / max(norm, 1e-8)).astype(np.float32)
+
+
+def _write_manifests_and_report(
+    args: argparse.Namespace,
+    output: Path,
+    splits: dict[str, list[str]],
+    studio_splits: dict[str, list[str]],
+    bigvgan_splits: dict[str, list[str]],
+    report: dict[str, Any],
+) -> dict[str, Any]:
+    for split_name, lines in splits.items():
+        (output / f"{split_name}.txt").write_text("\n".join(lines) + ("\n" if lines else ""), encoding="utf-8")
+    for split_name, lines in studio_splits.items():
+        (output / f"studio-{split_name}.txt").write_text("\n".join(lines) + ("\n" if lines else ""), encoding="utf-8")
+    for split_name, lines in bigvgan_splits.items():
+        (output / f"bigvgan-{split_name}.txt").write_text("\n".join(lines) + ("\n" if lines else ""), encoding="utf-8")
+
+    if args.repo_dir:
+        data_dir = args.repo_dir.resolve() / "data" / "Kashmiri"
+        data_dir.mkdir(parents=True, exist_ok=True)
+        (data_dir / "train.txt").write_text((output / "train.txt").read_text(encoding="utf-8"), encoding="utf-8")
+        (data_dir / "val.txt").write_text((output / "val.txt").read_text(encoding="utf-8"), encoding="utf-8")
+
+    (output / "preparation-report.json").write_text(
+        json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+    )
+    print(json.dumps(report, ensure_ascii=False, indent=2))
+    return report
+
+
+def prepare_dataset_centroid(
+    args: argparse.Namespace,
+    revision: str,
+    all_files: list[str],
+) -> dict[str, Any]:
+    """Curate Studio RASA 422/423 speakers from speakerless Bolbosh parquet shards via F0 + WavLM centroids."""
+    import gc
+    import shutil
+    import numpy as np
+    import pyarrow.parquet as pq
+    import soundfile as sf
+    import torch
+    from huggingface_hub import hf_hub_download
+    from transformers import AutoModelForAudioXVector, Wav2Vec2FeatureExtractor
+
+    output = args.output.resolve()
+    wav_dir = output / "wavs"
+    tmp_shards = output / "tmp_shards"
+    replay_pool_dir = output / "wavs_replay_pool"
+    wav_dir.mkdir(parents=True, exist_ok=True)
+    tmp_shards.mkdir(parents=True, exist_ok=True)
+    replay_pool_dir.mkdir(parents=True, exist_ok=True)
+
+    val_shards = sorted(f for f in all_files if f.startswith("data/validation-") and f.endswith(".parquet"))
+    train_shards = sorted(f for f in all_files if f.startswith("data/train-") and f.endswith(".parquet"))
+    if not val_shards or not train_shards:
+        raise SystemExit(f"Missing validation/train parquet shards in {args.dataset_id}: val={len(val_shards)} train={len(train_shards)}")
+
+    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    wavlm_id = "microsoft/wavlm-base-plus-sv"
+    print(f"[centroid] Loading {wavlm_id} on {device} (val_shards={len(val_shards)}, train_shards={len(train_shards)})")
+    feat_extractor = Wav2Vec2FeatureExtractor.from_pretrained(wavlm_id)
+    wavlm_model = AutoModelForAudioXVector.from_pretrained(wavlm_id).to(device).eval()
+
+    rejections: Counter[str] = Counter()
+    seen_hashes: set[str] = set()
+    val_candidates: list[dict[str, Any]] = []
+    clip_counter = 0
+
+    # Pass 1: Validation shards (100% Studio RASA Male 422 & Female 423)
+    for shard_name in val_shards:
+        shard_path = Path(
+            hf_hub_download(
+                args.dataset_id,
+                repo_type="dataset",
+                filename=shard_name,
+                revision=revision,
+                local_dir=str(tmp_shards),
+            )
+        )
+        try:
+            pq_file = pq.ParquetFile(shard_path)
+            for batch in pq_file.iter_batches(batch_size=32, columns=["audio", "text"]):
+                for row in batch.to_pylist():
+                    text = normalize_bolbosh_text(row.get("text"))
+                    if not is_valid_kashmiri_text(text):
+                        rejections["val_invalid_text"] += 1
+                        continue
+                    try:
+                        raw_audio, raw_sr = _decode_audio_bytes(row.get("audio"))
+                        clean_audio, duration, contrast_db = process_waveform(
+                            raw_audio,
+                            raw_sr,
+                            min_seconds=args.min_seconds,
+                            max_seconds=args.max_seconds,
+                            min_contrast_db=args.min_contrast_db,
+                        )
+                    except Exception as exc:
+                        rejections[f"val_{exc if isinstance(exc, ValueError) else 'decode_error'}"] += 1
+                        continue
+
+                    audio_digest = hashlib.sha256(clean_audio.tobytes()).hexdigest()
+                    dedup_key = f"val:{text}:{audio_digest[:16]}"
+                    if dedup_key in seen_hashes:
+                        rejections["val_duplicate"] += 1
+                        continue
+                    seen_hashes.add(dedup_key)
+
+                    f0 = _extract_f0_median(clean_audio, SAMPLE_RATE)
+                    emb = _compute_wavlm_embedding(feat_extractor, wavlm_model, clean_audio, device)
+                    stem = f"bolbosh_v_{clip_counter:05d}"
+                    clip_counter += 1
+                    wav_path = wav_dir / f"{stem}.wav"
+                    sf.write(wav_path, np.clip(clean_audio, -1.0, 1.0), SAMPLE_RATE, subtype="PCM_16")
+                    val_candidates.append(
+                        {
+                            "stem": stem,
+                            "wav_path": wav_path,
+                            "text": text,
+                            "f0": f0,
+                            "emb": emb,
+                            "duration": duration,
+                            "contrast_db": contrast_db,
+                            "digest": audio_digest,
+                            "has_diacritics": bool(DIACRITIC_RE.search(text)),
+                        }
+                    )
+        finally:
+            shard_path.unlink(missing_ok=True)
+    shutil.rmtree(tmp_shards, ignore_errors=True)
+    tmp_shards.mkdir(parents=True, exist_ok=True)
+
+    male_seed = sorted(
+        [c for c in val_candidates if c["f0"] is not None and c["f0"] < 155.0],
+        key=lambda x: x["contrast_db"],
+        reverse=True,
+    )[:150]
+    female_seed = sorted(
+        [c for c in val_candidates if c["f0"] is not None and c["f0"] > 175.0],
+        key=lambda x: x["contrast_db"],
+        reverse=True,
+    )[:150]
+    if len(male_seed) < 25 or len(female_seed) < 25:
+        raise SystemExit(
+            f"Insufficient F0-separated RASA seeds in validation split: male={len(male_seed)} female={len(female_seed)}"
+        )
+
+    male_embs = np.stack([c["emb"] for c in male_seed], axis=0)
+    female_embs = np.stack([c["emb"] for c in female_seed], axis=0)
+    male_centroid = male_embs.mean(axis=0)
+    male_centroid = male_centroid / np.linalg.norm(male_centroid)
+    female_centroid = female_embs.mean(axis=0)
+    female_centroid = female_centroid / np.linalg.norm(female_centroid)
+
+    inter_cos = float(np.dot(male_centroid, female_centroid))
+    male_sims = male_embs @ male_centroid
+    female_sims = female_embs @ female_centroid
+    male_thr = max(0.65, min(0.76, float(np.percentile(male_sims, 10)) - 0.03))
+    female_thr = max(0.65, min(0.76, float(np.percentile(female_sims, 10)) - 0.03))
+    centroid_stats = {
+        "maleSeeds": len(male_seed),
+        "femaleSeeds": len(female_seed),
+        "interCos": round(inter_cos, 4),
+        "maleIntraCos": round(float(np.mean(male_sims)), 4),
+        "femaleIntraCos": round(float(np.mean(female_sims)), 4),
+        "maleThr": round(male_thr, 4),
+        "femaleThr": round(female_thr, 4),
+        "margin": args.centroid_margin,
+    }
+    print("[centroid] Validation centroids:", json.dumps(centroid_stats))
+    if inter_cos >= 0.70:
+        raise SystemExit(f"RASA Male/Female centroids too close: inter_cos={inter_cos:.3f}")
+
+    val_selected: list[dict[str, Any]] = []
+    val_counts: Counter[int] = Counter()
+    for c in sorted(val_candidates, key=lambda x: x["digest"]):
+        cos_m = float(np.dot(c["emb"], male_centroid))
+        cos_f = float(np.dot(c["emb"], female_centroid))
+        spk = classify_by_centroids(cos_m, cos_f, male_thr, female_thr, margin=args.centroid_margin)
+        if spk is None or (args.max_val_per_speaker and val_counts[spk] >= args.max_val_per_speaker):
+            c["wav_path"].unlink(missing_ok=True)
+            rejections["val_centroid_or_cap"] += 1
+            continue
+        val_counts[spk] += 1
+        c.pop("emb", None)
+        c["speaker"] = spk
+        c["is_studio"] = True
+        val_selected.append(c)
+
+    del val_candidates, male_seed, female_seed, male_embs, female_embs
+    gc.collect()
+
+    # Pass 2: Train shards (extract Studio RASA 422 & 423 + optional clean multi-speaker replay)
+    train_studio: list[dict[str, Any]] = []
+    replay_candidates: list[dict[str, Any]] = []
+    studio_counts: Counter[int] = Counter()
+    max_per_spk = args.max_per_speaker
+    if args.max_studio_clips:
+        max_per_spk = min(max_per_spk or args.max_studio_clips, max(1, (args.max_studio_clips + 1) // 2))
+    max_replay_pool = args.max_replay_pool
+    if max_per_spk:
+        max_replay_pool = min(max_replay_pool, max(100, int(max_per_spk * 2 * max(args.replay_ratio, 0.0) * 2)))
+
+    for shard_idx, shard_name in enumerate(train_shards, 1):
+        both_full = bool(max_per_spk and studio_counts[422] >= max_per_spk and studio_counts[423] >= max_per_spk)
+        if both_full and (args.replay_ratio <= 0 or len(replay_candidates) >= max_replay_pool):
+            break
+        shard_path = Path(
+            hf_hub_download(
+                args.dataset_id,
+                repo_type="dataset",
+                filename=shard_name,
+                revision=revision,
+                local_dir=str(tmp_shards),
+            )
+        )
+        try:
+            pq_file = pq.ParquetFile(shard_path)
+            for batch in pq_file.iter_batches(batch_size=32, columns=["audio", "text"]):
+                for row in batch.to_pylist():
+                    text = normalize_bolbosh_text(row.get("text"))
+                    if not is_valid_kashmiri_text(text):
+                        rejections["train_invalid_text"] += 1
+                        continue
+                    try:
+                        raw_audio, raw_sr = _decode_audio_bytes(row.get("audio"))
+                        clean_audio, duration, contrast_db = process_waveform(
+                            raw_audio,
+                            raw_sr,
+                            min_seconds=args.min_seconds,
+                            max_seconds=args.max_seconds,
+                            min_contrast_db=args.min_contrast_db,
+                        )
+                    except Exception as exc:
+                        rejections[f"train_{exc if isinstance(exc, ValueError) else 'decode_error'}"] += 1
+                        continue
+
+                    audio_digest = hashlib.sha256(clean_audio.tobytes()).hexdigest()
+                    dedup_key = f"train:{text}:{audio_digest[:16]}"
+                    if dedup_key in seen_hashes:
+                        rejections["train_duplicate"] += 1
+                        continue
+                    seen_hashes.add(dedup_key)
+
+                    emb = _compute_wavlm_embedding(feat_extractor, wavlm_model, clean_audio, device)
+                    cos_m = float(np.dot(emb, male_centroid))
+                    cos_f = float(np.dot(emb, female_centroid))
+                    spk = classify_by_centroids(cos_m, cos_f, male_thr, female_thr, margin=args.centroid_margin)
+
+                    if spk is not None:
+                        if max_per_spk and studio_counts[spk] >= max_per_spk:
+                            rejections["studio_cap_reached"] += 1
+                            continue
+                        if args.max_studio_clips and len(train_studio) >= args.max_studio_clips:
+                            rejections["studio_cap_reached"] += 1
+                            continue
+                        studio_counts[spk] += 1
+                        stem = f"bolbosh_s_{spk:03d}_{clip_counter:05d}"
+                        clip_counter += 1
+                        wav_path = wav_dir / f"{stem}.wav"
+                        sf.write(wav_path, np.clip(clean_audio, -1.0, 1.0), SAMPLE_RATE, subtype="PCM_16")
+                        train_studio.append(
+                            {
+                                "stem": stem,
+                                "wav_path": wav_path,
+                                "speaker": spk,
+                                "is_studio": True,
+                                "text": text,
+                                "duration": duration,
+                                "contrast_db": contrast_db,
+                                "digest": audio_digest,
+                                "has_diacritics": bool(DIACRITIC_RE.search(text)),
+                            }
+                        )
+                    elif args.replay_ratio > 0 and len(replay_candidates) < max_replay_pool and contrast_db >= 14.0:
+                        pseudo_spk = int(audio_digest[:4], 16) % 422
+                        stem = f"bolbosh_r_{pseudo_spk:03d}_{clip_counter:05d}"
+                        clip_counter += 1
+                        wav_path = replay_pool_dir / f"{stem}.wav"
+                        sf.write(wav_path, np.clip(clean_audio, -1.0, 1.0), SAMPLE_RATE, subtype="PCM_16")
+                        replay_candidates.append(
+                            {
+                                "stem": stem,
+                                "wav_path": wav_path,
+                                "speaker": pseudo_spk,
+                                "is_studio": False,
+                                "text": text,
+                                "duration": duration,
+                                "contrast_db": contrast_db,
+                                "digest": audio_digest,
+                                "has_diacritics": bool(DIACRITIC_RE.search(text)),
+                            }
+                        )
+                    else:
+                        rejections["non_rasa_rejected"] += 1
+        finally:
+            shard_path.unlink(missing_ok=True)
+        print(
+            f"[centroid] train shard {shard_idx}/{len(train_shards)}: male_422={studio_counts[422]} "
+            f"female_423={studio_counts[423]} replay_pool={len(replay_candidates)}",
+            flush=True,
+        )
+
+    shutil.rmtree(tmp_shards, ignore_errors=True)
+    del wavlm_model, feat_extractor
+    if torch.cuda.is_available():
+        torch.cuda.empty_cache()
+
+    if not train_studio:
+        shutil.rmtree(replay_pool_dir, ignore_errors=True)
+        raise SystemExit(f"No RASA studio utterances matched centroids. Rejections: {dict(rejections)}")
+
+    replay_target = int(len(train_studio) * max(0.0, args.replay_ratio))
+    replay_candidates.sort(key=lambda x: x["contrast_db"], reverse=True)
+    selected_replay = replay_candidates[:replay_target]
+    for item in selected_replay:
+        dest = wav_dir / f"{item['stem']}.wav"
+        shutil.move(str(item["wav_path"]), str(dest))
+        item["wav_path"] = dest
+    shutil.rmtree(replay_pool_dir, ignore_errors=True)
+
+    splits: dict[str, list[str]] = {"train": [], "val": [], "test": []}
+    studio_splits: dict[str, list[str]] = {"train": [], "val": []}
+    bigvgan_splits: dict[str, list[str]] = {"train": [], "val": []}
+    accepted_by_speaker: Counter[str] = Counter()
+    durations: list[float] = []
+    diacritic_count = 0
+
+    for item in val_selected:
+        line = f"{item['wav_path']}|{item['speaker']}|{item['text']}"
+        splits["val"].append(line)
+        studio_splits["val"].append(line)
+        bigvgan_splits["val"].append(f"{item['stem']}|{item['text']}")
+        accepted_by_speaker[str(item["speaker"])] += 1
+        durations.append(item["duration"])
+        if item["has_diacritics"]:
+            diacritic_count += 1
+
+    for item in train_studio + selected_replay:
+        line = f"{item['wav_path']}|{item['speaker']}|{item['text']}"
+        splits["train"].append(line)
+        if item["is_studio"]:
+            studio_splits["train"].append(line)
+            bigvgan_splits["train"].append(f"{item['stem']}|{item['text']}")
+        accepted_by_speaker[str(item["speaker"])] += 1
+        durations.append(item["duration"])
+        if item["has_diacritics"]:
+            diacritic_count += 1
+
+    total_accepted = len(val_selected) + len(train_studio) + len(selected_replay)
+    report = {
+        "dataset": args.dataset_id,
+        "revision": revision,
+        "speakerMode": "centroid",
+        "license": "CC BY 4.0",
+        "commercialUse": True,
+        "sampleRate": SAMPLE_RATE,
+        "hopSize": HOP_SIZE,
+        "studioSpeakers": [422, 423],
+        "centroidStats": centroid_stats,
+        "replayRatioTarget": args.replay_ratio,
+        "studioAccepted": len(train_studio) + len(val_selected),
+        "replayAccepted": len(selected_replay),
+        "totalAccepted": total_accepted,
+        "hours": round(sum(durations) / 3600.0, 3),
+        "diacriticCoverageRatio": round(diacritic_count / max(1, total_accepted), 4),
+        "splits": {k: len(v) for k, v in splits.items()},
+        "studioSplits": {k: len(v) for k, v in studio_splits.items()},
+        "acceptedBySpeaker": dict(accepted_by_speaker.most_common(15)),
+        "rejections": dict(rejections),
+    }
+    return _write_manifests_and_report(args, output, splits, studio_splits, bigvgan_splits, report)
+
+
 def prepare_dataset(args: argparse.Namespace) -> dict[str, Any]:
     import shutil
     import numpy as np
     import soundfile as sf
     from datasets import Audio, load_dataset
+    from huggingface_hub import HfApi
+
+    if args.speaker_mode in ("auto", "centroid"):
+        api = HfApi()
+        for rev in (args.revision, "main"):
+            try:
+                all_files = api.list_repo_files(args.dataset_id, repo_type="dataset", revision=rev)
+            except Exception as exc:
+                print(f"[info] list_repo_files failed for rev={rev}: {type(exc).__name__}")
+                continue
+            has_parquet_splits = any(f.startswith("data/validation-") and f.endswith(".parquet") for f in all_files)
+            use_centroid = args.speaker_mode == "centroid"
+            if args.speaker_mode == "auto" and has_parquet_splits:
+                try:
+                    probe = load_dataset(args.dataset_id, split="validation", streaming=True, revision=rev)
+                    _, _, speaker_col = _detect_columns(list(probe.column_names))
+                    use_centroid = speaker_col is None
+                except Exception:
+                    use_centroid = True
+            if use_centroid:
+                return prepare_dataset_centroid(args, rev, all_files)
+            break
 
     output = args.output.resolve()
     wav_dir = output / "wavs"
@@ -461,7 +906,6 @@ def prepare_dataset(args: argparse.Namespace) -> dict[str, Any]:
         shutil.rmtree(replay_pool_dir, ignore_errors=True)
         raise SystemExit(f"No studio utterances collected from {args.dataset_id}. Rejections: {dict(rejections)}")
 
-    # Sort replay candidates by highest contrast/cleanliness, move winners to wav_dir, and delete pool
     replay_target = int(len(studio_candidates) * max(0.0, args.replay_ratio))
     replay_candidates.sort(key=lambda x: x["contrast_db"], reverse=True)
     selected_replay = replay_candidates[:replay_target]
@@ -494,22 +938,10 @@ def prepare_dataset(args: argparse.Namespace) -> dict[str, Any]:
         if item["has_diacritics"]:
             diacritic_count += 1
 
-    for split_name, lines in splits.items():
-        (output / f"{split_name}.txt").write_text("\n".join(lines) + ("\n" if lines else ""), encoding="utf-8")
-    for split_name, lines in studio_splits.items():
-        (output / f"studio-{split_name}.txt").write_text("\n".join(lines) + ("\n" if lines else ""), encoding="utf-8")
-    for split_name, lines in bigvgan_splits.items():
-        (output / f"bigvgan-{split_name}.txt").write_text("\n".join(lines) + ("\n" if lines else ""), encoding="utf-8")
-
-    if args.repo_dir:
-        data_dir = args.repo_dir.resolve() / "data" / "Kashmiri"
-        data_dir.mkdir(parents=True, exist_ok=True)
-        (data_dir / "train.txt").write_text((output / "train.txt").read_text(encoding="utf-8"), encoding="utf-8")
-        (data_dir / "val.txt").write_text((output / "val.txt").read_text(encoding="utf-8"), encoding="utf-8")
-
     report = {
         "dataset": args.dataset_id,
         "revision": args.revision,
+        "speakerMode": "column",
         "license": "CC BY 4.0",
         "commercialUse": True,
         "sampleRate": SAMPLE_RATE,
@@ -527,11 +959,7 @@ def prepare_dataset(args: argparse.Namespace) -> dict[str, Any]:
         "rawSpeakersSeen": dict(speaker_raw_counts.most_common(15)),
         "rejections": dict(rejections),
     }
-    (output / "preparation-report.json").write_text(
-        json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
-    )
-    print(json.dumps(report, ensure_ascii=False, indent=2))
-    return report
+    return _write_manifests_and_report(args, output, splits, studio_splits, bigvgan_splits, report)
 
 
 def main() -> None:
@@ -540,8 +968,12 @@ def main() -> None:
     parser.add_argument("--revision", default=DATASET_REVISION)
     parser.add_argument("--output", type=Path, default=Path("/content/bolbosh-pro-data"))
     parser.add_argument("--repo-dir", type=Path, default=None, help="Bolbosh repository root")
+    parser.add_argument("--speaker-mode", choices=("auto", "centroid", "column"), default="auto")
     parser.add_argument("--studio-speakers", default="422,423")
-    parser.add_argument("--replay-ratio", type=float, default=0.15)
+    parser.add_argument("--replay-ratio", type=float, default=0.0)
+    parser.add_argument("--max-per-speaker", type=int, default=4000)
+    parser.add_argument("--max-val-per-speaker", type=int, default=300)
+    parser.add_argument("--centroid-margin", type=float, default=0.08)
     parser.add_argument("--max-replay-pool", type=int, default=3000)
     parser.add_argument("--exclude-styles", default="")
     parser.add_argument("--min-seconds", type=float, default=1.2)
