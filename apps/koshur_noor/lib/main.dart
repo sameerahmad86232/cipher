@@ -1948,17 +1948,6 @@ class _HomeState extends State<Home> with WidgetsBindingObserver {
     padding: const EdgeInsets.fromLTRB(22, 18, 22, 30),
     children: [
       heading('Made for your rhythm', 'Make Noor yours.'),
-      if (!kIsWeb && defaultTargetPlatform == TargetPlatform.android)
-        surface(
-          ListTile(
-            leading: const Icon(Icons.mic, color: gold),
-            title: const Text('Kashmiri speech to text'),
-            subtitle: const Text('Offline · Import FP16 model'),
-            onTap: () => const MethodChannel('com.koshur.noor/prayer_focus')
-                .invokeMethod<void>('offlineSpeech'),
-          ),
-        ),
-      const SizedBox(height: 16),
       surface(
         ListTile(
           contentPadding: EdgeInsets.zero,
@@ -2089,6 +2078,17 @@ class _HomeState extends State<Home> with WidgetsBindingObserver {
           ],
         ),
       ),
+      const SizedBox(height: 16),
+      if (!kIsWeb && defaultTargetPlatform == TargetPlatform.android)
+        surface(
+          ListTile(
+            leading: const Icon(Icons.mic, color: gold),
+            title: const Text('Kashmiri speech to text'),
+            subtitle: const Text('Offline · Import FP16 model'),
+            onTap: () => const MethodChannel('com.koshur.noor/prayer_focus')
+                .invokeMethod<void>('offlineSpeech'),
+          ),
+        ),
       const SizedBox(height: 16),
       surface(
         Column(
