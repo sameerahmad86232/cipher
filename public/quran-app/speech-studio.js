@@ -6,7 +6,7 @@
   let cleanup = () => {};
   function view() {
     return '<section class="ks-studio" aria-labelledby="ks-title"><header class="ks-hero"><span class="ks-hero-icon">' + mic + '</span><div><p class="ks-kicker">KOSHUR QURAN · SPEECH STUDIO</p><h1 id="ks-title">Kashmiri speech to text</h1><p>Record or upload a short clip and get an editable transcript in Kashmiri script.</p></div></header>'
-      + '<div class="ks-grid"><section class="ks-card" aria-labelledby="ks-audio"><p class="ks-kicker">01 · SOURCE</p><h2 id="ks-audio">Your audio</h2><p>Choose a recording up to 30 seconds and 2.8 MB.</p>'
+      + '<div class="ks-grid"><section class="ks-card" aria-labelledby="ks-audio"><p class="ks-kicker">01 · SOURCE</p><h2 id="ks-audio">Your audio</h2><a class="ks-btn ks-outline" href="/quran-app/offline/index.html">Use offline · FP16</a><p>Choose a recording up to 30 seconds and 2.8 MB.</p>'
       + '<div class="ks-actions"><button type="button" class="ks-btn" id="ks-record">' + mic + '<span>Record audio</span></button><label class="ks-btn ks-outline" for="ks-file">Upload audio</label><input class="ks-sr" id="ks-file" type="file" accept="audio/*,.wav,.mp3,.m4a,.ogg,.webm,.opus,.flac"></div>'
       + '<p id="ks-selected" class="ks-filename">No audio selected</p><audio id="ks-preview" controls preload="metadata" aria-label="Preview your recording" hidden></audio>'
       + '<button type="button" class="ks-btn ks-submit" id="ks-submit" disabled>Transcribe in Kashmiri</button><p id="ks-status" class="ks-status" role="status" aria-live="polite">Your microphone is off.</p>'

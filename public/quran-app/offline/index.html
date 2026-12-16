@@ -1,0 +1,148 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kashmiri speech · Koshur Quran</title>
+<style>body{font:17px/1.55 system-ui;background:#f4f6ef;color:#14382e;max-width:640px;margin:auto;padding:5vw}section{background:white;border-radius:20px;padding:24px}button,input,textarea{font:inherit;max-width:100%;margin:8px 0}button{padding:10px 16px;background:#145842;color:white;border:0;border-radius:12px}button:disabled{opacity:.5}textarea{width:100%;font-size:24px;box-sizing:border-box;border-radius:10px;padding:12px}small{display:block}</style>
+<main><small>KOSHUR QURAN · ON DEVICE</small><h1>Kashmiri speech to text</h1>
+<section><p id="ready" role="status">Preparing offline files…</p>
+<label>Install Cipher-Kashmiri-FP16.zip once (1.30 GB)<input id="pack" type="file" accept=".zip"></label>
+<p>Choose up to 30 seconds of audio. Recordings stay on this device.</p>
+<input id="clip" aria-label="Audio recording" type="file" accept="audio/*"><br>
+<button id="mic">Record</button> <button id="go" disabled>Transcribe offline</button>
+<p id="msg" role="status"></p><textarea id="out" rows="5" lang="ks" dir="rtl" aria-label="Transcript"></textarea>
+<small>AI4Bharat IndicConformer · FP16 weights · Kashmiri RNNT</small></section></main>
+<script src="./ort.wasm.min.js"></script><script>
+const $=id=>document.getElementById(id), statusText=s=>$('msg').textContent=s
+async function setup(){
+ const reg=await navigator.serviceWorker.register('./sw.js')
+ await navigator.serviceWorker.ready
+ $('ready').textContent='Offline files ready. Bookmark this page for offline use.'
+}
+setup().catch(()=>$('ready').textContent='Offline setup incomplete. Reopen this page online over HTTPS.')
+let archive, audio, sessions, rec, timer
+const storage=caches.open('cipher-local-model-v1')
+const key='./private-pack'
+function select(file){audio=file;$('go').disabled=!audio||!archive}
+async function unzip(blob){
+ const files=new Map()
+ for(let offset=0;offset+30<=blob.size;){
+  const h=new DataView(await blob.slice(offset,offset+30).arrayBuffer())
+  if(h.getUint32(0,true)!==0x04034b50) break
+  if(h.getUint16(8,true)||h.getUint16(6,true)&9) throw Error('Choose the original uncompressed ZIP.')
+  const size=h.getUint32(18,true),len=h.getUint16(26,true),start=offset+30+len+h.getUint16(28,true)
+  if(start+size>blob.size) throw Error('Incomplete ZIP')
+  files.set(await blob.slice(offset+30,offset+30+len).text(),blob.slice(start,start+size))
+  offset=start+size
+ }
+ for(const name of ['encoder.ks.fp16.onnx','encoder.ks.fp16.onnx.data','ks.json','c3.bin','c4.bin','rnnt_decoder.onnx','joint_pred.onnx','joint_enc.onnx','joint_pre_net.onnx','joint_post_net_ks.onnx']) if(!files.get(name)?.size)throw Error('Missing '+name)
+ return files
+}
+async function install(blob,save){
+ const index=await unzip(blob)
+ if(save){statusText('Saving model on device…');await (await storage).put(key,new Response(blob))}
+ archive=index;select(audio);statusText('Kashmiri model installed.')
+}
+storage.then(cache=>cache.match(key)).then(async r=>{if(r) await install(await r.blob(),false)}).catch(()=>statusText('Select the model ZIP again.'))
+$('pack').onchange=async ev=>{try{await install(ev.target.files[0],true)}catch(err){statusText('Install failed. Check free storage. '+err.message)}}
+$('clip').onchange=ev=>select(ev.target.files[0])
+$('mic').onclick=async()=>{
+ if(rec?.state==='recording'){rec.stop();return}
+ let stream
+ try{
+  stream=await navigator.mediaDevices.getUserMedia({audio:true})
+  const parts=[];rec=new MediaRecorder(stream)
+  rec.ondataavailable=e=>parts.push(e.data)
+  rec.onstop=()=>{clearTimeout(timer);stream.getTracks().forEach(s=>s.stop());select(new Blob(parts,{type:rec.mimeType}));$('mic').textContent='Record';statusText('Recording ready.')}
+  rec.start();$('mic').textContent='Stop';timer=setTimeout(()=>rec.stop(),29000)
+ }catch{stream?.getTracks().forEach(s=>s.stop());statusText('Microphone unavailable. Choose an audio file.')}
+}
+
+function features(x,win,mel){
+ const N=512,T=1+Math.floor(x.length/160),y=new Float32Array(T*80)
+ for(let i=x.length-1;i>0;i--)x[i]-=.97*x[i-1]
+ for(let t=0;t<T;t++){
+  const re=new Float64Array(N),im=new Float64Array(N)
+  for(let j=0;j<400;j++){
+   let i=Math.abs(t*160+j-200)
+   if(i>=x.length)i=2*x.length-2-i
+   re[j+56]=win[j]*x[i]
+  }
+  for(let i=1,j=0;i<N;i++){
+   let bit=N>>1
+   while(j&bit){j^=bit;bit>>=1}
+   j^=bit
+   if(i<j)[re[i],re[j]]=[re[j],re[i]]
+  }
+  for(let h=1;h<N;h*=2)for(let k=0;k<h;k++){
+   const a=Math.cos(Math.PI*k/h),b=-Math.sin(Math.PI*k/h)
+   for(let i=k;i<N;i+=2*h){
+    const j=i+h,u=a*re[j]-b*im[j],v=a*im[j]+b*re[j]
+    re[j]=re[i]-u;im[j]=im[i]-v;re[i]+=u;im[i]+=v
+   }
+  }
+  for(let k=0;k<=256;k++){
+   const power=re[k]**2+im[k]**2
+   for(let m=0;m<80;m++)y[m*T+t]+=power*mel[k*80+m]
+  }
+ }
+ for(let m=0;m<80;m++){
+  const v=y.subarray(m*T,m*T+T)
+  for(let i=0;i<T;i++)v[i]=Math.log(v[i]+2**-24)
+  const mean=v.reduce((s,a)=>s+a,0)/T
+  const sd=Math.sqrt(Math.max(2**-24,v.reduce((s,a)=>s+(a-mean)**2,0)/(T-1)))+1e-5
+  for(let i=0;i<T;i++)v[i]=(v[i]-mean)/sd
+ }
+ return new ort.Tensor('float32',y,[1,80,T])
+}
+async function load(){
+ ort.env.wasm.numThreads=1
+ const bytes=async n=>new Uint8Array(await archive.get(n).arrayBuffer())
+ const s={vocab:JSON.parse(await archive.get('ks.json').text()),win:new Float32Array((await bytes('c3.bin')).buffer),mel:new Float32Array((await bytes('c4.bin')).buffer)}
+ for(const n of ['encoder.ks.fp16','joint_enc','rnnt_decoder','joint_pred','joint_pre_net','joint_post_net_ks']){
+  const options={executionProviders:['wasm'],graphOptimizationLevel:'disabled',enableCpuMemArena:false}
+  if(n.startsWith('encoder'))options.externalData=[{path:n+'.onnx.data',data:await bytes(n+'.onnx.data')}]
+  s[n]=await ort.InferenceSession.create(await bytes(n+'.onnx'),options)
+ }
+ return s
+}
+async function decode(x,s){
+ const f=features(x,s.win,s.mel)
+ const {outputs:o}=await s['encoder.ks.fp16'].run({audio_signal:f,length:new ort.Tensor('int64',BigInt64Array.of(BigInt(f.dims[2])),[1])})
+ const float=(data,dims)=>new ort.Tensor('float32',data,dims)
+ const [_,C,T]=o.dims,trans=new Float32Array(C*T)
+ for(let i=0;i<C;i++)for(let j=0;j<T;j++)trans[j*C+i]=o.data[i*T+j]
+ const enc=(await s.joint_enc.run({input:float(trans,[1,T,C])})).output
+ const H=enc.dims[2],zero=()=>float(new Float32Array(1280),[2,1,640])
+ let h=zero(),c=zero(),last=256,text='',d,g
+ for(let i=0;i<T;i++)for(let k=0;k<10;k++){
+  if(!g){
+   d=await s.rnnt_decoder.run({targets:new ort.Tensor('int32',Int32Array.of(last),[1,1]),target_length:new ort.Tensor('int32',Int32Array.of(1),[1]),'states.1':h,'onnx::Slice_3':c})
+   g=(await s.joint_pred.run({input:float(d.outputs.data,[1,1,d.outputs.data.length])})).output.data
+  }
+  const sum=g.map((v,j)=>v+enc.data[i*H+j])
+  const pre=await s.joint_pre_net.run({input:float(sum,[1,1,H])})
+  const logits=(await s.joint_post_net_ks.run({input:pre.output})).output.data
+  const id=logits.indexOf(Math.max(...logits))
+  if(id===256)break
+  if(typeof s.vocab[id]!=='string')throw Error('Unexpected token')
+  text+=s.vocab[id];last=id;h=d.states;c=d['162'];g=null
+ }
+ return text.replaceAll('▁',' ').trim()
+}
+$('go').onclick=async()=>{
+ for(const id of ['go','mic','pack','clip'])$(id).disabled=true
+ try{
+  const buffer=await new OfflineAudioContext(1,1,16000).decodeAudioData(await audio.arrayBuffer())
+  if(buffer.duration>30||buffer.duration<.1)throw Error('Choose 0.1–30 seconds.')
+  const x=new Float32Array(buffer.length)
+  for(let i=0;i<buffer.numberOfChannels;i++){
+   const channel=buffer.getChannelData(i)
+   for(let j=0;j<x.length;j++)x[j]+=channel[j]/buffer.numberOfChannels
+  }
+  statusText('Loading the model locally…')
+  sessions??=await load()
+  statusText('Transcribing on this device…')
+  $('out').value=await decode(x,sessions)
+  statusText($('out').value?'Review your transcript.':'No speech detected.')
+ }catch(err){statusText('Offline transcription failed. '+err.message)}
+ finally{for(const id of ['go','mic','clip'])$(id).disabled=false;$('pack').disabled=!!sessions}
+}
+</script></html>
