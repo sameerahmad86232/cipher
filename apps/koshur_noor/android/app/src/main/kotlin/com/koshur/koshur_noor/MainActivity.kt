@@ -19,6 +19,7 @@ class MainActivity : FlutterActivity() {
         super.configureFlutterEngine(engine)
         MethodChannel(engine.dartExecutor.binaryMessenger, "com.koshur.noor/prayer_focus").setMethodCallHandler { call, result ->
             when(call.method) {
+                "offlineSpeech" -> { startActivity(Intent(this, SpeechActivity::class.java)); result.success(null) }
                 "status" -> result.success(mapOf("overlay" to Settings.canDrawOverlays(this), "exact" to PrayerFocus.canExact(this)))
                 "requestOverlay" -> {startActivity(Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION, Uri.parse("package:$packageName")));result.success(null)}
                 "configure" -> {val rows=call.argument<List<Map<*, *>>>("alarms")?:emptyList();result.success(PrayerFocus.configure(this,call.argument<Boolean>("enabled")==true,rows,call.argument<Boolean>("sound")!=false,call.argument<String>("voice")?:"adhan"))}
