@@ -3,6 +3,19 @@ import { normalizeWhisperTranscript } from './_kashmiriSpeech.js';
 const SPACE = 'https://sameer0313-koshur-lughat.hf.space';
 // Separate public Space; no authentication token is forwarded to a configurable URL.
 const INDIC_SPACE = 'https://sameer0313-cipher-kashmiri-stt.hf.space';
+const cloud = process.env.CIPHER_RUN_URL;
+async function cloudSpeech(bytes) {
+  const url = new URL(cloud);
+  if (url.protocol !== 'https:' || !url.hostname.endsWith('.run.app') || !process.env.CIPHER_KEY)
+    throw new Error('Speech service configuration incomplete');
+  const res = await fetch(new URL('/asr',url), {method:'POST',body:bytes,redirect:'error',
+    headers:{Authorization:'Bearer '+process.env.CIPHER_KEY,'Content-Type':'application/octet-stream'},
+    signal:timeoutSignal(110000)});
+  if (!res.ok) throw new Error('Cloud transcription failed');
+  const {text} = await res.json();
+  if (typeof text !== 'string') throw new Error('Invalid speech response');
+  return text.trim();
+}
 const MAX_BYTES = 3 * 1024 * 1024;
 export const config = { maxDuration: 300 };
 
@@ -84,11 +97,11 @@ export default async function handler(request, response) {
         return (await upstream.json())?.named_endpoints || {};
       } catch { return {}; }
     };
-    const [whisper, indic] = await Promise.all([getInfo(SPACE), getInfo(INDIC_SPACE)]);
+    const [whisper, indic] = await Promise.all([getInfo(SPACE), cloud ? {} : getInfo(INDIC_SPACE)]);
     const models = {
       v2: Boolean(whisper['/transcribe_kashmiri']),
       v4: Boolean(whisper['/transcribe_kashmiri_v4']),
-      indic: Boolean(indic['/transcribe_indicconformer']),
+      indic: cloud ? Boolean(process.env.CIPHER_KEY) : Boolean(indic['/transcribe_indicconformer']),
     };
     const ready = Object.values(models).some(Boolean);
     return response.status(ready ? 200 : 503).json({
@@ -113,11 +126,12 @@ export default async function handler(request, response) {
     let lastError;
     for (let attempt = 1; attempt <= MAX_QUEUE_ATTEMPTS; attempt += 1) {
       try {
-        const rawText = await transcribe(bytes, mimeType, fileName, endpoint, model === 'indic' ? INDIC_SPACE : SPACE);
+        const rawText = cloud && model === "indic" ? await cloudSpeech(bytes) : await transcribe(bytes, mimeType, fileName, endpoint, model === 'indic' ? INDIC_SPACE : SPACE);
         if (model === 'indic' && /[\u0900-\u097f]/u.test(rawText)) throw new Error('IndicConformer returned non-Kashmiri script. No transliteration was applied.');
         const text = normalizeWhisperTranscript(rawText);
         return response.status(200).json({ text, rawText, normalized: text !== rawText, language: 'ks-Arab', fileName, model, fast: Boolean(fast), attempts: attempt });
       } catch (error) {
+        if (cloud && model === 'indic') throw new Error('Cloud transcription failed. Check your recording and try again.');
         lastError = error;
         const message = error instanceof Error ? error.message : '';
         const transientQueueFailure = /gpu|queue|worker|capacity|temporar|rate.?limit|429|502|503|fetch failed|timed?\s*out/i.test(message);
