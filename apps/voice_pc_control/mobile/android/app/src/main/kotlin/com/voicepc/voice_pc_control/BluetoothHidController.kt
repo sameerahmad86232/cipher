@@ -2,7 +2,6 @@ package com.voicepc.voice_pc_control
 
 import android.Manifest
 import android.annotation.SuppressLint
-import android.app.Activity
 import android.bluetooth.BluetoothAdapter
 import android.bluetooth.BluetoothDevice
 import android.bluetooth.BluetoothHidDevice
@@ -10,29 +9,28 @@ import android.bluetooth.BluetoothHidDeviceAppSdpSettings
 import android.bluetooth.BluetoothManager
 import android.bluetooth.BluetoothProfile
 import android.content.Context
-import android.content.Intent
 import android.content.pm.PackageManager
 import android.os.Build
 import android.os.Handler
 import android.os.Looper
-import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
 import io.flutter.plugin.common.EventChannel
 import java.util.concurrent.Executors
 
 /**
- * Turns the Android phone into a standard USB/Bluetooth HID combo device:
- *  - Report ID 1: Keyboard (all letters, digits, symbols, Win/Ctrl/Alt/Shift, F1-F12, arrows)
+ * Persistent Bluetooth HID combo controller owned by HidForegroundService:
+ *  - Report ID 1: Keyboard (all ASCII letters, digits, symbols, Win/Ctrl/Alt/Shift, F1-F12, arrows)
  *  - Report ID 2: Mouse (relative dx/dy, left/right/middle buttons, scroll wheel)
  *  - Report ID 3: Consumer Control (volume, mute, play/pause, next/prev, brightness)
  *
- * Works with Windows 10/11 natively — ZERO software, scripts, or Python required on the laptop.
+ * Uses Application Context so closing or swiping the app NEVER drops the Bluetooth connection.
  */
 class BluetoothHidController(
-    private val activity: Activity,
+    private val appContext: Context,
 ) {
     private val mainHandler = Handler(Looper.getMainLooper())
     private val ioExecutor = Executors.newSingleThreadExecutor()
+    private val prefs = appContext.getSharedPreferences("vpc_hid_prefs", Context.MODE_PRIVATE)
 
     private var hidDevice: BluetoothHidDevice? = null
     private var hostDevice: BluetoothDevice? = null
@@ -40,92 +38,99 @@ class BluetoothHidController(
     private var isConnected = false
     private var heldMouseButtons: Int = 0
     private var eventSink: EventChannel.EventSink? = null
+    private var userDisconnected = false
+    private var reconnectRunnable: Runnable? = null
 
-    private val bluetoothManager: BluetoothManager? =
-        activity.getSystemService(Context.BLUETOOTH_SERVICE) as? BluetoothManager
+    var onStatusChangedForService: ((hostName: String?, connected: Boolean) -> Unit)? = null
+
+    private val bluetoothManager: BluetoothManager?
+        get() = appContext.getSystemService(Context.BLUETOOTH_SERVICE) as? BluetoothManager
     private val bluetoothAdapter: BluetoothAdapter?
         get() = bluetoothManager?.adapter
 
     companion object {
         const val PERMISSION_REQ_CODE = 4401
+        private const val KEY_LAST_HOST = "last_host_address"
 
         private const val REPORT_ID_KEYBOARD = 1
         private const val REPORT_ID_MOUSE = 2
         private const val REPORT_ID_CONSUMER = 3
 
-        // Standard HID 1.11 combo descriptor: Keyboard (1) + Mouse (2) + Consumer Control (3)
         private val HID_DESCRIPTOR = byteArrayOf(
             // --- Keyboard (Report ID 1) ---
-            0x05, 0x01,       // Usage Page (Generic Desktop)
-            0x09, 0x06,       // Usage (Keyboard)
-            0xA1.toByte(), 0x01, // Collection (Application)
+            0x05, 0x01,
+            0x09, 0x06,
+            0xA1.toByte(), 0x01,
             0x85.toByte(), REPORT_ID_KEYBOARD.toByte(),
-            0x05, 0x07,       //   Usage Page (Keyboard/Keypad)
-            0x19, 0xE0.toByte(), // Usage Minimum (Left Control)
-            0x29, 0xE7.toByte(), // Usage Maximum (Right GUI)
-            0x15, 0x00,       //   Logical Minimum (0)
-            0x25, 0x01,       //   Logical Maximum (1)
-            0x75, 0x01,       //   Report Size (1)
-            0x95.toByte(), 0x08, // Report Count (8)
-            0x81.toByte(), 0x02, // Input (Data, Var, Abs) - Modifier byte
-            0x95.toByte(), 0x01, // Report Count (1)
-            0x75, 0x08,       //   Report Size (8)
-            0x81.toByte(), 0x01, // Input (Const) - Reserved byte
-            0x95.toByte(), 0x06, // Report Count (6)
-            0x75, 0x08,       //   Report Size (8)
-            0x15, 0x00,       //   Logical Minimum (0)
-            0x25, 0x65,       //   Logical Maximum (101)
-            0x05, 0x07,       //   Usage Page (Keyboard/Keypad)
-            0x19, 0x00,       //   Usage Minimum (0)
-            0x29, 0x65,       //   Usage Maximum (101)
-            0x81.toByte(), 0x00, // Input (Data, Array) - Keycodes
-            0xC0.toByte(),    // End Collection
+            0x05, 0x07,
+            0x19, 0xE0.toByte(),
+            0x29, 0xE7.toByte(),
+            0x15, 0x00,
+            0x25, 0x01,
+            0x75, 0x01,
+            0x95.toByte(), 0x08,
+            0x81.toByte(), 0x02,
+            0x95.toByte(), 0x01,
+            0x75, 0x08,
+            0x81.toByte(), 0x01,
+            0x95.toByte(), 0x06,
+            0x75, 0x08,
+            0x15, 0x00,
+            0x25, 0x65,
+            0x05, 0x07,
+            0x19, 0x00,
+            0x29, 0x65,
+            0x81.toByte(), 0x00,
+            0xC0.toByte(),
 
             // --- Mouse (Report ID 2) ---
-            0x05, 0x01,       // Usage Page (Generic Desktop)
-            0x09, 0x02,       // Usage (Mouse)
-            0xA1.toByte(), 0x01, // Collection (Application)
+            0x05, 0x01,
+            0x09, 0x02,
+            0xA1.toByte(), 0x01,
             0x85.toByte(), REPORT_ID_MOUSE.toByte(),
-            0x09, 0x01,       //   Usage (Pointer)
-            0xA1.toByte(), 0x00, // Collection (Physical)
-            0x05, 0x09,       //     Usage Page (Button)
-            0x19, 0x01,       //     Usage Minimum (Button 1)
-            0x29, 0x03,       //     Usage Maximum (Button 3)
-            0x15, 0x00,       //     Logical Minimum (0)
-            0x25, 0x01,       //     Logical Maximum (1)
-            0x95.toByte(), 0x03, //   Report Count (3)
-            0x75, 0x01,       //     Report Size (1)
-            0x81.toByte(), 0x02, //   Input (Data, Var, Abs)
-            0x95.toByte(), 0x01, //   Report Count (1)
-            0x75, 0x05,       //     Report Size (5)
-            0x81.toByte(), 0x01, //   Input (Const) - Padding
-            0x05, 0x01,       //     Usage Page (Generic Desktop)
-            0x09, 0x30,       //     Usage (X)
-            0x09, 0x31,       //     Usage (Y)
-            0x09, 0x38,       //     Usage (Wheel)
-            0x15, 0x81.toByte(), //   Logical Minimum (-127)
-            0x25, 0x7F,       //     Logical Maximum (127)
-            0x75, 0x08,       //     Report Size (8)
-            0x95.toByte(), 0x03, //   Report Count (3)
-            0x81.toByte(), 0x06, //   Input (Data, Var, Rel)
-            0xC0.toByte(),    //   End Collection
-            0xC0.toByte(),    // End Collection
+            0x09, 0x01,
+            0xA1.toByte(), 0x00,
+            0x05, 0x09,
+            0x19, 0x01,
+            0x29, 0x03,
+            0x15, 0x00,
+            0x25, 0x01,
+            0x95.toByte(), 0x03,
+            0x75, 0x01,
+            0x81.toByte(), 0x02,
+            0x95.toByte(), 0x01,
+            0x75, 0x05,
+            0x81.toByte(), 0x01,
+            0x05, 0x01,
+            0x09, 0x30,
+            0x09, 0x31,
+            0x09, 0x38,
+            0x15, 0x81.toByte(),
+            0x25, 0x7F,
+            0x75, 0x08,
+            0x95.toByte(), 0x03,
+            0x81.toByte(), 0x06,
+            0xC0.toByte(),
+            0xC0.toByte(),
 
             // --- Consumer Control / Media & Volume (Report ID 3) ---
-            0x05, 0x0C,       // Usage Page (Consumer)
-            0x09, 0x01,       // Usage (Consumer Control)
-            0xA1.toByte(), 0x01, // Collection (Application)
+            0x05, 0x0C,
+            0x09, 0x01,
+            0xA1.toByte(), 0x01,
             0x85.toByte(), REPORT_ID_CONSUMER.toByte(),
-            0x15, 0x00,       //   Logical Minimum (0)
-            0x26, 0xFF.toByte(), 0x03, // Logical Maximum (0x03FF)
-            0x19, 0x00,       //   Usage Minimum (0)
-            0x2A, 0xFF.toByte(), 0x03, // Usage Maximum (0x03FF)
-            0x75, 0x10,       //   Report Size (16)
-            0x95.toByte(), 0x01, // Report Count (1)
-            0x81.toByte(), 0x00, // Input (Data, Array, Abs)
-            0xC0.toByte(),    // End Collection
+            0x15, 0x00,
+            0x26, 0xFF.toByte(), 0x03,
+            0x19, 0x00,
+            0x2A, 0xFF.toByte(), 0x03,
+            0x75, 0x10,
+            0x95.toByte(), 0x01,
+            0x81.toByte(), 0x00,
+            0xC0.toByte(),
         )
     }
+
+    fun isDeviceConnected(): Boolean = isConnected
+    fun currentHostName(): String? = safeDeviceName(hostDevice)
 
     fun setEventSink(sink: EventChannel.EventSink?) {
         eventSink = sink
@@ -133,16 +138,20 @@ class BluetoothHidController(
     }
 
     private fun emitState(error: String? = null) {
+        val name = safeDeviceName(hostDevice)
         val state = hashMapOf<String, Any?>(
             "supported" to (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P && bluetoothAdapter != null),
             "bluetoothEnabled" to (bluetoothAdapter?.isEnabled == true),
             "registered" to isAppRegistered,
             "connected" to isConnected,
-            "hostName" to safeDeviceName(hostDevice),
+            "hostName" to name,
             "hostAddress" to hostDevice?.address,
             "error" to error,
         )
-        mainHandler.post { eventSink?.success(state) }
+        mainHandler.post {
+            eventSink?.success(state)
+            onStatusChangedForService?.invoke(name, isConnected)
+        }
     }
 
     @SuppressLint("MissingPermission")
@@ -168,18 +177,8 @@ class BluetoothHidController(
     }
 
     fun hasPermissions(): Boolean {
-        val perms = requiredPermissions()
-        return perms.all {
-            ContextCompat.checkSelfPermission(activity, it) == PackageManager.PERMISSION_GRANTED
-        }
-    }
-
-    fun requestPermissions() {
-        val perms = requiredPermissions()
-        if (perms.isNotEmpty() && !hasPermissions()) {
-            ActivityCompat.requestPermissions(activity, perms, PERMISSION_REQ_CODE)
-        } else {
-            initHid()
+        return requiredPermissions().all {
+            ContextCompat.checkSelfPermission(appContext, it) == PackageManager.PERMISSION_GRANTED
         }
     }
 
@@ -194,30 +193,25 @@ class BluetoothHidController(
             return false
         }
         if (!hasPermissions()) {
-            requestPermissions()
+            emitState("Grant Bluetooth permissions to stay connected")
             return false
         }
         if (!adapter.isEnabled) {
-            emitState("Turn on Bluetooth on your phone first")
+            emitState("Turn on Bluetooth on your phone")
             return false
         }
         if (hidDevice != null && isAppRegistered) {
+            if (!isConnected && !userDisconnected) {
+                tryAutoReconnect()
+            }
             emitState()
             return true
         }
-        return adapter.getProfileProxy(activity, serviceListener, BluetoothProfile.HID_DEVICE)
-    }
-
-    @SuppressLint("MissingPermission")
-    fun makeDiscoverable() {
-        if (!hasPermissions()) {
-            requestPermissions()
-            return
+        return try {
+            adapter.getProfileProxy(appContext, serviceListener, BluetoothProfile.HID_DEVICE)
+        } catch (_: Exception) {
+            false
         }
-        val intent = Intent(BluetoothAdapter.ACTION_REQUEST_DISCOVERABLE).apply {
-            putExtra(BluetoothAdapter.EXTRA_DISCOVERABLE_DURATION, 180)
-        }
-        activity.startActivity(intent)
     }
 
     @SuppressLint("MissingPermission")
@@ -238,30 +232,68 @@ class BluetoothHidController(
 
     @SuppressLint("MissingPermission")
     fun connectTo(address: String): Boolean {
+        userDisconnected = false
         val hid = hidDevice ?: run {
             initHid()
             return false
         }
         val adapter = bluetoothAdapter ?: return false
-        if (!hasPermissions()) {
-            requestPermissions()
-            return false
-        }
+        if (!hasPermissions()) return false
         val device = try {
             adapter.getRemoteDevice(address)
         } catch (_: IllegalArgumentException) {
             emitState("Invalid Bluetooth address")
             return false
         }
-        return hid.connect(device)
+        prefs.edit().putString(KEY_LAST_HOST, address).apply()
+        return try {
+            hid.connect(device)
+        } catch (_: SecurityException) {
+            false
+        }
     }
 
     @SuppressLint("MissingPermission")
-    fun disconnect(): Boolean {
+    fun disconnect(userInitiated: Boolean = true): Boolean {
+        if (userInitiated) {
+            userDisconnected = true
+            cancelAutoReconnect()
+        }
         val hid = hidDevice ?: return false
         val host = hostDevice ?: return false
         if (!hasPermissions()) return false
-        return hid.disconnect(host)
+        return try {
+            hid.disconnect(host)
+        } catch (_: SecurityException) {
+            false
+        }
+    }
+
+    private fun cancelAutoReconnect() {
+        reconnectRunnable?.let { mainHandler.removeCallbacks(it) }
+        reconnectRunnable = null
+    }
+
+    @SuppressLint("MissingPermission")
+    private fun scheduleAutoReconnect(delayMs: Long = 2500L) {
+        if (userDisconnected || isConnected) return
+        val lastAddr = prefs.getString(KEY_LAST_HOST, null) ?: return
+        cancelAutoReconnect()
+        val task = Runnable {
+            if (!userDisconnected && !isConnected && isAppRegistered && hasPermissions()) {
+                try {
+                    val dev = bluetoothAdapter?.getRemoteDevice(lastAddr)
+                    if (dev != null) hidDevice?.connect(dev)
+                } catch (_: Exception) {
+                }
+            }
+        }
+        reconnectRunnable = task
+        mainHandler.postDelayed(task, delayMs)
+    }
+
+    private fun tryAutoReconnect() {
+        scheduleAutoReconnect(800L)
     }
 
     private val serviceListener = object : BluetoothProfile.ServiceListener {
@@ -272,7 +304,7 @@ class BluetoothHidController(
             hidDevice = hid
             val sdp = BluetoothHidDeviceAppSdpSettings(
                 "Voice PC Control",
-                "Voice Keyboard, Mouse & Media Controller",
+                "Persistent Keyboard, Mouse & Media Remote",
                 "VoicePC",
                 BluetoothHidDevice.SUBCLASS1_COMBO,
                 HID_DESCRIPTOR,
@@ -288,7 +320,6 @@ class BluetoothHidController(
             if (profile != BluetoothProfile.HID_DEVICE) return
             isAppRegistered = false
             isConnected = false
-            hostDevice = null
             hidDevice = null
             emitState()
         }
@@ -299,6 +330,9 @@ class BluetoothHidController(
             isAppRegistered = registered
             if (registered && pluggedDevice != null) {
                 hostDevice = pluggedDevice
+                prefs.edit().putString(KEY_LAST_HOST, pluggedDevice.address).apply()
+            } else if (registered && !userDisconnected) {
+                tryAutoReconnect()
             }
             emitState()
         }
@@ -306,8 +340,11 @@ class BluetoothHidController(
         override fun onConnectionStateChanged(device: BluetoothDevice, state: Int) {
             when (state) {
                 BluetoothProfile.STATE_CONNECTED -> {
+                    cancelAutoReconnect()
                     hostDevice = device
                     isConnected = true
+                    userDisconnected = false
+                    prefs.edit().putString(KEY_LAST_HOST, device.address).apply()
                     emitState()
                 }
                 BluetoothProfile.STATE_DISCONNECTED -> {
@@ -316,6 +353,9 @@ class BluetoothHidController(
                         heldMouseButtons = 0
                     }
                     emitState()
+                    if (!userDisconnected) {
+                        scheduleAutoReconnect(2800L)
+                    }
                 }
                 else -> emitState()
             }
@@ -353,7 +393,7 @@ class BluetoothHidController(
                 remX -= stepX
                 remY -= stepY
                 remW -= stepW
-                if (remX != 0 || remY != 0 || remW != 0) Thread.sleep(10)
+                if (remX != 0 || remY != 0 || remW != 0) Thread.sleep(8)
             }
         }
     }
@@ -362,9 +402,9 @@ class BluetoothHidController(
         ioExecutor.execute {
             repeat(clicks.coerceIn(1, 2)) {
                 sendReport(REPORT_ID_MOUSE, byteArrayOf((heldMouseButtons or buttonMask).toByte(), 0, 0, 0))
-                Thread.sleep(28)
+                Thread.sleep(24)
                 sendReport(REPORT_ID_MOUSE, byteArrayOf(heldMouseButtons.toByte(), 0, 0, 0))
-                Thread.sleep(45)
+                Thread.sleep(40)
             }
         }
     }
@@ -386,9 +426,9 @@ class BluetoothHidController(
         val down = byteArrayOf(modifier.toByte(), 0, keyCode.toByte(), 0, 0, 0, 0, 0)
         val up = byteArrayOf(0, 0, 0, 0, 0, 0, 0, 0)
         sendReport(REPORT_ID_KEYBOARD, down)
-        Thread.sleep(18)
+        Thread.sleep(14)
         sendReport(REPORT_ID_KEYBOARD, up)
-        Thread.sleep(16)
+        Thread.sleep(12)
     }
 
     fun sendText(text: String, pressEnter: Boolean) {
@@ -410,38 +450,41 @@ class BluetoothHidController(
             val release = byteArrayOf(0, 0)
             repeat(repeatCount.coerceIn(1, 15)) {
                 sendReport(REPORT_ID_CONSUMER, byteArrayOf(lo, hi))
-                Thread.sleep(24)
+                Thread.sleep(22)
                 sendReport(REPORT_ID_CONSUMER, release)
-                Thread.sleep(28)
+                Thread.sleep(24)
             }
         }
     }
 
     fun windowsSearch(query: String, pressEnter: Boolean) {
         ioExecutor.execute {
-            // Left GUI (Win key) = modifier 0x08
             sendKeySync(0x08, 0)
-            Thread.sleep(480)
+            Thread.sleep(460)
             for (ch in query.take(200)) {
                 val mapped = charToHid(ch) ?: continue
                 sendKeySync(mapped.first, mapped.second)
             }
             if (pressEnter) {
-                Thread.sleep(160)
+                Thread.sleep(150)
                 sendKeySync(0, 0x28)
             }
         }
     }
 
-    fun release() {
-        try {
-            if (hasPermissions()) {
-                hidDevice?.unregisterApp()
+    /** Opens Windows Run (Win+R), types command/URL, presses Enter — unlocks URLs, web search & power actions over BT! */
+    fun runCommand(command: String) {
+        ioExecutor.execute {
+            // Left GUI (0x08) + R (0x15)
+            sendKeySync(0x08, 0x15)
+            Thread.sleep(360)
+            for (ch in command.take(350)) {
+                val mapped = charToHid(ch) ?: continue
+                sendKeySync(mapped.first, mapped.second)
             }
-            bluetoothAdapter?.closeProfileProxy(BluetoothProfile.HID_DEVICE, hidDevice)
-        } catch (_: Exception) {
+            Thread.sleep(120)
+            sendKeySync(0, 0x28)
         }
-        ioExecutor.shutdownNow()
     }
 
     private fun charToHid(ch: Char): Pair<Int, Int>? {

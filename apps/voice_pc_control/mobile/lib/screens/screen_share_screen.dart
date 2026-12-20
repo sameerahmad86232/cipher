@@ -106,16 +106,11 @@ class _ScreenShareScreenState extends State<ScreenShareScreen> {
     final shot = c.screenSnapshot;
 
     return Container(
-      decoration: const BoxDecoration(
-        gradient: LinearGradient(
-          colors: [Color(0xFF020617), Color(0xFF071124), Color(0xFF020617)],
-          begin: Alignment.topCenter,
-          end: Alignment.bottomCenter,
-        ),
-      ),
+      color: const Color(0xFF000000),
       child: SafeArea(
+        bottom: widget.isFullscreen,
         child: Padding(
-          padding: const EdgeInsets.fromLTRB(12, 8, 12, 10),
+          padding: EdgeInsets.fromLTRB(12, 8, 12, widget.isFullscreen ? 10 : 88),
           child: Column(
             children: [
               // Floating Top Bar

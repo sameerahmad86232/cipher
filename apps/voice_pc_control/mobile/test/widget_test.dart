@@ -155,6 +155,7 @@ void main() {
       ),
     );
     expect(find.text('کٲشُر Keyboard'), findsOneWidget);
+    expect(find.text('LIVE'), findsOneWidget);
     expect(find.text('ژ'), findsOneWidget);
     expect(find.text('ؠ'), findsOneWidget);
     expect(find.text('ٲ'), findsOneWidget);
@@ -163,5 +164,19 @@ void main() {
     final tf = tester.widget<TextField>(find.byType(TextField));
     expect(tf.controller?.text, 'ژ');
     client.dispose();
+  });
+
+  test('LocalVoiceParser supports web search, URLs, and power parity', () {
+    final yt = LocalVoiceParser.parse('search youtube for kashmiri music');
+    expect(yt.single.action, 'web_search');
+    expect(yt.single.params['engine'], 'youtube');
+
+    final gh = LocalVoiceParser.parse('open github');
+    expect(gh.single.action, 'open_url');
+    expect(gh.single.params['url'], 'https://github.com');
+
+    final sd = LocalVoiceParser.parse('shut down laptop');
+    expect(sd.single.action, 'power_action');
+    expect(sd.single.params['mode'], 'shutdown');
   });
 }

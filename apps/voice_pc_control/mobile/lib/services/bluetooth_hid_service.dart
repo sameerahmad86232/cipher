@@ -134,6 +134,10 @@ class BluetoothHidService extends ChangeNotifier {
     await _method.invokeMethod('windowsSearch', {'query': query, 'pressEnter': pressEnter});
   }
 
+  Future<void> runCommand(String command) async {
+    await _method.invokeMethod('runCommand', {'command': command});
+  }
+
   Future<void> sendConsumer(int usage, {int repeat = 1}) async {
     await _method.invokeMethod('sendConsumer', {'usage': usage, 'repeat': repeat});
   }
@@ -187,6 +191,38 @@ class BluetoothHidService extends ChangeNotifier {
       case 'windows_search':
         await windowsSearch(params['query']?.toString() ?? '', pressEnter: params['press_enter'] != false);
         return true;
+      case 'open_app':
+        final name = params['name']?.toString().trim() ?? '';
+        if (name.isEmpty) return false;
+        if (name.startsWith('ms-settings:') || name.startsWith('shell:')) {
+          await runCommand(name);
+        } else {
+          await windowsSearch(name, pressEnter: true);
+        }
+        return true;
+      case 'open_url':
+        var url = params['url']?.toString().trim() ?? '';
+        if (url.isEmpty) return false;
+        if (!url.startsWith('http://') && !url.startsWith('https://')) {
+          url = 'https://$url';
+        }
+        await runCommand(url);
+        return true;
+      case 'web_search':
+        final query = Uri.encodeQueryComponent(params['query']?.toString().trim() ?? '');
+        final engine = (params['engine']?.toString() ?? 'google').toLowerCase();
+        final url = engine == 'youtube'
+            ? 'https://www.youtube.com/results?search_query=$query'
+            : 'https://www.google.com/search?q=$query';
+        await runCommand(url);
+        return true;
+      case 'open_drop_folder':
+        await runCommand('shell:Downloads');
+        return true;
+      case 'screenshot':
+        // Triggers Windows Snipping Tool (Win+Shift+S) directly on PC even over Bluetooth!
+        await sendHotkey(['win', 'shift', 's']);
+        return true;
       case 'press_key':
         await sendHotkey([params['key']?.toString() ?? 'enter']);
         return true;
@@ -216,8 +252,21 @@ class BluetoothHidService extends ChangeNotifier {
         await sendConsumer(delta >= 0 ? 0x006F : 0x0070, repeat: 2);
         return true;
       case 'power_action':
-        if (params['mode'] == 'lock') {
+        final mode = (params['mode']?.toString() ?? '').toLowerCase();
+        if (mode == 'lock') {
           await sendHotkey(['win', 'l']);
+          return true;
+        }
+        if (mode == 'sleep') {
+          await runCommand('rundll32.exe powrprof.dll,SetSuspendState 0,1,0');
+          return true;
+        }
+        if (mode == 'restart') {
+          await runCommand('shutdown /r /t 3');
+          return true;
+        }
+        if (mode == 'shutdown') {
+          await runCommand('shutdown /s /t 3');
           return true;
         }
         return false;

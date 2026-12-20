@@ -313,10 +313,54 @@ class LocalVoiceParser {
       return ParsedVoiceAction('press_key', {'key': keyName}, 'Press $keyName');
     }
 
-    // Open app via Windows Start Search (zero software needed!)
-    final openMatch = RegExp(r'^(?:open|launch|start)\s+(.+)$').firstMatch(text);
+    // Web search & URLs (works over BOTH Bluetooth Win+R and Wi-Fi Pro!)
+    final ytMatch = RegExp(r'^(?:search\s+youtube\s+for|youtube\s+search)\s+(.+)$').firstMatch(text);
+    if (ytMatch != null) {
+      final q = ytMatch.group(1)!.trim();
+      return ParsedVoiceAction('web_search', {'query': q, 'engine': 'youtube'}, 'YouTube: "$q"');
+    }
+    final googleMatch = RegExp(r'^(?:search\s+(?:google|the\s+web|online)\s+for|google\s+search|google)\s+(.+)$').firstMatch(text);
+    if (googleMatch != null) {
+      final q = googleMatch.group(1)!.trim();
+      return ParsedVoiceAction('web_search', {'query': q, 'engine': 'google'}, 'Google: "$q"');
+    }
+    final siteMap = <String, String>{
+      'youtube': 'https://www.youtube.com',
+      'google': 'https://www.google.com',
+      'gmail': 'https://mail.google.com',
+      'github': 'https://github.com',
+      'chatgpt': 'https://chatgpt.com',
+      'whatsapp web': 'https://web.whatsapp.com',
+      'reddit': 'https://www.reddit.com',
+    };
+
+    // Screenshot / Snipping Tool
+    if (RegExp(r'^(?:take|capture|show|send)\s+(?:a\s+|the\s+)?(?:screen\s*shot|screen|snip)$|^screenshot$').hasMatch(text)) {
+      return const ParsedVoiceAction('screenshot', {'include_grid': false}, 'Screenshot / Snip');
+    }
+
+    // Power (sleep/restart/shutdown guarded safely in UI!)
+    if (RegExp(r'^(?:sleep|put\s+(?:laptop|pc|computer)\s+to\s+sleep|go\s+to\s+sleep)$').hasMatch(text)) {
+      return const ParsedVoiceAction('power_action', {'mode': 'sleep'}, 'Sleep laptop');
+    }
+    if (RegExp(r'^(?:restart|reboot)(?:\s+(?:my\s+|the\s+)?(?:laptop|pc|computer))?$').hasMatch(text)) {
+      return const ParsedVoiceAction('power_action', {'mode': 'restart'}, 'Restart laptop');
+    }
+    if (RegExp(r'^(?:shut\s*down|power\s+off|turn\s+off)(?:\s+(?:my\s+|the\s+)?(?:laptop|pc|computer))?$').hasMatch(text)) {
+      return const ParsedVoiceAction('power_action', {'mode': 'shutdown'}, 'Shut down laptop');
+    }
+
+    // Open app / site / URL via Windows Start Search or Win+R (zero software needed!)
+    final openMatch = RegExp(r'^(?:open|launch|start|go\s+to)\s+(.+)$').firstMatch(text);
     if (openMatch != null) {
       final target = openMatch.group(1)!.trim();
+      final site = siteMap[target];
+      if (site != null) {
+        return ParsedVoiceAction('open_url', {'url': site}, 'Open $target');
+      }
+      if (RegExp(r'^(?:https?://)?[a-z0-9-]+(?:\.[a-z0-9-]+)+(?:/.*)?$').hasMatch(target)) {
+        return ParsedVoiceAction('open_url', {'url': target}, 'Open $target');
+      }
       final mapped = _appSearchTerms[target] ?? target;
       return ParsedVoiceAction(
         'windows_search',

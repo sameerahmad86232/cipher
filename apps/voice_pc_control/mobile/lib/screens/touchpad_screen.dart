@@ -531,16 +531,11 @@ class _TouchpadScreenState extends State<TouchpadScreen> with SingleTickerProvid
     final step = c.stepPx;
 
     return Container(
-      decoration: const BoxDecoration(
-        gradient: LinearGradient(
-          colors: [Color(0xFF020617), Color(0xFF060E1F), Color(0xFF020617)],
-          begin: Alignment.topCenter,
-          end: Alignment.bottomCenter,
-        ),
-      ),
+      color: const Color(0xFF000000),
       child: SafeArea(
+        bottom: widget.isFullscreen,
         child: Padding(
-          padding: const EdgeInsets.fromLTRB(10, 8, 10, 10),
+          padding: EdgeInsets.fromLTRB(10, 8, 10, widget.isFullscreen ? 10 : 88),
           child: Column(
             children: [
               // Floating Compact Top HUD

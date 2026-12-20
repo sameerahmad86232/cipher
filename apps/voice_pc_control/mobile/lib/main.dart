@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import 'screens/home_shell.dart';
+import 'theme/apple_theme.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
@@ -15,16 +16,7 @@ class VoicePcControlApp extends StatelessWidget {
     return MaterialApp(
       title: 'Voice PC Control',
       debugShowCheckedModeBanner: false,
-      theme: ThemeData(
-        brightness: Brightness.dark,
-        useMaterial3: true,
-        scaffoldBackgroundColor: const Color(0xFF020617),
-        colorScheme: ColorScheme.fromSeed(
-          seedColor: const Color(0xFF06B6D4),
-          brightness: Brightness.dark,
-          surface: const Color(0xFF0F172A),
-        ),
-      ),
+      theme: buildAppleDarkTheme(),
       home: const HomeShell(),
     );
   }

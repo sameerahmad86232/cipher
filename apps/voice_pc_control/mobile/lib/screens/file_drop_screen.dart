@@ -162,16 +162,11 @@ class _FileDropScreenState extends State<FileDropScreen> {
     final wifiOk = c.isWifiConnected;
 
     return Container(
-      decoration: const BoxDecoration(
-        gradient: LinearGradient(
-          colors: [Color(0xFF020617), Color(0xFF081428), Color(0xFF020617)],
-          begin: Alignment.topCenter,
-          end: Alignment.bottomCenter,
-        ),
-      ),
+      color: const Color(0xFF000000),
       child: SafeArea(
+        bottom: false,
         child: Padding(
-          padding: const EdgeInsets.fromLTRB(16, 12, 16, 10),
+          padding: const EdgeInsets.fromLTRB(16, 12, 16, 88),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [

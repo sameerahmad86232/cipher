@@ -1,8 +1,10 @@
+import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../models/agent_models.dart';
 import '../services/pc_client.dart';
 import '../services/voice_service.dart';
+import '../theme/apple_theme.dart';
 
 class VoiceScreen extends StatefulWidget {
   const VoiceScreen({
@@ -109,67 +111,76 @@ class _VoiceScreenState extends State<VoiceScreen> {
     final client = widget.client;
     final connected = client.isAnyConnected;
 
-    return SafeArea(
-      child: Padding(
-        padding: const EdgeInsets.fromLTRB(16, 12, 16, 8),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            // Connection status strip
-            InkWell(
-              onTap: widget.onOpenConnect,
-              borderRadius: BorderRadius.circular(14),
-              child: Container(
-                padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
-                decoration: BoxDecoration(
-                  color: const Color(0xFF111827),
-                  borderRadius: BorderRadius.circular(14),
-                  border: Border.all(
-                    color: connected
-                        ? const Color(0xFF10B981).withValues(alpha: 0.5)
-                        : const Color(0xFF334155),
+    return Container(
+      color: AppleColors.bg,
+      child: SafeArea(
+        bottom: false,
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(16, 10, 16, 88),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              // Dynamic-Island-inspired Connection Capsule
+              InkWell(
+                onTap: widget.onOpenConnect,
+                borderRadius: BorderRadius.circular(28),
+                child: GlassSurface(
+                  radius: 28,
+                  padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+                  borderColor: connected
+                      ? AppleColors.green.withValues(alpha: 0.45)
+                      : AppleColors.hairline,
+                  child: Row(
+                    children: [
+                      Container(
+                        width: 10,
+                        height: 10,
+                        decoration: BoxDecoration(
+                          shape: BoxShape.circle,
+                          color: connected ? AppleColors.green : AppleColors.amber,
+                          boxShadow: [
+                            BoxShadow(
+                              color: (connected ? AppleColors.green : AppleColors.amber).withValues(alpha: 0.7),
+                              blurRadius: 8,
+                            ),
+                          ],
+                        ),
+                      ),
+                      const SizedBox(width: 10),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              connected ? client.activeDeviceName : 'Not Connected',
+                              style: const TextStyle(
+                                fontSize: 13,
+                                fontWeight: FontWeight.w700,
+                                letterSpacing: -0.2,
+                              ),
+                              overflow: TextOverflow.ellipsis,
+                            ),
+                            Text(
+                              client.activeTransportLabel,
+                              style: const TextStyle(fontSize: 11, color: AppleColors.labelSecondary),
+                              overflow: TextOverflow.ellipsis,
+                            ),
+                          ],
+                        ),
+                      ),
+                      if (widget.onOpenSettings != null)
+                        IconButton(
+                          visualDensity: VisualDensity.compact,
+                          tooltip: 'Settings',
+                          onPressed: widget.onOpenSettings,
+                          icon: const Icon(Icons.settings_outlined, size: 19, color: Colors.white70),
+                        )
+                      else
+                        const Icon(Icons.chevron_right, size: 18, color: Colors.white54),
+                    ],
                   ),
                 ),
-                child: Row(
-                  children: [
-                    Icon(
-                      client.isWifiConnected
-                          ? Icons.wifi_tethering
-                          : (client.isBtConnected ? Icons.bluetooth_connected : Icons.link_off),
-                      color: connected ? const Color(0xFF10B981) : const Color(0xFFF59E0B),
-                      size: 20,
-                    ),
-                    const SizedBox(width: 10),
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            connected ? client.activeDeviceName : 'Not connected',
-                            style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w700),
-                            overflow: TextOverflow.ellipsis,
-                          ),
-                          Text(
-                            client.activeTransportLabel,
-                            style: const TextStyle(fontSize: 11, color: Colors.white60),
-                            overflow: TextOverflow.ellipsis,
-                          ),
-                        ],
-                      ),
-                    ),
-                    if (widget.onOpenSettings != null)
-                      IconButton(
-                        visualDensity: VisualDensity.compact,
-                        tooltip: 'Settings',
-                        onPressed: widget.onOpenSettings,
-                        icon: const Icon(Icons.settings_outlined, size: 19, color: Colors.white70),
-                      )
-                    else
-                      const Icon(Icons.chevron_right, size: 18, color: Colors.white54),
-                  ],
-                ),
               ),
-            ),
             const SizedBox(height: 10),
 
             // Live Screen Preview with optional 3x3 clickable grid
@@ -386,31 +397,40 @@ class _VoiceScreenState extends State<VoiceScreen> {
                   const SizedBox(width: 14),
                 ],
                 GestureDetector(
-                  onTap: _toggleMic,
+                  onTap: () {
+                    HapticFeedback.mediumImpact();
+                    _toggleMic();
+                  },
                   child: AnimatedContainer(
-                    duration: const Duration(milliseconds: 180),
-                    width: _listening ? 82 : 76,
-                    height: _listening ? 82 : 76,
+                    duration: const Duration(milliseconds: 200),
+                    width: _listening ? 86 : 78,
+                    height: _listening ? 86 : 78,
                     decoration: BoxDecoration(
                       shape: BoxShape.circle,
-                      gradient: LinearGradient(
+                      gradient: SweepGradient(
                         colors: _listening
-                            ? const [Color(0xFFEF4444), Color(0xFFDC2626)]
-                            : const [Color(0xFF06B6D4), Color(0xFF0284C7)],
+                            ? const [Color(0xFFFF453A), Color(0xFFFF9F0A), Color(0xFFBF5AF2), Color(0xFFFF453A)]
+                            : const [Color(0xFF0A84FF), Color(0xFF5E5CE6), Color(0xFF64D2FF), Color(0xFF0A84FF)],
                       ),
                       boxShadow: [
                         BoxShadow(
-                          color: (_listening ? const Color(0xFFEF4444) : const Color(0xFF06B6D4))
-                              .withValues(alpha: 0.45),
-                          blurRadius: _listening ? 24 : 14,
-                          spreadRadius: _listening ? 4 : 1,
+                          color: (_listening ? AppleColors.red : AppleColors.indigo).withValues(alpha: 0.5),
+                          blurRadius: _listening ? 30 : 20,
+                          spreadRadius: _listening ? 6 : 2,
                         ),
                       ],
                     ),
-                    child: Icon(
-                      _listening ? Icons.graphic_eq : Icons.mic_rounded,
-                      size: 36,
-                      color: Colors.white,
+                    child: Container(
+                      margin: const EdgeInsets.all(3),
+                      decoration: const BoxDecoration(
+                        shape: BoxShape.circle,
+                        color: Color(0xCC0B0B0F),
+                      ),
+                      child: Icon(
+                        _listening ? Icons.graphic_eq : Icons.mic_rounded,
+                        size: 34,
+                        color: Colors.white,
+                      ),
                     ),
                   ),
                 ),
@@ -418,6 +438,7 @@ class _VoiceScreenState extends State<VoiceScreen> {
             ),
           ],
         ),
+      ),
       ),
     );
   }

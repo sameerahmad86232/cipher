@@ -13,6 +13,7 @@ import 'screen_share_screen.dart';
 import 'settings_screen.dart';
 import 'touchpad_screen.dart';
 import 'voice_screen.dart';
+import '../theme/apple_theme.dart';
 
 class HomeShell extends StatefulWidget {
   const HomeShell({super.key});
@@ -204,27 +205,21 @@ class _HomeShellState extends State<HomeShell> {
     final hideNav = _immersiveFullscreen && (_tab == 1 || _tab == 2);
 
     return Scaffold(
+      backgroundColor: AppleColors.bg,
+      extendBody: true,
       body: IndexedStack(index: _tab, children: screens),
       bottomNavigationBar: hideNav
           ? null
-          : NavigationBar(
+          : AppleFloatingDock(
               selectedIndex: _tab,
-              onDestinationSelected: (i) {
+              onSelect: (i) {
+                HapticFeedback.selectionClick();
                 if (_immersiveFullscreen && i != 1 && i != 2) {
                   _immersiveFullscreen = false;
                   SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge);
                 }
                 setState(() => _tab = i);
               },
-              backgroundColor: const Color(0xFF0B1120),
-              indicatorColor: const Color(0xFF0891B2).withValues(alpha: 0.25),
-              destinations: const [
-                NavigationDestination(icon: Icon(Icons.mic_rounded), label: 'Voice'),
-                NavigationDestination(icon: Icon(Icons.mouse_rounded), label: 'Mouse'),
-                NavigationDestination(icon: Icon(Icons.screen_share_rounded), label: 'Screen'),
-                NavigationDestination(icon: Icon(Icons.file_upload_outlined), label: 'Drop'),
-                NavigationDestination(icon: Icon(Icons.keyboard_alt_rounded), label: 'کٲشُر'),
-              ],
             ),
     );
   }

@@ -8,6 +8,7 @@ import 'package:web_socket_channel/web_socket_channel.dart';
 
 import '../models/agent_models.dart';
 import 'bluetooth_hid_service.dart';
+import 'local_voice_parser.dart';
 
 /// Authenticated HTTP pairing + WebSocket control client for the Windows agent,
 /// with automatic zero-install fallback to native Android Bluetooth HID mode.
@@ -245,6 +246,8 @@ class PcClient extends ChangeNotifier {
     ch.sink.add(jsonEncode(payload));
   }
 
+  final Map<String, ({String action, Map<String, dynamic> params})> _pendingBtConfirms = {};
+
   Future<void> sendVoiceCommand(String text, {bool includeScreenshot = false}) async {
     final trimmed = text.trim();
     if (trimmed.isEmpty) return;
@@ -261,15 +264,31 @@ class PcClient extends ChangeNotifier {
     }
 
     if (isBtConnected && hid != null) {
-      final results = await hid!.executeVoiceUtterance(trimmed, stepSize: stepPx);
-      for (final msg in results) {
-        final failed = msg.startsWith('No matching') || msg.startsWith('Unsupported');
-        _addLog(msg, tier: 'bt', level: failed ? LogLevel.warn : LogLevel.ok);
+      final actions = LocalVoiceParser.parse(trimmed, stepSize: stepPx);
+      if (actions.isEmpty) {
+        _addLog('No matching offline command for "$trimmed"', tier: 'bt', level: LogLevel.warn);
+        return;
+      }
+      for (final act in actions) {
+        final mode = act.params['mode']?.toString().toLowerCase() ?? '';
+        if (act.action == 'power_action' && (mode == 'sleep' || mode == 'restart' || mode == 'shutdown')) {
+          final id = 'bt_${DateTime.now().microsecondsSinceEpoch}';
+          _pendingBtConfirms[id] = (action: act.action, params: act.params);
+          pendingConfirmation = ConfirmationRequest(
+            confirmId: id,
+            action: act.action,
+            prompt: 'Are you sure you want to $mode your laptop?',
+          );
+          _addLog('Awaiting confirmation: $mode', tier: 'safe', level: LogLevel.warn);
+          return;
+        }
+        final ok = await hid!.executeAction(act.action, act.params);
+        _addLog(ok ? act.label : 'Needs Wi-Fi Pro: ${act.label}', tier: 'bt', level: ok ? LogLevel.ok : LogLevel.warn);
       }
       return;
     }
 
-    _addLog('Not connected — open Connect tab (Direct Bluetooth needs zero PC install)', tier: 'link', level: LogLevel.warn);
+    _addLog('Not connected — tap status bar to pair', tier: 'link', level: LogLevel.warn);
   }
 
   Future<void> sendAction(String action, Map<String, dynamic> params, {bool confirmed = false}) async {
@@ -284,6 +303,18 @@ class PcClient extends ChangeNotifier {
     }
 
     if (isBtConnected && hid != null) {
+      final mode = params['mode']?.toString().toLowerCase() ?? '';
+      if (!confirmed && action == 'power_action' && (mode == 'sleep' || mode == 'restart' || mode == 'shutdown')) {
+        final id = 'bt_${DateTime.now().microsecondsSinceEpoch}';
+        _pendingBtConfirms[id] = (action: action, params: params);
+        pendingConfirmation = ConfirmationRequest(
+          confirmId: id,
+          action: action,
+          prompt: 'Are you sure you want to $mode your laptop?',
+        );
+        notifyListeners();
+        return;
+      }
       final ok = await hid!.executeAction(action, params);
       if (!ok) {
         _addLog('"$action" requires Wi-Fi Pro helper (.exe)', tier: 'bt', level: LogLevel.warn);
@@ -296,6 +327,11 @@ class PcClient extends ChangeNotifier {
 
   void requestScreenshot({bool includeGrid = false}) {
     if (!isWifiConnected) {
+      if (isBtConnected) {
+        hid?.executeAction('screenshot', const {});
+        _addLog('Opened Windows Snipping Tool (Win+Shift+S)', tier: 'bt', level: LogLevel.ok);
+        return;
+      }
       _addLog('Live screen / 3x3 grid needs optional Wi-Fi Pro helper (.exe)', tier: 'bt', level: LogLevel.warn);
       return;
     }
@@ -314,6 +350,16 @@ class PcClient extends ChangeNotifier {
     if (req == null) return;
     pendingConfirmation = null;
     notifyListeners();
+    final btPending = _pendingBtConfirms.remove(req.confirmId);
+    if (btPending != null) {
+      if (approved) {
+        hid?.executeAction(btPending.action, btPending.params);
+        _addLog('Confirmed: ${req.action}', tier: 'bt', level: LogLevel.ok);
+      } else {
+        _addLog('Cancelled ${req.action}', tier: 'safe', level: LogLevel.info);
+      }
+      return;
+    }
     _send({
       'type': 'confirm',
       'confirm_id': req.confirmId,

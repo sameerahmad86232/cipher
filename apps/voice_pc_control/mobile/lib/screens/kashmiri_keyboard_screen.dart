@@ -2,11 +2,10 @@ import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../services/pc_client.dart';
+import '../theme/apple_theme.dart';
 
-/// Authentic Kashmiri (کٲشُر Perso-Arabic) + English remote keyboard.
-/// Uses the exact Kashmiri Unicode characters from language-guide.html in this repo
-/// including palatalization ؠ (U+0620), ٲ (U+0672), ۄ (U+06C4), ژ, ٹ, ڈ, ڑ, ک, گ, ں, ھ, ے,
-/// and Kashmiri vowel diacritics (َ ُ ِ ٔ ٕ ٗ ٚ ٟ).
+/// Authentic Kashmiri (کٲشُر Perso-Arabic) + English LIVE remote keyboard
+/// styled after iOS Dark Mode with sculpted floating keycaps.
 class KashmiriKeyboardScreen extends StatefulWidget {
   const KashmiriKeyboardScreen({super.key, required this.client});
 
@@ -18,9 +17,14 @@ class KashmiriKeyboardScreen extends StatefulWidget {
 
 class _KashmiriKeyboardScreenState extends State<KashmiriKeyboardScreen> {
   final TextEditingController _editor = TextEditingController();
+  final TextEditingController _systemKb = TextEditingController();
+  String _prevSystemText = '';
+
   bool _isKashmiri = true;
+  bool _liveMode = true;
   bool _showDigits = false;
   bool _shifted = false;
+  bool _useSystemKb = false;
 
   static const _quickPhrases = [
     'اَسَلامُ عَلَیکُم',
@@ -45,7 +49,6 @@ class _KashmiriKeyboardScreenState extends State<KashmiriKeyboardScreen> {
     ('ْ', 'جَزم'),
   ];
 
-  // Kashmiri Perso-Arabic keyboard rows (right-to-left order visually)
   static const _ksRow1 = ['ق', 'و', 'ع', 'ر', 'ڑ', 'ت', 'ٹ', 'ے', 'ء', 'ی', 'ہ', 'پ'];
   static const _ksRow2 = ['ا', 'آ', 'ٲ', 'س', 'ش', 'د', 'ڈ', 'ف', 'گ', 'ھ', 'ج', 'ک', 'ل'];
   static const _ksRow3 = ['ز', 'ژ', 'خ', 'چ', 'ۄ', 'ب', 'ن', 'ں', 'م', 'ؠ', 'ۆ', 'ط', 'غ'];
@@ -61,7 +64,24 @@ class _KashmiriKeyboardScreenState extends State<KashmiriKeyboardScreen> {
   @override
   void dispose() {
     _editor.dispose();
+    _systemKb.dispose();
     super.dispose();
+  }
+
+  bool get _canStreamLiveAscii => widget.client.isWifiConnected || widget.client.isBtConnected;
+
+  void _streamLiveKeystroke(String text) {
+    if (!_liveMode || !_canStreamLiveAscii) return;
+    final hasNonAscii = text.codeUnits.any((c) => c > 127);
+    if (text == '\n') {
+      widget.client.sendAction('press_key', {'key': 'enter'});
+      return;
+    }
+    if (widget.client.isWifiConnected) {
+      widget.client.sendAction('type_text', {'text': text, 'press_enter': false});
+    } else if (!hasNonAscii) {
+      widget.client.sendAction('type_text', {'text': text, 'press_enter': false});
+    }
   }
 
   void _insert(String text) {
@@ -75,13 +95,17 @@ class _KashmiriKeyboardScreenState extends State<KashmiriKeyboardScreen> {
       text: nextText,
       selection: TextSelection.collapsed(offset: start + text.length),
     );
-    if (_shifted && _isKashmiri == false) {
+    _streamLiveKeystroke(text);
+    if (_shifted && !_isKashmiri) {
       setState(() => _shifted = false);
     }
   }
 
   void _backspace() {
     HapticFeedback.selectionClick();
+    if (_liveMode && _canStreamLiveAscii) {
+      widget.client.sendAction('press_key', {'key': 'backspace'});
+    }
     final value = _editor.value;
     if (value.text.isEmpty) return;
     final sel = value.selection;
@@ -101,8 +125,30 @@ class _KashmiriKeyboardScreenState extends State<KashmiriKeyboardScreen> {
     );
   }
 
+  void _onSystemKbChanged(String next) {
+    if (!_liveMode || !_canStreamLiveAscii) {
+      _prevSystemText = next;
+      return;
+    }
+    // Diff previous vs current text to stream live keystrokes from Gboard / SwiftKey!
+    int common = 0;
+    final minLen = next.length < _prevSystemText.length ? next.length : _prevSystemText.length;
+    while (common < minLen && next[common] == _prevSystemText[common]) {
+      common++;
+    }
+    final deletes = _prevSystemText.length - common;
+    for (int i = 0; i < deletes; i++) {
+      widget.client.sendAction('press_key', {'key': 'backspace'});
+    }
+    if (next.length > common) {
+      final added = next.substring(common);
+      _streamLiveKeystroke(added);
+    }
+    _prevSystemText = next;
+  }
+
   Future<void> _sendToPc({required bool pressEnter}) async {
-    final text = _editor.text;
+    final text = _useSystemKb ? _systemKb.text : _editor.text;
     if (text.isEmpty) return;
     HapticFeedback.mediumImpact();
 
@@ -112,30 +158,31 @@ class _KashmiriKeyboardScreenState extends State<KashmiriKeyboardScreen> {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: Text(pressEnter ? 'Typed on PC + Enter!' : 'Sent to PC!'),
+          content: Text(pressEnter ? 'Typed on PC + Enter' : 'Sent to PC'),
           duration: const Duration(milliseconds: 900),
         ),
       );
-      _editor.clear();
+      (_useSystemKb ? _systemKb : _editor).clear();
+      _prevSystemText = '';
       return;
     }
 
     if (widget.client.isBtConnected && !hasNonAscii) {
       await widget.client.sendAction('type_text', {'text': text, 'press_enter': pressEnter});
       if (!mounted) return;
-      _editor.clear();
+      (_useSystemKb ? _systemKb : _editor).clear();
+      _prevSystemText = '';
       return;
     }
 
-    // Copy to phone clipboard cleanly so Kashmiri Unicode is never lost!
     await Clipboard.setData(ClipboardData(text: text));
     if (!mounted) return;
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
         content: Text(
           hasNonAscii
-              ? 'Copied Kashmiri text! (Direct Bluetooth only sends English scancodes — use Wi-Fi Pro .exe to paste Unicode straight onto PC.)'
-              : 'Copied! Connect Bluetooth or Wi-Fi Pro to type on PC.',
+              ? 'Copied Kashmiri text! (Use Wi-Fi Pro .exe to paste Unicode live straight onto PC.)'
+              : 'Copied! Connect Bluetooth or Wi-Fi Pro to type live.',
         ),
         duration: const Duration(seconds: 3),
       ),
@@ -144,37 +191,92 @@ class _KashmiriKeyboardScreenState extends State<KashmiriKeyboardScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final btUnicodeHint = _isKashmiri && _liveMode && !widget.client.isWifiConnected;
+
     return Container(
-      decoration: const BoxDecoration(
-        gradient: LinearGradient(
-          colors: [Color(0xFF020617), Color(0xFF081428), Color(0xFF020617)],
-          begin: Alignment.topCenter,
-          end: Alignment.bottomCenter,
-        ),
-      ),
+      color: AppleColors.bg,
       child: SafeArea(
+        bottom: false,
         child: Padding(
-          padding: const EdgeInsets.fromLTRB(8, 8, 8, 8),
+          padding: const EdgeInsets.fromLTRB(8, 8, 8, 88),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              // Header + Language Toggle
+              // Apple-style Header + LIVE Pill + Language Switch
               Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 4),
+                padding: const EdgeInsets.symmetric(horizontal: 6),
                 child: Row(
                   children: [
                     Text(
-                      _isKashmiri ? 'کٲشُر Keyboard' : 'English Keyboard',
-                      style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w800),
+                      _isKashmiri ? 'کٲشُر Keyboard' : 'Live Keyboard',
+                      style: const TextStyle(
+                        fontSize: 20,
+                        fontWeight: FontWeight.w700,
+                        letterSpacing: -0.4,
+                      ),
+                    ),
+                    const SizedBox(width: 8),
+                    GestureDetector(
+                      onTap: () {
+                        HapticFeedback.selectionClick();
+                        setState(() => _liveMode = !_liveMode);
+                      },
+                      child: AnimatedContainer(
+                        duration: const Duration(milliseconds: 180),
+                        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                        decoration: BoxDecoration(
+                          color: _liveMode
+                              ? AppleColors.green.withValues(alpha: 0.18)
+                              : AppleColors.surfaceElevated,
+                          borderRadius: BorderRadius.circular(14),
+                          border: Border.all(
+                            color: _liveMode ? AppleColors.green : AppleColors.hairline,
+                          ),
+                        ),
+                        child: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Container(
+                              width: 6,
+                              height: 6,
+                              decoration: BoxDecoration(
+                                shape: BoxShape.circle,
+                                color: _liveMode ? AppleColors.green : AppleColors.labelTertiary,
+                              ),
+                            ),
+                            const SizedBox(width: 5),
+                            Text(
+                              _liveMode ? 'LIVE' : 'DRAFT',
+                              style: TextStyle(
+                                fontSize: 10,
+                                fontWeight: FontWeight.w800,
+                                letterSpacing: 0.6,
+                                color: _liveMode ? AppleColors.green : AppleColors.labelSecondary,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
                     ),
                     const Spacer(),
+                    IconButton(
+                      visualDensity: VisualDensity.compact,
+                      tooltip: 'Toggle phone system keyboard',
+                      icon: Icon(
+                        _useSystemKb ? Icons.apps_rounded : Icons.keyboard_outlined,
+                        color: _useSystemKb ? AppleColors.blue : AppleColors.labelSecondary,
+                        size: 20,
+                      ),
+                      onPressed: () => setState(() => _useSystemKb = !_useSystemKb),
+                    ),
                     SegmentedButton<bool>(
+                      showSelectedIcon: false,
                       style: ButtonStyle(
                         visualDensity: VisualDensity.compact,
                         backgroundColor: WidgetStateProperty.resolveWith(
                           (states) => states.contains(WidgetState.selected)
-                              ? const Color(0xFF0891B2)
-                              : const Color(0xFF111827),
+                              ? AppleColors.blue
+                              : AppleColors.surface,
                         ),
                       ),
                       segments: const [
@@ -189,212 +291,243 @@ class _KashmiriKeyboardScreenState extends State<KashmiriKeyboardScreen> {
               ),
               const SizedBox(height: 8),
 
-              // Live RTL/LTR Editor Box
+              // Live Editor Card (iOS Inset Surface)
               Expanded(
-                child: Container(
-                  margin: const EdgeInsets.symmetric(horizontal: 4),
-                  padding: const EdgeInsets.all(12),
-                  decoration: BoxDecoration(
-                    color: const Color(0xFF0F172A),
-                    borderRadius: BorderRadius.circular(18),
-                    border: Border.all(color: const Color(0xFF1E293B)),
-                  ),
-                  child: TextField(
-                    controller: _editor,
-                    maxLines: null,
-                    expands: true,
-                    readOnly: true,
-                    showCursor: true,
-                    textDirection: _isKashmiri ? TextDirection.rtl : TextDirection.ltr,
-                    textAlign: _isKashmiri ? TextAlign.right : TextAlign.left,
-                    style: TextStyle(
-                      fontSize: _isKashmiri ? 26 : 20,
-                      height: 1.5,
-                      color: Colors.white,
-                    ),
-                    decoration: InputDecoration(
-                      border: InputBorder.none,
-                      hintText: _isKashmiri ? 'ییتہِ کٲشُر لِکھو…' : 'Type English here...',
-                      hintStyle: const TextStyle(color: Colors.white30),
-                    ),
+                child: GlassSurface(
+                  radius: 22,
+                  padding: const EdgeInsets.all(14),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      Expanded(
+                        child: _useSystemKb
+                            ? TextField(
+                                controller: _systemKb,
+                                autofocus: true,
+                                maxLines: null,
+                                expands: true,
+                                onChanged: _onSystemKbChanged,
+                                style: const TextStyle(fontSize: 20, height: 1.45),
+                                decoration: const InputDecoration(
+                                  border: InputBorder.none,
+                                  hintText: 'Type with Gboard / SwiftKey — streams LIVE to PC...',
+                                  hintStyle: TextStyle(color: AppleColors.labelTertiary, fontSize: 15),
+                                ),
+                              )
+                            : TextField(
+                                controller: _editor,
+                                maxLines: null,
+                                expands: true,
+                                readOnly: true,
+                                showCursor: true,
+                                textDirection: _isKashmiri ? TextDirection.rtl : TextDirection.ltr,
+                                textAlign: _isKashmiri ? TextAlign.right : TextAlign.left,
+                                style: TextStyle(
+                                  fontSize: _isKashmiri ? 26 : 21,
+                                  height: 1.5,
+                                  color: Colors.white,
+                                ),
+                                decoration: InputDecoration(
+                                  border: InputBorder.none,
+                                  hintText: _isKashmiri ? 'ییتہِ کٲشُر لِکھو…' : 'Every key types LIVE on your PC...',
+                                  hintStyle: const TextStyle(color: AppleColors.labelTertiary, fontSize: 16),
+                                ),
+                              ),
+                      ),
+                      if (btUnicodeHint)
+                        const Text(
+                          'Live Unicode Kashmiri pasting requires Wi-Fi Pro (.exe). Over Bluetooth, English types live instantly.',
+                          style: TextStyle(fontSize: 11, color: AppleColors.amber),
+                          textAlign: TextAlign.center,
+                        ),
+                    ],
                   ),
                 ),
               ),
               const SizedBox(height: 8),
 
-              // Quick Action Strip (Copy / Clear / Send / Send+Enter)
+              // Compact Action Bar
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 4),
                 child: Row(
                   children: [
-                    IconButton.filledTonal(
-                      tooltip: 'Copy text',
-                      onPressed: () async {
-                        if (_editor.text.isEmpty) return;
-                        await Clipboard.setData(ClipboardData(text: _editor.text));
+                    _RoundToolBtn(
+                      icon: Icons.copy_rounded,
+                      tooltip: 'Copy',
+                      onTap: () async {
+                        final txt = _useSystemKb ? _systemKb.text : _editor.text;
+                        if (txt.isEmpty) return;
+                        await Clipboard.setData(ClipboardData(text: txt));
                         HapticFeedback.lightImpact();
                         if (!context.mounted) return;
                         ScaffoldMessenger.of(context).showSnackBar(
-                          const SnackBar(content: Text('Copied to clipboard'), duration: Duration(milliseconds: 900)),
+                          const SnackBar(content: Text('Copied'), duration: Duration(milliseconds: 800)),
                         );
                       },
-                      icon: const Icon(Icons.copy_rounded, size: 18),
-                    ),
-                    IconButton.filledTonal(
-                      tooltip: 'Clear editor',
-                      onPressed: () => setState(_editor.clear),
-                      icon: const Icon(Icons.delete_outline, size: 18),
                     ),
                     const SizedBox(width: 6),
+                    _RoundToolBtn(
+                      icon: Icons.delete_outline_rounded,
+                      tooltip: 'Clear',
+                      onTap: () {
+                        setState(() {
+                          _editor.clear();
+                          _systemKb.clear();
+                          _prevSystemText = '';
+                        });
+                      },
+                    ),
+                    const SizedBox(width: 8),
                     Expanded(
                       child: OutlinedButton(
+                        style: OutlinedButton.styleFrom(
+                          side: const BorderSide(color: AppleColors.hairline),
+                          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+                        ),
                         onPressed: () => _sendToPc(pressEnter: false),
-                        child: const Text('Send to PC'),
+                        child: const Text('Send Text', style: TextStyle(color: Colors.white)),
                       ),
                     ),
-                    const SizedBox(width: 6),
+                    const SizedBox(width: 8),
                     Expanded(
                       child: FilledButton(
-                        style: FilledButton.styleFrom(backgroundColor: const Color(0xFF0891B2)),
+                        style: FilledButton.styleFrom(
+                          backgroundColor: AppleColors.blue,
+                          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+                        ),
                         onPressed: () => _sendToPc(pressEnter: true),
-                        child: const Text('Send + ↵'),
+                        child: const Text('Send + ↵', style: TextStyle(fontWeight: FontWeight.w600)),
                       ),
                     ),
                   ],
                 ),
               ),
-              const SizedBox(height: 6),
 
-              // Quick Kashmiri Phrases Bar
-              if (_isKashmiri) ...[
-                SizedBox(
-                  height: 36,
-                  child: ListView(
-                    scrollDirection: Axis.horizontal,
-                    children: _quickPhrases
-                        .map(
-                          (phrase) => Padding(
-                            padding: const EdgeInsets.only(right: 6),
-                            child: ActionChip(
-                              backgroundColor: const Color(0xFF111827),
-                              side: const BorderSide(color: Color(0xFF1E293B)),
-                              label: Text(phrase, style: const TextStyle(fontSize: 13)),
-                              onPressed: () => _insert('$phrase '),
+              if (!_useSystemKb) ...[
+                const SizedBox(height: 8),
+                if (_isKashmiri) ...[
+                  SizedBox(
+                    height: 34,
+                    child: ListView(
+                      scrollDirection: Axis.horizontal,
+                      children: _quickPhrases
+                          .map(
+                            (phrase) => Padding(
+                              padding: const EdgeInsets.only(right: 6),
+                              child: ActionChip(
+                                backgroundColor: AppleColors.surface,
+                                side: const BorderSide(color: AppleColors.hairline),
+                                shape: const StadiumBorder(),
+                                label: Text(phrase, style: const TextStyle(fontSize: 13)),
+                                onPressed: () => _insert('$phrase '),
+                              ),
                             ),
-                          ),
-                        )
-                        .toList(),
-                  ),
-                ),
-                const SizedBox(height: 6),
-                // Kashmiri Diacritics Strip (Essential for Kashmiri vowels!)
-                SizedBox(
-                  height: 40,
-                  child: ListView(
-                    scrollDirection: Axis.horizontal,
-                    children: _diacritics
-                        .map(
-                          (d) => Padding(
-                            padding: const EdgeInsets.only(right: 5),
-                            child: _KeyCap(
-                              label: 'ـ${d.$1}',
-                              sub: d.$2,
-                              accent: true,
-                              width: 44,
-                              onTap: () => _insert(d.$1),
-                            ),
-                          ),
-                        )
-                        .toList(),
-                  ),
-                ),
-                const SizedBox(height: 6),
-              ],
-
-              // Keyboard Grid
-              if (_isKashmiri) ...[
-                if (_showDigits) _buildKeyRow(_ksDigits, fontSize: 19),
-                if (_showDigits) const SizedBox(height: 5),
-                _buildKeyRow(_ksRow1, fontSize: 19, rtl: true),
-                const SizedBox(height: 5),
-                _buildKeyRow(_ksRow2, fontSize: 19, rtl: true),
-                const SizedBox(height: 5),
-                _buildKeyRow(_ksRow3, fontSize: 19, rtl: true),
-                const SizedBox(height: 5),
-                _buildKeyRow(_ksPunct, fontSize: 16, rtl: true),
-              ] else ...[
-                if (_showDigits) _buildKeyRow(_enDigits, fontSize: 17),
-                if (_showDigits) const SizedBox(height: 5),
-                _buildKeyRow(_enRow1.map((k) => _shifted ? k.toUpperCase() : k).toList(), fontSize: 18),
-                const SizedBox(height: 5),
-                _buildKeyRow(_enRow2.map((k) => _shifted ? k.toUpperCase() : k).toList(), fontSize: 18),
-                const SizedBox(height: 5),
-                Row(
-                  children: [
-                    _SpecialKey(
-                      icon: Icons.arrow_upward_rounded,
-                      active: _shifted,
-                      flex: 2,
-                      onTap: () => setState(() => _shifted = !_shifted),
+                          )
+                          .toList(),
                     ),
-                    ..._enRow3.map(
-                      (k) => Expanded(
+                  ),
+                  const SizedBox(height: 6),
+                  SizedBox(
+                    height: 40,
+                    child: ListView(
+                      scrollDirection: Axis.horizontal,
+                      children: _diacritics
+                          .map(
+                            (d) => Padding(
+                              padding: const EdgeInsets.only(right: 5),
+                              child: _AppleKeyCap(
+                                label: 'ـ${d.$1}',
+                                sub: d.$2,
+                                accent: true,
+                                width: 44,
+                                onTap: () => _insert(d.$1),
+                              ),
+                            ),
+                          )
+                          .toList(),
+                    ),
+                  ),
+                  const SizedBox(height: 6),
+                ],
+
+                if (_isKashmiri) ...[
+                  if (_showDigits) _buildKeyRow(_ksDigits, fontSize: 19),
+                  if (_showDigits) const SizedBox(height: 5),
+                  _buildKeyRow(_ksRow1, fontSize: 19, rtl: true),
+                  const SizedBox(height: 5),
+                  _buildKeyRow(_ksRow2, fontSize: 19, rtl: true),
+                  const SizedBox(height: 5),
+                  _buildKeyRow(_ksRow3, fontSize: 19, rtl: true),
+                  const SizedBox(height: 5),
+                  _buildKeyRow(_ksPunct, fontSize: 16, rtl: true),
+                ] else ...[
+                  if (_showDigits) _buildKeyRow(_enDigits, fontSize: 17),
+                  if (_showDigits) const SizedBox(height: 5),
+                  _buildKeyRow(_enRow1.map((k) => _shifted ? k.toUpperCase() : k).toList(), fontSize: 19),
+                  const SizedBox(height: 5),
+                  _buildKeyRow(_enRow2.map((k) => _shifted ? k.toUpperCase() : k).toList(), fontSize: 19),
+                  const SizedBox(height: 5),
+                  Row(
+                    children: [
+                      _SpecialKey(
+                        icon: Icons.arrow_upward_rounded,
+                        active: _shifted,
                         flex: 2,
-                        child: Padding(
-                          padding: const EdgeInsets.symmetric(horizontal: 2),
-                          child: _KeyCap(
-                            label: _shifted ? k.toUpperCase() : k,
-                            fontSize: 18,
-                            onTap: () => _insert(_shifted ? k.toUpperCase() : k),
+                        onTap: () => setState(() => _shifted = !_shifted),
+                      ),
+                      ..._enRow3.map(
+                        (k) => Expanded(
+                          flex: 2,
+                          child: Padding(
+                            padding: const EdgeInsets.symmetric(horizontal: 2),
+                            child: _AppleKeyCap(
+                              label: _shifted ? k.toUpperCase() : k,
+                              fontSize: 19,
+                              onTap: () => _insert(_shifted ? k.toUpperCase() : k),
+                            ),
                           ),
                         ),
                       ),
+                      _SpecialKey(icon: Icons.backspace_outlined, flex: 2, onTap: _backspace),
+                    ],
+                  ),
+                ],
+                const SizedBox(height: 6),
+                Row(
+                  children: [
+                    _SpecialKey(
+                      label: '123',
+                      active: _showDigits,
+                      flex: 2,
+                      onTap: () => setState(() => _showDigits = !_showDigits),
                     ),
+                    const SizedBox(width: 4),
+                    _SpecialKey(
+                      label: _isKashmiri ? 'EN' : 'کٲشُر',
+                      flex: 2,
+                      onTap: () => setState(() => _isKashmiri = !_isKashmiri),
+                    ),
+                    const SizedBox(width: 4),
+                    Expanded(
+                      flex: 6,
+                      child: _AppleKeyCap(
+                        label: _isKashmiri ? 'سپیس' : 'space',
+                        fontSize: 14,
+                        onTap: () => _insert(' '),
+                      ),
+                    ),
+                    const SizedBox(width: 4),
                     _SpecialKey(icon: Icons.backspace_outlined, flex: 2, onTap: _backspace),
+                    const SizedBox(width: 4),
+                    _SpecialKey(
+                      icon: Icons.keyboard_return_rounded,
+                      active: true,
+                      flex: 2,
+                      onTap: () => _insert('\n'),
+                    ),
                   ],
                 ),
               ],
-              const SizedBox(height: 6),
-
-              // Bottom Spacebar Row
-              Row(
-                children: [
-                  _SpecialKey(
-                    label: '123',
-                    active: _showDigits,
-                    flex: 2,
-                    onTap: () => setState(() => _showDigits = !_showDigits),
-                  ),
-                  const SizedBox(width: 4),
-                  _SpecialKey(
-                    label: _isKashmiri ? 'EN' : 'کٲشُر',
-                    flex: 2,
-                    onTap: () => setState(() => _isKashmiri = !_isKashmiri),
-                  ),
-                  const SizedBox(width: 4),
-                  Expanded(
-                    flex: 6,
-                    child: _KeyCap(
-                      label: _isKashmiri ? 'سپیس' : 'SPACE',
-                      fontSize: 13,
-                      onTap: () => _insert(' '),
-                    ),
-                  ),
-                  const SizedBox(width: 4),
-                  _SpecialKey(
-                    icon: Icons.backspace_outlined,
-                    flex: 2,
-                    onTap: _backspace,
-                  ),
-                  const SizedBox(width: 4),
-                  _SpecialKey(
-                    icon: Icons.keyboard_return_rounded,
-                    active: true,
-                    flex: 2,
-                    onTap: () => _insert('\n'),
-                  ),
-                ],
-              ),
             ],
           ),
         ),
@@ -410,11 +543,7 @@ class _KashmiriKeyboardScreenState extends State<KashmiriKeyboardScreen> {
             (k) => Expanded(
               child: Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 1.5),
-                child: _KeyCap(
-                  label: k,
-                  fontSize: fontSize,
-                  onTap: () => _insert(k),
-                ),
+                child: _AppleKeyCap(label: k, fontSize: fontSize, onTap: () => _insert(k)),
               ),
             ),
           )
@@ -423,8 +552,29 @@ class _KashmiriKeyboardScreenState extends State<KashmiriKeyboardScreen> {
   }
 }
 
-class _KeyCap extends StatelessWidget {
-  const _KeyCap({
+class _RoundToolBtn extends StatelessWidget {
+  const _RoundToolBtn({required this.icon, required this.tooltip, required this.onTap});
+  final IconData icon;
+  final String tooltip;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return Material(
+      color: AppleColors.surface,
+      shape: const CircleBorder(),
+      child: IconButton(
+        tooltip: tooltip,
+        visualDensity: VisualDensity.compact,
+        icon: Icon(icon, size: 18, color: Colors.white70),
+        onPressed: onTap,
+      ),
+    );
+  }
+}
+
+class _AppleKeyCap extends StatelessWidget {
+  const _AppleKeyCap({
     required this.label,
     required this.onTap,
     this.sub,
@@ -442,37 +592,42 @@ class _KeyCap extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final content = Container(
-      width: width,
-      height: 44,
-      alignment: Alignment.center,
-      decoration: BoxDecoration(
-        color: accent ? const Color(0xFF083344) : const Color(0xFF131D31),
-        borderRadius: BorderRadius.circular(10),
-        border: Border.all(
-          color: accent ? const Color(0xFF22D3EE).withValues(alpha: 0.45) : Colors.white.withValues(alpha: 0.1),
-        ),
-      ),
-      child: sub == null
-          ? Text(
-              label,
-              style: TextStyle(fontSize: fontSize, fontWeight: FontWeight.w600, color: Colors.white),
-            )
-          : Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                Text(label, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700, color: Color(0xFF67E8F9))),
-                Text(sub!, style: const TextStyle(fontSize: 8, color: Colors.white60)),
-              ],
-            ),
-    );
     return Material(
-      color: Colors.transparent,
-      borderRadius: BorderRadius.circular(10),
+      color: accent ? AppleColors.blue.withValues(alpha: 0.22) : AppleColors.surfaceElevated,
+      borderRadius: BorderRadius.circular(9),
+      elevation: 0,
       child: InkWell(
-        borderRadius: BorderRadius.circular(10),
+        borderRadius: BorderRadius.circular(9),
+        splashColor: Colors.white24,
         onTap: onTap,
-        child: content,
+        child: Container(
+          width: width,
+          height: 44,
+          alignment: Alignment.center,
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(9),
+            border: Border.all(
+              color: accent ? AppleColors.blue.withValues(alpha: 0.45) : Colors.white.withValues(alpha: 0.08),
+              width: 0.6,
+            ),
+            boxShadow: [
+              BoxShadow(
+                color: Colors.black.withValues(alpha: 0.45),
+                offset: const Offset(0, 1.5),
+                blurRadius: 0,
+              ),
+            ],
+          ),
+          child: sub == null
+              ? Text(label, style: TextStyle(fontSize: fontSize, fontWeight: FontWeight.w500, color: Colors.white))
+              : Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Text(label, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700, color: AppleColors.cyan)),
+                    Text(sub!, style: const TextStyle(fontSize: 8, color: AppleColors.labelSecondary)),
+                  ],
+                ),
+        ),
       ),
     );
   }
@@ -498,17 +653,17 @@ class _SpecialKey extends StatelessWidget {
     return Expanded(
       flex: flex,
       child: Material(
-        color: active ? const Color(0xFF0891B2) : const Color(0xFF1E293B),
-        borderRadius: BorderRadius.circular(10),
+        color: active ? AppleColors.blue : AppleColors.surface,
+        borderRadius: BorderRadius.circular(9),
         child: InkWell(
-          borderRadius: BorderRadius.circular(10),
+          borderRadius: BorderRadius.circular(9),
           onTap: onTap,
           child: SizedBox(
             height: 44,
             child: Center(
               child: icon != null
                   ? Icon(icon, size: 19, color: Colors.white)
-                  : Text(label ?? '', style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w700)),
+                  : Text(label ?? '', style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w600)),
             ),
           ),
         ),
