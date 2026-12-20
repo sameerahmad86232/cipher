@@ -1,0 +1,286 @@
+import 'dart:async';
+import 'dart:convert';
+
+import 'package:flutter/foundation.dart';
+import 'package:http/http.dart' as http;
+import 'package:web_socket_channel/web_socket_channel.dart';
+
+import '../models/agent_models.dart';
+
+/// Authenticated HTTP pairing + WebSocket control client for the Windows agent.
+class PcClient extends ChangeNotifier {
+  ConnectionStatus status = ConnectionStatus.disconnected;
+  SavedLaptop? laptop;
+  String aiMode = 'auto';
+  List<String> availableProviders = const ['offline'];
+  int stepPx = 120;
+  bool isBusy = false;
+  ScreenSnapshot? screenSnapshot;
+  ConfirmationRequest? pendingConfirmation;
+  final List<ActionLogEntry> logs = [];
+
+  WebSocketChannel? _channel;
+  StreamSubscription<dynamic>? _sub;
+
+  void _addLog(String message, {String tier = 'app', LogLevel level = LogLevel.info}) {
+    logs.insert(0, ActionLogEntry(message: message, tier: tier, level: level));
+    if (logs.length > 60) {
+      logs.removeRange(60, logs.length);
+    }
+    notifyListeners();
+  }
+
+  Future<SavedLaptop> pairWithPin({
+    required String ip,
+    required int port,
+    required String pin,
+  }) async {
+    final uri = Uri.parse('http://$ip:$port/pair');
+    final resp = await http
+        .post(
+          uri,
+          headers: {'Content-Type': 'application/json'},
+          body: jsonEncode({'pin': pin.trim()}),
+        )
+        .timeout(const Duration(seconds: 6));
+
+    if (resp.statusCode != 200) {
+      String detail = 'Pairing failed (${resp.statusCode})';
+      try {
+        final data = jsonDecode(resp.body);
+        if (data is Map && data['detail'] != null) {
+          detail = data['detail'].toString();
+        }
+      } catch (_) {}
+      throw Exception(detail);
+    }
+
+    final body = jsonDecode(resp.body) as Map<String, dynamic>;
+    final token = body['token']?.toString() ?? '';
+    final name = body['name']?.toString() ?? 'Windows PC';
+    if (token.isEmpty) {
+      throw Exception('Agent did not return a pairing token');
+    }
+    return SavedLaptop(name: name, ip: ip.trim(), port: port, token: token);
+  }
+
+  Future<void> connect(SavedLaptop target) async {
+    await disconnect(silent: true);
+    laptop = target;
+    status = ConnectionStatus.connecting;
+    notifyListeners();
+
+    final wsUri = Uri(
+      scheme: 'ws',
+      host: target.ip,
+      port: target.port,
+      path: '/ws',
+      queryParameters: {'token': target.token},
+    );
+
+    try {
+      final channel = WebSocketChannel.connect(wsUri);
+      await channel.ready.timeout(const Duration(seconds: 6));
+      _channel = channel;
+      status = ConnectionStatus.connected;
+      _addLog('Connected to ${target.name} (${target.ip})', tier: 'link', level: LogLevel.ok);
+
+      _sub = channel.stream.listen(
+        _handleMessage,
+        onError: (Object err) {
+          _addLog('Connection error: $err', tier: 'link', level: LogLevel.error);
+          disconnect(silent: true);
+        },
+        onDone: () {
+          if (status != ConnectionStatus.disconnected) {
+            _addLog('Disconnected from laptop', tier: 'link', level: LogLevel.warn);
+            disconnect(silent: true);
+          }
+        },
+      );
+      notifyListeners();
+    } catch (err) {
+      status = ConnectionStatus.disconnected;
+      _addLog('Could not connect: $err', tier: 'link', level: LogLevel.error);
+      notifyListeners();
+      rethrow;
+    }
+  }
+
+  Future<void> disconnect({bool silent = false}) async {
+    await _sub?.cancel();
+    _sub = null;
+    try {
+      await _channel?.sink.close();
+    } catch (_) {}
+    _channel = null;
+    status = ConnectionStatus.disconnected;
+    isBusy = false;
+    pendingConfirmation = null;
+    if (!silent) {
+      _addLog('Disconnected', tier: 'link', level: LogLevel.info);
+    }
+    notifyListeners();
+  }
+
+  void _handleMessage(dynamic raw) {
+    try {
+      final map = jsonDecode(raw.toString()) as Map<String, dynamic>;
+      final type = map['type']?.toString() ?? '';
+
+      switch (type) {
+        case 'welcome':
+          aiMode = map['ai_mode']?.toString() ?? aiMode;
+          stepPx = int.tryParse(map['step_px']?.toString() ?? '') ?? stepPx;
+          final providers = map['available_providers'];
+          if (providers is List) {
+            availableProviders = providers.map((e) => e.toString()).toList();
+          }
+          notifyListeners();
+          break;
+        case 'config':
+          aiMode = map['ai_mode']?.toString() ?? aiMode;
+          stepPx = int.tryParse(map['step_px']?.toString() ?? '') ?? stepPx;
+          _addLog('Updated AI mode: $aiMode, step: ${stepPx}px', tier: 'cfg');
+          break;
+        case 'status':
+          isBusy = true;
+          _addLog(
+            map['message']?.toString() ?? 'Working...',
+            tier: map['tier']?.toString() ?? 'ai',
+          );
+          break;
+        case 'result':
+          final ok = map['ok'] == true;
+          _addLog(
+            map['message']?.toString() ?? '',
+            tier: map['tier']?.toString() ?? 'ok',
+            level: ok ? LogLevel.ok : LogLevel.error,
+          );
+          break;
+        case 'screenshot':
+          final b64 = map['image_jpeg_b64']?.toString() ?? '';
+          if (b64.isNotEmpty) {
+            screenSnapshot = ScreenSnapshot(
+              bytes: base64Decode(b64),
+              width: int.tryParse(map['width']?.toString() ?? '') ?? 1920,
+              height: int.tryParse(map['height']?.toString() ?? '') ?? 1080,
+              hasGrid: map['grid'] == true,
+            );
+            notifyListeners();
+          }
+          break;
+        case 'needs_confirmation':
+          isBusy = false;
+          pendingConfirmation = ConfirmationRequest(
+            confirmId: map['confirm_id']?.toString() ?? '',
+            action: map['action']?.toString() ?? '',
+            prompt: map['prompt']?.toString() ?? 'Confirm this action?',
+          );
+          _addLog('Awaiting confirmation: ${pendingConfirmation!.action}', tier: 'safe', level: LogLevel.warn);
+          break;
+        case 'stopped':
+          isBusy = false;
+          _addLog(map['message']?.toString() ?? 'Stopped', tier: 'stop', level: LogLevel.warn);
+          break;
+        case 'done':
+          isBusy = false;
+          _addLog(
+            map['message']?.toString() ?? 'Done',
+            tier: map['tier']?.toString() ?? 'done',
+            level: LogLevel.ok,
+          );
+          break;
+        case 'error':
+          isBusy = false;
+          _addLog(
+            map['message']?.toString() ?? 'Unknown error',
+            tier: 'err',
+            level: LogLevel.error,
+          );
+          break;
+        default:
+          break;
+      }
+    } catch (_) {
+      // Ignore malformed server payload.
+    }
+  }
+
+  void _send(Map<String, dynamic> payload) {
+    final ch = _channel;
+    if (ch == null || status != ConnectionStatus.connected) {
+      _addLog('Not connected to laptop', tier: 'link', level: LogLevel.warn);
+      return;
+    }
+    ch.sink.add(jsonEncode(payload));
+  }
+
+  void sendVoiceCommand(String text, {bool includeScreenshot = false}) {
+    final trimmed = text.trim();
+    if (trimmed.isEmpty) return;
+    isBusy = true;
+    _addLog('You: "$trimmed"', tier: 'mic', level: LogLevel.info);
+    _send({
+      'type': 'voice',
+      'text': trimmed,
+      'include_screenshot': includeScreenshot,
+    });
+  }
+
+  void sendAction(String action, Map<String, dynamic> params, {bool confirmed = false}) {
+    _send({
+      'type': 'action',
+      'action': action,
+      'params': params,
+      'confirmed': confirmed,
+    });
+  }
+
+  void requestScreenshot({bool includeGrid = false}) {
+    _send({
+      'type': 'screenshot',
+      'include_grid': includeGrid,
+    });
+  }
+
+  void stopCurrentTask() {
+    _send({'type': 'cancel'});
+  }
+
+  void respondConfirmation(bool approved) {
+    final req = pendingConfirmation;
+    if (req == null) return;
+    pendingConfirmation = null;
+    notifyListeners();
+    _send({
+      'type': 'confirm',
+      'confirm_id': req.confirmId,
+      'approved': approved,
+    });
+  }
+
+  void setAiMode(String mode) {
+    aiMode = mode;
+    notifyListeners();
+    _send({'type': 'set_ai_mode', 'mode': mode});
+  }
+
+  void setStepPx(int value) {
+    stepPx = value.clamp(20, 400);
+    notifyListeners();
+    _send({'type': 'set_step_px', 'step_px': stepPx});
+  }
+
+  void clearLogs() {
+    logs.clear();
+    notifyListeners();
+  }
+
+  @override
+  void dispose() {
+    _sub?.cancel();
+    _channel?.sink.close();
+    super.dispose();
+  }
+}
