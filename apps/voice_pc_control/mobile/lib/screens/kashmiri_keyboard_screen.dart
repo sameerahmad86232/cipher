@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../services/pc_client.dart';
 import '../theme/apple_theme.dart';
+import '../widgets/numpad_sheet.dart';
 
 /// Authentic Kashmiri (کٲشُر Perso-Arabic) + English LIVE remote keyboard
 /// styled after iOS Dark Mode with sculpted floating keycaps.
@@ -33,6 +34,19 @@ class _KashmiriKeyboardScreenState extends State<KashmiriKeyboardScreen> {
     'کٲشُر',
     'مےٚ چھُ ناو',
     'صُبح بَخیر',
+  ];
+
+  // Roman-to-Kashmiri transliteration tap helpers
+  static const _romanHints = [
+    ('salaam', 'سَلام'),
+    ('kya chhu', 'کیٛا چھُ'),
+    ('shukriya', 'شُکرِیہ'),
+    ('koshur', 'کٲشُر'),
+    ('naav', 'ناو'),
+    ('ghar', 'گَرٕ'),
+    ('subah', 'صُبح'),
+    ('allah', 'اَللہ'),
+    ('mubarak', 'مُبارَک'),
   ];
 
   // Authentic Kashmiri diacritics / vowel marks (from cipher/language-guide.html)
@@ -261,6 +275,12 @@ class _KashmiriKeyboardScreenState extends State<KashmiriKeyboardScreen> {
                     const Spacer(),
                     IconButton(
                       visualDensity: VisualDensity.compact,
+                      tooltip: 'Numpad & F1–F12',
+                      icon: const Icon(Icons.dialpad_rounded, color: AppleColors.cyan, size: 20),
+                      onPressed: () => NumpadSheet.show(context, widget.client),
+                    ),
+                    IconButton(
+                      visualDensity: VisualDensity.compact,
                       tooltip: 'Toggle phone system keyboard',
                       icon: Icon(
                         _useSystemKb ? Icons.apps_rounded : Icons.keyboard_outlined,
@@ -410,20 +430,32 @@ class _KashmiriKeyboardScreenState extends State<KashmiriKeyboardScreen> {
                     height: 34,
                     child: ListView(
                       scrollDirection: Axis.horizontal,
-                      children: _quickPhrases
-                          .map(
-                            (phrase) => Padding(
-                              padding: const EdgeInsets.only(right: 6),
-                              child: ActionChip(
-                                backgroundColor: AppleColors.surface,
-                                side: const BorderSide(color: AppleColors.hairline),
-                                shape: const StadiumBorder(),
-                                label: Text(phrase, style: const TextStyle(fontSize: 13)),
-                                onPressed: () => _insert('$phrase '),
-                              ),
+                      children: [
+                        ..._quickPhrases.map(
+                          (phrase) => Padding(
+                            padding: const EdgeInsets.only(right: 6),
+                            child: ActionChip(
+                              backgroundColor: AppleColors.surface,
+                              side: const BorderSide(color: AppleColors.hairline),
+                              shape: const StadiumBorder(),
+                              label: Text(phrase, style: const TextStyle(fontSize: 13)),
+                              onPressed: () => _insert('$phrase '),
                             ),
-                          )
-                          .toList(),
+                          ),
+                        ),
+                        ..._romanHints.map(
+                          (pair) => Padding(
+                            padding: const EdgeInsets.only(right: 6),
+                            child: ActionChip(
+                              backgroundColor: AppleColors.surfaceElevated,
+                              side: BorderSide(color: AppleColors.blue.withValues(alpha: 0.3)),
+                              shape: const StadiumBorder(),
+                              label: Text('${pair.$1} → ${pair.$2}', style: const TextStyle(fontSize: 12)),
+                              onPressed: () => _insert('${pair.$2} '),
+                            ),
+                          ),
+                        ),
+                      ],
                     ),
                   ),
                   const SizedBox(height: 6),

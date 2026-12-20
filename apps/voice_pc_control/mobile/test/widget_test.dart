@@ -10,6 +10,7 @@ import 'package:voice_pc_control/screens/settings_screen.dart';
 import 'package:voice_pc_control/screens/touchpad_screen.dart';
 import 'package:voice_pc_control/services/local_voice_parser.dart';
 import 'package:voice_pc_control/services/pc_client.dart';
+import 'package:voice_pc_control/widgets/numpad_sheet.dart';
 import 'package:voice_pc_control/widgets/remote_deck_sheet.dart';
 
 void main() {
@@ -199,6 +200,25 @@ void main() {
     await tester.tap(find.text('Macros'));
     await tester.pump();
     expect(find.text('VS Code'), findsOneWidget);
+    expect(find.text('My Macros'), findsOneWidget);
+    client.dispose();
+  });
+
+  testWidgets('NumpadSheet renders calculator pad and F-keys', (tester) async {
+    final client = PcClient();
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: ThemeData.dark(),
+        home: Scaffold(
+          body: SingleChildScrollView(child: NumpadSheet(client: client)),
+        ),
+      ),
+    );
+    expect(find.text('Numpad & F-Keys'), findsOneWidget);
+    expect(find.text('F1'), findsOneWidget);
+    expect(find.text('Home'), findsOneWidget);
+    expect(find.text('7'), findsOneWidget);
+    expect(find.text('Enter'), findsOneWidget);
     client.dispose();
   });
 }

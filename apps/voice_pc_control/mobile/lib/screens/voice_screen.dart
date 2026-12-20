@@ -30,21 +30,24 @@ class VoiceScreen extends StatefulWidget {
 class _VoiceScreenState extends State<VoiceScreen> {
   final TextEditingController _textController = TextEditingController();
   bool _listening = false;
+  bool _continuousMode = false;
   String _transcript = '';
 
   @override
   void dispose() {
+    _continuousMode = false;
     _textController.dispose();
     super.dispose();
   }
 
   Future<void> _toggleMic() async {
     if (_listening) {
+      _continuousMode = false;
       await widget.voice.stopListening();
       if (mounted) {
         setState(() => _listening = false);
       }
-      if (_transcript.trim().isNotEmpty) {
+      if (_transcript.trim().isNotEmpty && _transcript != 'Listening...') {
         widget.client.sendVoiceCommand(
           _transcript.trim(),
           includeScreenshot: widget.sendScreenshotWithAi,
@@ -53,6 +56,10 @@ class _VoiceScreenState extends State<VoiceScreen> {
       return;
     }
 
+    await _startListenPass();
+  }
+
+  Future<void> _startListenPass() async {
     setState(() {
       _listening = true;
       _transcript = 'Listening...';
@@ -68,6 +75,13 @@ class _VoiceScreenState extends State<VoiceScreen> {
             words.trim(),
             includeScreenshot: widget.sendScreenshotWithAi,
           );
+          if (_continuousMode) {
+            Future<void>.delayed(const Duration(milliseconds: 650), () {
+              if (mounted && _continuousMode && !_listening) {
+                _startListenPass();
+              }
+            });
+          }
         }
       },
       onStatus: (msg) {
@@ -80,7 +94,10 @@ class _VoiceScreenState extends State<VoiceScreen> {
     );
 
     if (!ok && mounted) {
-      setState(() => _listening = false);
+      setState(() {
+        _listening = false;
+        _continuousMode = false;
+      });
     }
   }
 
@@ -403,6 +420,24 @@ class _VoiceScreenState extends State<VoiceScreen> {
                   ),
                   const SizedBox(width: 14),
                 ],
+                IconButton.filledTonal(
+                  tooltip: _continuousMode ? 'Hands-Free ON (Tap to stop)' : 'Hands-Free Continuous Voice',
+                  style: IconButton.styleFrom(
+                    backgroundColor: _continuousMode ? AppleColors.green.withValues(alpha: 0.25) : AppleColors.surface,
+                  ),
+                  onPressed: () {
+                    HapticFeedback.selectionClick();
+                    setState(() => _continuousMode = !_continuousMode);
+                    if (_continuousMode && !_listening) {
+                      _startListenPass();
+                    }
+                  },
+                  icon: Icon(
+                    _continuousMode ? Icons.hearing_rounded : Icons.all_inclusive_rounded,
+                    color: _continuousMode ? AppleColors.green : Colors.white70,
+                  ),
+                ),
+                const SizedBox(width: 14),
                 GestureDetector(
                   onTap: () {
                     HapticFeedback.mediumImpact();

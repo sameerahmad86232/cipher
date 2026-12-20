@@ -4,6 +4,7 @@ import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../services/pc_client.dart';
+import '../services/storage_service.dart';
 import '../theme/apple_theme.dart';
 
 /// Apple Control-Center-style modal sheet combining:
@@ -30,10 +31,111 @@ class RemoteDeckSheet extends StatefulWidget {
 }
 
 class _RemoteDeckSheetState extends State<RemoteDeckSheet> {
+  final StorageService _storage = StorageService();
+  List<UserMacro> _customMacros = const [];
   int _section = 0; // 0 = Media, 1 = Slides, 2 = Macros
   Timer? _timer;
   int _elapsedSec = 0;
   bool _timerRunning = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _loadMacros();
+  }
+
+  Future<void> _loadMacros() async {
+    final loaded = await _storage.loadCustomMacros();
+    if (mounted) setState(() => _customMacros = loaded);
+  }
+
+  void _runMacro(UserMacro m) {
+    final c = widget.client;
+    switch (m.kind) {
+      case 'url':
+        c.sendAction('open_url', {'url': m.value});
+        break;
+      case 'app':
+        c.sendAction('open_app', {'name': m.value});
+        break;
+      case 'text':
+        c.sendAction('type_text', {'text': m.value, 'press_enter': true});
+        break;
+      case 'hotkey':
+        final keys = m.value.split('+').map((e) => e.trim().toLowerCase()).where((e) => e.isNotEmpty).toList();
+        c.sendAction('hotkey', {'keys': keys});
+        break;
+    }
+  }
+
+  Future<void> _showAddMacroDialog() async {
+    final labelCtrl = TextEditingController();
+    final valueCtrl = TextEditingController();
+    String kind = 'url';
+    final created = await showDialog<UserMacro>(
+      context: context,
+      builder: (ctx) => StatefulBuilder(
+        builder: (ctx, setDlg) => AlertDialog(
+          backgroundColor: AppleColors.surface,
+          title: const Text('New Custom Macro'),
+          content: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              TextField(
+                controller: labelCtrl,
+                decoration: const InputDecoration(labelText: 'Button Name (e.g. Gmail)'),
+              ),
+              const SizedBox(height: 8),
+              DropdownButtonFormField<String>(
+                initialValue: kind,
+                items: const [
+                  DropdownMenuItem(value: 'url', child: Text('Open URL')),
+                  DropdownMenuItem(value: 'app', child: Text('Open App')),
+                  DropdownMenuItem(value: 'hotkey', child: Text('Hotkey (e.g. ctrl+shift+n)')),
+                  DropdownMenuItem(value: 'text', child: Text('Type Text + Enter')),
+                ],
+                onChanged: (v) {
+                  if (v != null) setDlg(() => kind = v);
+                },
+              ),
+              const SizedBox(height: 8),
+              TextField(
+                controller: valueCtrl,
+                decoration: InputDecoration(
+                  labelText: kind == 'url'
+                      ? 'https://...'
+                      : kind == 'hotkey'
+                          ? 'ctrl+shift+n'
+                          : 'Value',
+                ),
+              ),
+            ],
+          ),
+          actions: [
+            TextButton(onPressed: () => Navigator.of(ctx).pop(), child: const Text('Cancel')),
+            FilledButton(
+              style: FilledButton.styleFrom(backgroundColor: AppleColors.blue),
+              onPressed: () {
+                final l = labelCtrl.text.trim();
+                final v = valueCtrl.text.trim();
+                if (l.isNotEmpty && v.isNotEmpty) {
+                  Navigator.of(ctx).pop(UserMacro(label: l, kind: kind, value: v));
+                }
+              },
+              child: const Text('Save'),
+            ),
+          ],
+        ),
+      ),
+    );
+    labelCtrl.dispose();
+    valueCtrl.dispose();
+    if (created != null) {
+      final updated = [..._customMacros, created];
+      await _storage.saveCustomMacros(updated);
+      if (mounted) setState(() => _customMacros = updated);
+    }
+  }
 
   @override
   void dispose() {
@@ -309,6 +411,52 @@ class _RemoteDeckSheetState extends State<RemoteDeckSheet> {
                 ],
               ),
             ] else ...[
+              // User Custom Macros + Add button
+              Row(
+                children: [
+                  const Text('My Macros', style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: AppleColors.labelSecondary)),
+                  const Spacer(),
+                  TextButton.icon(
+                    onPressed: _showAddMacroDialog,
+                    icon: const Icon(Icons.add_rounded, size: 16),
+                    label: const Text('Add', style: TextStyle(fontSize: 12)),
+                  ),
+                ],
+              ),
+              if (_customMacros.isNotEmpty)
+                Padding(
+                  padding: const EdgeInsets.only(bottom: 8),
+                  child: SizedBox(
+                    height: 36,
+                    child: ListView(
+                      scrollDirection: Axis.horizontal,
+                      children: _customMacros
+                          .asMap()
+                          .entries
+                          .map(
+                            (e) => Padding(
+                              padding: const EdgeInsets.only(right: 6),
+                              child: GestureDetector(
+                                onLongPress: () async {
+                                  HapticFeedback.mediumImpact();
+                                  final updated = [..._customMacros]..removeAt(e.key);
+                                  await _storage.saveCustomMacros(updated);
+                                  if (mounted) setState(() => _customMacros = updated);
+                                },
+                                child: ActionChip(
+                                  avatar: const Icon(Icons.bolt_rounded, size: 15, color: AppleColors.cyan),
+                                  label: Text(e.value.label, style: const TextStyle(fontSize: 12)),
+                                  backgroundColor: AppleColors.surfaceElevated,
+                                  side: const BorderSide(color: AppleColors.hairline),
+                                  onPressed: () => _runMacro(e.value),
+                                ),
+                              ),
+                            ),
+                          )
+                          .toList(),
+                    ),
+                  ),
+                ),
               // One-Tap Macros Grid
               GridView.count(
                 shrinkWrap: true,
