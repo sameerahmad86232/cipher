@@ -94,6 +94,8 @@ class ActionExecutor:
                 shot = b.screenshot(include_grid=include_grid)
                 self.grid_mode = include_grid
                 return ActionResult(ok=True, action=cmd.action, message="Captured screen" + (" with 3x3 grid" if include_grid else ""), data=shot)
+            elif cmd.action == "open_drop_folder":
+                msg = b.open_drop_folder()
             elif cmd.action == "power_action":
                 msg = b.power_action(str(p.get("mode", "")))
             elif cmd.action == "wait":

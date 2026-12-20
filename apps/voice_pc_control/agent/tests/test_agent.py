@@ -126,6 +126,10 @@ class FakeBackend(DesktopBackend):
         b64, w, h = annotate_grid_image(img)
         return {"image_jpeg_b64": b64, "width": w, "height": h, "grid": include_grid}
 
+    def open_drop_folder(self) -> str:
+        self.calls.append(("open_drop_folder", True))
+        return "Opened drop folder"
+
     def power_action(self, mode: str) -> str:
         self.calls.append(("power_action", mode))
         return f"power {mode}"
@@ -322,11 +326,17 @@ class TestExecutorAndServer(unittest.TestCase):
         self.assertEqual(events[-1]["type"], "done")
 
     def test_app_routes_register_cleanly(self) -> None:
+        from agent.main import sanitize_upload_filename
+
         app = create_app(config=self._make_cfg(), backend=FakeBackend(), enable_discovery=False)
         paths = {route.path for route in app.routes}
         self.assertIn("/health", paths)
         self.assertIn("/pair", paths)
+        self.assertIn("/upload", paths)
+        self.assertIn("/drops", paths)
         self.assertIn("/ws", paths)
+        self.assertEqual(sanitize_upload_filename("../../etc/passwd"), "passwd")
+        self.assertEqual(sanitize_upload_filename('my:bad*file?.pdf'), "my_bad_file_.pdf")
 
 
 if __name__ == "__main__":

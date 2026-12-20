@@ -29,6 +29,7 @@ ActionName = Literal[
     "brightness_change",
     "brightness_set",
     "screenshot",
+    "open_drop_folder",
     "power_action",
     "wait",
 ]

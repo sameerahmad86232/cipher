@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'dart:convert';
+import 'dart:io';
 
 import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
@@ -330,6 +331,57 @@ class PcClient extends ChangeNotifier {
     stepPx = value.clamp(20, 400);
     notifyListeners();
     if (isWifiConnected) _send({'type': 'set_step_px', 'step_px': stepPx});
+  }
+
+  Future<Map<String, dynamic>> uploadFile({
+    required File file,
+    required String filename,
+    void Function(int sent, int total)? onProgress,
+  }) async {
+    final target = laptop;
+    if (target == null || !isWifiConnected) {
+      throw Exception('Connect to Wi-Fi Pro helper (.exe) for instant auto-save drop');
+    }
+    final totalBytes = await file.length();
+    final uri = Uri(
+      scheme: 'http',
+      host: target.ip,
+      port: target.port,
+      path: '/upload',
+      queryParameters: {'filename': filename},
+    );
+
+    final client = HttpClient();
+    client.connectionTimeout = const Duration(seconds: 8);
+    try {
+      final request = await client.postUrl(uri);
+      request.headers.set('Authorization', 'Bearer ${target.token}');
+      request.headers.set('Content-Type', 'application/octet-stream');
+      request.headers.set('X-Filename', filename);
+      request.contentLength = totalBytes;
+
+      int sent = 0;
+      await for (final chunk in file.openRead()) {
+        request.add(chunk);
+        sent += chunk.length;
+        onProgress?.call(sent, totalBytes);
+      }
+
+      final response = await request.close();
+      final body = await response.transform(utf8.decoder).join();
+      if (response.statusCode != 200) {
+        throw Exception('Upload failed (${response.statusCode}): $body');
+      }
+      final parsed = jsonDecode(body) as Map<String, dynamic>;
+      _addLog('Dropped "${parsed['filename']}" to PC', tier: 'drop', level: LogLevel.ok);
+      return parsed;
+    } finally {
+      client.close(force: false);
+    }
+  }
+
+  Future<void> openDropFolder() async {
+    await sendAction('open_drop_folder', const {});
   }
 
   void clearLogs() {

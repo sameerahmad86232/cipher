@@ -1,10 +1,14 @@
 package com.voicepc.voice_pc_control
 
+import android.content.ActivityNotFoundException
+import android.content.Intent
 import android.content.pm.PackageManager
+import androidx.core.content.FileProvider
 import io.flutter.embedding.android.FlutterActivity
 import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.plugin.common.EventChannel
 import io.flutter.plugin.common.MethodChannel
+import java.io.File
 
 class MainActivity : FlutterActivity() {
     private lateinit var hidController: BluetoothHidController
@@ -84,6 +88,41 @@ class MainActivity : FlutterActivity() {
                         val pressEnter = call.argument<Boolean>("pressEnter") ?: true
                         hidController.windowsSearch(query, pressEnter)
                         result.success(true)
+                    }
+                    "shareViaBluetooth" -> {
+                        val path = call.argument<String>("path") ?: ""
+                        val mime = call.argument<String>("mimeType") ?: "*/*"
+                        val file = File(path)
+                        if (!file.exists()) {
+                            result.success(false)
+                            return@setMethodCallHandler
+                        }
+                        try {
+                            val uri = FileProvider.getUriForFile(
+                                this,
+                                "$packageName.fileprovider",
+                                file,
+                            )
+                            val btIntent = Intent(Intent.ACTION_SEND).apply {
+                                type = mime
+                                putExtra(Intent.EXTRA_STREAM, uri)
+                                addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+                                setPackage("com.android.bluetooth")
+                            }
+                            try {
+                                startActivity(btIntent)
+                            } catch (_: ActivityNotFoundException) {
+                                val fallback = Intent(Intent.ACTION_SEND).apply {
+                                    type = mime
+                                    putExtra(Intent.EXTRA_STREAM, uri)
+                                    addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+                                }
+                                startActivity(Intent.createChooser(fallback, "Send file to PC"))
+                            }
+                            result.success(true)
+                        } catch (e: Exception) {
+                            result.error("BT_SHARE_ERR", e.message, null)
+                        }
                     }
                     else -> result.notImplemented()
                 }

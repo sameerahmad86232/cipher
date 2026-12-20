@@ -11,12 +11,14 @@ class VoiceScreen extends StatefulWidget {
     required this.voice,
     required this.sendScreenshotWithAi,
     required this.onOpenConnect,
+    this.onOpenSettings,
   });
 
   final PcClient client;
   final VoiceService voice;
   final bool sendScreenshotWithAi;
   final VoidCallback onOpenConnect;
+  final VoidCallback? onOpenSettings;
 
   @override
   State<VoiceScreen> createState() => _VoiceScreenState();
@@ -155,7 +157,15 @@ class _VoiceScreenState extends State<VoiceScreen> {
                         ],
                       ),
                     ),
-                    const Icon(Icons.chevron_right, size: 18, color: Colors.white54),
+                    if (widget.onOpenSettings != null)
+                      IconButton(
+                        visualDensity: VisualDensity.compact,
+                        tooltip: 'Settings',
+                        onPressed: widget.onOpenSettings,
+                        icon: const Icon(Icons.settings_outlined, size: 19, color: Colors.white70),
+                      )
+                    else
+                      const Icon(Icons.chevron_right, size: 18, color: Colors.white54),
                   ],
                 ),
               ),

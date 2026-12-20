@@ -7,6 +7,9 @@ import '../services/pc_client.dart';
 import '../services/storage_service.dart';
 import '../services/voice_service.dart';
 import 'connect_screen.dart';
+import 'file_drop_screen.dart';
+import 'kashmiri_keyboard_screen.dart';
+import 'screen_share_screen.dart';
 import 'settings_screen.dart';
 import 'touchpad_screen.dart';
 import 'voice_screen.dart';
@@ -27,15 +30,75 @@ class _HomeShellState extends State<HomeShell> {
   int _tab = 0;
   bool _sendScreenshotWithAi = false;
   bool _dialogShowing = false;
-  bool _mouseFullscreen = false;
+  bool _immersiveFullscreen = false;
 
-  void _toggleMouseFullscreen() {
-    setState(() => _mouseFullscreen = !_mouseFullscreen);
-    if (_mouseFullscreen) {
+  void _toggleFullscreen() {
+    setState(() => _immersiveFullscreen = !_immersiveFullscreen);
+    if (_immersiveFullscreen) {
       SystemChrome.setEnabledSystemUIMode(SystemUiMode.immersiveSticky);
     } else {
       SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge);
     }
+  }
+
+  void _openConnectPage() {
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (ctx) => Scaffold(
+          appBar: AppBar(
+            backgroundColor: const Color(0xFF020617),
+            title: const Text('Connect PC'),
+            actions: [
+              IconButton(
+                tooltip: 'Settings & Cheat Sheet',
+                icon: const Icon(Icons.settings_rounded),
+                onPressed: _openSettingsPage,
+              ),
+            ],
+          ),
+          body: ConnectScreen(
+            client: _client,
+            hid: _hid,
+            storage: _storage,
+            onConnected: () {
+              Navigator.of(ctx).pop();
+              if (mounted) setState(() => _tab = 0);
+            },
+          ),
+        ),
+      ),
+    );
+  }
+
+  void _openSettingsPage() {
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (ctx) => Scaffold(
+          appBar: AppBar(
+            backgroundColor: const Color(0xFF020617),
+            title: const Text('Settings'),
+          ),
+          body: StatefulBuilder(
+            builder: (_, setModalState) => SettingsScreen(
+              client: _client,
+              sendScreenshotWithAi: _sendScreenshotWithAi,
+              onToggleScreenshotAi: (val) async {
+                await _storage.saveSendScreenshotWithAi(val);
+                if (mounted) setState(() => _sendScreenshotWithAi = val);
+                setModalState(() {});
+              },
+              onForgetLaptop: () async {
+                await _client.disconnect();
+                await _storage.clearLaptop();
+                _client.laptop = null;
+                if (ctx.mounted) Navigator.of(ctx).pop();
+                if (mounted) _openConnectPage();
+              },
+            ),
+          ),
+        ),
+      ),
+    );
   }
 
   @override
@@ -48,20 +111,15 @@ class _HomeShellState extends State<HomeShell> {
 
   Future<void> _bootstrap() async {
     _sendScreenshotWithAi = await _storage.loadSendScreenshotWithAi();
-    // Prepare zero-install Bluetooth HID mode immediately (no scripts needed on Windows!).
     _hid.init();
     final saved = await _storage.loadLaptop();
     if (!mounted) return;
     if (saved != null) {
       try {
         await _client.connect(saved);
-      } catch (_) {
-        // Silently stay ready for Bluetooth Direct or manual Wi-Fi reconnect.
-      }
+      } catch (_) {}
     }
-    if (mounted) {
-      setState(() => _tab = _client.isAnyConnected ? 0 : 2);
-    }
+    if (mounted) setState(() {});
   }
 
   void _onClientUpdate() {
@@ -121,37 +179,29 @@ class _HomeShellState extends State<HomeShell> {
         client: _client,
         voice: _voice,
         sendScreenshotWithAi: _sendScreenshotWithAi,
-        onOpenConnect: () => setState(() => _tab = 2),
+        onOpenConnect: _openConnectPage,
+        onOpenSettings: _openSettingsPage,
       ),
       TouchpadScreen(
         client: _client,
         voice: _voice,
-        isFullscreen: _mouseFullscreen,
-        onToggleFullscreen: _toggleMouseFullscreen,
+        isFullscreen: _immersiveFullscreen && _tab == 1,
+        onToggleFullscreen: _toggleFullscreen,
       ),
-      ConnectScreen(
+      ScreenShareScreen(
         client: _client,
-        hid: _hid,
-        storage: _storage,
-        onConnected: () => setState(() => _tab = 0),
+        onOpenConnect: _openConnectPage,
+        isFullscreen: _immersiveFullscreen && _tab == 2,
+        onToggleFullscreen: _toggleFullscreen,
       ),
-      SettingsScreen(
+      FileDropScreen(
         client: _client,
-        sendScreenshotWithAi: _sendScreenshotWithAi,
-        onToggleScreenshotAi: (val) async {
-          await _storage.saveSendScreenshotWithAi(val);
-          if (mounted) setState(() => _sendScreenshotWithAi = val);
-        },
-        onForgetLaptop: () async {
-          await _client.disconnect();
-          await _storage.clearLaptop();
-          _client.laptop = null;
-          if (mounted) setState(() => _tab = 2);
-        },
+        onOpenConnect: _openConnectPage,
       ),
+      KashmiriKeyboardScreen(client: _client),
     ];
 
-    final hideNav = _mouseFullscreen && _tab == 1;
+    final hideNav = _immersiveFullscreen && (_tab == 1 || _tab == 2);
 
     return Scaffold(
       body: IndexedStack(index: _tab, children: screens),
@@ -160,8 +210,8 @@ class _HomeShellState extends State<HomeShell> {
           : NavigationBar(
               selectedIndex: _tab,
               onDestinationSelected: (i) {
-                if (_mouseFullscreen && i != 1) {
-                  _mouseFullscreen = false;
+                if (_immersiveFullscreen && i != 1 && i != 2) {
+                  _immersiveFullscreen = false;
                   SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge);
                 }
                 setState(() => _tab = i);
@@ -170,9 +220,10 @@ class _HomeShellState extends State<HomeShell> {
               indicatorColor: const Color(0xFF0891B2).withValues(alpha: 0.25),
               destinations: const [
                 NavigationDestination(icon: Icon(Icons.mic_rounded), label: 'Voice'),
-                NavigationDestination(icon: Icon(Icons.mouse_rounded), label: 'Mousepad'),
-                NavigationDestination(icon: Icon(Icons.bluetooth_connected), label: 'Connect'),
-                NavigationDestination(icon: Icon(Icons.settings_rounded), label: 'Settings'),
+                NavigationDestination(icon: Icon(Icons.mouse_rounded), label: 'Mouse'),
+                NavigationDestination(icon: Icon(Icons.screen_share_rounded), label: 'Screen'),
+                NavigationDestination(icon: Icon(Icons.file_upload_outlined), label: 'Drop'),
+                NavigationDestination(icon: Icon(Icons.keyboard_alt_rounded), label: 'کٲشُر'),
               ],
             ),
     );

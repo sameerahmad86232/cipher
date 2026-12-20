@@ -3,6 +3,9 @@ import 'dart:convert';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:voice_pc_control/models/agent_models.dart';
+import 'package:voice_pc_control/screens/file_drop_screen.dart';
+import 'package:voice_pc_control/screens/kashmiri_keyboard_screen.dart';
+import 'package:voice_pc_control/screens/screen_share_screen.dart';
 import 'package:voice_pc_control/screens/settings_screen.dart';
 import 'package:voice_pc_control/screens/touchpad_screen.dart';
 import 'package:voice_pc_control/services/local_voice_parser.dart';
@@ -109,6 +112,56 @@ void main() {
     expect(find.text('2× CLICK'), findsOneWidget);
     expect(find.text('DRAG'), findsOneWidget);
     expect(find.text('MID'), findsOneWidget);
+    client.dispose();
+  });
+
+  testWidgets('ScreenShareScreen renders Wi-Fi Pro prompt when disconnected', (tester) async {
+    final client = PcClient();
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: ThemeData.dark(),
+        home: Scaffold(
+          body: ScreenShareScreen(client: client, onOpenConnect: () {}),
+        ),
+      ),
+    );
+    expect(find.text('Live Screen Share (Wi-Fi Pro)'), findsOneWidget);
+    client.dispose();
+  });
+
+  testWidgets('FileDropScreen renders drop zone and Bluetooth fallback', (tester) async {
+    final client = PcClient();
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: ThemeData.dark(),
+        home: Scaffold(
+          body: FileDropScreen(client: client, onOpenConnect: () {}),
+        ),
+      ),
+    );
+    expect(find.text('Instant File Drop'), findsOneWidget);
+    expect(find.text('Send via Bluetooth'), findsOneWidget);
+    client.dispose();
+  });
+
+  testWidgets('KashmiriKeyboardScreen inserts authentic Kashmiri characters', (tester) async {
+    final client = PcClient();
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: ThemeData.dark(),
+        home: Scaffold(
+          body: KashmiriKeyboardScreen(client: client),
+        ),
+      ),
+    );
+    expect(find.text('کٲشُر Keyboard'), findsOneWidget);
+    expect(find.text('ژ'), findsOneWidget);
+    expect(find.text('ؠ'), findsOneWidget);
+    expect(find.text('ٲ'), findsOneWidget);
+    await tester.tap(find.text('ژ'));
+    await tester.pump();
+    final tf = tester.widget<TextField>(find.byType(TextField));
+    expect(tf.controller?.text, 'ژ');
     client.dispose();
   });
 }

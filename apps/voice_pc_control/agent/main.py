@@ -6,10 +6,12 @@ import argparse
 import asyncio
 import hmac
 import json
+import re
 import sys
 import time
 from collections import defaultdict
 from contextlib import asynccontextmanager
+from pathlib import Path
 from typing import Any
 
 from fastapi import FastAPI, HTTPException, Query, Request, WebSocket, WebSocketDisconnect
@@ -19,6 +21,31 @@ from .config import AgentConfig, detect_lan_ip
 from .discovery import DiscoveryResponder
 from .executor import ActionExecutor
 from .windows_backend import DesktopBackend, WindowsBackend
+
+MAX_UPLOAD_BYTES = 2 * 1024 * 1024 * 1024  # 2 GB safety cap
+
+
+def sanitize_upload_filename(raw_name: str) -> str:
+    """Prevent path traversal and Windows-illegal filename characters."""
+    name = raw_name.replace("\\", "/").split("/")[-1].strip()
+    name = re.sub(r'[<>:"/\\|?*\x00-\x1f]', "_", name)
+    name = name.lstrip(".").strip()
+    if not name:
+        name = f"drop_{int(time.time())}.bin"
+    return name[:180]
+
+
+def _unique_drop_path(drop_dir: Path, filename: str) -> Path:
+    candidate = drop_dir / filename
+    if not candidate.exists():
+        return candidate
+    stem = candidate.stem
+    suffix = candidate.suffix
+    for idx in range(1, 1000):
+        alt = drop_dir / f"{stem} ({idx}){suffix}"
+        if not alt.exists():
+            return alt
+    return drop_dir / f"{stem}_{int(time.time())}{suffix}"
 
 
 class PairRequest(BaseModel):
@@ -93,6 +120,61 @@ def create_app(
             "ai_mode": cfg.ai_mode,
             "available_providers": cfg.available_ai_providers(),
         }
+
+    def _verify_request_token(request: Request, query_token: str) -> None:
+        auth = request.headers.get("authorization", "")
+        header_token = auth[7:].strip() if auth.lower().startswith("bearer ") else ""
+        candidate = header_token or query_token
+        if not candidate or not hmac.compare_digest(candidate, cfg.token):
+            raise HTTPException(status_code=401, detail="Unauthorized")
+
+    @app.post("/upload")
+    async def upload_file(
+        request: Request,
+        filename: str = Query(default=""),
+        token: str = Query(default=""),
+    ) -> dict[str, Any]:
+        _verify_request_token(request, token)
+        safe_name = sanitize_upload_filename(filename or request.headers.get("x-filename", ""))
+        drop_dir = Path.home() / "Downloads" / "VoicePCDrop"
+        drop_dir.mkdir(parents=True, exist_ok=True)
+        dest = _unique_drop_path(drop_dir, safe_name)
+
+        total = 0
+        try:
+            with dest.open("wb") as fh:
+                async for chunk in request.stream():
+                    total += len(chunk)
+                    if total > MAX_UPLOAD_BYTES:
+                        raise HTTPException(status_code=413, detail="File exceeds 2 GB limit")
+                    fh.write(chunk)
+        except HTTPException:
+            if dest.exists():
+                dest.unlink(missing_ok=True)
+            raise
+        except Exception as exc:
+            if dest.exists():
+                dest.unlink(missing_ok=True)
+            raise HTTPException(status_code=500, detail=f"Upload failed: {exc}") from exc
+
+        return {
+            "ok": True,
+            "filename": dest.name,
+            "bytes": total,
+            "saved_to": str(dest),
+        }
+
+    @app.get("/drops")
+    async def list_drops(request: Request, token: str = Query(default="")) -> dict[str, Any]:
+        _verify_request_token(request, token)
+        drop_dir = Path.home() / "Downloads" / "VoicePCDrop"
+        if not drop_dir.is_dir():
+            return {"folder": str(drop_dir), "files": []}
+        items = []
+        for entry in sorted(drop_dir.iterdir(), key=lambda p: p.stat().st_mtime, reverse=True)[:30]:
+            if entry.is_file():
+                items.append({"name": entry.name, "bytes": entry.stat().st_size})
+        return {"folder": str(drop_dir), "files": items}
 
     @app.websocket("/ws")
     async def websocket_endpoint(websocket: WebSocket, token: str = Query(default="")) -> None:

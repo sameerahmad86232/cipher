@@ -169,6 +169,9 @@ class DesktopBackend(ABC):
     def screenshot(self, include_grid: bool = False) -> dict[str, Any]: ...
 
     @abstractmethod
+    def open_drop_folder(self) -> str: ...
+
+    @abstractmethod
     def power_action(self, mode: str) -> str: ...
 
     @abstractmethod
@@ -498,6 +501,17 @@ class WindowsBackend(DesktopBackend):
         else:
             b64, w, h = compress_screenshot(img)
         return {"image_jpeg_b64": b64, "width": w, "height": h, "grid": include_grid}
+
+    def open_drop_folder(self) -> str:
+        from pathlib import Path
+
+        drop_dir = Path.home() / "Downloads" / "VoicePCDrop"
+        drop_dir.mkdir(parents=True, exist_ok=True)
+        if self._is_windows:
+            os.startfile(str(drop_dir))  # type: ignore[attr-defined]
+        else:
+            subprocess.Popen(["xdg-open", str(drop_dir)])
+        return f"Opened {drop_dir}"
 
     def power_action(self, mode: str) -> str:
         mode = mode.lower().strip()

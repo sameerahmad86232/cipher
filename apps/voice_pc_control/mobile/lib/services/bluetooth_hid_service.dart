@@ -95,6 +95,23 @@ class BluetoothHidService extends ChangeNotifier {
     } catch (_) {}
   }
 
+  Future<bool> shareViaBluetooth({
+    required String path,
+    String mimeType = '*/*',
+  }) async {
+    try {
+      return await _method.invokeMethod<bool>('shareViaBluetooth', {
+            'path': path,
+            'mimeType': mimeType,
+          }) ??
+          false;
+    } catch (e) {
+      lastError = e.toString();
+      notifyListeners();
+      return false;
+    }
+  }
+
   Future<void> mouseMove(int dx, int dy, {int wheel = 0}) async {
     await _method.invokeMethod('mouseMove', {'dx': dx, 'dy': dy, 'wheel': wheel});
   }
