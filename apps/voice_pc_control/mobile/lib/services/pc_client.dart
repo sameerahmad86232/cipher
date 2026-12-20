@@ -6,9 +6,17 @@ import 'package:http/http.dart' as http;
 import 'package:web_socket_channel/web_socket_channel.dart';
 
 import '../models/agent_models.dart';
+import 'bluetooth_hid_service.dart';
 
-/// Authenticated HTTP pairing + WebSocket control client for the Windows agent.
+/// Authenticated HTTP pairing + WebSocket control client for the Windows agent,
+/// with automatic zero-install fallback to native Android Bluetooth HID mode.
 class PcClient extends ChangeNotifier {
+  PcClient({this.hid}) {
+    hid?.addListener(_onHidChanged);
+  }
+
+  final BluetoothHidService? hid;
+
   ConnectionStatus status = ConnectionStatus.disconnected;
   SavedLaptop? laptop;
   String aiMode = 'auto';
@@ -21,6 +29,26 @@ class PcClient extends ChangeNotifier {
 
   WebSocketChannel? _channel;
   StreamSubscription<dynamic>? _sub;
+
+  bool get isWifiConnected => status == ConnectionStatus.connected;
+  bool get isBtConnected => hid?.connected == true;
+  bool get isAnyConnected => isWifiConnected || isBtConnected;
+
+  String get activeDeviceName {
+    if (isWifiConnected) return laptop?.name ?? 'Laptop';
+    if (isBtConnected) return hid?.hostName ?? 'Bluetooth PC';
+    return 'Not connected';
+  }
+
+  String get activeTransportLabel {
+    if (isWifiConnected) return 'Wi-Fi Pro • AI: ${aiMode.toUpperCase()}';
+    if (isBtConnected) return 'Direct Bluetooth (Zero PC Install)';
+    return 'Tap to connect (No PC install needed!)';
+  }
+
+  void _onHidChanged() {
+    notifyListeners();
+  }
 
   void _addLog(String message, {String tier = 'app', LogLevel level = LogLevel.info}) {
     logs.insert(0, ActionLogEntry(message: message, tier: tier, level: level));
@@ -216,28 +244,60 @@ class PcClient extends ChangeNotifier {
     ch.sink.add(jsonEncode(payload));
   }
 
-  void sendVoiceCommand(String text, {bool includeScreenshot = false}) {
+  Future<void> sendVoiceCommand(String text, {bool includeScreenshot = false}) async {
     final trimmed = text.trim();
     if (trimmed.isEmpty) return;
-    isBusy = true;
     _addLog('You: "$trimmed"', tier: 'mic', level: LogLevel.info);
-    _send({
-      'type': 'voice',
-      'text': trimmed,
-      'include_screenshot': includeScreenshot,
-    });
+
+    if (isWifiConnected) {
+      isBusy = true;
+      _send({
+        'type': 'voice',
+        'text': trimmed,
+        'include_screenshot': includeScreenshot,
+      });
+      return;
+    }
+
+    if (isBtConnected && hid != null) {
+      final results = await hid!.executeVoiceUtterance(trimmed, stepSize: stepPx);
+      for (final msg in results) {
+        final failed = msg.startsWith('No matching') || msg.startsWith('Unsupported');
+        _addLog(msg, tier: 'bt', level: failed ? LogLevel.warn : LogLevel.ok);
+      }
+      return;
+    }
+
+    _addLog('Not connected — open Connect tab (Direct Bluetooth needs zero PC install)', tier: 'link', level: LogLevel.warn);
   }
 
-  void sendAction(String action, Map<String, dynamic> params, {bool confirmed = false}) {
-    _send({
-      'type': 'action',
-      'action': action,
-      'params': params,
-      'confirmed': confirmed,
-    });
+  Future<void> sendAction(String action, Map<String, dynamic> params, {bool confirmed = false}) async {
+    if (isWifiConnected) {
+      _send({
+        'type': 'action',
+        'action': action,
+        'params': params,
+        'confirmed': confirmed,
+      });
+      return;
+    }
+
+    if (isBtConnected && hid != null) {
+      final ok = await hid!.executeAction(action, params);
+      if (!ok) {
+        _addLog('"$action" requires Wi-Fi Pro helper (.exe)', tier: 'bt', level: LogLevel.warn);
+      }
+      return;
+    }
+
+    _addLog('Not connected to laptop', tier: 'link', level: LogLevel.warn);
   }
 
   void requestScreenshot({bool includeGrid = false}) {
+    if (!isWifiConnected) {
+      _addLog('Live screen / 3x3 grid needs optional Wi-Fi Pro helper (.exe)', tier: 'bt', level: LogLevel.warn);
+      return;
+    }
     _send({
       'type': 'screenshot',
       'include_grid': includeGrid,
@@ -245,7 +305,7 @@ class PcClient extends ChangeNotifier {
   }
 
   void stopCurrentTask() {
-    _send({'type': 'cancel'});
+    if (isWifiConnected) _send({'type': 'cancel'});
   }
 
   void respondConfirmation(bool approved) {
@@ -263,13 +323,13 @@ class PcClient extends ChangeNotifier {
   void setAiMode(String mode) {
     aiMode = mode;
     notifyListeners();
-    _send({'type': 'set_ai_mode', 'mode': mode});
+    if (isWifiConnected) _send({'type': 'set_ai_mode', 'mode': mode});
   }
 
   void setStepPx(int value) {
     stepPx = value.clamp(20, 400);
     notifyListeners();
-    _send({'type': 'set_step_px', 'step_px': stepPx});
+    if (isWifiConnected) _send({'type': 'set_step_px', 'step_px': stepPx});
   }
 
   void clearLogs() {
@@ -279,6 +339,7 @@ class PcClient extends ChangeNotifier {
 
   @override
   void dispose() {
+    hid?.removeListener(_onHidChanged);
     _sub?.cancel();
     _channel?.sink.close();
     super.dispose();

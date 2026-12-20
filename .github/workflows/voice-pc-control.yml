@@ -49,3 +49,22 @@ jobs:
           name: voice-pc-control-android-arm64-apk
           path: apps/voice_pc_control/mobile/build/app/outputs/flutter-apk/app-release.apk
           retention-days: 14
+
+  build-windows-exe:
+    runs-on: windows-latest
+    defaults:
+      run:
+        working-directory: apps/voice_pc_control
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          pip install -r agent/requirements.txt pyinstaller
+          pyinstaller --onefile --name VoicePCControl --console --hidden-import=uvicorn.logging --hidden-import=uvicorn.loops --hidden-import=uvicorn.loops.auto --hidden-import=uvicorn.protocols --hidden-import=uvicorn.protocols.http --hidden-import=uvicorn.protocols.http.auto --hidden-import=uvicorn.protocols.websockets --hidden-import=uvicorn.protocols.websockets.auto --hidden-import=uvicorn.lifespan --hidden-import=uvicorn.lifespan.on run_agent.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: VoicePCControl-windows-exe
+          path: apps/voice_pc_control/dist/VoicePCControl.exe
+          retention-days: 14

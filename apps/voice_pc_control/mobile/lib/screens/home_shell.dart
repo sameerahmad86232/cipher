@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../models/agent_models.dart';
+import '../services/bluetooth_hid_service.dart';
 import '../services/pc_client.dart';
 import '../services/storage_service.dart';
 import '../services/voice_service.dart';
@@ -17,7 +18,8 @@ class HomeShell extends StatefulWidget {
 }
 
 class _HomeShellState extends State<HomeShell> {
-  final PcClient _client = PcClient();
+  final BluetoothHidService _hid = BluetoothHidService();
+  late final PcClient _client;
   final StorageService _storage = StorageService();
   final VoiceService _voice = VoiceService();
 
@@ -28,25 +30,27 @@ class _HomeShellState extends State<HomeShell> {
   @override
   void initState() {
     super.initState();
+    _client = PcClient(hid: _hid);
     _client.addListener(_onClientUpdate);
     _bootstrap();
   }
 
   Future<void> _bootstrap() async {
     _sendScreenshotWithAi = await _storage.loadSendScreenshotWithAi();
+    // Prepare zero-install Bluetooth HID mode immediately (no scripts needed on Windows!).
+    _hid.init();
     final saved = await _storage.loadLaptop();
     if (!mounted) return;
     if (saved != null) {
       try {
         await _client.connect(saved);
       } catch (_) {
-        // Stay on Connect tab if hotspot laptop isn't reachable yet.
-        if (mounted) setState(() => _tab = 2);
+        // Silently stay ready for Bluetooth Direct or manual Wi-Fi reconnect.
       }
-    } else {
-      setState(() => _tab = 2);
     }
-    setState(() {});
+    if (mounted) {
+      setState(() => _tab = _client.isAnyConnected ? 0 : 2);
+    }
   }
 
   void _onClientUpdate() {
@@ -94,6 +98,7 @@ class _HomeShellState extends State<HomeShell> {
   void dispose() {
     _client.removeListener(_onClientUpdate);
     _client.dispose();
+    _hid.dispose();
     super.dispose();
   }
 
@@ -109,6 +114,7 @@ class _HomeShellState extends State<HomeShell> {
       TouchpadScreen(client: _client),
       ConnectScreen(
         client: _client,
+        hid: _hid,
         storage: _storage,
         onConnected: () => setState(() => _tab = 0),
       ),
@@ -138,7 +144,7 @@ class _HomeShellState extends State<HomeShell> {
         destinations: const [
           NavigationDestination(icon: Icon(Icons.mic_rounded), label: 'Voice'),
           NavigationDestination(icon: Icon(Icons.touch_app_rounded), label: 'Touchpad'),
-          NavigationDestination(icon: Icon(Icons.wifi_tethering), label: 'Connect'),
+          NavigationDestination(icon: Icon(Icons.bluetooth_connected), label: 'Connect'),
           NavigationDestination(icon: Icon(Icons.settings_rounded), label: 'Settings'),
         ],
       ),

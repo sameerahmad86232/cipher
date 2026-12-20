@@ -1,9 +1,10 @@
 import 'dart:convert';
 
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:voice_pc_control/models/agent_models.dart';
 import 'package:voice_pc_control/screens/settings_screen.dart';
+import 'package:voice_pc_control/services/local_voice_parser.dart';
 import 'package:voice_pc_control/services/pc_client.dart';
 
 void main() {
@@ -39,6 +40,31 @@ void main() {
     expect(pc, isNotNull);
     expect(pc!.name, 'OFFICE-PC');
     expect(DiscoveredLaptop.fromJson({'service': 'wrong', 'ip': '1.2.3.4'}), isNull);
+  });
+
+  test('LocalVoiceParser handles zero-install Bluetooth voice commands', () {
+    final ws = LocalVoiceParser.parse('go to windows search and search for calculator');
+    expect(ws.length, 1);
+    expect(ws.first.action, 'windows_search');
+    expect(ws.first.params['query'], 'calculator');
+
+    final turtle = LocalVoiceParser.parse('move turtle left 200 pixels then double click');
+    expect(turtle.length, 2);
+    expect(turtle[0].action, 'move_cursor_rel');
+    expect(turtle[0].params['dx'], -200);
+    expect(turtle[1].action, 'click');
+    expect(turtle[1].params['clicks'], 2);
+
+    final typing = LocalVoiceParser.parse('Type Hello World and press enter');
+    expect(typing.length, 1);
+    expect(typing.first.action, 'type_text');
+    expect(typing.first.params['text'], 'Hello World');
+    expect(typing.first.params['press_enter'], isTrue);
+
+    final lock = LocalVoiceParser.parse('lock laptop');
+    expect(lock.length, 1);
+    expect(lock.first.action, 'hotkey');
+    expect(lock.first.params['keys'], ['win', 'l']);
   });
 
   testWidgets('SettingsScreen renders AI modes and cheat sheet', (tester) async {

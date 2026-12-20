@@ -105,7 +105,7 @@ class _VoiceScreenState extends State<VoiceScreen> {
   @override
   Widget build(BuildContext context) {
     final client = widget.client;
-    final connected = client.status == ConnectionStatus.connected;
+    final connected = client.isAnyConnected;
 
     return SafeArea(
       child: Padding(
@@ -131,18 +131,28 @@ class _VoiceScreenState extends State<VoiceScreen> {
                 child: Row(
                   children: [
                     Icon(
-                      connected ? Icons.wifi_tethering : Icons.wifi_off,
+                      client.isWifiConnected
+                          ? Icons.wifi_tethering
+                          : (client.isBtConnected ? Icons.bluetooth_connected : Icons.link_off),
                       color: connected ? const Color(0xFF10B981) : const Color(0xFFF59E0B),
                       size: 20,
                     ),
                     const SizedBox(width: 10),
                     Expanded(
-                      child: Text(
-                        connected
-                            ? '${client.laptop?.name ?? "Laptop"} • AI: ${client.aiMode.toUpperCase()}'
-                            : 'Not connected — Tap to pair over hotspot',
-                        style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600),
-                        overflow: TextOverflow.ellipsis,
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            connected ? client.activeDeviceName : 'Not connected',
+                            style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w700),
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                          Text(
+                            client.activeTransportLabel,
+                            style: const TextStyle(fontSize: 11, color: Colors.white60),
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                        ],
                       ),
                     ),
                     const Icon(Icons.chevron_right, size: 18, color: Colors.white54),
