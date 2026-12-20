@@ -334,6 +334,7 @@ class TestExecutorAndServer(unittest.TestCase):
         self.assertIn("/pair", paths)
         self.assertIn("/upload", paths)
         self.assertIn("/drops", paths)
+        self.assertIn("/ollama/models", paths)
         self.assertIn("/ws", paths)
         self.assertEqual(sanitize_upload_filename("../../etc/passwd"), "passwd")
         self.assertEqual(sanitize_upload_filename('my:bad*file?.pdf'), "my_bad_file_.pdf")

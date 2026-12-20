@@ -112,6 +112,8 @@ class _HomeShellState extends State<HomeShell> {
 
   Future<void> _bootstrap() async {
     _sendScreenshotWithAi = await _storage.loadSendScreenshotWithAi();
+    final savedOllama = await _storage.loadOllamaConfig();
+    _client.applyOllamaConfig(savedOllama);
     _hid.init();
     final saved = await _storage.loadLaptop();
     if (!mounted) return;

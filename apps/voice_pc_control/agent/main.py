@@ -176,6 +176,20 @@ def create_app(
                 items.append({"name": entry.name, "bytes": entry.stat().st_size})
         return {"folder": str(drop_dir), "files": items}
 
+    @app.get("/ollama/models")
+    async def ollama_models(request: Request, token: str = Query(default="")) -> dict[str, Any]:
+        _verify_request_token(request, token)
+        import urllib.request
+
+        url = f"{cfg.ollama_url}/api/tags"
+        try:
+            with urllib.request.urlopen(url, timeout=5.0) as resp:
+                data = json.loads(resp.read().decode("utf-8"))
+            models = [m["name"] for m in data.get("models", []) if isinstance(m, dict) and "name" in m]
+            return {"ok": True, "url": cfg.ollama_url, "active_model": cfg.ollama_model, "models": models}
+        except Exception as exc:
+            return {"ok": False, "url": cfg.ollama_url, "active_model": cfg.ollama_model, "models": [], "error": str(exc)}
+
     @app.websocket("/ws")
     async def websocket_endpoint(websocket: WebSocket, token: str = Query(default="")) -> None:
         if not token or not hmac.compare_digest(token, cfg.token):
@@ -275,6 +289,21 @@ def create_app(
                         await emit({"type": "config", "ai_mode": cfg.ai_mode, "step_px": cfg.default_step_px})
                     except (TypeError, ValueError):
                         await emit({"type": "error", "message": "Invalid step_px value"})
+                elif msg_type == "set_ollama":
+                    new_url = str(msg.get("url", "")).strip().rstrip("/")
+                    new_model = str(msg.get("model", "")).strip()
+                    if new_url and (new_url.startswith("http://") or new_url.startswith("https://")):
+                        cfg.ollama_url = new_url
+                    if new_model:
+                        cfg.ollama_model = new_model
+                    cfg.save()
+                    await emit({
+                        "type": "config",
+                        "ai_mode": cfg.ai_mode,
+                        "step_px": cfg.default_step_px,
+                        "ollama_url": cfg.ollama_url,
+                        "ollama_model": cfg.ollama_model,
+                    })
                 elif msg_type == "status":
                     await emit(
                         {

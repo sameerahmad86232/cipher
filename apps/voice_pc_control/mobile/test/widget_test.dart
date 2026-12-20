@@ -9,9 +9,11 @@ import 'package:voice_pc_control/screens/screen_share_screen.dart';
 import 'package:voice_pc_control/screens/settings_screen.dart';
 import 'package:voice_pc_control/screens/touchpad_screen.dart';
 import 'package:voice_pc_control/services/local_voice_parser.dart';
+import 'package:voice_pc_control/services/ollama_service.dart';
 import 'package:voice_pc_control/services/pc_client.dart';
 import 'package:voice_pc_control/widgets/numpad_sheet.dart';
 import 'package:voice_pc_control/widgets/remote_deck_sheet.dart';
+import 'package:voice_pc_control/widgets/workflow_builder_sheet.dart';
 
 void main() {
   test('SavedLaptop parses valid Voice PC Control QR payload', () {
@@ -89,8 +91,8 @@ void main() {
       ),
     );
     expect(find.text('Settings & Cheat Sheet'), findsOneWidget);
-    expect(find.text('Free AI Mode'), findsOneWidget);
-    expect(find.text('Turtle Pointer & Mouse'), findsOneWidget);
+    expect(find.text('Ollama Local AI (Real)'), findsOneWidget);
+    expect(find.text('AI Routing Mode (Wi-Fi Pro Agent)'), findsOneWidget);
     client.dispose();
   });
 
@@ -219,6 +221,28 @@ void main() {
     expect(find.text('Home'), findsOneWidget);
     expect(find.text('7'), findsOneWidget);
     expect(find.text('Enter'), findsOneWidget);
+    client.dispose();
+  });
+
+  test('OllamaService extracts fenced JSON action plans cleanly', () {
+    const raw = '```json\n{"reply":"Opening notepad","actions":[{"action":"open_app","params":{"name":"Notepad"},"reason":"Open"}]}\n```';
+    final parsed = OllamaService.extractJsonObject(raw);
+    expect(parsed['reply'], 'Opening notepad');
+    expect((parsed['actions'] as List).length, 1);
+  });
+
+  testWidgets('WorkflowBuilderSheet renders step builder and Save button', (tester) async {
+    final client = PcClient();
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: ThemeData.dark(),
+        home: Scaffold(
+          body: WorkflowBuilderSheet(client: client),
+        ),
+      ),
+    );
+    expect(find.text('Workflow Builder'), findsOneWidget);
+    expect(find.text('Save Workflow'), findsOneWidget);
     client.dispose();
   });
 }

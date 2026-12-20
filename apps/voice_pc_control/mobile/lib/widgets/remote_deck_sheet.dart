@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 import '../services/pc_client.dart';
 import '../services/storage_service.dart';
 import '../theme/apple_theme.dart';
+import 'workflow_builder_sheet.dart';
 
 /// Apple Control-Center-style modal sheet combining:
 ///  1. Media Remote (Play/Pause, Prev/Next, Vol ±, Mute, Brightness ±, Power)
@@ -33,6 +34,7 @@ class RemoteDeckSheet extends StatefulWidget {
 class _RemoteDeckSheetState extends State<RemoteDeckSheet> {
   final StorageService _storage = StorageService();
   List<UserMacro> _customMacros = const [];
+  List<WorkflowModel> _workflows = const [];
   int _section = 0; // 0 = Media, 1 = Slides, 2 = Macros
   Timer? _timer;
   int _elapsedSec = 0;
@@ -46,7 +48,27 @@ class _RemoteDeckSheetState extends State<RemoteDeckSheet> {
 
   Future<void> _loadMacros() async {
     final loaded = await _storage.loadCustomMacros();
-    if (mounted) setState(() => _customMacros = loaded);
+    final wfs = await _storage.loadWorkflows();
+    if (mounted) {
+      setState(() {
+        _customMacros = loaded;
+        _workflows = wfs;
+      });
+    }
+  }
+
+  Future<void> _createOrEditWorkflow([WorkflowModel? existing]) async {
+    final saved = await WorkflowBuilderSheet.show(context, widget.client, existing: existing);
+    if (saved == null) return;
+    final updated = List<WorkflowModel>.from(_workflows);
+    final idx = updated.indexWhere((w) => w.id == saved.id);
+    if (idx >= 0) {
+      updated[idx] = saved;
+    } else {
+      updated.add(saved);
+    }
+    await _storage.saveWorkflows(updated);
+    if (mounted) setState(() => _workflows = updated);
   }
 
   void _runMacro(UserMacro m) {
@@ -411,6 +433,46 @@ class _RemoteDeckSheetState extends State<RemoteDeckSheet> {
                 ],
               ),
             ] else ...[
+              // Real Multi-Step Workflows
+              Row(
+                children: [
+                  const Text('Workflows', style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: AppleColors.labelSecondary)),
+                  const Spacer(),
+                  TextButton.icon(
+                    onPressed: () => _createOrEditWorkflow(),
+                    icon: const Icon(Icons.account_tree_rounded, size: 15),
+                    label: const Text('+ Workflow', style: TextStyle(fontSize: 12)),
+                  ),
+                ],
+              ),
+              if (_workflows.isNotEmpty)
+                Padding(
+                  padding: const EdgeInsets.only(bottom: 8),
+                  child: SizedBox(
+                    height: 38,
+                    child: ListView(
+                      scrollDirection: Axis.horizontal,
+                      children: _workflows.map((wf) {
+                        return Padding(
+                          padding: const EdgeInsets.only(right: 6),
+                          child: GestureDetector(
+                            onLongPress: () => _createOrEditWorkflow(wf),
+                            child: ActionChip(
+                              avatar: const Icon(Icons.play_arrow_rounded, size: 16, color: AppleColors.green),
+                              label: Text('${wf.name} (${wf.steps.length})', style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w600)),
+                              backgroundColor: AppleColors.green.withValues(alpha: 0.14),
+                              side: BorderSide(color: AppleColors.green.withValues(alpha: 0.4)),
+                              onPressed: () {
+                                Navigator.of(context).pop();
+                                widget.client.runWorkflow(wf);
+                              },
+                            ),
+                          ),
+                        );
+                      }).toList(),
+                    ),
+                  ),
+                ),
               // User Custom Macros + Add button
               Row(
                 children: [
