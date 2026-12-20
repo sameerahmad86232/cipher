@@ -387,6 +387,18 @@ class _KashmiriKeyboardScreenState extends State<KashmiriKeyboardScreen> {
                     ),
                     const SizedBox(width: 6),
                     _RoundToolBtn(
+                      icon: Icons.content_paste_go_rounded,
+                      tooltip: 'Type phone clipboard live on PC',
+                      onTap: () async {
+                        final data = await Clipboard.getData(Clipboard.kTextPlain);
+                        final txt = data?.text ?? '';
+                        if (txt.isEmpty) return;
+                        HapticFeedback.lightImpact();
+                        await widget.client.sendAction('type_text', {'text': txt, 'press_enter': false});
+                      },
+                    ),
+                    const SizedBox(width: 6),
+                    _RoundToolBtn(
                       icon: Icons.delete_outline_rounded,
                       tooltip: 'Clear',
                       onTap: () {

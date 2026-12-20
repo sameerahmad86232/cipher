@@ -6,6 +6,8 @@ import 'package:material_ui/material_ui.dart';
 
 import '../services/pc_client.dart';
 import '../services/voice_service.dart';
+import '../theme/apple_theme.dart';
+import '../widgets/numpad_sheet.dart';
 import '../widgets/remote_deck_sheet.dart';
 
 class _TouchTrailPoint {
@@ -74,6 +76,10 @@ class _TouchpadScreenState extends State<TouchpadScreen> with SingleTickerProvid
   double _sensitivity = 1.9;
   bool _acceleration = true;
   bool _naturalScroll = true;
+  bool _doubleTapOpensKeyboard = true;
+  bool _liveTypingEnabled = true;
+  bool _liveKeyboardOpen = false;
+  String _prevLiveText = '';
   bool _dragLocked = false;
   bool _showDpad = false;
   bool _listening = false;
@@ -297,6 +303,10 @@ class _TouchpadScreenState extends State<TouchpadScreen> with SingleTickerProvid
             _doDoubleClick(upPos);
             _lastTapUpMs = 0;
             _lastTapUpPos = null;
+            if (_doubleTapOpensKeyboard && !_liveKeyboardOpen) {
+              _showHint('Live Keyboard Opened — Start Typing!');
+              _openKeyboardSheet();
+            }
           } else {
             _doLeftClick(upPos);
             _lastTapUpMs = now;
@@ -405,111 +415,233 @@ class _TouchpadScreenState extends State<TouchpadScreen> with SingleTickerProvid
     if (!ok && mounted) setState(() => _listening = false);
   }
 
-  void _openKeyboardSheet() {
+  void _onLiveTextChanged(String next) {
+    if (!_liveTypingEnabled) {
+      _prevLiveText = next;
+      return;
+    }
+    int common = 0;
+    final minLen = next.length < _prevLiveText.length ? next.length : _prevLiveText.length;
+    while (common < minLen && next[common] == _prevLiveText[common]) {
+      common++;
+    }
+    final deletes = _prevLiveText.length - common;
+    for (int i = 0; i < deletes; i++) {
+      widget.client.sendAction('press_key', {'key': 'backspace'});
+    }
+    if (next.length > common) {
+      final added = next.substring(common);
+      widget.client.sendAction('type_text', {'text': added, 'press_enter': false});
+    }
+    _prevLiveText = next;
+  }
+
+  Future<void> _typePhoneClipboard() async {
+    HapticFeedback.lightImpact();
+    final data = await Clipboard.getData(Clipboard.kTextPlain);
+    final text = data?.text ?? '';
+    if (text.isEmpty) {
+      _showHint('Phone clipboard is empty');
+      return;
+    }
+    await widget.client.sendAction('type_text', {'text': text, 'press_enter': false});
+    _showHint('Typed ${text.length} chars from clipboard');
+  }
+
+  Future<void> _openKeyboardSheet() async {
+    if (_liveKeyboardOpen) return;
+    _liveKeyboardOpen = true;
+    _prevLiveText = _typeController.text;
     HapticFeedback.selectionClick();
-    showModalBottomSheet<void>(
+    await showModalBottomSheet<void>(
       context: context,
       isScrollControlled: true,
-      backgroundColor: const Color(0xFF0B1120),
-      shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
-      ),
-      builder: (ctx) => Padding(
-        padding: EdgeInsets.fromLTRB(
-          16,
-          16,
-          16,
-          MediaQuery.of(ctx).viewInsets.bottom + 18,
-        ),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Center(
-              child: Container(
-                width: 40,
-                height: 4,
-                decoration: BoxDecoration(
-                  color: Colors.white24,
-                  borderRadius: BorderRadius.circular(4),
-                ),
-              ),
-            ),
-            const SizedBox(height: 14),
-            const Text(
-              'Keyboard & Quick Shortcuts',
-              style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
-            ),
-            const SizedBox(height: 10),
-            TextField(
-              controller: _typeController,
-              autofocus: true,
-              onSubmitted: (_) {
-                if (_typeController.text.isEmpty) return;
-                widget.client.sendAction('type_text', {'text': _typeController.text, 'press_enter': true});
-                _typeController.clear();
-              },
-              decoration: InputDecoration(
-                hintText: 'Type text onto your PC...',
-                filled: true,
-                fillColor: const Color(0xFF111827),
-                border: OutlineInputBorder(borderRadius: BorderRadius.circular(14)),
-              ),
-            ),
-            const SizedBox(height: 10),
-            Row(
+      backgroundColor: Colors.transparent,
+      builder: (ctx) => StatefulBuilder(
+        builder: (ctx, setSheet) => Padding(
+          padding: EdgeInsets.fromLTRB(
+            10,
+            0,
+            10,
+            MediaQuery.of(ctx).viewInsets.bottom + 10,
+          ),
+          child: GlassSurface(
+            radius: 28,
+            padding: const EdgeInsets.fromLTRB(14, 10, 14, 14),
+            borderColor: Colors.white.withValues(alpha: 0.16),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                Expanded(
-                  child: OutlinedButton(
-                    onPressed: () {
-                      if (_typeController.text.isEmpty) return;
-                      widget.client.sendAction('type_text', {'text': _typeController.text, 'press_enter': false});
-                      _typeController.clear();
-                    },
-                    child: const Text('Type'),
+                Center(
+                  child: Container(
+                    width: 40,
+                    height: 4,
+                    decoration: BoxDecoration(
+                      color: Colors.white24,
+                      borderRadius: BorderRadius.circular(4),
+                    ),
                   ),
                 ),
-                const SizedBox(width: 8),
-                Expanded(
-                  child: FilledButton(
-                    style: FilledButton.styleFrom(backgroundColor: const Color(0xFF0891B2)),
-                    onPressed: () {
-                      if (_typeController.text.isEmpty) return;
+                const SizedBox(height: 10),
+                Row(
+                  children: [
+                    const Text(
+                      'Live Keyboard',
+                      style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700, letterSpacing: -0.2),
+                    ),
+                    const SizedBox(width: 8),
+                    GestureDetector(
+                      onTap: () {
+                        HapticFeedback.selectionClick();
+                        setState(() => _liveTypingEnabled = !_liveTypingEnabled);
+                        setSheet(() {});
+                      },
+                      child: Container(
+                        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                        decoration: BoxDecoration(
+                          color: _liveTypingEnabled
+                              ? AppleColors.green.withValues(alpha: 0.2)
+                              : AppleColors.surfaceElevated,
+                          borderRadius: BorderRadius.circular(12),
+                          border: Border.all(
+                            color: _liveTypingEnabled ? AppleColors.green : AppleColors.hairline,
+                          ),
+                        ),
+                        child: Text(
+                          _liveTypingEnabled ? '● LIVE' : 'DRAFT',
+                          style: TextStyle(
+                            fontSize: 10,
+                            fontWeight: FontWeight.w800,
+                            color: _liveTypingEnabled ? AppleColors.green : Colors.white60,
+                          ),
+                        ),
+                      ),
+                    ),
+                    const Spacer(),
+                    IconButton(
+                      visualDensity: VisualDensity.compact,
+                      tooltip: 'Type phone clipboard on PC',
+                      icon: const Icon(Icons.content_paste_go_rounded, size: 19, color: AppleColors.cyan),
+                      onPressed: _typePhoneClipboard,
+                    ),
+                    IconButton(
+                      visualDensity: VisualDensity.compact,
+                      tooltip: 'Windows Search (Win+S)',
+                      icon: const Icon(Icons.search_rounded, size: 19, color: AppleColors.cyan),
+                      onPressed: () {
+                        HapticFeedback.selectionClick();
+                        widget.client.sendAction('hotkey', {'keys': ['win', 's']});
+                      },
+                    ),
+                    IconButton(
+                      visualDensity: VisualDensity.compact,
+                      tooltip: 'Numpad & F1–F12',
+                      icon: const Icon(Icons.dialpad_rounded, size: 19, color: Colors.white70),
+                      onPressed: () {
+                        Navigator.of(ctx).pop();
+                        NumpadSheet.show(context, widget.client);
+                      },
+                    ),
+                    IconButton(
+                      visualDensity: VisualDensity.compact,
+                      tooltip: 'Close',
+                      icon: const Icon(Icons.close_rounded, size: 19, color: Colors.white70),
+                      onPressed: () => Navigator.of(ctx).pop(),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 8),
+                TextField(
+                  controller: _typeController,
+                  autofocus: true,
+                  onChanged: _onLiveTextChanged,
+                  onSubmitted: (_) {
+                    if (!_liveTypingEnabled && _typeController.text.isNotEmpty) {
                       widget.client.sendAction('type_text', {'text': _typeController.text, 'press_enter': true});
-                      _typeController.clear();
-                    },
-                    child: const Text('Type + Enter'),
+                    } else {
+                      widget.client.sendAction('press_key', {'key': 'enter'});
+                    }
+                    _typeController.clear();
+                    _prevLiveText = '';
+                  },
+                  decoration: InputDecoration(
+                    hintText: _liveTypingEnabled
+                        ? 'Every key types LIVE straight onto your PC...'
+                        : 'Type draft then tap Send...',
+                    hintStyle: const TextStyle(color: Colors.white38, fontSize: 13),
+                    filled: true,
+                    fillColor: AppleColors.surface,
+                    contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+                    border: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(14),
+                      borderSide: const BorderSide(color: AppleColors.hairline),
+                    ),
                   ),
                 ),
+                const SizedBox(height: 8),
+                SizedBox(
+                  height: 36,
+                  child: ListView(
+                    scrollDirection: Axis.horizontal,
+                    children: [
+                      _HotChip('Enter ↵', () => widget.client.sendAction('press_key', {'key': 'enter'})),
+                      _HotChip('⌫ Back', () => widget.client.sendAction('press_key', {'key': 'backspace'})),
+                      _HotChip('Esc', () => widget.client.sendAction('press_key', {'key': 'esc'})),
+                      _HotChip('Tab', () => widget.client.sendAction('press_key', {'key': 'tab'})),
+                      _HotChip('Space', () => widget.client.sendAction('press_key', {'key': 'space'})),
+                      _HotChip('Win', () => widget.client.sendAction('press_key', {'key': 'win'})),
+                      _HotChip('Alt+Tab', () => widget.client.sendAction('hotkey', {'keys': ['alt', 'tab']})),
+                      _HotChip('Win+D', () => widget.client.sendAction('hotkey', {'keys': ['win', 'd']})),
+                      _HotChip('Ctrl+A', () => widget.client.sendAction('hotkey', {'keys': ['ctrl', 'a']})),
+                      _HotChip('Ctrl+C', () => widget.client.sendAction('hotkey', {'keys': ['ctrl', 'c']})),
+                      _HotChip('Ctrl+V', () => widget.client.sendAction('hotkey', {'keys': ['ctrl', 'v']})),
+                      _HotChip('Ctrl+Z', () => widget.client.sendAction('hotkey', {'keys': ['ctrl', 'z']})),
+                      _HotChip('←', () => widget.client.sendAction('press_key', {'key': 'left'})),
+                      _HotChip('↑', () => widget.client.sendAction('press_key', {'key': 'up'})),
+                      _HotChip('↓', () => widget.client.sendAction('press_key', {'key': 'down'})),
+                      _HotChip('→', () => widget.client.sendAction('press_key', {'key': 'right'})),
+                    ].map((w) => Padding(padding: const EdgeInsets.only(right: 6), child: w)).toList(),
+                  ),
+                ),
+                if (!_liveTypingEnabled) ...[
+                  const SizedBox(height: 8),
+                  Row(
+                    children: [
+                      Expanded(
+                        child: OutlinedButton(
+                          onPressed: () {
+                            if (_typeController.text.isEmpty) return;
+                            widget.client.sendAction('type_text', {'text': _typeController.text, 'press_enter': false});
+                            _typeController.clear();
+                            _prevLiveText = '';
+                          },
+                          child: const Text('Type'),
+                        ),
+                      ),
+                      const SizedBox(width: 8),
+                      Expanded(
+                        child: FilledButton(
+                          style: FilledButton.styleFrom(backgroundColor: AppleColors.blue),
+                          onPressed: () {
+                            if (_typeController.text.isEmpty) return;
+                            widget.client.sendAction('type_text', {'text': _typeController.text, 'press_enter': true});
+                            _typeController.clear();
+                            _prevLiveText = '';
+                          },
+                          child: const Text('Type + Enter'),
+                        ),
+                      ),
+                    ],
+                  ),
+                ],
               ],
             ),
-            const SizedBox(height: 12),
-            Wrap(
-              spacing: 8,
-              runSpacing: 8,
-              children: [
-                _HotChip('Esc', () => widget.client.sendAction('press_key', {'key': 'esc'})),
-                _HotChip('Tab', () => widget.client.sendAction('press_key', {'key': 'tab'})),
-                _HotChip('Enter', () => widget.client.sendAction('press_key', {'key': 'enter'})),
-                _HotChip('Backspace', () => widget.client.sendAction('press_key', {'key': 'backspace'})),
-                _HotChip('Space', () => widget.client.sendAction('press_key', {'key': 'space'})),
-                _HotChip('Win', () => widget.client.sendAction('press_key', {'key': 'win'})),
-                _HotChip('Alt+Tab', () => widget.client.sendAction('hotkey', {'keys': ['alt', 'tab']})),
-                _HotChip('Win+D', () => widget.client.sendAction('hotkey', {'keys': ['win', 'd']})),
-                _HotChip('Ctrl+C', () => widget.client.sendAction('hotkey', {'keys': ['ctrl', 'c']})),
-                _HotChip('Ctrl+V', () => widget.client.sendAction('hotkey', {'keys': ['ctrl', 'v']})),
-                _HotChip('Ctrl+Z', () => widget.client.sendAction('hotkey', {'keys': ['ctrl', 'z']})),
-                _HotChip('Ctrl+A', () => widget.client.sendAction('hotkey', {'keys': ['ctrl', 'a']})),
-                _HotChip('←', () => widget.client.sendAction('press_key', {'key': 'left'})),
-                _HotChip('↑', () => widget.client.sendAction('press_key', {'key': 'up'})),
-                _HotChip('↓', () => widget.client.sendAction('press_key', {'key': 'down'})),
-                _HotChip('→', () => widget.client.sendAction('press_key', {'key': 'right'})),
-              ],
-            ),
-          ],
+          ),
         ),
       ),
     );
+    _liveKeyboardOpen = false;
   }
 
   void _openSettingsSheet() {
@@ -548,6 +680,16 @@ class _TouchpadScreenState extends State<TouchpadScreen> with SingleTickerProvid
                 activeColor: const Color(0xFF22D3EE),
                 onChanged: (v) {
                   setState(() => _sensitivity = v);
+                  setSheetState(() {});
+                },
+              ),
+              SwitchListTile(
+                contentPadding: EdgeInsets.zero,
+                title: const Text('Double-Tap Opens Live Keyboard'),
+                subtitle: const Text('Double-tap a text/search box to type instantly', style: TextStyle(fontSize: 12, color: Colors.white54)),
+                value: _doubleTapOpensKeyboard,
+                onChanged: (v) {
+                  setState(() => _doubleTapOpensKeyboard = v);
                   setSheetState(() {});
                 },
               ),
@@ -739,7 +881,7 @@ class _TouchpadScreenState extends State<TouchpadScreen> with SingleTickerProvid
                                           ),
                                           SizedBox(height: 6),
                                           Text(
-                                            'Tap = Left  •  2× Tap = Double  •  Hold / 2-Finger Tap = Right\n2-Finger Slide = Smooth Scroll',
+                                            'Tap = Click  •  2× Tap = Live Keyboard  •  Hold / 2-Finger Tap = Right\n2-Finger Scroll / Pinch Zoom  •  3-Finger Swipe = Win Gestures',
                                             textAlign: TextAlign.center,
                                             style: TextStyle(fontSize: 11, color: Colors.white54, height: 1.45),
                                           ),
