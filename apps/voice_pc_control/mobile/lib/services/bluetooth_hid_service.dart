@@ -112,6 +112,61 @@ class BluetoothHidService extends ChangeNotifier {
     }
   }
 
+  bool gyroEnabled = false;
+  bool hasGyroSensor = true;
+  double gyroSensitivity = 22.0;
+  bool volumeKeysControlPc = false;
+  bool isBatteryOptimized = false;
+
+  Future<void> checkSystemCapabilities() async {
+    try {
+      hasGyroSensor = await _method.invokeMethod<bool>('hasGyro') ?? false;
+      isBatteryOptimized = await _method.invokeMethod<bool>('isBatteryOptimized') ?? false;
+      notifyListeners();
+    } catch (_) {}
+  }
+
+  Future<bool> setGyroEnabled(bool enabled) async {
+    try {
+      final ok = await _method.invokeMethod<bool>('setGyroEnabled', {
+            'enabled': enabled,
+            'sensitivity': gyroSensitivity,
+          }) ??
+          false;
+      gyroEnabled = enabled && ok;
+      notifyListeners();
+      return gyroEnabled;
+    } catch (_) {
+      gyroEnabled = false;
+      notifyListeners();
+      return false;
+    }
+  }
+
+  Future<void> setGyroSensitivity(double value) async {
+    gyroSensitivity = value.clamp(6.0, 55.0);
+    notifyListeners();
+    try {
+      await _method.invokeMethod('setGyroSensitivity', {'sensitivity': gyroSensitivity});
+    } catch (_) {}
+  }
+
+  Future<void> setVolumeKeysControlPc(bool enabled) async {
+    volumeKeysControlPc = enabled;
+    notifyListeners();
+    try {
+      await _method.invokeMethod('setVolumeKeysControlPc', {'enabled': enabled});
+    } catch (_) {}
+  }
+
+  Future<void> requestIgnoreBatteryOptimizations() async {
+    try {
+      await _method.invokeMethod('requestIgnoreBattery');
+      await Future<void>.delayed(const Duration(milliseconds: 600));
+      await checkSystemCapabilities();
+    } catch (_) {}
+  }
+
   Future<void> mouseMove(int dx, int dy, {int wheel = 0}) async {
     await _method.invokeMethod('mouseMove', {'dx': dx, 'dy': dy, 'wheel': wheel});
   }

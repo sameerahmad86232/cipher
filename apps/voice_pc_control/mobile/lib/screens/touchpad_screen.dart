@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../services/pc_client.dart';
 import '../services/voice_service.dart';
+import '../widgets/remote_deck_sheet.dart';
 
 class _TouchTrailPoint {
   _TouchTrailPoint(this.pos, this.createdAt);
@@ -49,6 +50,10 @@ class _TouchpadScreenState extends State<TouchpadScreen> with SingleTickerProvid
   Offset? _lastTapUpPos;
   bool _movedBeyondTap = false;
   bool _isTwoFingerGesture = false;
+  bool _isThreeFingerGesture = false;
+  Offset? _threeFingerStart;
+  bool _threeFingerFired = false;
+  double? _prevPinchDist;
   double _accumDx = 0;
   double _accumDy = 0;
   double _accumScroll = 0;
@@ -149,10 +154,17 @@ class _TouchpadScreenState extends State<TouchpadScreen> with SingleTickerProvid
           _doRightClick(event.localPosition);
         }
       });
-    } else if (_activePointers.length >= 2) {
+    } else if (_activePointers.length == 2) {
       _longPressTimer?.cancel();
       _isTwoFingerGesture = true;
       _movedBeyondTap = true;
+      final pts = _activePointers.values.toList();
+      _prevPinchDist = (pts[0] - pts[1]).distance;
+    } else if (_activePointers.length >= 3) {
+      _longPressTimer?.cancel();
+      _isThreeFingerGesture = true;
+      _threeFingerFired = false;
+      _threeFingerStart = event.localPosition;
     }
 
     _trail.add(_TouchTrailPoint(event.localPosition, now));
@@ -167,7 +179,30 @@ class _TouchpadScreenState extends State<TouchpadScreen> with SingleTickerProvid
     final delta = event.localPosition - prev;
     final now = DateTime.now().millisecondsSinceEpoch;
 
-    if (_activePointers.length == 1 && !_isTwoFingerGesture) {
+    if (_activePointers.length >= 3 && _isThreeFingerGesture) {
+      if (!_threeFingerFired && _threeFingerStart != null) {
+        final diff = event.localPosition - _threeFingerStart!;
+        if (diff.distance > 65) {
+          _threeFingerFired = true;
+          HapticFeedback.mediumImpact();
+          if (diff.dy.abs() > diff.dx.abs()) {
+            if (diff.dy < 0) {
+              widget.client.sendAction('hotkey', {'keys': ['win', 'tab']});
+              _showHint('3-Finger Up → Task View');
+            } else {
+              widget.client.sendAction('hotkey', {'keys': ['win', 'd']});
+              _showHint('3-Finger Down → Desktop');
+            }
+          } else {
+            widget.client.sendAction('hotkey', {'keys': ['alt', 'tab']});
+            _showHint('3-Finger Swipe → Switch App');
+          }
+        }
+      }
+      return;
+    }
+
+    if (_activePointers.length == 1 && !_isTwoFingerGesture && !_isThreeFingerGesture) {
       _activeCursorPos = event.localPosition;
       if (_downPos != null && (event.localPosition - _downPos!).distance > 8) {
         _movedBeyondTap = true;
@@ -194,10 +229,25 @@ class _TouchpadScreenState extends State<TouchpadScreen> with SingleTickerProvid
           _lastMoveSentMs = now;
         }
       }
-    } else if (_activePointers.length >= 2) {
+    } else if (_activePointers.length == 2) {
+      // Check for pinch-to-zoom first (Ctrl + Plus/Minus)
+      final pts = _activePointers.values.toList();
+      final currDist = (pts[0] - pts[1]).distance;
+      if (_prevPinchDist != null) {
+        final pinchDelta = currDist - _prevPinchDist!;
+        if (pinchDelta.abs() > 36 && now - _lastScrollSentMs >= 110) {
+          widget.client.sendAction('hotkey', {'keys': ['ctrl', pinchDelta > 0 ? '=' : '-']});
+          HapticFeedback.selectionClick();
+          _showHint(pinchDelta > 0 ? 'Pinch Zoom In' : 'Pinch Zoom Out');
+          _prevPinchDist = currDist;
+          _lastScrollSentMs = now;
+          return;
+        }
+      }
+
       // Average 2-finger vertical delta for smooth scroll
       _isTwoFingerGesture = true;
-      _accumScroll += delta.dy / _activePointers.length;
+      _accumScroll += delta.dy / 2.0;
       if (now - _lastScrollSentMs >= 32 && _accumScroll.abs() >= 10) {
         final rawSteps = (_accumScroll / 10).truncate();
         if (rawSteps != 0) {
@@ -227,6 +277,10 @@ class _TouchpadScreenState extends State<TouchpadScreen> with SingleTickerProvid
 
     if (_activePointers.isEmpty) {
       _activeCursorPos = null;
+      _prevPinchDist = null;
+      _isThreeFingerGesture = false;
+      _threeFingerStart = null;
+      _threeFingerFired = false;
       _accumDx = 0;
       _accumDy = 0;
       _accumScroll = 0;
@@ -587,6 +641,25 @@ class _TouchpadScreenState extends State<TouchpadScreen> with SingleTickerProvid
                         tooltip: 'Voice command',
                         onTap: _toggleMic,
                       ),
+                    if (c.hid != null)
+                      _HudIconBtn(
+                        icon: Icons.screen_rotation_alt_rounded,
+                        active: c.hid!.gyroEnabled,
+                        activeColor: const Color(0xFF30D158),
+                        tooltip: 'Gyro Air-Mouse',
+                        onTap: () async {
+                          HapticFeedback.mediumImpact();
+                          final next = !c.hid!.gyroEnabled;
+                          final ok = await c.hid!.setGyroEnabled(next);
+                          if (!mounted) return;
+                          _showHint(ok ? 'Gyro Air-Mouse ON — Move Phone!' : (next ? 'Gyro sensor unavailable' : 'Gyro Air-Mouse OFF'));
+                        },
+                      ),
+                    _HudIconBtn(
+                      icon: Icons.widgets_outlined,
+                      tooltip: 'Media, Slides & Macros',
+                      onTap: () => RemoteDeckSheet.show(context, c),
+                    ),
                     _HudIconBtn(
                       icon: Icons.gamepad_outlined,
                       active: _showDpad,

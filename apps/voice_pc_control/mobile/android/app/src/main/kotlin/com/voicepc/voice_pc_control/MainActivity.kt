@@ -1,11 +1,21 @@
 package com.voicepc.voice_pc_control
 
 import android.Manifest
+import android.annotation.SuppressLint
 import android.bluetooth.BluetoothAdapter
 import android.content.ActivityNotFoundException
+import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
+import android.hardware.Sensor
+import android.hardware.SensorEvent
+import android.hardware.SensorEventListener
+import android.hardware.SensorManager
+import android.net.Uri
 import android.os.Build
+import android.os.PowerManager
+import android.provider.Settings
+import android.view.KeyEvent
 import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
 import androidx.core.content.FileProvider
@@ -14,13 +24,26 @@ import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.plugin.common.EventChannel
 import io.flutter.plugin.common.MethodChannel
 import java.io.File
+import kotlin.math.abs
 
-class MainActivity : FlutterActivity() {
+class MainActivity : FlutterActivity(), SensorEventListener {
     private val hidController: BluetoothHidController
         get() = HidForegroundService.getController(applicationContext)
 
+    private var sensorManager: SensorManager? = null
+    private var gyroSensor: Sensor? = null
+    private var gyroEnabled = false
+    private var gyroSensitivity = 22.0f
+    private var gyroAccumX = 0f
+    private var gyroAccumY = 0f
+    private var lastGyroSendMs = 0L
+
+    private var volumeKeysControlPc = false
+
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
+        sensorManager = getSystemService(Context.SENSOR_SERVICE) as? SensorManager
+        gyroSensor = sensorManager?.getDefaultSensor(Sensor.TYPE_GYROSCOPE)
 
         EventChannel(flutterEngine.dartExecutor.binaryMessenger, "com.voicepc.voice_pc_control/hid_events")
             .setStreamHandler(object : EventChannel.StreamHandler {
@@ -47,6 +70,36 @@ class MainActivity : FlutterActivity() {
                     }
                     "requestPermissions" -> {
                         requestAllRuntimePermissions()
+                        result.success(true)
+                    }
+                    "isBatteryOptimized" -> {
+                        val pm = getSystemService(Context.POWER_SERVICE) as? PowerManager
+                        val ignoring = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M && pm != null) {
+                            pm.isIgnoringBatteryOptimizations(packageName)
+                        } else {
+                            true
+                        }
+                        result.success(!ignoring)
+                    }
+                    "requestIgnoreBattery" -> {
+                        requestIgnoreBatteryOptimizations()
+                        result.success(true)
+                    }
+                    "setGyroEnabled" -> {
+                        val enabled = call.argument<Boolean>("enabled") ?: false
+                        val sens = call.argument<Double>("sensitivity")?.toFloat() ?: 22.0f
+                        gyroSensitivity = sens.coerceIn(6.0f, 55.0f)
+                        val ok = toggleGyro(enabled)
+                        result.success(ok)
+                    }
+                    "setGyroSensitivity" -> {
+                        val sens = call.argument<Double>("sensitivity")?.toFloat() ?: 22.0f
+                        gyroSensitivity = sens.coerceIn(6.0f, 55.0f)
+                        result.success(true)
+                    }
+                    "hasGyro" -> result.success(gyroSensor != null)
+                    "setVolumeKeysControlPc" -> {
+                        volumeKeysControlPc = call.argument<Boolean>("enabled") ?: false
                         result.success(true)
                     }
                     "makeDiscoverable" -> {
@@ -157,6 +210,94 @@ class MainActivity : FlutterActivity() {
             }
     }
 
+    // --- Native Gyroscope Air-Mouse ---
+
+    private fun toggleGyro(enable: Boolean): Boolean {
+        if (!enable) {
+            if (gyroEnabled) {
+                sensorManager?.unregisterListener(this)
+                gyroEnabled = false
+                gyroAccumX = 0f
+                gyroAccumY = 0f
+            }
+            return true
+        }
+        val sensor = gyroSensor ?: return false
+        if (!gyroEnabled) {
+            gyroAccumX = 0f
+            gyroAccumY = 0f
+            sensorManager?.registerListener(this, sensor, SensorManager.SENSOR_DELAY_GAME)
+            gyroEnabled = true
+        }
+        return true
+    }
+
+    override fun onSensorChanged(event: SensorEvent?) {
+        if (!gyroEnabled || event?.sensor?.type != Sensor.TYPE_GYROSCOPE) return
+        if (!hidController.isDeviceConnected()) return
+
+        // Yaw (z) moves cursor left/right; Pitch (x) moves cursor up/down
+        val wx = event.values[0]
+        val wz = event.values[2]
+        val deadzone = 0.045f
+        val effX = if (abs(wz) > deadzone) -wz else 0f
+        val effY = if (abs(wx) > deadzone) -wx else 0f
+
+        gyroAccumX += effX * gyroSensitivity
+        gyroAccumY += effY * gyroSensitivity
+
+        val now = System.currentTimeMillis()
+        if (now - lastGyroSendMs >= 18L) {
+            val dx = gyroAccumX.toInt().coerceIn(-80, 80)
+            val dy = gyroAccumY.toInt().coerceIn(-80, 80)
+            if (dx != 0 || dy != 0) {
+                hidController.sendMouseMove(dx, dy, 0)
+                gyroAccumX -= dx
+                gyroAccumY -= dy
+                lastGyroSendMs = now
+            }
+        }
+    }
+
+    override fun onAccuracyChanged(sensor: Sensor?, accuracy: Int) {}
+
+    // --- Hardware Volume Keys → PC Volume ---
+
+    override fun onKeyDown(keyCode: Int, event: KeyEvent?): Boolean {
+        if (volumeKeysControlPc && hidController.isDeviceConnected()) {
+            when (keyCode) {
+                KeyEvent.KEYCODE_VOLUME_UP -> {
+                    hidController.sendConsumerUsage(0x00E9, 2)
+                    return true
+                }
+                KeyEvent.KEYCODE_VOLUME_DOWN -> {
+                    hidController.sendConsumerUsage(0x00EA, 2)
+                    return true
+                }
+            }
+        }
+        return super.onKeyDown(keyCode, event)
+    }
+
+    // --- Battery Optimization Whitelist ---
+
+    @SuppressLint("BatteryLife")
+    private fun requestIgnoreBatteryOptimizations() {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+            try {
+                val intent = Intent(Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS).apply {
+                    data = Uri.parse("package:$packageName")
+                }
+                startActivity(intent)
+            } catch (_: Exception) {
+                try {
+                    startActivity(Intent(Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS))
+                } catch (_: Exception) {
+                }
+            }
+        }
+    }
+
     private fun requestAllRuntimePermissions() {
         val needed = mutableListOf<String>()
         needed.addAll(hidController.requiredPermissions())
@@ -186,9 +327,24 @@ class MainActivity : FlutterActivity() {
         }
     }
 
+    override fun onPause() {
+        // Stop gyro while app is in background to save battery; Bluetooth link stays alive!
+        if (gyroEnabled) {
+            sensorManager?.unregisterListener(this)
+        }
+        super.onPause()
+    }
+
+    override fun onResume() {
+        super.onResume()
+        val sensor = gyroSensor
+        if (gyroEnabled && sensor != null) {
+            sensorManager?.registerListener(this, sensor, SensorManager.SENSOR_DELAY_GAME)
+        }
+    }
+
     override fun onDestroy() {
-        // Deliberately do NOT release or disconnect BluetoothHidController here!
-        // HidForegroundService keeps the PC link alive even when the app is closed.
+        sensorManager?.unregisterListener(this)
         hidController.setEventSink(null)
         super.onDestroy()
     }

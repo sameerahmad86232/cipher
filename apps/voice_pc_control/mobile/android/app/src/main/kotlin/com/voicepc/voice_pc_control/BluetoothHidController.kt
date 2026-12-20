@@ -40,6 +40,7 @@ class BluetoothHidController(
     private var eventSink: EventChannel.EventSink? = null
     private var userDisconnected = false
     private var reconnectRunnable: Runnable? = null
+    private var reconnectAttempt = 0
 
     var onStatusChangedForService: ((hostName: String?, connected: Boolean) -> Unit)? = null
 
@@ -274,25 +275,42 @@ class BluetoothHidController(
         reconnectRunnable = null
     }
 
+    fun onBluetoothTurnedOn() {
+        reconnectAttempt = 0
+        if (!userDisconnected) {
+            initHid()
+            scheduleAutoReconnect(1500L)
+        }
+    }
+
     @SuppressLint("MissingPermission")
-    private fun scheduleAutoReconnect(delayMs: Long = 2500L) {
+    private fun scheduleAutoReconnect(delayMs: Long? = null) {
         if (userDisconnected || isConnected) return
         val lastAddr = prefs.getString(KEY_LAST_HOST, null) ?: return
+        val backoffTable = longArrayOf(2000L, 5000L, 10000L, 20000L, 30000L)
+        val wait = delayMs ?: backoffTable[reconnectAttempt.coerceAtMost(backoffTable.lastIndex)]
         cancelAutoReconnect()
         val task = Runnable {
             if (!userDisconnected && !isConnected && isAppRegistered && hasPermissions()) {
                 try {
                     val dev = bluetoothAdapter?.getRemoteDevice(lastAddr)
-                    if (dev != null) hidDevice?.connect(dev)
+                    if (dev != null) {
+                        hidDevice?.connect(dev)
+                    }
                 } catch (_: Exception) {
+                }
+                reconnectAttempt = (reconnectAttempt + 1).coerceAtMost(10)
+                if (reconnectAttempt < 8) {
+                    scheduleAutoReconnect()
                 }
             }
         }
         reconnectRunnable = task
-        mainHandler.postDelayed(task, delayMs)
+        mainHandler.postDelayed(task, wait)
     }
 
     private fun tryAutoReconnect() {
+        reconnectAttempt = 0
         scheduleAutoReconnect(800L)
     }
 

@@ -5,6 +5,7 @@ import '../models/agent_models.dart';
 import '../services/pc_client.dart';
 import '../services/voice_service.dart';
 import '../theme/apple_theme.dart';
+import '../widgets/remote_deck_sheet.dart';
 
 class VoiceScreen extends StatefulWidget {
   const VoiceScreen({
@@ -167,6 +168,12 @@ class _VoiceScreenState extends State<VoiceScreen> {
                             ),
                           ],
                         ),
+                      ),
+                      IconButton(
+                        visualDensity: VisualDensity.compact,
+                        tooltip: 'Control Center (Media, Slides, Macros)',
+                        onPressed: () => RemoteDeckSheet.show(context, client),
+                        icon: const Icon(Icons.widgets_outlined, size: 19, color: AppleColors.cyan),
                       ),
                       if (widget.onOpenSettings != null)
                         IconButton(

@@ -46,6 +46,7 @@ class _ConnectScreenState extends State<ConnectScreen> {
     }
     widget.hid.addListener(_onHidUpdate);
     widget.hid.init();
+    widget.hid.checkSystemCapabilities();
   }
 
   void _onHidUpdate() {
@@ -222,6 +223,17 @@ class _ConnectScreenState extends State<ConnectScreen> {
                     Text(hid.lastError!, style: const TextStyle(fontSize: 12, color: Color(0xFFFBBF24))),
                   ],
                   const SizedBox(height: 12),
+                  if (hid.isBatteryOptimized) ...[
+                    OutlinedButton.icon(
+                      onPressed: hid.requestIgnoreBatteryOptimizations,
+                      icon: const Icon(Icons.battery_saver_rounded, size: 18, color: Color(0xFFFF9F0A)),
+                      label: const Text(
+                        'Allow Background (Stop Auto-Disconnect)',
+                        style: TextStyle(fontSize: 12, color: Color(0xFFFF9F0A)),
+                      ),
+                    ),
+                    const SizedBox(height: 8),
+                  ],
                   Row(
                     children: [
                       Expanded(

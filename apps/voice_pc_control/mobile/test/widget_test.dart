@@ -10,6 +10,7 @@ import 'package:voice_pc_control/screens/settings_screen.dart';
 import 'package:voice_pc_control/screens/touchpad_screen.dart';
 import 'package:voice_pc_control/services/local_voice_parser.dart';
 import 'package:voice_pc_control/services/pc_client.dart';
+import 'package:voice_pc_control/widgets/remote_deck_sheet.dart';
 
 void main() {
   test('SavedLaptop parses valid Voice PC Control QR payload', () {
@@ -178,5 +179,26 @@ void main() {
     final sd = LocalVoiceParser.parse('shut down laptop');
     expect(sd.single.action, 'power_action');
     expect(sd.single.params['mode'], 'shutdown');
+  });
+
+  testWidgets('RemoteDeckSheet renders Media, Slides, and Macros sections', (tester) async {
+    final client = PcClient();
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: ThemeData.dark(),
+        home: Scaffold(
+          body: SingleChildScrollView(child: RemoteDeckSheet(client: client)),
+        ),
+      ),
+    );
+    expect(find.text('Control Center'), findsOneWidget);
+    expect(find.text('Vol +'), findsOneWidget);
+    await tester.tap(find.text('Slides'));
+    await tester.pump();
+    expect(find.text('NEXT'), findsOneWidget);
+    await tester.tap(find.text('Macros'));
+    await tester.pump();
+    expect(find.text('VS Code'), findsOneWidget);
+    client.dispose();
   });
 }
