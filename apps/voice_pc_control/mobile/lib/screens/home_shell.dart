@@ -1,3 +1,4 @@
+import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../models/agent_models.dart';
@@ -26,6 +27,16 @@ class _HomeShellState extends State<HomeShell> {
   int _tab = 0;
   bool _sendScreenshotWithAi = false;
   bool _dialogShowing = false;
+  bool _mouseFullscreen = false;
+
+  void _toggleMouseFullscreen() {
+    setState(() => _mouseFullscreen = !_mouseFullscreen);
+    if (_mouseFullscreen) {
+      SystemChrome.setEnabledSystemUIMode(SystemUiMode.immersiveSticky);
+    } else {
+      SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge);
+    }
+  }
 
   @override
   void initState() {
@@ -96,6 +107,7 @@ class _HomeShellState extends State<HomeShell> {
 
   @override
   void dispose() {
+    SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge);
     _client.removeListener(_onClientUpdate);
     _client.dispose();
     _hid.dispose();
@@ -111,7 +123,12 @@ class _HomeShellState extends State<HomeShell> {
         sendScreenshotWithAi: _sendScreenshotWithAi,
         onOpenConnect: () => setState(() => _tab = 2),
       ),
-      TouchpadScreen(client: _client),
+      TouchpadScreen(
+        client: _client,
+        voice: _voice,
+        isFullscreen: _mouseFullscreen,
+        onToggleFullscreen: _toggleMouseFullscreen,
+      ),
       ConnectScreen(
         client: _client,
         hid: _hid,
@@ -134,20 +151,30 @@ class _HomeShellState extends State<HomeShell> {
       ),
     ];
 
+    final hideNav = _mouseFullscreen && _tab == 1;
+
     return Scaffold(
       body: IndexedStack(index: _tab, children: screens),
-      bottomNavigationBar: NavigationBar(
-        selectedIndex: _tab,
-        onDestinationSelected: (i) => setState(() => _tab = i),
-        backgroundColor: const Color(0xFF0B1120),
-        indicatorColor: const Color(0xFF0891B2).withValues(alpha: 0.25),
-        destinations: const [
-          NavigationDestination(icon: Icon(Icons.mic_rounded), label: 'Voice'),
-          NavigationDestination(icon: Icon(Icons.touch_app_rounded), label: 'Touchpad'),
-          NavigationDestination(icon: Icon(Icons.bluetooth_connected), label: 'Connect'),
-          NavigationDestination(icon: Icon(Icons.settings_rounded), label: 'Settings'),
-        ],
-      ),
+      bottomNavigationBar: hideNav
+          ? null
+          : NavigationBar(
+              selectedIndex: _tab,
+              onDestinationSelected: (i) {
+                if (_mouseFullscreen && i != 1) {
+                  _mouseFullscreen = false;
+                  SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge);
+                }
+                setState(() => _tab = i);
+              },
+              backgroundColor: const Color(0xFF0B1120),
+              indicatorColor: const Color(0xFF0891B2).withValues(alpha: 0.25),
+              destinations: const [
+                NavigationDestination(icon: Icon(Icons.mic_rounded), label: 'Voice'),
+                NavigationDestination(icon: Icon(Icons.mouse_rounded), label: 'Mousepad'),
+                NavigationDestination(icon: Icon(Icons.bluetooth_connected), label: 'Connect'),
+                NavigationDestination(icon: Icon(Icons.settings_rounded), label: 'Settings'),
+              ],
+            ),
     );
   }
 }

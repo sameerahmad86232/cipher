@@ -4,6 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:voice_pc_control/models/agent_models.dart';
 import 'package:voice_pc_control/screens/settings_screen.dart';
+import 'package:voice_pc_control/screens/touchpad_screen.dart';
 import 'package:voice_pc_control/services/local_voice_parser.dart';
 import 'package:voice_pc_control/services/pc_client.dart';
 
@@ -85,6 +86,29 @@ void main() {
     expect(find.text('Settings & Cheat Sheet'), findsOneWidget);
     expect(find.text('Free AI Mode'), findsOneWidget);
     expect(find.text('Turtle Pointer & Mouse'), findsOneWidget);
+    client.dispose();
+  });
+
+  testWidgets('TouchpadScreen renders full-screen mouse deck and scroll rail', (tester) async {
+    final client = PcClient();
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: ThemeData.dark(),
+        home: Scaffold(
+          body: TouchpadScreen(
+            client: client,
+            onToggleFullscreen: () {},
+          ),
+        ),
+      ),
+    );
+    expect(find.text('GLIDE TO MOVE'), findsOneWidget);
+    expect(find.text('SCROLL'), findsOneWidget);
+    expect(find.text('LEFT'), findsOneWidget);
+    expect(find.text('RIGHT'), findsOneWidget);
+    expect(find.text('2× CLICK'), findsOneWidget);
+    expect(find.text('DRAG'), findsOneWidget);
+    expect(find.text('MID'), findsOneWidget);
     client.dispose();
   });
 }
