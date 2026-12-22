@@ -86,12 +86,50 @@ function loadRagBundle() {
   return cache;
 }
 
+const CROSS_LINGUAL_ALIASES = [
+  ['mahjoor', 'mahjur', 'مہجور', 'پلوامہ', 'مِتریگام'],
+  ['lal', 'ded', 'lalleshwari', 'لَل', 'دؠد', 'واخ', 'vakh', 'vakhs'],
+  ['nund', 'rishi', 'noor', 'نُند', 'رؠشی', 'شروک', 'shruk', 'shrukh', 'charar'],
+  ['habba', 'khatoon', 'zoon', 'حَبہ', 'خاتون', 'زوٗن', 'چندرہار'],
+  ['rasul', 'mir', 'رسول', 'میر', 'ڈورو'],
+  ['mahmud', 'mahmood', 'gami', 'محمود', 'گامی'],
+  ['azad', 'abdul', 'ahad', 'آزاد', 'چاڈورہ', 'budgam'],
+  ['rahim', 'rahman', 'rahi', 'رحمان', 'راہی', 'jnanpith'],
+  ['zinda', 'kaul', 'masterji', 'زندہ', 'کول', 'sumran'],
+  ['nadim', 'dinanath', 'نادم', 'دینہ'],
+  ['srinagar', 'سرینگر', 'سریٖنَگَر'],
+  ['jhelum', 'vyeth', 'vitasta', 'وؠتھ', 'ویتھ', 'جہلم'],
+  ['pampore', 'pampor', 'saffron', 'zafran', 'پامپور', 'کونگ', 'زعفران'],
+  ['pulwama', 'پلوامہ', 'anantnag', 'اننتناگ', 'baramulla', 'بارہمولہ', 'sopore', 'سوپور'],
+  ['gulmarg', 'گلمرگ', 'pahalgam', 'پہلگام', 'sonamarg', 'سونہ', 'مرگ'],
+  ['dal', 'ڈل', 'wular', 'وولر', 'manasbal', 'مانسبل', 'nigeen', 'نگین'],
+  ['chillai', 'kalan', 'چلہ', 'کلان', 'وند', 'winter'],
+  ['kangri', 'kangir', 'کانگر', 'کانٛگِر'],
+  ['wazwan', 'وازوان', 'rista', 'gushtaba', 'rogan', 'yakhni'],
+  ['kahwa', 'کہوہ', 'قہوہ', 'noon', 'chai', 'نون'],
+  ['pashmina', 'پشمینہ', 'kani', 'کانی', 'sozni', 'سوزنی', 'papier'],
+  ['sonth', 'سۄنٛتھ', 'harud', 'ہَرُد', 'retkol', 'ریٚتہٕ', 'wand', 'وَنٛد'],
+  ['water', 'آب', 'book', 'کتاب', 'mother', 'مٲج', 'father', 'مول', 'house', 'گَرٕ'],
+];
+
+function expandCrossLingual(tokens) {
+  const expanded = new Set(tokens);
+  for (const group of CROSS_LINGUAL_ALIASES) {
+    const cleanGroup = group.map((g) => stripMarks(g.toLowerCase()));
+    if (cleanGroup.some((g) => expanded.has(g))) {
+      for (const g of cleanGroup) expanded.add(g);
+    }
+  }
+  return [...expanded];
+}
+
 export function retrieveContext(query, maxDocs = 3, maxLex = 4) {
   try {
     const bundle = loadRagBundle();
     const { docs, inverted, docLens, lexByKs, lexByEn } = bundle;
-    const qTokens = [...new Set(tokenize(query))];
-    if (qTokens.length === 0) return { snippets: [], sources: [], contextBlock: '' };
+    const baseTokens = [...new Set(tokenize(query))];
+    if (baseTokens.length === 0) return { snippets: [], sources: [], contextBlock: '' };
+    const qTokens = expandCrossLingual(baseTokens);
 
     // 1. Score docs (BM25-inspired + bonus for curated reference cards)
     const scores = new Map();
@@ -105,7 +143,8 @@ export function retrieveContext(query, maxDocs = 3, maxLex = 4) {
         const docId = postings[j];
         const tf = postings[j + 1];
         const normTf = (tf * 2.2) / (tf + 1.2 * (0.35 + 0.65 * (docLens[docId] / 38)));
-        scores.set(docId, (scores.get(docId) || 0) + idf * normTf);
+        const weight = baseTokens.includes(tok) ? 1.0 : 0.6;
+        scores.set(docId, (scores.get(docId) || 0) + weight * idf * normTf);
       }
     }
 
@@ -163,7 +202,7 @@ export function retrieveContext(query, maxDocs = 3, maxLex = 4) {
     }
     if (lexHits.length > 0) {
       snippets.push(`[Verified Kashmiri Dictionary] ${lexHits.join(' | ')}`);
-      sources.push({ src: 'Kaeshir Dictionary (16K)', title: `${lexHits.length} verified entries`, type: 'dict' });
+      sources.push({ src: 'Kaeshir Dictionary (20K)', title: `${lexHits.length} verified entries`, type: 'dict' });
     }
 
     if (snippets.length === 0) return { snippets: [], sources: [], contextBlock: '' };
