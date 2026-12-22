@@ -2,6 +2,7 @@ const STORAGE_THREADS = 'uqab_chat_threads_v1';
 const STORAGE_MODEL = 'uqab_chat_model_v1';
 const STORAGE_THEME = 'uqab_chat_theme_v1';
 const STORAGE_FONT = 'uqab_chat_font_v1';
+const STORAGE_REPLY_MODE = 'uqab_chat_reply_mode_v1';
 const ARABIC_RE = /[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF]/;
 
 const MAX_AUDIO_BYTES = 2_800_000;
@@ -9,6 +10,7 @@ const MAX_RECORD_MS = 29_000;
 
 const state = {
   modelId: localStorage.getItem(STORAGE_MODEL) || 'uqab-1.0',
+  replyMode: localStorage.getItem(STORAGE_REPLY_MODE) === 'auto' ? 'auto' : 'ks_json',
   threads: loadThreads(),
   activeThreadId: null,
   sending: false,
@@ -67,6 +69,8 @@ const el = {
   sttStatus: document.getElementById('stt-status'),
   sttStatusText: document.getElementById('stt-status-text'),
   sttStopBtn: document.getElementById('stt-stop-btn'),
+  modeToggle: document.getElementById('mode-toggle'),
+  modeToggleLabel: document.getElementById('mode-toggle-label'),
   themeToggle: document.getElementById('theme-toggle'),
   fontToggle: document.getElementById('font-toggle'),
   fontToggleLabel: document.getElementById('font-toggle-label'),
@@ -292,6 +296,69 @@ function buildCopyButton(text) {
   return btn;
 }
 
+function applyReplyMode(mode) {
+  state.replyMode = mode === 'auto' ? 'auto' : 'ks_json';
+  localStorage.setItem(STORAGE_REPLY_MODE, state.replyMode);
+  if (el.modeToggle) {
+    const isCard = state.replyMode === 'ks_json';
+    el.modeToggle.classList.toggle('active', isCard);
+    el.modeToggle.setAttribute('aria-pressed', String(isCard));
+    el.modeToggleLabel.textContent = isCard ? 'کٲشُر Card' : 'Auto Plain';
+  }
+}
+
+function buildJsonCardElement(card) {
+  const wrap = document.createElement('div');
+  wrap.className = 'json-card';
+
+  if (card.ks) {
+    const ksEl = document.createElement('div');
+    ksEl.className = 'json-card-ks';
+    ksEl.setAttribute('dir', 'rtl');
+    ksEl.setAttribute('lang', 'ks');
+    ksEl.textContent = card.ks;
+    wrap.appendChild(ksEl);
+  }
+  if (card.rom) {
+    const romEl = document.createElement('div');
+    romEl.className = 'json-card-rom';
+    const lbl = document.createElement('span');
+    lbl.className = 'json-card-label';
+    lbl.textContent = 'Transliteration';
+    romEl.appendChild(lbl);
+    romEl.appendChild(document.createTextNode(card.rom));
+    wrap.appendChild(romEl);
+  }
+  if (card.en) {
+    const enEl = document.createElement('div');
+    enEl.className = 'json-card-en';
+    const lbl = document.createElement('span');
+    lbl.className = 'json-card-label';
+    lbl.textContent = card.ks ? 'English Meaning' : 'Answer';
+    enEl.appendChild(lbl);
+    enEl.appendChild(document.createTextNode(card.en));
+    wrap.appendChild(enEl);
+  }
+  if (Array.isArray(card.facts) && card.facts.length > 0) {
+    const dl = document.createElement('dl');
+    dl.className = 'json-card-facts';
+    for (const f of card.facts) {
+      const box = document.createElement('div');
+      box.className = 'json-fact-item';
+      const dt = document.createElement('dt');
+      dt.textContent = String(f.k || '');
+      const dd = document.createElement('dd');
+      dd.setAttribute('dir', 'auto');
+      dd.textContent = String(f.v || '');
+      box.appendChild(dt);
+      box.appendChild(dd);
+      dl.appendChild(box);
+    }
+    wrap.appendChild(dl);
+  }
+  return wrap;
+}
+
 function renderMessages() {
   const thread = getActiveThread();
   const messages = thread?.messages || [];
@@ -317,12 +384,32 @@ function renderMessages() {
       article.appendChild(header);
     }
 
-    const bubble = document.createElement('div');
-    const hasArabic = ARABIC_RE.test(msg.content);
-    bubble.className = `msg-bubble${hasArabic ? ' has-ks' : ''}`;
-    bubble.setAttribute('dir', 'auto');
-    bubble.textContent = msg.content;
-    article.appendChild(bubble);
+    let rawPre = null;
+    if (msg.role === 'assistant' && msg.uiCard && (msg.uiCard.ks || msg.uiCard.rom || msg.uiCard.en || msg.uiCard.facts?.length)) {
+      const cardEl = buildJsonCardElement(msg.uiCard);
+      rawPre = document.createElement('pre');
+      rawPre.className = 'json-raw-view';
+      rawPre.hidden = true;
+      rawPre.textContent = JSON.stringify(
+        {
+          ks: msg.uiCard.ks || undefined,
+          rom: msg.uiCard.rom || undefined,
+          en: msg.uiCard.en || undefined,
+          facts: msg.uiCard.facts?.length ? msg.uiCard.facts : undefined,
+        },
+        null,
+        2,
+      );
+      cardEl.appendChild(rawPre);
+      article.appendChild(cardEl);
+    } else {
+      const bubble = document.createElement('div');
+      const hasArabic = ARABIC_RE.test(msg.content);
+      bubble.className = `msg-bubble${hasArabic ? ' has-ks' : ''}`;
+      bubble.setAttribute('dir', 'auto');
+      bubble.textContent = msg.content;
+      article.appendChild(bubble);
+    }
 
     if (msg.role === 'assistant') {
       if (Array.isArray(msg.sources) && msg.sources.length > 0) {
@@ -346,6 +433,17 @@ function renderMessages() {
         const span = document.createElement('span');
         span.textContent = parts.join(' · ');
         meta.appendChild(span);
+      }
+      if (rawPre) {
+        const jsonToggle = document.createElement('button');
+        jsonToggle.type = 'button';
+        jsonToggle.className = 'copy-btn';
+        jsonToggle.textContent = 'JSON';
+        jsonToggle.addEventListener('click', () => {
+          rawPre.hidden = !rawPre.hidden;
+          jsonToggle.textContent = rawPre.hidden ? 'JSON' : 'Hide JSON';
+        });
+        meta.appendChild(jsonToggle);
       }
       meta.appendChild(buildCopyButton(msg.content));
       article.appendChild(meta);
@@ -437,9 +535,10 @@ async function handleSubmit(event) {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
         model: state.modelId,
+        replyMode: state.replyMode,
         messages: payloadMessages,
         temperature: 0,
-        max_new_tokens: 240,
+        max_new_tokens: state.replyMode === 'ks_json' ? 560 : 280,
       }),
     });
 
@@ -459,6 +558,7 @@ async function handleSubmit(event) {
     thread.messages.push({
       role: 'assistant',
       content: String(data.reply || '').trim(),
+      uiCard: data.uiCard || null,
       modelId: data.modelId || state.modelId,
       sources: Array.isArray(data.sources) ? data.sources.slice(0, 4) : [],
       genSec: Number(data.gen_sec || 0),
@@ -664,6 +764,7 @@ function init() {
   const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
   applyTheme(savedTheme ? savedTheme === 'dark' : prefersDark);
   applyScriptFont(localStorage.getItem(STORAGE_FONT) || 'naskh');
+  applyReplyMode(state.replyMode);
   applyModel(state.modelId);
   renderHistory();
   renderMessages();
@@ -681,6 +782,13 @@ function init() {
   });
   el.mobModels.addEventListener('click', () => setSidebarOpen(true));
 
+  if (el.modeToggle) {
+    el.modeToggle.addEventListener('click', () => {
+      const next = state.replyMode === 'ks_json' ? 'auto' : 'ks_json';
+      applyReplyMode(next);
+      showToast(next === 'ks_json' ? 'Kashmiri JSON Card mode (with transliteration)' : 'Auto bilingual plain chat');
+    });
+  }
   el.themeToggle.addEventListener('click', () => applyTheme(!document.body.classList.contains('dark')));
   el.fontToggle.addEventListener('click', () => {
     const next = document.body.dataset.scriptFont === 'naskh' ? 'nastaliq' : 'naskh';

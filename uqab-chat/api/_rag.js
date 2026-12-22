@@ -109,6 +109,12 @@ const CROSS_LINGUAL_ALIASES = [
   ['kahwa', 'کہوہ', 'قہوہ', 'noon', 'chai', 'نون'],
   ['pashmina', 'پشمینہ', 'kani', 'کانی', 'sozni', 'سوزنی', 'papier'],
   ['sonth', 'سۄنٛتھ', 'harud', 'ہَرُد', 'retkol', 'ریٚتہٕ', 'wand', 'وَنٛد'],
+  ['budshah', 'zain', 'abidin', 'بُڈشاہ', 'زین', 'العابدین'],
+  ['kalhana', 'rajatarangini', 'کلہن', 'راجترنگنی'],
+  ['hamdani', 'hamdan', 'khanqah', 'ہمدانی', 'خانقاہ'],
+  ['maqbool', 'kralawari', 'gulrez', 'مقبول', 'کرالہ', 'گلریز'],
+  ['shamas', 'faqir', 'soch', 'kral', 'شمس', 'فقیر', 'سوچ'],
+  ['proverb', 'saying', 'ژَلِہ', 'گَلِہ', 'بَہار'],
   ['water', 'آب', 'book', 'کتاب', 'mother', 'مٲج', 'father', 'مول', 'house', 'گَرٕ'],
 ];
 

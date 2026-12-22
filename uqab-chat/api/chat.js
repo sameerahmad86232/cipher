@@ -44,6 +44,100 @@ const MODELS = {
 
 const DEFAULT_MODEL_ID = 'uqab-1.0';
 
+const INDIC_FORBIDDEN_RE = /[\u0900-\u097F\u0980-\u0DFF\u{11180}-\u{111DF}]/gu;
+
+function stripIndic(text) {
+  return String(text || '').replace(INDIC_FORBIDDEN_RE, '').replace(/  +/g, ' ').trim();
+}
+
+function decodeJsonStringFragment(s) {
+  return String(s || '')
+    .replace(/\\"/g, '"')
+    .replace(/\\n/g, '\n')
+    .replace(/\\t/g, ' ')
+    .replace(/\\\\/g, '\\');
+}
+
+function extractPartialJsonCard(text) {
+  const getField = (keys) => {
+    for (const key of keys) {
+      // Complete quoted value
+      const full = text.match(new RegExp(`"${key}"\\s*:\\s*"((?:\\\\.|[^"\\\\])*)"`, 'i'));
+      if (full) return stripIndic(decodeJsonStringFragment(full[1]));
+      // Truncated value running to end of string
+      const trunc = text.match(new RegExp(`"${key}"\\s*:\\s*"((?:\\\\.|[^"\\\\])*)$`, 'i'));
+      if (trunc) return stripIndic(decodeJsonStringFragment(trunc[1]));
+    }
+    return '';
+  };
+
+  const ks = getField(['ks', 'kashmiri', 'answer']);
+  const rom = getField(['rom', 'transliteration', 'roman']);
+  const en = getField(['en', 'english', 'translation']);
+  const facts = [];
+  const factRe = /"k"\s*:\s*"((?:\\.|[^"\\])*)"\s*,\s*"v"\s*:\s*"((?:\\.|[^"\\])*)"/gi;
+  let m;
+  while ((m = factRe.exec(text)) !== null && facts.length < 6) {
+    const k = stripIndic(decodeJsonStringFragment(m[1]));
+    const v = stripIndic(decodeJsonStringFragment(m[2]));
+    if (k && v) facts.push({ k, v });
+  }
+  if (ks || rom || en || facts.length > 0) {
+    return {
+      uiCard: { type: 'ks_card', ks, rom, en, facts },
+      cleanReply: ks || en || rom,
+    };
+  }
+  return null;
+}
+
+function parseJsonCard(rawReply, mode) {
+  const cleaned = stripIndic(rawReply);
+  if (mode !== 'ks_json') return { uiCard: null, cleanReply: cleaned };
+
+  // Extract JSON object even if fenced in ```json ... ``` or surrounded by prose
+  const fenced = cleaned.match(/```(?:json)?\s*([\s\S]*?)```/i);
+  const candidate = fenced ? fenced[1].trim() : cleaned.replace(/^```(?:json)?\s*/i, '');
+  const start = candidate.indexOf('{');
+  const end = candidate.lastIndexOf('}');
+  if (start >= 0 && end > start) {
+    try {
+      const parsed = JSON.parse(candidate.slice(start, end + 1));
+      if (parsed && typeof parsed === 'object' && (parsed.ks || parsed.en || parsed.answer || parsed.facts)) {
+        const ks = stripIndic(parsed.ks || parsed.kashmiri || parsed.answer || '');
+        const rom = stripIndic(parsed.rom || parsed.transliteration || parsed.roman || '');
+        const en = stripIndic(parsed.en || parsed.english || parsed.translation || '');
+        const facts = Array.isArray(parsed.facts)
+          ? parsed.facts
+              .slice(0, 6)
+              .map((f) => ({ k: stripIndic(f?.k || f?.key || f?.label || ''), v: stripIndic(f?.v || f?.value || '') }))
+              .filter((f) => f.k && f.v)
+          : [];
+        const cleanReply = ks || en || cleaned;
+        return {
+          uiCard: { type: 'ks_card', ks, rom, en, facts },
+          cleanReply,
+        };
+      }
+    } catch {
+      // Fall through to partial-JSON extractor below.
+    }
+  }
+
+  if (candidate.includes('"ks"') || candidate.includes('"en"') || candidate.includes('"rom"')) {
+    const recovered = extractPartialJsonCard(candidate);
+    if (recovered) return recovered;
+  }
+
+  const hasArabic = /[\u0600-\u06FF\u0750-\u077F]/.test(cleaned);
+  return {
+    uiCard: hasArabic
+      ? { type: 'ks_card', ks: cleaned, rom: '', en: '', facts: [] }
+      : { type: 'ks_card', ks: '', rom: '', en: cleaned, facts: [] },
+    cleanReply: cleaned,
+  };
+}
+
 // Process-wide in-memory fallback (used only when Upstash Redis / Vercel KV env vars are absent).
 const memoryStore = globalThis.__uqabRateLimitStore || new Map();
 globalThis.__uqabRateLimitStore = memoryStore;
@@ -359,7 +453,7 @@ export default async function handler(req, res) {
     return res.status(400).json({ error: 'Please enter a message before sending.' });
   }
 
-  const maxNewTokens = Math.max(64, Math.min(384, Number.parseInt(body?.max_new_tokens ?? '240', 10) || 240));
+  const maxNewTokens = Math.max(64, Math.min(640, Number.parseInt(body?.max_new_tokens ?? '480', 10) || 480));
   const temperature = Math.max(0, Math.min(1.0, Number(body?.temperature ?? 0)));
 
   let currentCounts;
@@ -403,17 +497,25 @@ export default async function handler(req, res) {
     });
   }
 
+  const replyMode = body?.replyMode === 'auto' ? 'auto' : 'ks_json';
   const quota = buildQuotaPayload(postMax, dayInfo, backend);
   const rag = retrieveContext(latest.content, 3, 4);
   const upstreamMessages = messages.map((m) => ({ ...m }));
-  if (rag.contextBlock && upstreamMessages.length > 0) {
+  const modeDirective =
+    replyMode === 'ks_json'
+      ? '\n\nOutput rule: ALWAYS answer in pure Kashmiri (Perso-Arabic script with diacritics, ZERO Devanagari, ZERO Urdu) regardless of whether the user asked in English or Kashmiri. Return ONLY compact valid JSON (no markdown fences; use single quotes inside text, never double quotes) with keys: {"ks":"concise 1-2 sentence Kashmiri answer","rom":"plain readable Roman transliteration","en":"brief English meaning","facts":[{"k":"label","v":"value"}]} (2-4 short facts).'
+      : '\n\nOutput rule: Never output Devanagari or Sharada characters.';
+
+  if (upstreamMessages.length > 0) {
     const lastIdx = upstreamMessages.length - 1;
-    const combined = `${rag.contextBlock.trim()}\n\nUser question:\n${upstreamMessages[lastIdx].content}`;
+    const prefix = rag.contextBlock ? `${rag.contextBlock.trim()}${modeDirective}` : modeDirective.trim();
+    const combined = `${prefix}\n\nUser question:\n${upstreamMessages[lastIdx].content}`;
     if (combined.length <= 1980) {
       upstreamMessages[lastIdx].content = combined;
     } else {
-      const budget = Math.max(200, 1980 - upstreamMessages[lastIdx].content.length - 25);
-      upstreamMessages[lastIdx].content = `${rag.contextBlock.trim().slice(0, budget)}\n\nUser question:\n${upstreamMessages[lastIdx].content}`;
+      const budget = Math.max(180, 1980 - upstreamMessages[lastIdx].content.length - modeDirective.length - 30);
+      const shortRag = rag.contextBlock ? `${rag.contextBlock.trim().slice(0, budget)}\n\n` : '';
+      upstreamMessages[lastIdx].content = `${shortRag}${modeDirective.trim()}\n\nUser question:\n${upstreamMessages[lastIdx].content}`;
     }
   }
 
@@ -446,19 +548,22 @@ export default async function handler(req, res) {
     }
 
     const data = await upstream.json();
-    const reply = String(data?.reply || '').trim();
-    if (!reply) {
+    const rawReply = String(data?.reply || '').trim();
+    if (!rawReply) {
       await decrementUsageCounts(keys);
       return res.status(502).json({
         error: data?.error || 'The model returned an empty reply. Your daily chat was not deducted.',
       });
     }
 
+    const { uiCard, cleanReply } = parseJsonCard(rawReply, replyMode);
     setRateHeaders(res, quota);
     return res.status(200).json({
       modelId: model.id,
       model: data?.model || `${model.label} (${model.params})`,
-      reply,
+      reply: cleanReply,
+      uiCard,
+      replyMode,
       sources: rag.sources,
       n_tokens: Number(data?.n_tokens || 0),
       gen_sec: Number(data?.gen_sec || 0),
