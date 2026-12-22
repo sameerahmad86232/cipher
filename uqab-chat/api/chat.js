@@ -1,4 +1,5 @@
 import crypto from 'node:crypto';
+import { retrieveContext } from './_rag.js';
 
 export const config = { maxDuration: 180 };
 
@@ -403,6 +404,18 @@ export default async function handler(req, res) {
   }
 
   const quota = buildQuotaPayload(postMax, dayInfo, backend);
+  const rag = retrieveContext(latest.content, 3, 4);
+  const upstreamMessages = messages.map((m) => ({ ...m }));
+  if (rag.contextBlock && upstreamMessages.length > 0) {
+    const lastIdx = upstreamMessages.length - 1;
+    const combined = `${rag.contextBlock.trim()}\n\nUser question:\n${upstreamMessages[lastIdx].content}`;
+    if (combined.length <= 1980) {
+      upstreamMessages[lastIdx].content = combined;
+    } else {
+      const budget = Math.max(200, 1980 - upstreamMessages[lastIdx].content.length - 25);
+      upstreamMessages[lastIdx].content = `${rag.contextBlock.trim().slice(0, budget)}\n\nUser question:\n${upstreamMessages[lastIdx].content}`;
+    }
+  }
 
   try {
     const upstream = await fetch(model.endpoint, {
@@ -411,7 +424,7 @@ export default async function handler(req, res) {
       body: JSON.stringify({
         api_key: apiKey,
         system_prompt: model.systemPrompt,
-        messages,
+        messages: upstreamMessages,
         temperature,
         max_new_tokens: maxNewTokens,
         repetition_penalty: 1.08,
@@ -446,6 +459,7 @@ export default async function handler(req, res) {
       modelId: model.id,
       model: data?.model || `${model.label} (${model.params})`,
       reply,
+      sources: rag.sources,
       n_tokens: Number(data?.n_tokens || 0),
       gen_sec: Number(data?.gen_sec || 0),
       tok_per_sec: Number(data?.tok_per_sec || 0),

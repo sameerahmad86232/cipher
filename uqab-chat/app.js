@@ -325,6 +325,18 @@ function renderMessages() {
     article.appendChild(bubble);
 
     if (msg.role === 'assistant') {
+      if (Array.isArray(msg.sources) && msg.sources.length > 0) {
+        const chips = document.createElement('div');
+        chips.className = 'source-chips';
+        chips.setAttribute('aria-label', 'Verified reference sources');
+        for (const s of msg.sources) {
+          const chip = document.createElement('span');
+          chip.className = 'source-chip';
+          chip.textContent = String(s?.src || s?.title || 'Verified source');
+          chips.appendChild(chip);
+        }
+        article.appendChild(chips);
+      }
       const meta = document.createElement('div');
       meta.className = 'msg-meta';
       const parts = [];
@@ -448,6 +460,7 @@ async function handleSubmit(event) {
       role: 'assistant',
       content: String(data.reply || '').trim(),
       modelId: data.modelId || state.modelId,
+      sources: Array.isArray(data.sources) ? data.sources.slice(0, 4) : [],
       genSec: Number(data.gen_sec || 0),
       tokPerSec: Number(data.tok_per_sec || 0),
     });

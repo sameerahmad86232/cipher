@@ -1,3 +1,5 @@
+import { restoreKashmiriDiacritics } from './_rag.js';
+
 export const config = { maxDuration: 300 };
 
 const INDIC_SPACE = 'https://sameer0313-cipher-kashmiri-stt.hf.space';
@@ -166,8 +168,8 @@ export default async function handler(req, res) {
         if (/[\u0900-\u097f]/u.test(rawText)) {
           throw new Error('Speech recognizer returned non-Kashmiri script. Please retry with a clearer Kashmiri clip.');
         }
-        const text = normalizeKashmiriTranscript(rawText);
-        if (!text) {
+        const normalized = normalizeKashmiriTranscript(rawText);
+        if (!normalized) {
           return res.status(200).json({
             text: '',
             rawText: '',
@@ -176,10 +178,12 @@ export default async function handler(req, res) {
             warning: 'No Kashmiri speech was recognized. Try speaking clearly closer to the mic.',
           });
         }
+        const text = restoreKashmiriDiacritics(normalized);
         return res.status(200).json({
           text,
           rawText,
           normalized: text !== rawText,
+          diacritized: text !== normalized,
           language: 'ks-Arab',
           model: 'IndicConformer 600M · RNNT',
           attempts: attempt,

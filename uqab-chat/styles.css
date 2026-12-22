@@ -981,6 +981,33 @@ body.dark .starter-tag {
   color: var(--muted);
 }
 
+.source-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 2px 4px 0;
+  max-width: min(720px, 92%);
+}
+
+.source-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 9px;
+  border-radius: 99px;
+  border: 1px solid var(--line);
+  background: var(--mint);
+  color: var(--green);
+  font-size: 10.5px;
+  font-weight: 600;
+}
+
+.source-chip::before {
+  content: "✓";
+  font-weight: 800;
+  font-size: 10px;
+}
+
 .copy-btn {
   display: inline-flex;
   align-items: center;
