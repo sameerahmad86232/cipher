@@ -1,0 +1,10 @@
+{
+  "name": "uqab-kashmiri-chat",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Standalone Vercel web chat for Uqab 1.0 & 0.1 Kashmiri LLMs with a Koshur Quran-inspired interface and strict 3 chats/user/day limit.",
+  "engines": {
+    "node": ">=18"
+  }
+}

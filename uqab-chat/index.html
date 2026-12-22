@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>Uqab AI — Kashmiri &amp; English Chat · Koshur Quran</title>
+  <meta name="description" content="Converse in Kashmiri (Perso-Arabic script) and English with Uqab 1.0 (9B) and Uqab 0.1 (4B). Companion chat styled for Koshur Quran with a fair 3 chats per day limit.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#0c3b30">
+  <meta property="og:site_name" content="Koshur Quran">
+  <meta property="og:title" content="Uqab AI — Kashmiri &amp; English Chat">
+  <meta property="og:description" content="Ask questions, translate phrases, and explore Kashmiri poetry and grammar with Uqab 1.0 (9B). 3 free chats daily.">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&family=Noto+Naskh+Arabic:wght@400;500;600;700&family=Noto+Nastaliq+Urdu:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body data-script-font="naskh">
+  <div class="app-shell">
+    <!-- Persistent Desktop Sidebar / Mobile Drawer -->
+    <aside class="sidebar" id="sidebar" aria-label="Chat navigation">
+      <div class="sidebar-top">
+        <a class="identity" href="https://koshurquran.my.id" target="_blank" rel="noopener noreferrer" aria-label="Back to Koshur Quran">
+          <span class="identity-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3L4 19h16L12 3z" opacity="0.28"/>
+              <path d="M5 14.5c3.2-1 5.6-3.8 7-7.5 1.4 3.7 3.8 6.5 7 7.5-2.6.5-4.7 1.6-7 3.5-2.3-1.9-4.4-3-7-3.5Z"/>
+            </svg>
+          </span>
+          <span class="identity-text">
+            <strong>Uqab AI</strong>
+            <small dir="rtl" lang="ks">عُقاب · کٲشُر AI</small>
+          </span>
+        </a>
+        <button type="button" class="icon-button sidebar-close" id="sidebar-close" aria-label="Close navigation">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <button type="button" class="new-chat-btn" id="new-chat-btn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+        <span>New conversation</span>
+      </button>
+
+      <!-- Daily Quota Panel -->
+      <section class="quota-card" id="quota-card" aria-label="Daily chat allowance">
+        <div class="quota-head">
+          <span class="quota-label">DAILY ALLOWANCE</span>
+          <span class="quota-badge" id="quota-count-text">3 / 3</span>
+        </div>
+        <div class="quota-slots" id="quota-slots" aria-hidden="true">
+          <span class="quota-slot filled"></span>
+          <span class="quota-slot filled"></span>
+          <span class="quota-slot filled"></span>
+        </div>
+        <p class="quota-sub" id="quota-sub">Checking today's remaining chats…</p>
+      </section>
+
+      <!-- Model Selector -->
+      <div class="side-section">
+        <div class="side-label">MODEL</div>
+        <div class="model-list" role="radiogroup" aria-label="Select Uqab model">
+          <button type="button" class="model-option active" id="model-uqab-10" data-model="uqab-1.0" role="radio" aria-checked="true">
+            <span class="model-option-main">
+              <strong>Uqab 1.0 <span class="model-urdu" dir="rtl">۹B</span></strong>
+              <small>Flagship Kashmiri &amp; English · 9B</small>
+            </span>
+            <span class="model-check" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="model-option" id="model-uqab-01" data-model="uqab-0.1" role="radio" aria-checked="false">
+            <span class="model-option-main">
+              <strong>Uqab 0.1 <span class="model-urdu" dir="rtl">۴B</span></strong>
+              <small>Light &amp; earlier release · 4B</small>
+            </span>
+            <span class="model-check" aria-hidden="true"></span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Recent Local Conversations -->
+      <div class="side-section side-history">
+        <div class="side-label-row">
+          <span class="side-label">RECENT CHATS</span>
+          <button type="button" class="text-link-btn" id="clear-history-btn" hidden>Clear</button>
+        </div>
+        <div class="history-list" id="history-list">
+          <p class="history-empty" id="history-empty">Your conversations appear here and stay in this browser.</p>
+        </div>
+      </div>
+
+      <div class="sidebar-spacer"></div>
+
+      <!-- Companion Links -->
+      <div class="side-label">KOSHUR QURAN</div>
+      <nav class="side-nav" aria-label="Related resources">
+        <a class="nav-link" href="https://koshurquran.my.id" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+          <span>Read Al-Quran</span>
+          <svg class="ext-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>
+        </a>
+        <a class="nav-link" href="https://huggingface.co/Sameer0313/uqab-1.0" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+          <span>Open Weights</span>
+          <svg class="ext-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>
+        </a>
+      </nav>
+
+      <div class="side-quote">
+        <span class="side-quote-mark" aria-hidden="true">“</span>
+        <p dir="rtl" lang="ks">زَبان چھےٚ قومٕچ پَہچان</p>
+        <span>A language is the soul of a people.</span>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="main-frame">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" id="menu-toggle" class="icon-button menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="sidebar">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h12"/></svg>
+          </button>
+          <span class="topbar-path">KOSHUR QURAN <span class="crumb-sep">/</span> <strong id="topbar-model-name">Uqab 1.0</strong></span>
+        </div>
+
+        <div class="topbar-right">
+          <button type="button" class="chip-btn" id="font-toggle" aria-label="Switch Kashmiri script font" title="Switch between Naskh (clear diacritics) and Nastaliq (classic)">
+            <span dir="rtl" lang="ks" id="font-toggle-label">نسخ</span>
+          </button>
+          <span class="topbar-quota-pill" id="topbar-quota-pill" title="Daily chats remaining (resets at 00:00 IST)">
+            <strong id="topbar-quota-num">3</strong> left today
+          </span>
+          <button type="button" class="icon-button" id="theme-toggle" aria-label="Toggle dark mode" title="Toggle light or dark theme">
+            <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+            <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <main class="chat-stage" id="chat-stage">
+        <div class="chat-scroll" id="chat-scroll" tabindex="-1">
+          <!-- Welcome Hero (empty conversation state) -->
+          <section class="welcome-view" id="welcome-view" aria-label="Welcome to Uqab AI">
+            <div class="welcome-hero">
+              <div class="hero-copy">
+                <p class="hero-kicker">KASHMIRI LANGUAGE COMPANION</p>
+                <h1>Ask in Kashmiri<br><em>or English.</em></h1>
+                <p class="hero-desc">
+                  Powered by <strong id="hero-model-name">Uqab 1.0 (9B)</strong>, trained on Kashmiri literature, grammar, dictionary entries, and bilingual Q&amp;A. Each reader gets <strong>3 free chats per day</strong>, resetting at midnight IST.
+                </p>
+                <div class="hero-meta-row">
+                  <span class="hero-meta-item">Perso-Arabic <span dir="rtl" lang="ks">کٲشُر</span></span>
+                  <span class="hero-meta-dot" aria-hidden="true">·</span>
+                  <span class="hero-meta-item">First reply wakes GPU (~35s)</span>
+                </div>
+              </div>
+              <div class="hero-emblem" aria-hidden="true">
+                <div class="emblem-ring">
+                  <div class="emblem-glyph" dir="rtl" lang="ks">عُقاب<small id="emblem-model-tag">UQAB 1.0 · 9B</small></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="starter-header">
+              <h2>Try a conversation</h2>
+              <span>Tap any prompt to load it in the box below</span>
+            </div>
+            <div class="starter-grid" id="starter-grid">
+              <button type="button" class="starter-card" data-prompt="Translate into natural Kashmiri with accurate diacritics: &quot;May Allah grant peace and wisdom to our homes.&quot;">
+                <span class="starter-tag">Translation</span>
+                <strong dir="rtl" lang="ks">اَنٛگریٖزی پؠٹھ کٲشُر تَرجَمہٕ</strong>
+                <p>“May Allah grant peace and wisdom to our homes.”</p>
+              </button>
+              <button type="button" class="starter-card" data-prompt="Explain the difference between چھُ (chu), چھےٚ (che), and چھِ (chi) in Kashmiri with simple daily examples.">
+                <span class="starter-tag">Grammar</span>
+                <strong>Kashmiri verb endings</strong>
+                <p>Explain <span dir="rtl" lang="ks">چھُ، چھےٚ، چھِ</span> with daily examples.</p>
+              </button>
+              <button type="button" class="starter-card" data-prompt="کٲشِرِس مَنٛز ؤنِو پنُن پَہالَگامَس مُتعلِق اَکھ خوٗبصوٗرت پَیراگراف لؠکھِتھ۔">
+                <span class="starter-tag">Kashmiri Writing</span>
+                <strong dir="rtl" lang="ks">پَہالَگامَس مُتعلِق</strong>
+                <p dir="rtl" lang="ks">کٲشِرِس مَنٛز اَکھ خوٗبصوٗرت پَیراگراف لؠکھِتھ دِیو۔</p>
+              </button>
+              <button type="button" class="starter-card" data-prompt="Translate this Kashmiri line into clear English and briefly explain the imagery: &quot;وولُہِ وولُہِ باغوانو نَو بہارُک شان پَیدا کَر&quot;">
+                <span class="starter-tag">Poetry</span>
+                <strong>Classic verse meaning</strong>
+                <p dir="rtl" lang="ks">وولُہِ وولُہِ باغوانو نَو بہارُک شان پَیدا کَر</p>
+              </button>
+            </div>
+          </section>
+
+          <!-- Message Thread -->
+          <section class="message-list" id="message-list" aria-live="polite" aria-label="Conversation messages" hidden></section>
+
+          <!-- Limit Reached Banner -->
+          <div class="limit-banner" id="limit-banner" role="alert" hidden>
+            <div class="limit-banner-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            </div>
+            <div class="limit-banner-body">
+              <strong>Today's 3 chats are complete</strong>
+              <p>To keep GPU access open for everyone, each reader has 3 replies per day. Your allowance resets at midnight IST (<span id="limit-countdown">—</span>).</p>
+            </div>
+          </div>
+
+          <!-- Inline Error Banner -->
+          <div class="error-banner" id="error-banner" role="alert" hidden>
+            <p id="error-text"></p>
+            <button type="button" class="btn-outline-sm" id="error-dismiss">Dismiss</button>
+          </div>
+        </div>
+
+        <!-- Sticky Composer -->
+        <div class="composer-wrap">
+          <form class="composer" id="chat-form" novalidate>
+            <textarea
+              id="prompt-input"
+              name="prompt"
+              rows="1"
+              maxlength="2000"
+              dir="auto"
+              placeholder="Write in English or Kashmiri (کٲشُر)…"
+              aria-label="Message Uqab AI"
+              required
+            ></textarea>
+            <div class="stt-status" id="stt-status" role="status" aria-live="polite" hidden>
+              <span class="stt-dot" id="stt-dot" aria-hidden="true"></span>
+              <span id="stt-status-text">Listening…</span>
+              <button type="button" class="stt-stop-btn" id="stt-stop-btn" hidden>Stop &amp; Transcribe</button>
+            </div>
+            <div class="composer-actions">
+              <div class="composer-left-tools">
+                <button type="button" class="tool-btn" id="mic-btn" aria-label="Record Kashmiri voice message" aria-pressed="false" title="Speak in Kashmiri (Speech-to-Text)">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v4m-3 0h6"/></svg>
+                  <span class="tool-btn-label" id="mic-btn-label">Voice</span>
+                </button>
+                <label class="tool-btn" for="audio-file-input" id="audio-upload-label" title="Upload short Kashmiri audio clip (max 2.8 MB)">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                  <span class="tool-btn-label">Audio</span>
+                </label>
+                <input id="audio-file-input" class="sr-only" type="file" accept="audio/*,.wav,.mp3,.m4a,.ogg,.webm,.opus,.flac">
+                <span class="char-counter" id="char-counter">0 / 2000</span>
+              </div>
+              <button type="submit" class="send-btn" id="send-btn" aria-label="Send message">
+                <span class="send-label">Send</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+              </button>
+            </div>
+          </form>
+          <p class="composer-note">
+            <span>Uqab may occasionally make grammar or factual mistakes.</span>
+            <span class="note-sep">·</span>
+            <span id="composer-quota-note">3 chats remaining today · Resets 00:00 IST</span>
+          </p>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Mobile Bottom Navigation -->
+  <nav class="bottom-nav" aria-label="Mobile navigation">
+    <button type="button" class="mobile-nav-link active" id="mob-chat" aria-current="page">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+      <span>Chat</span>
+    </button>
+    <button type="button" class="mobile-nav-link" id="mob-new">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+      <span>New</span>
+    </button>
+    <button type="button" class="mobile-nav-link" id="mob-models">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+      <span>Models</span>
+    </button>
+    <a class="mobile-nav-link" href="https://koshurquran.my.id" target="_blank" rel="noopener noreferrer">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+      <span>Quran</span>
+    </a>
+  </nav>
+
+  <div class="backdrop" id="backdrop" hidden></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>
