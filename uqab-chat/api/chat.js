@@ -58,6 +58,47 @@ function decodeJsonStringFragment(s) {
     .replace(/\\\\/g, '\\');
 }
 
+const ARABIC_SCRIPT_RE = /[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF]/;
+const KS_MULTI_ROM = [
+  ['چھُ', 'chhu'], ['چھےٚ', 'chhe'], ['چھِ', 'chhi'], ['چھُس', 'chhus'], ['چھَس', 'chhas'], ['چھِو', 'chhiw'],
+  ['تہٕ', 'te'], ['مَنٛز', 'manz'], ['پؠٹھٕ', 'peth'], ['پؠٹھ', 'peth'], ['سٟتؠ', 'sith'],
+  ['کٔشیٖر', 'Kasheer'], ['کٲشُر', 'Koshur'], ['بہٕ', 'buh'], ['تُہۍ', 'tuhi'],
+  ['سُہ', 'suh'], ['سۄ', 'sa'], ['اَکھ', 'akh'], ['اوس', 'os'], ['ٲس', 'aes'],
+];
+const KS_CHAR_ROM = {
+  آ: 'aa', ا: 'a', ب: 'b', پ: 'p', ت: 't', ٹ: 't', ث: 's', ج: 'j', چ: 'ch',
+  ح: 'h', خ: 'kh', د: 'd', ڈ: 'd', ذ: 'z', ر: 'r', ڑ: 'r', ز: 'z', ژ: 'ts',
+  س: 's', ش: 'sh', ص: 's', ض: 'z', ط: 't', ظ: 'z', ع: 'a', غ: 'gh', ف: 'f',
+  ق: 'q', ک: 'k', گ: 'g', ل: 'l', م: 'm', ن: 'n', ں: 'n', و: 'w', ۄ: 'o',
+  ہ: 'h', ھ: 'h', ء: '', ی: 'y', ے: 'e', ۍ: 'y',
+  '\u064E': 'a', '\u064F': 'u', '\u0650': 'i', '\u0672': 'ae', '\u0654': 'a',
+  '\u0655': 'i', '\u0656': 'ee', '\u0657': 'oo', '\u065A': 'e', '\u065B': 'n',
+  '\u0620': 'y', '\u065F': 'i', '\u0652': '', '\u0651': '',
+  '۔': '.', '،': ',', '؟': '?', '؛': ';',
+};
+
+function ksToRoman(text) {
+  let s = String(text || '');
+  for (const [src, dst] of KS_MULTI_ROM) s = s.replaceAll(src, dst);
+  let out = '';
+  for (const ch of s) {
+    if (Object.prototype.hasOwnProperty.call(KS_CHAR_ROM, ch)) out += KS_CHAR_ROM[ch];
+    else if (ch.charCodeAt(0) < 128) out += ch;
+  }
+  return out.replace(/\s+/g, ' ').trim();
+}
+
+function normalizeCard(ks, rom, en, facts) {
+  const cleanKs = stripIndic(ks);
+  const rawRom = stripIndic(rom);
+  const cleanRom = rawRom && !ARABIC_SCRIPT_RE.test(rawRom) ? rawRom : (cleanKs ? ksToRoman(cleanKs) : '');
+  const cleanEn = stripIndic(en);
+  return {
+    uiCard: { type: 'ks_card', ks: cleanKs, rom: cleanRom, en: cleanEn, facts },
+    cleanReply: cleanKs || cleanEn || cleanRom,
+  };
+}
+
 function extractPartialJsonCard(text) {
   const getField = (keys) => {
     for (const key of keys) {
@@ -83,10 +124,7 @@ function extractPartialJsonCard(text) {
     if (k && v) facts.push({ k, v });
   }
   if (ks || rom || en || facts.length > 0) {
-    return {
-      uiCard: { type: 'ks_card', ks, rom, en, facts },
-      cleanReply: ks || en || rom,
-    };
+    return normalizeCard(ks, rom, en, facts);
   }
   return null;
 }
@@ -104,20 +142,16 @@ function parseJsonCard(rawReply, mode) {
     try {
       const parsed = JSON.parse(candidate.slice(start, end + 1));
       if (parsed && typeof parsed === 'object' && (parsed.ks || parsed.en || parsed.answer || parsed.facts)) {
-        const ks = stripIndic(parsed.ks || parsed.kashmiri || parsed.answer || '');
-        const rom = stripIndic(parsed.rom || parsed.transliteration || parsed.roman || '');
-        const en = stripIndic(parsed.en || parsed.english || parsed.translation || '');
+        const ks = parsed.ks || parsed.kashmiri || parsed.answer || '';
+        const rom = parsed.rom || parsed.transliteration || parsed.roman || '';
+        const en = parsed.en || parsed.english || parsed.translation || '';
         const facts = Array.isArray(parsed.facts)
           ? parsed.facts
               .slice(0, 6)
               .map((f) => ({ k: stripIndic(f?.k || f?.key || f?.label || ''), v: stripIndic(f?.v || f?.value || '') }))
               .filter((f) => f.k && f.v)
           : [];
-        const cleanReply = ks || en || cleaned;
-        return {
-          uiCard: { type: 'ks_card', ks, rom, en, facts },
-          cleanReply,
-        };
+        return normalizeCard(ks, rom, en, facts);
       }
     } catch {
       // Fall through to partial-JSON extractor below.
@@ -129,13 +163,10 @@ function parseJsonCard(rawReply, mode) {
     if (recovered) return recovered;
   }
 
-  const hasArabic = /[\u0600-\u06FF\u0750-\u077F]/.test(cleaned);
-  return {
-    uiCard: hasArabic
-      ? { type: 'ks_card', ks: cleaned, rom: '', en: '', facts: [] }
-      : { type: 'ks_card', ks: '', rom: '', en: cleaned, facts: [] },
-    cleanReply: cleaned,
-  };
+  const hasArabic = ARABIC_SCRIPT_RE.test(cleaned);
+  return hasArabic
+    ? normalizeCard(cleaned, '', '', [])
+    : { uiCard: { type: 'ks_card', ks: '', rom: '', en: cleaned, facts: [] }, cleanReply: cleaned };
 }
 
 // Process-wide in-memory fallback (used only when Upstash Redis / Vercel KV env vars are absent).
