@@ -1,0 +1,38 @@
+{
+  "name": "Koshur-Eval",
+  "version": "1.0",
+  "script": "ks-Arab (strictly Perso-Arabic Kashmiri, r12a v32; 0 Devanagari/Sharada)",
+  "devanagari_or_sharada_hits": 0,
+  "zaan_skipped_non_perso_arabic": 1,
+  "probes_skipped_non_perso_arabic": 0,
+  "counts": {
+    "en_to_ks_ud_zaan": 179,
+    "ks_to_en_ud_zaan": 179,
+    "en_to_ks_opus_eval": 194,
+    "grammar_honorifics_culture": 35,
+    "diacritic_restoration": 179,
+    "asr_wer_ref": 179
+  },
+  "total_items": 945,
+  "opus_eval_rejected": {
+    "ocr_excess_noise_symbols": 130,
+    "urdu_specific_chars": 54,
+    "qa_reject": 18,
+    "severe_missing_diacritics": 13,
+    "ocr_markup_or_url": 10,
+    "devanagari_or_sharada": 6,
+    "foreign_script_leakage": 3,
+    "urdu_function_word_drift": 1
+  },
+  "probe_categories": {
+    "vocab": 10,
+    "copula": 5,
+    "grammar": 1,
+    "script_conversion": 1,
+    "honesty": 1,
+    "grammar_v2_ergative": 4,
+    "honorifics_agreement": 5,
+    "cultural_context": 6,
+    "multiscript_norm": 2
+  }
+}

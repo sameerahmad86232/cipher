@@ -1,0 +1,26 @@
+# Uqab 1.1 — Kashmiri Quality Gate Audit Report
+
+| Dataset | Mode | Total | Passed | Unique | Pass % | Gold | Silver | CPT-only | Reject | marks/word | Top Rejection Reasons |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| `training-data/approved-parallel.jsonl` | parallel | 71 | 67 | 67 | 94.4% | 38 | 29 | 0 | 4 | 1.195 | `bloated_target_length_ratio` (3), `too_long` (1), `urdu_specific_chars` (1) |
+| `training-data/combined-parallel.jsonl` | parallel | 201 | 175 | 175 | 87.1% | 114 | 61 | 10 | 16 | 1.121 | `severe_missing_diacritics` (7), `ocr_excess_noise_symbols` (3), `bloated_target_length_ratio` (3), `low_arabic_script_share` (1) |
+| `training-data/reviewed-parallel.jsonl` | parallel | 127 | 121 | 121 | 95.3% | 98 | 23 | 1 | 5 | 1.361 | `ocr_excess_noise_symbols` (3), `low_arabic_script_share` (1), `urdu_function_word_drift` (1) |
+| `training-data/reusable-language-memory/reviewed-pairs.jsonl` | parallel | 79 | 73 | 71 | 92.4% | 38 | 35 | 0 | 6 | 1.189 | `bloated_target_length_ratio` (3), `too_long` (3), `urdu_specific_chars` (1) |
+| `training-data/hadith-corrections/approved-passages.jsonl` | parallel | 26 | 23 | 23 | 88.5% | 0 | 23 | 0 | 3 | 1.182 | `too_long` (2), `urdu_specific_chars` (1) |
+| `training-data/seerah-chapter1-parallel-review.jsonl` | parallel | 37 | 21 | 21 | 56.8% | 5 | 16 | 9 | 7 | 0.561 | `severe_missing_diacritics` (7) |
+| `data/kashmiri/kashmiri-final-merged-training.jsonl (kas_Arab)` | parallel | 205 | 23 | 23 | 11.2% | 8 | 15 | 26 | 156 | 0.173 | `zero_diacritics` (126), `severe_missing_diacritics` (30), `urdu_specific_chars` (4) |
+| `training-data/opus-en-ks/train-silver.jsonl` | parallel | 8,416 | 3,612 | 3,561 | 42.9% | 2,238 | 1,374 | 432 | 4,372 | 0.620 | `ocr_excess_noise_symbols` (3752), `urdu_specific_chars` (754), `severe_missing_diacritics` (530), `source_markup_or_url` (196) |
+| `training-data/opus-en-ks/evaluation-silver.jsonl` | parallel | 429 | 193 | 193 | 45.0% | 111 | 82 | 17 | 219 | 0.627 | `ocr_excess_noise_symbols` (185), `urdu_specific_chars` (51), `severe_missing_diacritics` (33), `source_markup_or_url` (11) |
+| `training-data/opus-sentence-review/approved-pairs.jsonl` | parallel | 4,208 | 1,923 | 1,917 | 45.7% | 699 | 1,224 | 477 | 1,808 | 0.608 | `ocr_excess_noise_symbols` (1171), `severe_missing_diacritics` (470), `urdu_specific_chars` (318), `foreign_script_leakage` (42) |
+| `training-data/coril/train.tsv` | parallel | 21,103 | 18,267 | 18,250 | 86.6% | 6,406 | 11,861 | 1,377 | 1,459 | 0.815 | `severe_missing_diacritics` (555), `urdu_specific_chars` (437), `zero_diacritics` (346), `low_arabic_script_share` (115) |
+| `training-data/pali-wiki-monolingual.jsonl` | mono | 933 | 862 | 862 | 92.4% | 683 | 179 | 36 | 35 | 1.150 | `severe_missing_diacritics` (32), `urdu_specific_chars` (13), `ocr_excess_noise_symbols` (3), `devanagari_leakage` (3) |
+| `training-data/indic-wikipedia-kashmiri/articles.jsonl` | mono | 685 | 574 | 574 | 83.8% | 308 | 266 | 14 | 97 | 0.829 | `urdu_specific_chars` (59), `ocr_excess_noise_symbols` (27), `devanagari_leakage` (6), `severe_missing_diacritics` (5) |
+| `training-data/ud-kashmiri-zaan/evaluation.jsonl` | parallel | 180 | 178 | 178 | 98.9% | 156 | 22 | 0 | 2 | 1.502 | `devanagari_leakage` (1), `urdu_function_word_drift` (1) |
+| `assets/kashmiri-public-corpus.json [github.com/sinaahmadi/PersoArabicLID]` | mono | 4,170 | 2,991 | 2,915 | 71.7% | 2,218 | 773 | 175 | 1,004 | 1.002 | `zero_diacritics` (869), `severe_missing_diacritics` (158), `urdu_specific_chars` (32), `devanagari_leakage` (13) |
+| `assets/kashmiri-public-corpus.json [ks.wikipedia.org]` | mono | 2,232 | 454 | 454 | 20.3% | 282 | 172 | 23 | 1,755 | 1.117 | `ocr_excess_noise_symbols` (1702), `devanagari_leakage` (38), `severe_missing_diacritics` (36), `urdu_specific_chars` (35) |
+| `assets/kashmiri-public-corpus.json [openslr.org/122]` | mono | 1,934 | 1,502 | 1,501 | 77.7% | 741 | 761 | 212 | 220 | 0.766 | `urdu_specific_chars` (113), `severe_missing_diacritics` (83), `zero_diacritics` (46), `urdu_function_word_drift` (24) |
+| `assets/kashmiri-quran-ocr.json` | mono | 1,694 | 0 | 0 | 0.0% | 0 | 0 | 0 | 1,694 | 0.086 | `severe_missing_diacritics` (1669), `urdu_specific_chars` (1599), `urdu_function_word_drift` (1511), `invalid_do_chashmi_heh` (1457) |
+| `assets/kashmiri-school-textbooks-ocr.json` | mono | 490 | 0 | 0 | 0.0% | 0 | 0 | 2 | 488 | 0.077 | `low_arabic_script_share` (400), `severe_missing_diacritics` (366), `ocr_excess_noise_symbols` (214), `zero_diacritics` (106) |
+| `assets/koul-book-ocr.json` | mono | 140 | 0 | 0 | 0.0% | 0 | 0 | 0 | 140 | 0.032 | `low_arabic_script_share` (131), `ocr_excess_noise_symbols` (119), `zero_diacritics` (86), `severe_missing_diacritics` (45) |
+| `assets/kashir-dictionary-ocr.json` | mono | 2,710 | 0 | 0 | 0.0% | 0 | 0 | 0 | 2,710 | 0.008 | `ocr_excess_noise_symbols` (2573), `urdu_function_word_drift` (2426), `severe_missing_diacritics` (1577), `urdu_specific_chars` (1520) |
+| `server-data/lexicon.json` | lexicon | 49,682 | 16,841 | 15,389 | 33.9% | 16,437 | 404 | 0 | 32,841 | 0.827 | `zero_diacritics` (29977), `placeholder_or_meta_definition` (23517), `comma_packed_headword` (2068), `low_arabic_script_share` (1967) |

@@ -1,0 +1,32 @@
+{
+  "benchmark": "Koshur-Eval v1.0",
+  "ud_zaan_reference_stats": {
+    "sentences": 179,
+    "avg_marks_per_word": 1.47,
+    "pure_perso_arabic_pct": 100.0
+  },
+  "baselines": {
+    "unvocalized_input": {
+      "chrf_pp": 27.91,
+      "bleu": 1.16,
+      "wer_canonical_pct": 82.6,
+      "cer_canonical_pct": 21.93,
+      "wer_skeletal_pct": 0.0
+    },
+    "lexicon_bigram_diacritizer": {
+      "sentences": 179,
+      "total_words": 1904,
+      "word_exact_match_pct": 67.17,
+      "mark_precision_pct": 86.85,
+      "mark_recall_pct": 69.89,
+      "mark_f1_pct": 77.45,
+      "gold_marks_per_word": 1.374,
+      "restored_marks_per_word": 1.106,
+      "skeleton_safety_pct": 100.0,
+      "chrf_pp": 65.65,
+      "bleu": 34.24,
+      "wer_canonical_pct": 38.93,
+      "cer_canonical_pct": 9.4
+    }
+  }
+}

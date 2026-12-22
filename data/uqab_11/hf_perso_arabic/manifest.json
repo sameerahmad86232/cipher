@@ -1,0 +1,153 @@
+{
+  "repo_id": "Sameer0313/uqab-11-kashmiri-perso-arabic",
+  "script": "ks-Arab (strictly Perso-Arabic Kashmiri; zero Devanagari/Sharada)",
+  "excluded_sources": [
+    "coril_hi_ks",
+    "dev_to_ks_script"
+  ],
+  "excluded_files": [
+    "multiscript_aligned_ks.jsonl",
+    "r12a/r12a_script_pairs.jsonl",
+    "rejected_samples.jsonl"
+  ],
+  "audit": {
+    "sft_gold": {
+      "rows": 4125,
+      "devanagari_hits": 0,
+      "sharada_hits": 0,
+      "other_indic_hits": 0,
+      "r12a_forbidden_hits": 0,
+      "non_ks_arabic_or_urdu_hits": 0,
+      "urdu_noon_ghunna_hits": 0,
+      "format_placeholder_hits": 0,
+      "non_nfc_rows": 0,
+      "avg_marks_per_word": 1.2124,
+      "total_kashmiri_words": 34338
+    },
+    "sft_silver": {
+      "rows": 3822,
+      "devanagari_hits": 0,
+      "sharada_hits": 0,
+      "other_indic_hits": 0,
+      "r12a_forbidden_hits": 0,
+      "non_ks_arabic_or_urdu_hits": 0,
+      "urdu_noon_ghunna_hits": 0,
+      "format_placeholder_hits": 0,
+      "non_nfc_rows": 0,
+      "avg_marks_per_word": 0.7527,
+      "total_kashmiri_words": 147400
+    },
+    "dpo": {
+      "rows": 44,
+      "devanagari_hits": 0,
+      "sharada_hits": 0,
+      "other_indic_hits": 0,
+      "r12a_forbidden_hits": 0,
+      "non_ks_arabic_or_urdu_hits": 0,
+      "urdu_noon_ghunna_hits": 0,
+      "format_placeholder_hits": 0,
+      "non_nfc_rows": 0,
+      "avg_marks_per_word": 1.2147,
+      "total_kashmiri_words": 191
+    },
+    "cpt": {
+      "rows": 27673,
+      "devanagari_hits": 0,
+      "sharada_hits": 0,
+      "other_indic_hits": 0,
+      "r12a_forbidden_hits": 0,
+      "non_ks_arabic_or_urdu_hits": 0,
+      "urdu_noon_ghunna_hits": 0,
+      "format_placeholder_hits": 0,
+      "non_nfc_rows": 0,
+      "avg_marks_per_word": 0.8727,
+      "total_kashmiri_words": 590110
+    },
+    "lexicon": {
+      "rows": 16844,
+      "devanagari_hits": 0,
+      "sharada_hits": 0,
+      "other_indic_hits": 0,
+      "r12a_forbidden_hits": 0,
+      "non_ks_arabic_or_urdu_hits": 0,
+      "urdu_noon_ghunna_hits": 0,
+      "format_placeholder_hits": 0,
+      "non_nfc_rows": 0,
+      "avg_marks_per_word": 1.6103,
+      "total_kashmiri_words": 26890
+    }
+  },
+  "source_breakdown": {
+    "sft_gold": {
+      "uqab11_targeted": 77,
+      "uqab11_multiturn": 3,
+      "opus_silver": 2074,
+      "opus_approved": 693,
+      "approved_parallel": 76,
+      "combined_parallel": 155,
+      "native_grammar_lessons": 13,
+      "en.wiktionary.org (CC BY-SA 4.0)": 878,
+      "r12a/ks-examples.js (CC-BY)": 156
+    },
+    "sft_silver": {
+      "opus_approved": 1159,
+      "opus_silver": 1206,
+      "approved_parallel": 33,
+      "combined_parallel": 51,
+      "reusable_reviewed": 7,
+      "native_grammar_lessons": 1,
+      "ks.wikipedia.org (CC BY-SA 4.0)": 1365
+    },
+    "dpo": {
+      "hadith_corrections_owner_approved": 28,
+      "uqab11_targeted": 16
+    },
+    "cpt": {
+      "coril_hi_ks": 17157,
+      "pub_openslr.org": 1358,
+      "opus_approved": 1852,
+      "opus_silver": 2446,
+      "pub_github.com": 1945,
+      "pali_wiki_mono": 786,
+      "indic_wiki_ks": 363,
+      "pub_ks.wikipedia.org": 365,
+      "combined_parallel": 79,
+      "approved_parallel": 34,
+      "reusable_reviewed": 2,
+      "ks.wikipedia.org (CC BY-SA 4.0)": 1286
+    },
+    "lexicon": {
+      "server-data/lexicon.json": 15374,
+      "en.wiktionary.org (CC BY-SA 4.0)": 702,
+      "r12a/ks-examples.js (CC-BY)": 201,
+      "ks.wiktionary.org (CC BY-SA 4.0)": 567
+    }
+  },
+  "rejected_counts": {
+    "sft_silver:excluded_source:coril_hi_ks": 11840,
+    "sft_gold:excluded_source:coril_hi_ks": 6399,
+    "cpt:ocr_garbage": 1821,
+    "lex:duplicate": 1781,
+    "sft_silver:asst_ocr_garbage": 680,
+    "cpt:format_placeholder": 106,
+    "sft_gold:prompt_placeholder": 97,
+    "cpt:duplicate": 86,
+    "sft_ext:excluded_dev_to_ks_script": 43,
+    "sft_gold:asst_ocr_garbage": 26,
+    "cpt:too_short": 20,
+    "cpt:blocked_contamination": 15,
+    "sft_silver:prompt_placeholder": 14,
+    "lex:non_ks_arabic_or_urdu_char": 13,
+    "sft_silver:prompt_other_indic": 12,
+    "sft_silver:asst_non_ks_arabic_or_urdu_char": 9,
+    "cpt:non_ks_arabic_or_urdu_char": 9,
+    "sft_silver:prompt_devanagari": 8,
+    "lex:def_ks_urdu_noon_ghunna": 7,
+    "sft_gold:prompt_devanagari": 6,
+    "sft_gold:duplicate": 6,
+    "sft_gold:prompt_other_indic": 1,
+    "sft_silver:asst_sharada": 1,
+    "dpo:blocked_contamination": 1,
+    "cpt:sharada": 1
+  }
+}

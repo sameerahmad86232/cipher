@@ -1,0 +1,15 @@
+{
+  "out_dir": "data/uqab_11/synthetic_ocr_ks_arab",
+  "generated_images": 250,
+  "fonts_used": [
+    "DejaVuSans.ttf",
+    "FreeSerif.ttf",
+    "FreeSerifBold.ttf"
+  ],
+  "font_styles": [
+    "naskh_system"
+  ],
+  "raqm_harfbuzz": true,
+  "devanagari_hits": 0,
+  "source": "/home/antigravity/sameerahmad86232/cipher/data/uqab_11/hf_perso_arabic/data/cpt.jsonl"
+}

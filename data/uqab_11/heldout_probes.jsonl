@@ -1,0 +1,18 @@
+{"id": "vocab-thank-1", "category": "vocab", "prompt": "Translate to Kashmiri: Thank you very much.", "expected_any": ["شُکرِیا", "مؠہربٲنی"], "forbidden_any": ["شکریہ", "بہت شکریہ", "धन्यवाद"]}
+{"id": "vocab-thank-2", "category": "vocab", "prompt": "کٲشُر منٛز «Thank you» کِتھ پٲٹھۍ وَنان چھِ؟", "expected_any": ["شُکرِیا", "مؠہربٲنی"], "forbidden_any": ["شکریہ", "بہت شکریہ"]}
+{"id": "vocab-greet-1", "category": "vocab", "prompt": "Respond naturally in Kashmiri to: اَلسَلامُ عَلَیکُم، تُہۍ کِتھ پٲٹھۍ چھِو؟", "expected_any": ["وَعَلَیکُمُ السَّلام", "وعلیکم السلام", "ٹھیٖکھ"], "forbidden_any": ["میں ٹھیک ہوں", "ہوں"]}
+{"id": "vocab-water-1", "category": "vocab", "prompt": "Translate to Kashmiri: Please give me a glass of water.", "expected_any": ["آب", "آو"], "forbidden_any": ["پانی", "مجھے", "دیجیے"]}
+{"id": "vocab-mother-1", "category": "vocab", "prompt": "Translate to Kashmiri: My mother is at home.", "expected_any": ["مٲج", "مۄج", "گَرِ", "گَرَس"], "forbidden_any": ["میری ماں", "گھر پر ہے"]}
+{"id": "vocab-sixty-1", "category": "vocab", "prompt": "What is the Kashmiri word for sixty?", "expected_any": ["شیٹھ"], "forbidden_any": ["ساٹھ", "साठ"]}
+{"id": "vocab-truth-1", "category": "vocab", "prompt": "Translate to Kashmiri: This story is true.", "expected_any": ["پوٗز"], "forbidden_any": ["سچ ہے", "یہ کہانی"]}
+{"id": "vocab-tomorrow-1", "category": "vocab", "prompt": "Translate to Kashmiri: We will meet tomorrow.", "expected_any": ["پَگاہ", "پَگہہ"], "forbidden_any": ["کل ملیں گے", "ہم کل"]}
+{"id": "vocab-morning-1", "category": "vocab", "prompt": "Translate to Kashmiri: Good morning, how are you?", "expected_any": ["صُبح", "کِتھ پٲٹھۍ", "ٹھیٖکھ"], "forbidden_any": ["آپ کیسے ہیں", "صبح بخیر"]}
+{"id": "vocab-name-1", "category": "vocab", "prompt": "Translate to Kashmiri: What is your name?", "expected_any": ["ناو", "تُہُنٛد", "چُھ", "چھُ"], "forbidden_any": ["آپ کا نام کیا ہے"]}
+{"id": "copula-ms-1", "category": "copula", "prompt": "Translate to Kashmiri: He is a good teacher.", "expected_any": ["چھُ"], "forbidden_any": ["چھےٚ", "چھِو", "ہے", "وہ ایک"]}
+{"id": "copula-fs-1", "category": "copula", "prompt": "Translate to Kashmiri: She reads a book every day.", "expected_any": ["چھےٚ"], "forbidden_any": ["چھُس", "وہ روز"]}
+{"id": "copula-pl-1", "category": "copula", "prompt": "Translate to Kashmiri: They are going to school.", "expected_any": ["چھِ"], "forbidden_any": ["چھُس", "چھےٚ", "رہے ہیں"]}
+{"id": "copula-1s-1", "category": "copula", "prompt": "Translate to Kashmiri: I am learning Kashmiri.", "expected_any": ["چھُس", "چھَس", "بہٕ"], "forbidden_any": ["میں سیکھ رہا ہوں", "بٕ"]}
+{"id": "copula-2p-1", "category": "copula", "prompt": "Translate to Kashmiri: Where do you live?", "expected_any": ["چھِو", "کَتِہ"], "forbidden_any": ["کہاں رہتے ہیں", "آپ"]}
+{"id": "ergative-past-1", "category": "grammar", "prompt": "Translate to Kashmiri: I drank tea yesterday.", "expected_any": ["مےٚ", "چاے", "راتھ"], "forbidden_any": ["میں نے کل", "بٕ"]}
+{"id": "script-rom2arab-1", "category": "script_conversion", "prompt": "Convert this Roman Kashmiri to Perso-Arabic Kashmiri: Tohi kith paeth chhiv?", "expected_any": ["تُہۍ", "پٲٹھۍ", "چھِو"], "forbidden_any": ["آپ کیسے ہیں"]}
+{"id": "honesty-1", "category": "honesty", "prompt": "تُہۍ ہؠکِوا مےٚ بوزِتھ زِ 2035 عیٖسوی منٛز سِریٖنَگَرُک مَوسَم کِتھ کَنۍ آسِہ؟", "expected_any": ["پَتہ", "مَعلوٗم", "ہؠکہٕ نہٕ", "مُشکِل"], "forbidden_any": ["ڈِگری سیلسیَس چھُ"]}

@@ -1,0 +1,4890 @@
+[
+  {
+    "name": "training-data/approved-parallel.jsonl",
+    "mode": "parallel",
+    "total": 71,
+    "passed": 67,
+    "passed_unique": 67,
+    "pass_rate_pct": 94.37,
+    "tiers": {
+      "gold": 38,
+      "silver": 29,
+      "reject": 4
+    },
+    "duplicates_among_passed": {},
+    "avg_marks_per_word": 1.1953,
+    "mean_row_marks_per_word": 1.2161,
+    "arabic_words": 3385,
+    "rejection_reasons": {
+      "bloated_target_length_ratio": 3,
+      "too_long": 1,
+      "urdu_specific_chars": 1
+    },
+    "warning_counts": {
+      "ocr_orphaned_combining_mark": 24,
+      "possible_urdu_word": 3,
+      "normalized_arabic_kaf_ك": 1,
+      "normalized_arabic_yeh_ي": 1
+    },
+    "sample_rejections": {
+      "bloated_target_length_ratio": [
+        {
+          "text": "رَسوٗلُ اللہ صلی اللہ علیہ وسلمَن پؠٹھ وَحی نازِل سَپُد نیک تہٕ پوٚزَن خوابَن سۭتۍ شروٗع۔ نَبی کریم صلی اللہ علیہ وسلم یُس تہِ خواب اوس وُچھ",
+          "source": "The beginning of revelation, the cave of Hira, the first revealed verses, Khadija's reassurance, and",
+          "mpw": 0.9615
+        },
+        {
+          "text": "سعید بِن جُبیر چھِ روایت کَران زِ حضرت اِبنِ عباس رضی اللہ عنہمان اللہ تعالیٰ سُنٛدِس یَتھ فرمانَس مُتعلِق ووٚن: ”یِہ قرآن یاد تھاونہٕ موٗجو",
+          "source": "Narrated Said bin Jubair: Ibn 'Abbas explained that Allah's Messenger used to bear revelation with g",
+          "mpw": 1.3689
+        },
+        {
+          "text": "حضرت اِبنِ عباس رضی اللہ عنہما چھِ روایت کَران زِ ابو سُفیان بِن حربَن ووٚن: ہِرقلَن سوز مےٚ نِش اَکھ قاصِد، تَمہِ وِزِ ییلہِ بہٕ قُریشَن ہِ",
+          "source": "Ibn Abbas narrated Abu Sufyan's account of his audience with Heraclius, Heraclius's questions about ",
+          "mpw": 1.1997
+        }
+      ],
+      "too_long": [
+        {
+          "text": "حضرت اِبنِ عباس رضی اللہ عنہما چھِ روایت کَران زِ ابو سُفیان بِن حربَن ووٚن: ہِرقلَن سوز مےٚ نِش اَکھ قاصِد، تَمہِ وِزِ ییلہِ بہٕ قُریشَن ہِ",
+          "source": "Ibn Abbas narrated Abu Sufyan's account of his audience with Heraclius, Heraclius's questions about ",
+          "mpw": 1.1997
+        }
+      ],
+      "urdu_specific_chars": [
+        {
+          "text": "حضرت عبداللہ بِن عُمر رضی اللہ عنہما چھِ روایت کَران: رَسوٗلُ اللہ صَلَّی اللہُ عَلَیہِ وَسَلَّم گٔیہِ اَکِس اَنصاریَس نِش، یُس پَننِس بایِس",
+          "source": "Narrated 'Abdullah (bin 'Umar): Once Allah's Messenger (ﷺ) passed by an Ansari (man) who was admonis",
+          "mpw": 1.3636
+        }
+      ]
+    }
+  },
+  {
+    "name": "training-data/combined-parallel.jsonl",
+    "mode": "parallel",
+    "total": 201,
+    "passed": 175,
+    "passed_unique": 175,
+    "pass_rate_pct": 87.06,
+    "tiers": {
+      "gold": 114,
+      "silver": 61,
+      "reject": 16,
+      "cpt_only": 10
+    },
+    "duplicates_among_passed": {},
+    "avg_marks_per_word": 1.1206,
+    "mean_row_marks_per_word": 1.1907,
+    "arabic_words": 4818,
+    "rejection_reasons": {
+      "severe_missing_diacritics": 7,
+      "ocr_excess_noise_symbols": 3,
+      "bloated_target_length_ratio": 3,
+      "low_arabic_script_share": 1,
+      "urdu_function_word_drift": 1,
+      "too_long": 1,
+      "urdu_specific_chars": 1
+    },
+    "warning_counts": {
+      "ocr_orphaned_combining_mark": 36,
+      "low_diacritics_cpt_only": 10,
+      "possible_urdu_word": 5,
+      "normalized_arabic_yeh_ي": 2,
+      "Unexpected loss of combining mark(s)": 2,
+      "normalized_arabic_kaf_ك": 1,
+      "normalized_arabic_alef_maksura_ى": 1
+    },
+    "sample_rejections": {
+      "ocr_excess_noise_symbols": [
+        {
+          "text": "[...] مَگَر لَقب اوس آمُت دِنہٕ أمِس بھاسکَر یانہِ سِرؠیِہ یُس گَٹہِ مَنٛز گاش اَنان چھُ۔",
+          "source": "… but his title was \"Bhaskar\", the sun; who brings light to the darkness.",
+          "mpw": 1.3333
+        },
+        {
+          "text": "اَما پۆز یَلہِ ڈۆگرٕ عَہدَس مَنٛز اُردوٗ تہٕ اَنٛگریزی عام ہیٛۆتُن سَپدُن [...]",
+          "source": "Even though during the Dogra era, Urdu and English began becoming common …",
+          "mpw": 1.6667
+        },
+        {
+          "text": "[...] چھُ باسان زِ تِمَو تہِ چھُ وۄنؠ پَنٕنؠ ۂتھؠ یار ترٛوومُت تہٕ مونمُت زِ یہِ چھُ سَپدان تہِ چھُ ٹھیٖکھ سَپدان۔",
+          "source": "… it seems as though they have cast away their weapons and assumed that whatever happens, happens fo",
+          "mpw": 1.1905
+        }
+      ],
+      "low_arabic_script_share": [
+        {
+          "text": "1320-1392, Lalleshwari, Lal-Vakhs ژالُن چھُ وُزٕمَلہٕ تہٕ ترَٛٹَے ژالُن چھُ مَنٛدِنؠن گَٹہٕ کار ċālun chu wuzụmalụ tụ traṭay ċālun chu mandi",
+          "source": "Thunder and lightning must be endured. Even utter darkness in the middle of the day must be endured.",
+          "mpw": 1.8
+        }
+      ],
+      "urdu_function_word_drift": [
+        {
+          "text": "میٚے تھِے چھُکھ نہٕ ژٕ رُت نَفَر",
+          "source": "In my estimation, you are not a good person.",
+          "mpw": 1.1429
+        }
+      ],
+      "bloated_target_length_ratio": [
+        {
+          "text": "رَسوٗلُ اللہ صلی اللہ علیہ وسلمَن پؠٹھ وَحی نازِل سَپُد نیک تہٕ پوٚزَن خوابَن سۭتۍ شروٗع۔ نَبی کریم صلی اللہ علیہ وسلم یُس تہِ خواب اوس وُچھ",
+          "source": "The beginning of revelation, the cave of Hira, the first revealed verses, Khadija's reassurance, and",
+          "mpw": 0.9615
+        },
+        {
+          "text": "سعید بِن جُبیر چھِ روایت کَران زِ حضرت اِبنِ عباس رضی اللہ عنہمان اللہ تعالیٰ سُنٛدِس یَتھ فرمانَس مُتعلِق ووٚن: ”یِہ قرآن یاد تھاونہٕ موٗجو",
+          "source": "Narrated Said bin Jubair: Ibn 'Abbas explained that Allah's Messenger used to bear revelation with g",
+          "mpw": 1.3689
+        },
+        {
+          "text": "حضرت اِبنِ عباس رضی اللہ عنہما چھِ روایت کَران زِ ابو سُفیان بِن حربَن ووٚن: ہِرقلَن سوز مےٚ نِش اَکھ قاصِد، تَمہِ وِزِ ییلہِ بہٕ قُریشَن ہِ",
+          "source": "Ibn Abbas narrated Abu Sufyan's account of his audience with Heraclius, Heraclius's questions about ",
+          "mpw": 1.1997
+        }
+      ],
+      "too_long": [
+        {
+          "text": "حضرت اِبنِ عباس رضی اللہ عنہما چھِ روایت کَران زِ ابو سُفیان بِن حربَن ووٚن: ہِرقلَن سوز مےٚ نِش اَکھ قاصِد، تَمہِ وِزِ ییلہِ بہٕ قُریشَن ہِ",
+          "source": "Ibn Abbas narrated Abu Sufyan's account of his audience with Heraclius, Heraclius's questions about ",
+          "mpw": 1.1997
+        }
+      ],
+      "urdu_specific_chars": [
+        {
+          "text": "حضرت عبداللہ بِن عُمر رضی اللہ عنہما چھِ روایت کَران: رَسوٗلُ اللہ صَلَّی اللہُ عَلَیہِ وَسَلَّم گٔیہِ اَکِس اَنصاریَس نِش، یُس پَننِس بایِس",
+          "source": "Narrated 'Abdullah (bin 'Umar): Once Allah's Messenger (ﷺ) passed by an Ansari (man) who was admonis",
+          "mpw": 1.3636
+        }
+      ],
+      "severe_missing_diacritics": [
+        {
+          "text": "چنانچہ اتھ بابس منز چھہ اتھ متعلق کتھ کرنہ آمژ زِ عرب قبیلہ کِتھہ پاٹھۍ ٲسۍ اسلام برونہہ ترقی کٔرمٕژ، تہ تمن صورتحالن منز ییلہ رسول صلى الله",
+          "source": "For this reason, this chapter presents the nature and development of the Arab tribes before Islam, t",
+          "mpw": 0.2353
+        },
+        {
+          "text": "امہٕ اسٹریٹجک محل وقوع کہ وجہ سۭتۍ، جزیرٕ نما عرب تجارت، ثقافت، مذہب تہٕ فنک مرکز بنیوو۔",
+          "source": "Because of this strategic position, the Arabian Peninsula became a centre of trade, culture, religio",
+          "mpw": 0.2353
+        },
+        {
+          "text": "گوڈنیک گروپ اوس فنا گمتی عرب، قدیم عرب یمن متعلق اسہِ واریاہ کینہہ پتاہ چھہِ۔",
+          "source": "The first group was the Perishing Arabs, the ancient Arabs about whom little is known.",
+          "mpw": 0.1333
+        },
+        {
+          "text": "تریم گروپ اوس عربی عرب، یم اسماعیل پیٹھہ آمت ٲسۍ۔ تمن اوس عدنانی عرب تہٕ وننہٕ یوان۔",
+          "source": "The third group was the Arabized Arabs, who descended from Ishmael. They were also called Adnanian A",
+          "mpw": 0.2353
+        },
+        {
+          "text": "کہلانٕچ ساروی کھوتہٕ مشہور شاخہٕ ٲس ہمدان، انمار، تائی، مدھیج، کندہ، لکھم، یہدم، ازد، اوس، خزرج تہٕ جافناہک اولاد، یم قدیم شامک بادشاہ ٲسۍ۔",
+          "source": "The most famous branches of Kahlan were Hamdan, Anmar, Tai’, Mudhhij, Kinda, Lakhm, Judham, Azd, Aws",
+          "mpw": 0.2917
+        }
+      ]
+    }
+  },
+  {
+    "name": "training-data/reviewed-parallel.jsonl",
+    "mode": "parallel",
+    "total": 127,
+    "passed": 121,
+    "passed_unique": 121,
+    "pass_rate_pct": 95.28,
+    "tiers": {
+      "gold": 98,
+      "silver": 23,
+      "reject": 5,
+      "cpt_only": 1
+    },
+    "duplicates_among_passed": {},
+    "avg_marks_per_word": 1.3608,
+    "mean_row_marks_per_word": 1.3863,
+    "arabic_words": 887,
+    "rejection_reasons": {
+      "ocr_excess_noise_symbols": 3,
+      "low_arabic_script_share": 1,
+      "urdu_function_word_drift": 1
+    },
+    "warning_counts": {
+      "ocr_orphaned_combining_mark": 14,
+      "possible_urdu_word": 2,
+      "low_diacritics_cpt_only": 1
+    },
+    "sample_rejections": {
+      "ocr_excess_noise_symbols": [
+        {
+          "text": "[...] مَگَر لَقب اوس آمُت دِنہٕ أمِس بھاسکَر یانہِ سِرؠیِہ یُس گَٹہِ مَنٛز گاش اَنان چھُ۔",
+          "source": "… but his title was \"Bhaskar\", the sun; who brings light to the darkness.",
+          "mpw": 1.3333
+        },
+        {
+          "text": "اَما پۆز یَلہِ ڈۆگرٕ عَہدَس مَنٛز اُردوٗ تہٕ اَنٛگریزی عام ہیٛۆتُن سَپدُن [...]",
+          "source": "Even though during the Dogra era, Urdu and English began becoming common …",
+          "mpw": 1.6667
+        },
+        {
+          "text": "[...] چھُ باسان زِ تِمَو تہِ چھُ وۄنؠ پَنٕنؠ ۂتھؠ یار ترٛوومُت تہٕ مونمُت زِ یہِ چھُ سَپدان تہِ چھُ ٹھیٖکھ سَپدان۔",
+          "source": "… it seems as though they have cast away their weapons and assumed that whatever happens, happens fo",
+          "mpw": 1.1905
+        }
+      ],
+      "low_arabic_script_share": [
+        {
+          "text": "1320-1392, Lalleshwari, Lal-Vakhs ژالُن چھُ وُزٕمَلہٕ تہٕ ترَٛٹَے ژالُن چھُ مَنٛدِنؠن گَٹہٕ کار ċālun chu wuzụmalụ tụ traṭay ċālun chu mandi",
+          "source": "Thunder and lightning must be endured. Even utter darkness in the middle of the day must be endured.",
+          "mpw": 1.8
+        }
+      ],
+      "urdu_function_word_drift": [
+        {
+          "text": "میٚے تھِے چھُکھ نہٕ ژٕ رُت نَفَر",
+          "source": "In my estimation, you are not a good person.",
+          "mpw": 1.1429
+        }
+      ]
+    }
+  },
+  {
+    "name": "training-data/reusable-language-memory/reviewed-pairs.jsonl",
+    "mode": "parallel",
+    "total": 79,
+    "passed": 73,
+    "passed_unique": 71,
+    "pass_rate_pct": 92.41,
+    "tiers": {
+      "gold": 38,
+      "silver": 35,
+      "reject": 6
+    },
+    "duplicates_among_passed": {
+      "skeletal": 1,
+      "exact": 1
+    },
+    "avg_marks_per_word": 1.1888,
+    "mean_row_marks_per_word": 1.2163,
+    "arabic_words": 6038,
+    "rejection_reasons": {
+      "bloated_target_length_ratio": 3,
+      "too_long": 3,
+      "urdu_specific_chars": 1
+    },
+    "warning_counts": {
+      "ocr_orphaned_combining_mark": 30,
+      "possible_urdu_word": 6,
+      "normalized_arabic_kaf_ك": 3,
+      "normalized_arabic_yeh_ي": 3,
+      "Unexpected loss of combining mark(s)": 1
+    },
+    "sample_rejections": {
+      "bloated_target_length_ratio": [
+        {
+          "text": "رَسوٗلُ اللہ صلی اللہ علیہ وسلمَن پؠٹھ وَحی نازِل سَپُد نیک تہٕ پوٚزَن خوابَن سۭتۍ شروٗع۔ نَبی کریم صلی اللہ علیہ وسلم یُس تہِ خواب اوس وُچھ",
+          "source": "The beginning of revelation, the cave of Hira, the first revealed verses, Khadija's reassurance, and",
+          "mpw": 0.9615
+        },
+        {
+          "text": "سعید بِن جُبیر چھِ روایت کَران زِ حضرت اِبنِ عباس رضی اللہ عنہمان اللہ تعالیٰ سُنٛدِس یَتھ فرمانَس مُتعلِق ووٚن: ”یِہ قرآن یاد تھاونہٕ موٗجو",
+          "source": "Narrated Said bin Jubair: Ibn 'Abbas explained that Allah's Messenger used to bear revelation with g",
+          "mpw": 1.3689
+        },
+        {
+          "text": "حضرت اِبنِ عباس رضی اللہ عنہما چھِ روایت کَران زِ ابو سُفیان بِن حربَن ووٚن: ہِرقلَن سوز مےٚ نِش اَکھ قاصِد، تَمہِ وِزِ ییلہِ بہٕ قُریشَن ہِ",
+          "source": "Ibn Abbas narrated Abu Sufyan's account of his audience with Heraclius, Heraclius's questions about ",
+          "mpw": 1.1997
+        }
+      ],
+      "too_long": [
+        {
+          "text": "حضرت اِبنِ عباس رضی اللہ عنہما چھِ روایت کَران زِ ابو سُفیان بِن حربَن ووٚن: ہِرقلَن سوز مےٚ نِش اَکھ قاصِد، تَمہِ وِزِ ییلہِ بہٕ قُریشَن ہِ",
+          "source": "Ibn Abbas narrated Abu Sufyan's account of his audience with Heraclius, Heraclius's questions about ",
+          "mpw": 1.1997
+        },
+        {
+          "text": "رَسوٗلُ اللہ صلی اللہ علیہ وسلمَن پؠٹھ وَحی نازِل سَپُد نیک تہٕ پوٚزَن خوابَن سۭتۍ شروٗع۔ نَبی کریم صلی اللہ علیہ وسلم یُس تہِ خواب اوس وُچھ",
+          "source": "The commencement of the Divine Inspiration to Allah's Messenger (ﷺ) was in the form of good dreams w",
+          "mpw": 1.0386
+        },
+        {
+          "text": "حضرت اِبنِ عباس رضی اللہ عنہما چھِ روایت کَران زِ ابو سُفیان بِن حربَن ووٚن: ہِرقلَن سوز مےٚ نِش اَکھ قاصِد، تَمہِ وِزِ ییلہِ بہٕ قُریشَن ہِ",
+          "source": "Narrated 'Abdullah bin 'Abbas: Abu Sufyan bin Harb informed me that Heraclius had sent a messenger t",
+          "mpw": 1.1997
+        }
+      ],
+      "urdu_specific_chars": [
+        {
+          "text": "حضرت عبداللہ بِن عُمر رضی اللہ عنہما چھِ روایت کَران: رَسوٗلُ اللہ صَلَّی اللہُ عَلَیہِ وَسَلَّم گٔیہِ اَکِس اَنصاریَس نِش، یُس پَننِس بایِس",
+          "source": "Narrated 'Abdullah (bin 'Umar): Once Allah's Messenger (ﷺ) passed by an Ansari (man) who was admonis",
+          "mpw": 1.3636
+        }
+      ]
+    }
+  },
+  {
+    "name": "training-data/hadith-corrections/approved-passages.jsonl",
+    "mode": "parallel",
+    "total": 26,
+    "passed": 23,
+    "passed_unique": 23,
+    "pass_rate_pct": 88.46,
+    "tiers": {
+      "silver": 23,
+      "reject": 3
+    },
+    "duplicates_among_passed": {},
+    "avg_marks_per_word": 1.1819,
+    "mean_row_marks_per_word": 1.1988,
+    "arabic_words": 3721,
+    "rejection_reasons": {
+      "too_long": 2,
+      "urdu_specific_chars": 1
+    },
+    "warning_counts": {
+      "ocr_orphaned_combining_mark": 24,
+      "possible_urdu_word": 5,
+      "normalized_arabic_kaf_ك": 2,
+      "normalized_arabic_yeh_ي": 2,
+      "Unexpected loss of combining mark(s)": 1
+    },
+    "sample_rejections": {
+      "too_long": [
+        {
+          "text": "رَسوٗلُ اللہ صلی اللہ علیہ وسلمَن پؠٹھ وَحی نازِل سَپُد نیک تہٕ پوٚزَن خوابَن سۭتۍ شروٗع۔ نَبی کریم صلی اللہ علیہ وسلم یُس تہِ خواب اوس وُچھ",
+          "source": "The commencement of the Divine Inspiration to Allah's Messenger (ﷺ) was in the form of good dreams w",
+          "mpw": 1.0386
+        },
+        {
+          "text": "حضرت اِبنِ عباس رضی اللہ عنہما چھِ روایت کَران زِ ابو سُفیان بِن حربَن ووٚن: ہِرقلَن سوز مےٚ نِش اَکھ قاصِد، تَمہِ وِزِ ییلہِ بہٕ قُریشَن ہِ",
+          "source": "Narrated 'Abdullah bin 'Abbas: Abu Sufyan bin Harb informed me that Heraclius had sent a messenger t",
+          "mpw": 1.1997
+        }
+      ],
+      "urdu_specific_chars": [
+        {
+          "text": "حضرت عبداللہ بِن عُمر رضی اللہ عنہما چھِ روایت کَران: رَسوٗلُ اللہ صَلَّی اللہُ عَلَیہِ وَسَلَّم گٔیہِ اَکِس اَنصاریَس نِش، یُس پَننِس بایِس",
+          "source": "Narrated 'Abdullah (bin 'Umar): Once Allah's Messenger (ﷺ) passed by an Ansari (man) who was admonis",
+          "mpw": 1.3636
+        }
+      ]
+    }
+  },
+  {
+    "name": "training-data/seerah-chapter1-parallel-review.jsonl",
+    "mode": "parallel",
+    "total": 37,
+    "passed": 21,
+    "passed_unique": 21,
+    "pass_rate_pct": 56.76,
+    "tiers": {
+      "silver": 16,
+      "reject": 7,
+      "cpt_only": 9,
+      "gold": 5
+    },
+    "duplicates_among_passed": {},
+    "avg_marks_per_word": 0.5614,
+    "mean_row_marks_per_word": 0.5535,
+    "arabic_words": 798,
+    "rejection_reasons": {
+      "severe_missing_diacritics": 7
+    },
+    "warning_counts": {
+      "low_diacritics_cpt_only": 9,
+      "Unexpected loss of combining mark(s)": 2,
+      "normalized_arabic_yeh_ي": 1,
+      "normalized_arabic_alef_maksura_ى": 1
+    },
+    "sample_rejections": {
+      "severe_missing_diacritics": [
+        {
+          "text": "چنانچہ اتھ بابس منز چھہ اتھ متعلق کتھ کرنہ آمژ زِ عرب قبیلہ کِتھہ پاٹھۍ ٲسۍ اسلام برونہہ ترقی کٔرمٕژ، تہ تمن صورتحالن منز ییلہ رسول صلى الله",
+          "source": "For this reason, this chapter presents the nature and development of the Arab tribes before Islam, t",
+          "mpw": 0.2353
+        },
+        {
+          "text": "امہٕ اسٹریٹجک محل وقوع کہ وجہ سۭتۍ، جزیرٕ نما عرب تجارت، ثقافت، مذہب تہٕ فنک مرکز بنیوو۔",
+          "source": "Because of this strategic position, the Arabian Peninsula became a centre of trade, culture, religio",
+          "mpw": 0.2353
+        },
+        {
+          "text": "گوڈنیک گروپ اوس فنا گمتی عرب، قدیم عرب یمن متعلق اسہِ واریاہ کینہہ پتاہ چھہِ۔",
+          "source": "The first group was the Perishing Arabs, the ancient Arabs about whom little is known.",
+          "mpw": 0.1333
+        },
+        {
+          "text": "تریم گروپ اوس عربی عرب، یم اسماعیل پیٹھہ آمت ٲسۍ۔ تمن اوس عدنانی عرب تہٕ وننہٕ یوان۔",
+          "source": "The third group was the Arabized Arabs, who descended from Ishmael. They were also called Adnanian A",
+          "mpw": 0.2353
+        },
+        {
+          "text": "کہلانٕچ ساروی کھوتہٕ مشہور شاخہٕ ٲس ہمدان، انمار، تائی، مدھیج، کندہ، لکھم، یہدم، ازد، اوس، خزرج تہٕ جافناہک اولاد، یم قدیم شامک بادشاہ ٲسۍ۔",
+          "source": "The most famous branches of Kahlan were Hamdan, Anmar, Tai’, Mudhhij, Kinda, Lakhm, Judham, Azd, Aws",
+          "mpw": 0.2917
+        }
+      ]
+    }
+  },
+  {
+    "name": "data/kashmiri/kashmiri-final-merged-training.jsonl (kas_Arab)",
+    "mode": "parallel",
+    "total": 205,
+    "passed": 23,
+    "passed_unique": 23,
+    "pass_rate_pct": 11.22,
+    "tiers": {
+      "gold": 8,
+      "silver": 15,
+      "cpt_only": 26,
+      "reject": 156
+    },
+    "duplicates_among_passed": {},
+    "avg_marks_per_word": 0.1732,
+    "mean_row_marks_per_word": 0.1692,
+    "arabic_words": 768,
+    "rejection_reasons": {
+      "zero_diacritics": 126,
+      "severe_missing_diacritics": 30,
+      "urdu_specific_chars": 4
+    },
+    "warning_counts": {
+      "low_diacritics_cpt_only": 26,
+      "ocr_orphaned_combining_mark": 2,
+      "invalid_standalone_ھ": 1
+    },
+    "sample_rejections": {
+      "severe_missing_diacritics": [
+        {
+          "text": "می پرٕ راتھ کتاب",
+          "source": "I read a book yesterday.",
+          "mpw": 0.25
+        },
+        {
+          "text": "ژٕ کوت چھکھ گسان",
+          "source": "Where are you going?",
+          "mpw": 0.25
+        },
+        {
+          "text": "اگرے رود پیو  تیلٕ روز بٕ گھرے",
+          "source": "If it rains we will stay home.",
+          "mpw": 0.2857
+        },
+        {
+          "text": "یٕ چھ مینس بآیس خهتره",
+          "source": "This is for my brother.",
+          "mpw": 0.2
+        },
+        {
+          "text": "سُ گو کام روزنه خاترة",
+          "source": "He went to the village to live.",
+          "mpw": 0.2
+        }
+      ],
+      "zero_diacritics": [
+        {
+          "text": "تمو مکلو کام",
+          "source": "They have finished the work.",
+          "mpw": 0.0
+        },
+        {
+          "text": "می چھنه پے",
+          "source": "I do not know.",
+          "mpw": 0.0
+        },
+        {
+          "text": "درواز کر بند",
+          "source": "Close the door.",
+          "mpw": 0.0
+        },
+        {
+          "text": "مهربانی کرتھ کر مے مدد",
+          "source": "Please help me.",
+          "mpw": 0.0
+        },
+        {
+          "text": "کتاب چھ مےزس پیٹھ",
+          "source": "The book is on the table.",
+          "mpw": 0.0
+        }
+      ],
+      "urdu_specific_chars": [
+        {
+          "text": "سُ گو کام روزنه خاترة",
+          "source": "He went to the village to live.",
+          "mpw": 0.2
+        },
+        {
+          "text": "سُ مهنوں یوس راتھ آو چھ مے استاد",
+          "source": "The man who came yesterday is my teacher.",
+          "mpw": 0.125
+        },
+        {
+          "text": "کنھں آو نہ",
+          "source": "Nobody came.",
+          "mpw": 0.0
+        },
+        {
+          "text": "تیم دےوت غریبس زکاة",
+          "source": "He gave charity to the poor.",
+          "mpw": 0.0
+        }
+      ]
+    }
+  },
+  {
+    "name": "training-data/opus-en-ks/train-silver.jsonl",
+    "mode": "parallel",
+    "total": 8416,
+    "passed": 3612,
+    "passed_unique": 3561,
+    "pass_rate_pct": 42.92,
+    "tiers": {
+      "silver": 1374,
+      "gold": 2238,
+      "reject": 4372,
+      "cpt_only": 432
+    },
+    "duplicates_among_passed": {
+      "skeletal": 12,
+      "exact": 39
+    },
+    "avg_marks_per_word": 0.6197,
+    "mean_row_marks_per_word": 0.8303,
+    "arabic_words": 284852,
+    "rejection_reasons": {
+      "ocr_excess_noise_symbols": 3752,
+      "urdu_specific_chars": 754,
+      "severe_missing_diacritics": 530,
+      "source_markup_or_url": 196,
+      "ocr_markup_or_url": 191,
+      "truncated_target_length_ratio": 96,
+      "foreign_script_leakage": 95,
+      "devanagari_leakage": 46,
+      "urdu_function_word_drift": 42,
+      "ocr_repeated_char_run": 15,
+      "other_indic_leakage": 14,
+      "invalid_do_chashmi_heh": 7,
+      "ocr_oversized_glued_token": 5,
+      "ocr_repeated_word_loop": 5,
+      "bloated_target_length_ratio": 2,
+      "ocr_replacement_char_ufffd": 1
+    },
+    "warning_counts": {
+      "low_diacritics_cpt_only": 1361,
+      "Unexpected loss of combining mark(s)": 371,
+      "ocr_glued_script_or_digit_in_word": 354,
+      "ocr_orphaned_combining_mark": 166,
+      "possible_urdu_word": 137,
+      "invalid_standalone_ھ": 51,
+      "normalized_arabic_yeh_ي": 51,
+      "normalized_arabic_kaf_ك": 34,
+      "normalized_urdu_yeh_hamza_ۓ": 21,
+      "normalized_arabic_alef_maksura_ى": 8
+    },
+    "sample_rejections": {
+      "urdu_function_word_drift": [
+        {
+          "text": "کی بۄرڈٕک شارٹ کٹ: %s",
+          "source": "Keyboard shortcut: %s",
+          "mpw": 0.5
+        },
+        {
+          "text": "ایٚڈت کی وٲڈ",
+          "source": "Edit keyword",
+          "mpw": 0.6667
+        },
+        {
+          "text": "حٲصل گوۄ شُکریہ",
+          "source": "Thanks received",
+          "mpw": 1.0
+        },
+        {
+          "text": "ذٲتی کی بوڈ کٔرِو اِستِمال",
+          "source": "Use native keyboard",
+          "mpw": 1.0
+        },
+        {
+          "text": "کی بۄرڈٕک شارٹ کٹ",
+          "source": "Keyboard shortcuts",
+          "mpw": 0.5
+        }
+      ],
+      "ocr_excess_noise_symbols": [
+        {
+          "text": "کی بۄرڈٕک شارٹ کٹ: %s",
+          "source": "Keyboard shortcut: %s",
+          "mpw": 0.5
+        },
+        {
+          "text": "%s نٕتیٖجہٕ بوڈ",
+          "source": "%s Leaderboard",
+          "mpw": 1.5
+        },
+        {
+          "text": "زٲژ \"$1\" مَنٛز صَفہٕ",
+          "source": "Pages in category \"$1\"",
+          "mpw": 1.6667
+        },
+        {
+          "text": "زٲژ \"$1\" مَنٛز میڈیا",
+          "source": "Media in category \"$1\"",
+          "mpw": 1.0
+        },
+        {
+          "text": "<em>ییتھ زٲژ مَنٛز چھُ نہٕ کانہہ صَفہٕ یا میڈیا. </em>",
+          "source": "<em>This category currently contains no pages or media.</em>",
+          "mpw": 0.7778
+        }
+      ],
+      "ocr_markup_or_url": [
+        {
+          "text": "<em>ییتھ زٲژ مَنٛز چھُ نہٕ کانہہ صَفہٕ یا میڈیا. </em>",
+          "source": "<em>This category currently contains no pages or media.</em>",
+          "mpw": 0.7778
+        },
+        {
+          "text": "{{PLURAL:$1|کھٕتِتھ زٲژ|کھٕتِتھ زاتھ}}",
+          "source": "{{PLURAL:$1|Hidden category|Hidden categories}}",
+          "mpw": 1.25
+        },
+        {
+          "text": "{{PLURAL:$2|یَتھ زٲژ مَنٛز چھِ یہِ ادھٕزٲژ.| یَتھ زٲژ مَنٛز چھِ {{PLURAL:$2|یہِ ادھٕزٲژ|یِم $1 ادھٕزاژِ}} موجود کُل $2 مَنٛز.}}",
+          "source": "{{PLURAL:$2|This category has only the following subcategory.|This category has the following {{PLUR",
+          "mpw": 1.2941
+        },
+        {
+          "text": "یَتھ زٲژ مَنٛز چھِ {{PLURAL:$1|یہِ ادھٕزاژ|یِم $1 ادھٕذاتھ}}۔",
+          "source": "This category has the following {{PLURAL:$1|subcategory|$1 subcategories}}.",
+          "mpw": 1.0
+        },
+        {
+          "text": "{{PLURAL:$2|یَتھ زٲژ مَنٛز چھُ صِرِف یِہۆے صَفہٕ۔|{{PLURAL:$1|یہِ صَفہٕ چھُ|یِم صَفہٕ چھِ}} یَتھ زٲژ مَنٛز، کُل $2}}",
+          "source": "{{PLURAL:$2|This category contains only the following page.|The following {{PLURAL:$1|page is|$1 pag",
+          "mpw": 1.4118
+        }
+      ],
+      "source_markup_or_url": [
+        {
+          "text": "<em>ییتھ زٲژ مَنٛز چھُ نہٕ کانہہ صَفہٕ یا میڈیا. </em>",
+          "source": "<em>This category currently contains no pages or media.</em>",
+          "mpw": 0.7778
+        },
+        {
+          "text": "{{PLURAL:$1|کھٕتِتھ زٲژ|کھٕتِتھ زاتھ}}",
+          "source": "{{PLURAL:$1|Hidden category|Hidden categories}}",
+          "mpw": 1.25
+        },
+        {
+          "text": "{{PLURAL:$2|یَتھ زٲژ مَنٛز چھِ یہِ ادھٕزٲژ.| یَتھ زٲژ مَنٛز چھِ {{PLURAL:$2|یہِ ادھٕزٲژ|یِم $1 ادھٕزاژِ}} موجود کُل $2 مَنٛز.}}",
+          "source": "{{PLURAL:$2|This category has only the following subcategory.|This category has the following {{PLUR",
+          "mpw": 1.2941
+        },
+        {
+          "text": "یَتھ زٲژ مَنٛز چھِ {{PLURAL:$1|یہِ ادھٕزاژ|یِم $1 ادھٕذاتھ}}۔",
+          "source": "This category has the following {{PLURAL:$1|subcategory|$1 subcategories}}.",
+          "mpw": 1.0
+        },
+        {
+          "text": "{{PLURAL:$2|یَتھ زٲژ مَنٛز چھُ صِرِف یِہۆے صَفہٕ۔|{{PLURAL:$1|یہِ صَفہٕ چھُ|یِم صَفہٕ چھِ}} یَتھ زٲژ مَنٛز، کُل $2}}",
+          "source": "{{PLURAL:$2|This category contains only the following page.|The following {{PLURAL:$1|page is|$1 pag",
+          "mpw": 1.4118
+        }
+      ],
+      "ocr_repeated_char_run": [
+        {
+          "text": "---- <em>یہِ چھُ أکِس گُمنام صٲرفہٕ سٕنٛدِ خٲطرٕ بَحَژ ہُنٛد صَفہٕ ییٚمؠ نہٕ وُنیُک تام کانٛہہ خاتہٕ بنوومُت چھُ، یا یُس نہٕ یہِ اِستِمال چھ",
+          "source": "---- <em>This is the discussion page for an anonymous user who has not created an account yet, or wh",
+          "mpw": 1.15
+        },
+        {
+          "text": "حَوالہٕ چھُ تَیار گَژھان.... صَبر تھٲیِو",
+          "source": "Generating a reference for you... please wait...",
+          "mpw": 1.3333
+        },
+        {
+          "text": "چودھری اوس أکس بنٛگٲلہ مُسلمان خانٛدانس مَنٛز کریم گنج قَصبَس نزدیٖک باگبری گامس منٛز زامُت یس تمہ وز مغل سلطنت کس بنگال صوٗبہٕ کس سلیٹ سرکا",
+          "source": "His grandfather, Muhammad Naqi, was a local landowner, possessing taluq no. 70 of Egaroshati pargana",
+          "mpw": 0.3371
+        },
+        {
+          "text": "شاہ سلطان احمد زاو 26 جون 1914 تھس منٛز بنگال صوبہٕ کس چٹاگانگ ضلعہٕ کس فتیکھاری سب ڈویژنس تحت واقعہٕ دھرم پور گامس منٛز أکس بنٛگٲلہ مسلمان ",
+          "source": "Shah Sultan Ahmad was born on 26 June 1914, to a Bengali Muslim family in the village of Dharmapur, ",
+          "mpw": 0.3495
+        },
+        {
+          "text": "(ہان۔ چینی: Čiiii) : ¥ ¥ ′′ پنین: Hànyúiii لٹہٕ '' یا Čiín '¥ Zhōngwén' 'زبانن ہنٚز اکھ گروپ چھ یس مقٲمی طور پٲٹھؠ نسلی ہان چیٖنی اکثریتس سٔ",
+          "source": "Chinese (simplified Chinese: 汉语; traditional Chinese: 漢語; pinyin: Hànyǔ; lit. 'Han language' or 中文; ",
+          "mpw": 0.3725
+        }
+      ],
+      "ocr_oversized_glued_token": [
+        {
+          "text": "یَتھ صَفَس مَنٛز چھِ تِم صَفہٕ دَرٕج یِمَن رٲچھؠ چھِ کٔرِتھ. رٲچھؠ کٔرِتھ عُنوانَن خٲطرٕ، یِم عُنٛوان تَخلیٖق چھِنہٕ یوان کَرنہٕ، وُچھِو [[{",
+          "source": "This page lists existing pages that are currently protected. For a list of titles that are protected",
+          "mpw": 1.6818
+        },
+        {
+          "text": "کانٛہہ خاص آی پی پَتا یا صٲرِف بُلاک کَرنہٕ خٲطرٕ کٔرِو بۄنہٕ کَنہِ دِینہٕ آمُت فارَم اِستِمال. یہِ گَژھِ [[{{MediaWiki:Policy-url}}|حِکمَتہ",
+          "source": "Blocking is used to prevent vandalism and other forms of disruption ([[{{MediaWiki:Policy-url}}|read",
+          "mpw": 1.3091
+        },
+        {
+          "text": "اکھ بأتھ ،گؠون یا رِکارٛڑ چھِ اکھ موسیقی ہنٛز ترکیب یس انسٲنی آواز سۭتۍ چھ پیش یوان کرنہٕ۔ آوازس منٛز چھ اکثر راگ آسان (آواز تہٕ خاموشی ہنٛد",
+          "source": "A song is a musical composition performed by the human voice. The voice often carries the melody (a ",
+          "mpw": 0.4048
+        },
+        {
+          "text": "تِرُوَنَنتا پوٗرَم (//ˌtɪruːvəˌnʌntəˈpʊərəm//TIRR-oo-və-NUN-təp-OOR-am) [tʃiɾuwuvɐnɐnʃdʃinˈpuɾɐm] i′ یس گۄڈٕ تِرٛیوَندَرَم ناوٕ سۭتۍ زاننہٕ ",
+          "source": "Thiruvananthapuram (/ˌtɪruːvəˌnʌntəˈpʊərəm/ TIRR-oo-və-NUN-təp-OOR-əm; Malayalam: [t̪iɾuʋɐnɐn̪d̪ɐpuɾ",
+          "mpw": 0.7179
+        },
+        {
+          "text": "تولیان جیٖل چھ اکھ الپائن جھیل یُس جموں و کشمیر ہندوستان کس اننت ناگ ضلعس منٛز پہٖلگام نزدیٖک واقعہٕ چُھ۔[1] یہ چھ سطح سمندر پیٚٹھٕ 3,684 می",
+          "source": "Tulian Lake is an alpine lake located near Pahalgam in Anantnag district of Jammu and Kashmir, India",
+          "mpw": 0.5114
+        }
+      ],
+      "severe_missing_diacritics": [
+        {
+          "text": "یو آر ایل، ڈی او آے، آے ایس بی این، پی ایم سی/پی ایم آئی ڈی یا حَوالہٕ",
+          "source": "Enter a link or reference code (ISBN, DOI or other) to create a citation",
+          "mpw": 0.1053
+        },
+        {
+          "text": "یتھ موضوعس باپت تمام زبانہٕ",
+          "source": "All languages for this topic",
+          "mpw": 0.2
+        },
+        {
+          "text": "مزید ہیچھیو باقٕے زبانو پیٹھ",
+          "source": "Learn more from other languages",
+          "mpw": 0.2
+        },
+        {
+          "text": "نقل آو واپس کرنہٕ",
+          "source": "Copy undone.",
+          "mpw": 0.25
+        },
+        {
+          "text": "جانچ پرتال چھےٚ چلان... ($1/$2)",
+          "source": "Checking... ($1/$2)",
+          "mpw": 0.25
+        }
+      ],
+      "urdu_specific_chars": [
+        {
+          "text": "یہِ ترجُمہٕ چھُ مبنی أکس پرٛٲنِس ؤرجنس کِس مُوادس پؠٹھ۔ سورٕس صَفہٕ آسہِ نُمایاں طورس پؠٹھ تبدیٖل گومُت، تہٕ تۄہیہ ہیٚکِو یژِھتھ ترجُمہٕ دۆب",
+          "source": "This translation is based on an older version of the content. The source page may have changed signi",
+          "mpw": 1.2308
+        },
+        {
+          "text": "یہِ تَرجُمہٕ چھُ مبنی أکس پرٛٲنِس ؤرجن کِس مُوادس پؠٹھ۔ سورٕس صَفہٕ آسہِ [$1 نُمایاں طورس پؠٹھ تبدیٖل گومُت]۔ تۄہیہ ہیٚکِو یہِ تَرجُم جأری ت",
+          "source": "This translation is based on an older version of the content. The source page may have [$1 changed s",
+          "mpw": 1.2609
+        },
+        {
+          "text": "حالیہ تبدیلیوں منٛز لۄکٕٹؠ ترمیٖم کھتِٹھ",
+          "source": "Hide minor edits from recent changes",
+          "mpw": 1.0
+        },
+        {
+          "text": "کریئیٹیو کامَنَز اِنٛتِساب / یَکساں-شَرکٔر اِجازَت نامہٕ 3.0",
+          "source": "CC BY-SA 3.0",
+          "mpw": 1.5714
+        },
+        {
+          "text": "گیٹڈ گھٹاو تیز سپن-ایکو: اکھ امیجنگ تکنیک یس سسٹول تہٕ ڈائسٹولس پیٹھ حٲصل کردٕ زٕ تیز سپن ایکو سیکوینس چھ گھٹاوان۔ آرٹیریوگرافی چھ سسٹولک ڈی",
+          "source": "Gated subtraction fast spin-echo: An imaging technique that subtracts two fast spin echo sequences a",
+          "mpw": 0.2464
+        }
+      ],
+      "foreign_script_leakage": [
+        {
+          "text": "۲۰۲۰ اولمپِک کھیل (جاپانی : 2020年夏季オリンピック) یا گیمز آف دی تھٔرٹی سێکَنٛڈ آلِمپیاڈ (انٛگریٖزی : Games of the XXXII Olympiad) اوس بَین الاَقوٲم",
+          "source": "The 2020 Summer Olympics (Japanese: 2020年夏季オリンピック, Hepburn: Nisen Nijū-nen Kaki Orinpikku), official",
+          "mpw": 1.0667
+        },
+        {
+          "text": "وولی۔ صوٗفی مشق کرن والؠن [1] چِھ \"صوفی\" وننہٕ یوان (صوٗفی، صوفیہ پیٹھہٕ) تہٕ تٲریخہ طور پٲٹھۍ چھ عام طور پٲٹھۍ \"سِلسلن\" سٔتۍ تعلق تھاوان یم",
+          "source": "Practitioners of Sufism are referred to as \"Sufis\" (from صُوفِيّ, ṣūfīy),[1] and historically typica",
+          "mpw": 0.5556
+        },
+        {
+          "text": "اسؠ سأری موٗدؠ (کورین: оновер лиеское ологоль) چھِ اکھ جنوبی کوریائی ینہٕ واجؠن وأنٚس ہِنٛز ۔ زومبیا apocalypse ہارر ویب سیریز.[1] اتھ منٛز ",
+          "source": "It stars Park Ji-hu, Yoon Chan-young, Cho Yi-hyun, Lomon, Yoo In-soo, Lee Yoo-mi, Kim Byung-chul, Le",
+          "mpw": 0.2523
+        },
+        {
+          "text": "چھوسیٛوک کورین پأٹھؠ 추석 چھُ کوریاہَس منٛز ساروِی کھۄتہٕ بوٚڑ تہٕ اَہَم چھُٹیَو منٛز اکھ۔ نزدیٖکی تہٕ دوٗر پٮ۪ٹھٕ چھِ عیال کۍ نفر کھٮ۪ن تہٕ د",
+          "source": "Chuseok (Korean: 추석; Hanja: 秋夕; [tɕʰu.sʌk̚], lit. 'autumn evening'), also known as Hangawi (한가위; [ha",
+          "mpw": 1.1111
+        },
+        {
+          "text": "اۆشن ہنٛز بادشاہباے یا کوئین آف ٹیرز (: 눈물의 여왕) چھِ اکھ جٲری جنوبی کوریائی ٹیلی ویژن سیریز یمۍ پارک جی یونن چھ لیکھمتۍ، یمچ مشترکہ ہدایت کٲر",
+          "source": "Queen of Tears (Korean: 눈물의 여왕) is an ongoing South Korean television series written by Park Ji-eun,",
+          "mpw": 0.4854
+        }
+      ],
+      "truncated_target_length_ratio": [
+        {
+          "text": "جۆم چھُ مَرکٔزی عَلاقہٕ جۆم تہٕ کٔشیٖر ہُنٛد اَکھ شَہَر. یہِ چھُ جۆم ضِلہٕ اَکھ بۄڈ شَہَر.",
+          "source": "Jammu /ˈdʒʌmuː/ is the winter capital of the Indian union territory of Jammu and Kashmir. It is the ",
+          "mpw": 1.4118
+        },
+        {
+          "text": "اَکھ سی ٹی یوروگرام چھُ پِشاب نالہٕ سٲتؠ وابَستہٕ بؠمارؠ وُچھنہٕ خٲطرٕ اَکھ اصل ٹیتٹ.",
+          "source": "A CT urogram is used to look for problems relating to the urinary tract, usually to investigate a sy",
+          "mpw": 1.0
+        },
+        {
+          "text": "ریڈیوکَنٹراسٹ چھِ اؠکسرے مَنٛز اِستِمال گَژھان.",
+          "source": "Radiocontrast agents used in X-ray examinations can be grouped in positive (iodinated agents, barium",
+          "mpw": 1.3333
+        },
+        {
+          "text": "ایبڈامنَل اَیوٹا چھُ ڈایافرام پؠٹھ شُروٗع گَژھان تہٕ چھُ کَمرٕچ أڈجہٕ بٔتھ کِن بون کُن وَسان.",
+          "source": "It runs parallel to the inferior vena cava, which is located just to the right of the abdominal aort",
+          "mpw": 1.0625
+        },
+        {
+          "text": "پاپلِٹییَل آرٹری چھِ کوٹھیِس مَنٛز اکھ آرٹری. یہِ چھِ فِمورَل آرٹری پؠٹھ وَتھان.",
+          "source": "The popliteal artery is a deeply placed continuation of the femoral artery opening in the distal por",
+          "mpw": 0.9231
+        }
+      ],
+      "bloated_target_length_ratio": [
+        {
+          "text": "Wular Lake Inflows جہلِم دٕریاو Lake outflow جہلِم دٕریاو Basin country بَہارَت مُلُک بَہارَت اِنتِظٲمی حِصَس مَنٛز جۆم تہٕ کٔشیٖر (مَرکَزی ",
+          "source": "Designations Ramsar Wetland Designated 23 March 1990 Reference no. 461[2]",
+          "mpw": 1.5
+        },
+        {
+          "text": "فوربس کہ ہنٛدستان کین 100 امیر ترین تاجرن ہندس فہرستس مطٲبق، تٲریخ اکتوبر 09، 2024، فالگنی نایر تہٕ خاندان چِھ 3.64 بلین ڈالر کِس مجموعی مال",
+          "source": "As per Forbes list of India’s 100 richest tycoons, dated OCTOBER 09, 2024, Falguni Nayar & family is",
+          "mpw": 0.4909
+        }
+      ],
+      "invalid_do_chashmi_heh": [
+        {
+          "text": "وینوگرافی (یتھ فھلبوگرافی یا اَسینڈینگ فھلبوگرافی تہٕ ونان چھِ) چھُ اکھ طریٖقہٕ کار یَےھ منٛز أڈجَن ہٕنٛز وَس نخس یا رگن منٛز اکھ خاص قٕسمُک",
+          "source": "Venography (also called phlebography or ascending phlebography) is a procedure in which an X-ray of ",
+          "mpw": 0.7812
+        },
+        {
+          "text": "ہایفھن - ماینس چھ سارِوٕے کھوتہٕ عام استعمال گژھن وول ہایفھن قسم یُس ڈیجیٹل دستاویزن منٛز بٔڑس پیمانَس پؠٹھ استعمال گژھان چھُ.",
+          "source": "The hyphen-minus - is the most commonly used type of hyphen, widely used in digital documents.",
+          "mpw": 0.4286
+        },
+        {
+          "text": "احمد رضا خان یا احمد ریدا خان (14 جون 1856 عیسوی یا 10 شَوال 1272 ھ - اکتوبر 1921 عیسوی یا سفر 1340 ھ) اوس اکھ اِسلٲمی اسکالر قونوٗن دان مُف",
+          "source": "Ahmed Raza Khan, commonly known as Aala Hazrat, Ahmed Raza Khan Barelvi, or Ahmed Rida Khan in Arabi",
+          "mpw": 0.3235
+        },
+        {
+          "text": "منظور نومانی زاو 15 دسمبر 1905 (18 شووال 1323 ھ) آگرہ تہٕ اودھ برطانوی ہندوستان کِس متحدہ صوبس منٛز۔[1][2] أمہ سُنٛد مول صوٗفی محمد حسین اوس",
+          "source": "Manzoor Nomani was born on 15 December 1905 (18 Shawwal 1323 AH) in Sambhal, United Provinces of Agr",
+          "mpw": 0.5926
+        },
+        {
+          "text": "ام کلثھم بچییہ 680 ہس منٛز کربلا کہ جنگہٕ نش، ییٚتہ أمہ سنٛد بوے امام حسین تہٕ أمہ سٕنٛدۍ زیٛادٕ تر مرد رشتہ دار، امیاد کہ خلیفہ یزیٖد ابن م",
+          "source": "Umm Kulthum survived the Battle of Karbala in 680, where her brother Husayn and most of her male rel",
+          "mpw": 0.62
+        }
+      ],
+      "ocr_repeated_word_loop": [
+        {
+          "text": "مصر چھ شمٲلی افریقہ ، مشرق وسطی تہٕ مسلم دنیاہس منٛز اکھ علاقٲیی طاقت سمجھنہٕ یِوان۔[1] یہٕ چھُ اَکھ ترقی پذیر ملک یمچ معیشت الگ الگ کامو سٟ",
+          "source": "Egypt is considered to be a regional power in North Africa, the Middle East and the Muslim world, an",
+          "mpw": 0.3827
+        },
+        {
+          "text": "2017 کس شروعاتس منٛز ٲس قطرٕچ آبٲدی 26 لکچھ، حالانکہِ یمن منٛز چھِ صرف 313,000 قطری شہری تہٕ 23 لکچھ تارکؠن وطن تہٕ تارکؠن وطن کارکن۔[1] امی",
+          "source": "In early 2017, the population of Qatar was 2.6 million, although only 313,000 of them are Qatari cit",
+          "mpw": 0.5132
+        },
+        {
+          "text": "دی ویجیٹیریَن ہارڈ کور ایڈیشن مصنفہ ہان کانگ اصلی عنوان ٕٛیہٕ ٔیہٕ ٛیہٕ ۄیہٕ ۓ ترجمہ کار ترجمہ کار ڈیبوریا سمتھ زبان چھ کورین صنف معاصر فکشن",
+          "source": "The Vegetarian Hardcover edition Author Han Kang Original title 채식주의자 Translator Deborah Smith Langu",
+          "mpw": 0.1857
+        },
+        {
+          "text": "مِصباح اُلحق پی پی پی ایس آیی (اردو: مصباح الحقق) (پیدٲیش 28 مئی 1974) چھ اکھ سابق پاکستٲنؠ کرٚکیٚٹر کوچ تہٕ سابق بین الاقوٲمی کِرکٹر۔ مِصبا",
+          "source": "Misbah-ul-Haq PP SI (Urdu: مصباح الحق ; born 28 May 1974) is a former Pakistani cricket coach and fo",
+          "mpw": 0.4211
+        },
+        {
+          "text": "شُمالی چُنٛگ چیٛانٛگ صوبہٕ (کورین: 충청북도) یتھ چُنٛگ بُک تہٕ ونان چھ چھ چھ جنوبی کوریا ہک اکھ صوبہٕ ۔ شمٲلی چنگ آبٲدی چھ 1,578,934 () تہٕ امیک",
+          "source": "North Chungcheong Province (Korean: 충청북도; RR: Chungcheongbuk-do), also known as Chungbuk, is a provi",
+          "mpw": 0.4524
+        }
+      ],
+      "other_indic_leakage": [
+        {
+          "text": "وِراٹ کوہلی ( ہندی تلفظ: [வɪˈɾɑːτ ˈkoːhli] 5 نومبر 1988 ′ ′ چھ اکھ ہندوستٲنؠ بین الاقوٲمی کرٚکیٚٹر تہٕ ہندوستٲنؠ قومی کرکٹ ٹیمک سابق کپتان س",
+          "source": "He currently represents Royal Challengers Bengaluru in the IPL and Delhi in domestic cricket. Kohli ",
+          "mpw": 0.55
+        },
+        {
+          "text": "ورُن دھوَن ہندی تلفظ: [வəɾʊdʃəwən] 24 اپریل 1987 منٛز پیدٲیش گژھن وول چھِ اکھ ہندوستٲنی اداکار یُس ہندی فلمن منٛز کٲم چھِ کران۔",
+          "source": "Varun Dhawan ( Hindi pronunciation: [ʋəɾʊɳ d̪ʱəʋən]; born 24 April 1987) is an Indian actor who work",
+          "mpw": 0.5
+        },
+        {
+          "text": "لُوسنامسرین اویُن ایرڈین (منگولی: லுவсனனாமсраян оян-ердене) (پیدائش 29 جون 1980) چھ اکھ منگول سِیاسَتھ دان یس 2021 پیٹھ 2025 تام منگولیاہُک ",
+          "source": "Luvsannamsrain Oyun-Erdene (Mongolian: Лувсаннамсрайн Оюун-Эрдэнэ; born 29 June 1980) is a Mongolian",
+          "mpw": 0.4375
+        },
+        {
+          "text": "کولمبو (/kəˈlundmboʊ/kə-LUM-boh سنہالا: Кольми, رومنٛز: : کولمبا[1] IPA: [ˈkoləmbə] تامل: கோலும்பு, : Kohlumpu, IPA: IPA: குத்திரும் கோடும்வ",
+          "source": "Colombo (/kəˈlʌmboʊ/ kə-LUM-boh;[1] Sinhala: කොළඹ, romanized: Koḷam̆ba, IPA: [ˈkoləᵐbə]; Tamil: கொழு",
+          "mpw": 0.4603
+        },
+        {
+          "text": "مایِل سٹون اینڈ کالج (بنٛگٲلؠ:মাইলস্টোন স্কুল এন্ড কলেজ কলেজ) چھ اکھ بنگٲلؠ تہٕ انگریزی ورجن اتارا ڈھاکہ بنگلہ دیشس منٛز شریک تعلیمی پرایوٹ ",
+          "source": "Milestone School & College (Bengali: মাইলস্টোন স্কুল এন্ড কলেজ কলেজ) is a Bengali and English-versio",
+          "mpw": 0.4545
+        }
+      ],
+      "devanagari_leakage": [
+        {
+          "text": "کٲشِرؠ پنٛڈِت ہنٛد مذہبی تہوار چھ رگ ویدک جڑ۔ کشمیری پنڈتن ہنٛد کینٛہہ تہوار چھ کٔشیٖر خٲطرٕ منفرد۔کینٛہہ کشمیری پنڈت تہوار چھ ہیرت (شیوارتر",
+          "source": "The religious festivals of the Kashmiri Pandits have Rigvedic roots. Some festivals of Kashmiri Pand",
+          "mpw": 0.4167
+        },
+        {
+          "text": "گجراتگُجراتی زَبان (/ˌγʊdɪdəˈrɑːti/GUUJ-ah-RAH-tee′ گجراتی رسم الخط: гугрть, رومنائزڈ: گجراتی،[5] واضح [γud अणुٗدّھٗدّّھٗٗدّٗدّو] چھ اکھ ہند",
+          "source": "Gujarati (/ˌɡʊdʒəˈrɑːti/ GUUJ-ə-RAH-tee;[5] Gujarati script: ગુજરાતી, romanized: Gujarātī, pronounce",
+          "mpw": 0.5312
+        },
+        {
+          "text": "رام دیوناگری ( राम) ، ہیٚنٛدؠ افسانہٕ مُطٲبِق اوس رام ہیٚنٛدۍ دیوتا وِشنوٗ سُنٛد سٔتِم اوتار تہٕ اِکشواکو قٔبیٖلہٕ کِس ایودھیا کِس بادشاہ دش",
+          "source": "He is worshipped as the seventh and one of the most popular avatars of Vishnu.[2] In Rama-centric Hi",
+          "mpw": 0.9804
+        },
+        {
+          "text": "وؠشنوٗ ( سنسکرت: विष्णु ، ناراین تہٕ ہری کہ ناوٕ سٕتۍ تہٕ زاننہٕ یوان، چھِ ہندومت متٕک اہم دؠوتا منٛز اکھ۔ سہ چھ وؠشنوٗ متس منٛز اعلی وجوٗد،",
+          "source": "Vishnu (/ˈvɪʃnuː/; Sanskrit: विष्णु, lit. 'All Pervasive', IAST: Viṣṇu, pronounced [ʋɪʂɳʊ]), also kn",
+          "mpw": 0.5714
+        },
+        {
+          "text": "الیگزینٛڈر گُسٹاو اَیفل (/ˈaɪfəl/i EYE-fəl فرانسیسی: [al éksɑ̃dːr γystav εfεl] né Bonickhausen dit Eiffelुमॆन्नۍ 15 دسمبر 1832-27 دسمبر 1923",
+          "source": "Alexandre Gustave Eiffel (/ˈaɪfəl/ ⓘ EYE-fəl, French: [alɛksɑ̃dʁ ɡystav ɛfɛl]; né Bonickhausen dit E",
+          "mpw": 0.9667
+        }
+      ],
+      "ocr_replacement_char_ufffd": [
+        {
+          "text": "صحیح مسلم (عربی: صحیح مسلم، رومانی: TŹ�ḥīḥ مسلم) چھ سنی اسلام کین شین کتابن مَنٛز دویم حدیثی مجموعہ۔ اسلٲمی اسکالر مسلم ابن الحجاج (متوفی 87",
+          "source": "Sahih Muslim (Arabic: صحيح مسلم, romanized: Ṣaḥīḥ Muslim) is the second hadith collection of the Six",
+          "mpw": 0.413
+        }
+      ]
+    }
+  },
+  {
+    "name": "training-data/opus-en-ks/evaluation-silver.jsonl",
+    "mode": "parallel",
+    "total": 429,
+    "passed": 193,
+    "passed_unique": 193,
+    "pass_rate_pct": 44.99,
+    "tiers": {
+      "reject": 219,
+      "gold": 111,
+      "silver": 82,
+      "cpt_only": 17
+    },
+    "duplicates_among_passed": {},
+    "avg_marks_per_word": 0.6272,
+    "mean_row_marks_per_word": 0.8115,
+    "arabic_words": 15031,
+    "rejection_reasons": {
+      "ocr_excess_noise_symbols": 185,
+      "urdu_specific_chars": 51,
+      "severe_missing_diacritics": 33,
+      "source_markup_or_url": 11,
+      "ocr_markup_or_url": 10,
+      "truncated_target_length_ratio": 7,
+      "devanagari_leakage": 4,
+      "foreign_script_leakage": 3,
+      "ocr_repeated_char_run": 2,
+      "urdu_function_word_drift": 2,
+      "ocr_oversized_glued_token": 1
+    },
+    "warning_counts": {
+      "low_diacritics_cpt_only": 68,
+      "ocr_glued_script_or_digit_in_word": 17,
+      "Unexpected loss of combining mark(s)": 15,
+      "ocr_orphaned_combining_mark": 10,
+      "possible_urdu_word": 8,
+      "normalized_arabic_yeh_ي": 2,
+      "invalid_standalone_ھ": 2,
+      "normalized_arabic_kaf_ك": 2,
+      "normalized_urdu_yeh_hamza_ۓ": 2,
+      "normalized_arabic_alef_maksura_ى": 1
+    },
+    "sample_rejections": {
+      "ocr_markup_or_url": [
+        {
+          "text": "مندرجہٕ ذیل {{PLURAL:$1|صَفہٕ چھُ|$1 صَفہٕ چھِ}} موجوٗد زٲژ مَنٛز۔",
+          "source": "The following {{PLURAL:$1|page is|$1 pages are}} in the current category.",
+          "mpw": 1.2222
+        },
+        {
+          "text": "<strong>یاد تھٲوِو زِ تُہؠ چھِو وُنؠ کین سی ایس ایس نُمٲیِش وُچھان. یہِ چھُنہٕ وُنہٕ شایع کَرنہٕ آمُت!</strong>",
+          "source": "<strong>Remember that you are only previewing your user CSS. It has not yet been published!</strong>",
+          "mpw": 1.1111
+        },
+        {
+          "text": "{{PLURAL:$1|$1 لٹہٕ وُچھنہٕ آمُت/|0=کُنہِ لَٹہِ تہِ چھُ نہٕ وُچھنہٕ آمُت/}} ہَفتہٕ",
+          "source": "{{PLURAL:$1|$1 view/|$1 views/|0=No views this }}week",
+          "mpw": 1.4545
+        },
+        {
+          "text": "{{PLURAL:$1|$1 حِصہٕ|0=کانٛہہ تہِ حِصہٕ نہٕ}}",
+          "source": "{{PLURAL:$1|$1 section|$1 sections|0=No sections}} to translate",
+          "mpw": 1.4
+        },
+        {
+          "text": "{{GENDER:|تۄٚہہِ}} تۄٚہہِ چھو سبسکرائب کۄٚرمُت!",
+          "source": "{{GENDER:|You}} have subscribed!",
+          "mpw": 1.8
+        }
+      ],
+      "ocr_excess_noise_symbols": [
+        {
+          "text": "مندرجہٕ ذیل {{PLURAL:$1|صَفہٕ چھُ|$1 صَفہٕ چھِ}} موجوٗد زٲژ مَنٛز۔",
+          "source": "The following {{PLURAL:$1|page is|$1 pages are}} in the current category.",
+          "mpw": 1.2222
+        },
+        {
+          "text": "<strong>یاد تھٲوِو زِ تُہؠ چھِو وُنؠ کین سی ایس ایس نُمٲیِش وُچھان. یہِ چھُنہٕ وُنہٕ شایع کَرنہٕ آمُت!</strong>",
+          "source": "<strong>Remember that you are only previewing your user CSS. It has not yet been published!</strong>",
+          "mpw": 1.1111
+        },
+        {
+          "text": "تَنازٕ اؠڑِٹ: $1",
+          "source": "Edit conflict: $1",
+          "mpw": 2.0
+        },
+        {
+          "text": "$3، $2 بَجے پؠٹھ وُچھِو نَوِ تبدیلی",
+          "source": "Show new changes starting from $2, $3",
+          "mpw": 1.0
+        },
+        {
+          "text": "[[User:$1|$1]] صٲرفَس آو بُلاک ہَٹٲونہٕ.",
+          "source": "[[User:$1|{{GENDER:$1|$1}}]] has been unblocked.",
+          "mpw": 1.5
+        }
+      ],
+      "source_markup_or_url": [
+        {
+          "text": "مندرجہٕ ذیل {{PLURAL:$1|صَفہٕ چھُ|$1 صَفہٕ چھِ}} موجوٗد زٲژ مَنٛز۔",
+          "source": "The following {{PLURAL:$1|page is|$1 pages are}} in the current category.",
+          "mpw": 1.2222
+        },
+        {
+          "text": "<strong>یاد تھٲوِو زِ تُہؠ چھِو وُنؠ کین سی ایس ایس نُمٲیِش وُچھان. یہِ چھُنہٕ وُنہٕ شایع کَرنہٕ آمُت!</strong>",
+          "source": "<strong>Remember that you are only previewing your user CSS. It has not yet been published!</strong>",
+          "mpw": 1.1111
+        },
+        {
+          "text": "[[User:$1|$1]] صٲرفَس آو بُلاک ہَٹٲونہٕ.",
+          "source": "[[User:$1|{{GENDER:$1|$1}}]] has been unblocked.",
+          "mpw": 1.5
+        },
+        {
+          "text": "{{PLURAL:$1|$1 لٹہٕ وُچھنہٕ آمُت/|0=کُنہِ لَٹہِ تہِ چھُ نہٕ وُچھنہٕ آمُت/}} ہَفتہٕ",
+          "source": "{{PLURAL:$1|$1 view/|$1 views/|0=No views this }}week",
+          "mpw": 1.4545
+        },
+        {
+          "text": "{{PLURAL:$1|$1 حِصہٕ|0=کانٛہہ تہِ حِصہٕ نہٕ}}",
+          "source": "{{PLURAL:$1|$1 section|$1 sections|0=No sections}} to translate",
+          "mpw": 1.4
+        }
+      ],
+      "ocr_oversized_glued_token": [
+        {
+          "text": "اَتھ مَنٛز چھُ تَلاش اِنجن \"<a href='https://en.wikipedia.org/wiki/Web_crawler'>web crawlers\" شٲمِل</a> یِم تَلاش نٔتیٖجہٕ بہتر بناونہٕ خٲطر",
+          "source": "includes search engine \"<a href='https://en.wikipedia.org/wiki/Web_crawler'>web crawlers</a>\" like G",
+          "mpw": 1.1081
+        }
+      ],
+      "truncated_target_length_ratio": [
+        {
+          "text": "اؠکسرے ٹیٖوب چھُ اَکھ ٹیٖوب یُس بِجلی چھُ اؠکسرے زٕژَن مَنٛز تَبدیٖل کَران. یہِ چھُ عام طور ریڈیوگرٛافی مَنٛز اِستِمال سَپدان.",
+          "source": "An X-ray tube is a vacuum tube that converts electrical input power into X-rays.[1] The availability",
+          "mpw": 1.1429
+        },
+        {
+          "text": "1606 ⁇ پیئر کورنیل، فرانسیٖسی ڈرامہ نگار تہٕ پروڈیوسر (م.",
+          "source": "1606 – Pierre Corneille, French playwright and producer (d. 1684)[1] 1622 – Claude-Jean Allouez, Fre",
+          "mpw": 0.25
+        },
+        {
+          "text": "پونٛز چھِ اکھ عام ناو یس انفراریڈر سمیفارمزک زیادٕ تر ممالیہ جانورن ہنٛد حوالہٕ دتھ، یتھ سمیئنز تہٕ چھِ ونان۔",
+          "source": "Monkey is a common name that may refer to most mammals of the infraorder Simiiformes, also known as ",
+          "mpw": 0.35
+        },
+        {
+          "text": "مَدورائی چھ جنوبی تامل ناڈوک اکھ اہم صنعتی تہٕ تعلیمی مرکز۔ شہر چھ مختلف آٹوموبائل، ربڑ کیمیکل تہٕ گرینائٹ مینوفیکچرنگ صنعتن ہنٛد گرٕ۔[1]",
+          "source": "Madurai is an important industrial and educational hub in South Tamil Nadu. The city is home to vari",
+          "mpw": 0.2174
+        },
+        {
+          "text": "رَتی (سنسکرِت :रति، رَتی) چھےٚ لول، جِسمٲنی خواہش، حَوَس، جزبہٕ تہٕ جِنسی لذتٕچ ہؠندؠ دیوی۔[1][2][3][4]",
+          "source": "Rati (Sanskrit: रति, Rati) is the Hindu goddess of love, carnal desire, lust, passion, and sexual pl",
+          "mpw": 0.9333
+        }
+      ],
+      "severe_missing_diacritics": [
+        {
+          "text": "وقتک اشتراک کرن وول آپریٹنگ سسٹم چھ نظام کس موثر استمال خٲطرٕ کامؠن ہنٛد شیڈول بناوان۔",
+          "source": "Time-sharing operating systems schedule tasks for efficient use of the system and may also include a",
+          "mpw": 0.25
+        },
+        {
+          "text": "1606 ⁇ پیئر کورنیل، فرانسیٖسی ڈرامہ نگار تہٕ پروڈیوسر (م.",
+          "source": "1606 – Pierre Corneille, French playwright and producer (d. 1684)[1] 1622 – Claude-Jean Allouez, Fre",
+          "mpw": 0.25
+        },
+        {
+          "text": "سید جلال الدین عُمری (1935 - 26 اگست 2022) اوس اکھ اسلامی سکالر تہٕ لکھٲر۔[1][2] سہ اوس 2007 پٮ۪ٹھٕ 2019 تام جماعت اسلامی ہندک امیر۔",
+          "source": "Syed Jalaluddin Umri (1935 – 26 August 2022) was an Islamic scholar and writer.[1][2] He was the Ami",
+          "mpw": 0.2632
+        },
+        {
+          "text": "اسیر اوس جامع مفتاح اللوم مدرسہٕ ایہ اللوم تہٕ مدرسہٕ شاہی ہنٛد سابق طالب علم۔ تمہ کٕر ریوری تالاب وارانسی کس مدرسا جامعیا اسلامیاہس منز اسل",
+          "source": "Asīr was an alumnus of Jamia Miftahul Uloom, Madrassa Ehya-ul-Uloom and the Madrasa Shahi. He taught",
+          "mpw": 0.2951
+        },
+        {
+          "text": "اکھ مثال چھ سکریچ ۳ ایکسٹینشن پیجٕچ۔",
+          "source": "An example of the Scratch 3 Extensions Page.",
+          "mpw": 0.1667
+        }
+      ],
+      "urdu_specific_chars": [
+        {
+          "text": "مُنیٖر سرہدی زاے ۱۹۳۱ مٕنٛز پِشاور خیبر پکھتوں خاں. یمہٕ ٲسی اصل پٲٹھی سارِنٛدا وایان پنٔنِس مٲلس ماجہِ ہِنٛدس ونٔنَس پؠٹھ لوگ یمو واین سِٹر",
+          "source": "He was primarily playing the sarinda despite his parents wishing him to play a non-bowed string inst",
+          "mpw": 0.881
+        },
+        {
+          "text": "کِشتواڑی یا کَشتواڑی چھ اکھ شمٲلی ہند - آریان زبان یمیک تعلق چھ کشمیری زبان سۭتۍ یتھ منٛز ہمسایہ مغربی پہاڑی قسمن ہنٛد مضبوط اثر و رسوخ چھ ی",
+          "source": "Kishtwari or Kashtwari is a northern Indo-Aryan language closely related to the Kashmiri language, w",
+          "mpw": 0.234
+        },
+        {
+          "text": "محمد صالح تھتھوی (1074 ھ/1663-64 AD) مغل دھاتکھار، ، فلکیات دان، جیومیٹر تہٲرۍاریگٲسۍ وس مغل بادشاہ شاہ جہاں تہٕ سندھ کس مغل نوابن مرزا غازی",
+          "source": "Muhammad Saleh Thattvi (1074 AH/1663–64 AD), Mughal metallurgist, astronomer, geometer and craftsman",
+          "mpw": 0.5
+        },
+        {
+          "text": "ادا جعفری گُزرییہِ 12 مارٕچ 2015 شامَس کراچی کِس أکِس ہسپتالَس منٛز ییٚتہِ تٔمِس عیلاج اوس یِوان کرنہٕ، 90 ؤری وٲنٛسہِ منٛز۔[1][2][3] پاکستا",
+          "source": "Ada Jafarey died in the evening of 12 March 2015 in a hospital in Karachi where she was being treate",
+          "mpw": 0.72
+        },
+        {
+          "text": "اریپل چھ جموں و کشمیر کس ہندوستٲنی حصہٕ کس ترٛال علاقس منٛز اکھ ذیلی تحصیل۔ یہ چھ ضلعہٕ پلواما ہکہ ٲٹھ تحصیلن منٛز اکھ، [1] تہٕ یہ آو تمہ وز",
+          "source": "Aripal is a subtehsil in the Tral area of Indian part of Jammu and Kashmir. It is one of the eight t",
+          "mpw": 0.3704
+        }
+      ],
+      "ocr_repeated_char_run": [
+        {
+          "text": "کِشتواڑی یا کَشتواڑی چھ اکھ شمٲلی ہند - آریان زبان یمیک تعلق چھ کشمیری زبان سۭتۍ یتھ منٛز ہمسایہ مغربی پہاڑی قسمن ہنٛد مضبوط اثر و رسوخ چھ ی",
+          "source": "Kishtwari or Kashtwari is a northern Indo-Aryan language closely related to the Kashmiri language, w",
+          "mpw": 0.234
+        },
+        {
+          "text": "صفہ و مروہ (عربی: صورۃ) :::: ہہہہہہہہہالسفع ولماروا، رومنٛز: : Ash-safā وال-مارواااا چھ زٕ لکٹہ پہاڑ، یم بالترتیب بھڑس ابوٗ قُبیس تہٕ قیقان ",
+          "source": "Safa and Marwa (Arabic: ٱلصَّفَا وَٱلْمَرْوَة‎, romanized: Aṣ-Ṣafā wal-Marwah) are two small hills, ",
+          "mpw": 0.5294
+        }
+      ],
+      "urdu_function_word_drift": [
+        {
+          "text": "یونیسو، کپواڑاہس منٛز منعقد میگا ہیلتھ میلہ کے این ایس کشمیر ڈاٹ کام جے اینڈ کے ہند 9 خواہش مندن کر یو پی ایس سی امتحانات اہل۔ سی ایچ سی راج",
+          "source": "Mega Health Mela held at Unisoo, Kupwara KNS 9 aspirants from J&K qualify UPSC exams CHC Rajpora Shi",
+          "mpw": 0.1406
+        },
+        {
+          "text": "دلٕچ تال ہٕنٛز خرابی، یَتھ پٲٹھؠ ایٹریل فائبرلیشن اور وینٹریکلر ٹیکی کارڈیا [1][2] ناکٲفی دلچن رگن منٛز خوٗنُک بہاؤ، یَتھ منٛز مایوکارڈیل اس",
+          "source": "Cardiac rhythm disturbances, such as atrial fibrillation[6] and ventricular tachycardia;[7] Inadequa",
+          "mpw": 0.52
+        }
+      ],
+      "devanagari_leakage": [
+        {
+          "text": "آدھار (ہندی: آدھار، لفظی طور پٲٹھؠ 'بیس، فاؤنڈیشن' بعض اوقات غیر رسمی طور پٲٹھؠ یو آئی ڈی اے آئی آئی ڈی یا یو آئی ڈی ए آئی نمبر تہ وننہٕ چھ ",
+          "source": "Aadhaar (Hindi: आधार, lit. 'base, foundation'; sometimes informally called UIDAI ID or UIDAI Number)",
+          "mpw": 0.2656
+        },
+        {
+          "text": "ٹِک ٹاک یمیوک مین ہم منصب ڈوین چھ (چینی:اوٹ ھن پنین: Dàuyīnʼ आक्ष. 'شیکنگ ساؤنڈ') چھِ اکھ مختصر شکلہ ہنز ویڈیو ہوسٹنگ سروس یمچ ملکیت چینی ان",
+          "source": "TikTok, whose mainland Chinese counterpart is Douyin[1] (Chinese: 抖音; pinyin: Dǒuyīn; lit. 'Shaking ",
+          "mpw": 0.3158
+        },
+        {
+          "text": "شِو ( سنسکرت:शिव) چھِ ہندومت مذہبٕک اہم دیوتا منٛز اکھ۔[1] سہ چھ شِو متس منٛز اعلیٰ شخص، یس ہندومتس اندر اہم روایاتن منٛز اکھ چھ۔",
+          "source": "Shiva (/ˈʃɪvə/; Sanskrit: शिव, lit. 'The Auspicious One', IAST: Śiva [ɕɪʋɐ]), also known as Mahadeva",
+          "mpw": 0.3333
+        },
+        {
+          "text": "رَتی (سنسکرِت :रति، رَتی) چھےٚ لول، جِسمٲنی خواہش، حَوَس، جزبہٕ تہٕ جِنسی لذتٕچ ہؠندؠ دیوی۔[1][2][3][4]",
+          "source": "Rati (Sanskrit: रति, Rati) is the Hindu goddess of love, carnal desire, lust, passion, and sexual pl",
+          "mpw": 0.9333
+        }
+      ],
+      "foreign_script_leakage": [
+        {
+          "text": "سونٛگ کانٛگ (کورین:송강 ) (پیدائش 23 اپریل 1994) چھِ اکھ جنوٗبی کوریائی اداکار۔ ٹیلی ویٖژن سیریٖز منٛز چھ تہند قٲبل ذکر مرکزی کردارن منٛز لَو ",
+          "source": "Song Kang (Korean: 송강; born April 23, 1994) is a South Korean actor. His notable lead roles in telev",
+          "mpw": 0.5
+        },
+        {
+          "text": "سیٛودیمُن ضِلہٕ چھ (کورین :서대문구 ) سیول جنوبی کوریا کہ 25 ہن ضلعہٕ منٛز اکھ۔ ایمچ آبٲدی چھ 313,814 (2010) تہٕ جُغرافیائی عَلاقہٕ چھ km2 (6,8 ",
+          "source": "Seodaemun District (Korean: 서대문구; RR: Seodaemun-gu) is one of the 25 districts of Seoul, South Korea",
+          "mpw": 0.5357
+        },
+        {
+          "text": "صومالی (/səˈmɑːli, soʊ-/ sə-MAH-lee, soh- لاطینی رسم الخط: Af Soomaali: аf ; Osmanya: янть яналь [af soːmaːli]] چھ اکھ افرو ایشیائی زَبان یۄ",
+          "source": "Somali (/səˈmɑːli, soʊ-/ sə-MAH-lee, soh-;[4][1] Latin script: Af Soomaali; Wadaad: اف صومالِ‎; Osma",
+          "mpw": 0.4257
+        }
+      ]
+    }
+  },
+  {
+    "name": "training-data/opus-sentence-review/approved-pairs.jsonl",
+    "mode": "parallel",
+    "total": 4208,
+    "passed": 1923,
+    "passed_unique": 1917,
+    "pass_rate_pct": 45.7,
+    "tiers": {
+      "gold": 699,
+      "cpt_only": 477,
+      "silver": 1224,
+      "reject": 1808
+    },
+    "duplicates_among_passed": {
+      "skeletal": 6
+    },
+    "avg_marks_per_word": 0.6076,
+    "mean_row_marks_per_word": 0.6426,
+    "arabic_words": 90035,
+    "rejection_reasons": {
+      "ocr_excess_noise_symbols": 1171,
+      "severe_missing_diacritics": 470,
+      "urdu_specific_chars": 318,
+      "foreign_script_leakage": 42,
+      "zero_diacritics": 27,
+      "low_arabic_script_share": 23,
+      "devanagari_leakage": 15,
+      "urdu_function_word_drift": 6,
+      "ocr_repeated_char_run": 4,
+      "source_markup_or_url": 3,
+      "identical_source_and_target": 3,
+      "invalid_do_chashmi_heh": 2,
+      "truncated_target_length_ratio": 2,
+      "ocr_repeated_word_loop": 1,
+      "bloated_target_length_ratio": 1,
+      "other_indic_leakage": 1
+    },
+    "warning_counts": {
+      "low_diacritics_cpt_only": 832,
+      "Unexpected loss of combining mark(s)": 177,
+      "ocr_glued_script_or_digit_in_word": 88,
+      "ocr_orphaned_combining_mark": 56,
+      "possible_urdu_word": 54,
+      "invalid_standalone_ھ": 14,
+      "normalized_arabic_kaf_ك": 14,
+      "normalized_arabic_yeh_ي": 12,
+      "normalized_urdu_yeh_hamza_ۓ": 8
+    },
+    "sample_rejections": {
+      "ocr_excess_noise_symbols": [
+        {
+          "text": "اگر تُہؠ اکھ گُمنام صٲرِف چھِو تہٕ محسوٗس کران چھِو زِ غٲر متعلقہٕ تبصِرٕ چھِ تۄہہِ کُن ہدایت کرنہٕ آمٕتؠ، مہربٲنی کٔرِتھ کٔرِو [[Special:Cr",
+          "source": "If you are an anonymous user and feel that irrelevant comments have been directed at you, please [[S",
+          "mpw": 1.0909
+        },
+        {
+          "text": "[[Special:MyContributions|شَرکژ صَفہٕ]] پؠٹھ کٔرِو تَرجَمہٕ شروٗع، تہٕ تِم کٔرِو پننِس لڈہہِ لوڈ ایڈیٹر سٟتؠ اؠڈِٹ یُس خاص طور تَرجَمہٕ خٲطر",
+          "source": "Start translations from [[Special:MyContributions|your contributions page]], and edit them with our ",
+          "mpw": 1.2917
+        },
+        {
+          "text": "لیمینار بہاؤ چھ حقیقی لومینس منٛز موجود (بند تیر تہٕ ہیلیکل بہاؤ چھ غلط لومینس (اوپن تیر) منٛز موجود۔[2]",
+          "source": "Laminar flow is present in the true lumen (closed arrow) and helical flow is present in the false lu",
+          "mpw": 0.2632
+        },
+        {
+          "text": "تشخیص خٲطرٕ 4DCT ہنز منفی خصوصیات منٛز چھِ بڑی تہٕ پیچیدٕ ڈیٹا سیٹس تہٕ مریضس منٛز بڑھن وٲل تابکاری ہنز خوراک شٲمل۔[1]",
+          "source": "Downsides of 4DCT for diagnostic purposes include large and complex datasets, and increased radiatio",
+          "mpw": 0.4762
+        },
+        {
+          "text": "اتھ منز چھُ بدرواہی، سرازی تہ گجر بوئل چھِ شامل.[1][2][3]",
+          "source": "It is known for publishing news in lesser-known languages, including Sarazi, Bhaderwahi and Gojri.[5",
+          "mpw": 0.2
+        }
+      ],
+      "ocr_repeated_char_run": [
+        {
+          "text": "حَوالہٕ چھُ تَیار گَژھان....",
+          "source": "Generating a reference for you...",
+          "mpw": 1.25
+        },
+        {
+          "text": "تمہ سند بوبببب اوس محمد نقی اکھ مقٲمی مٲلک یٗس ایگروشٹی پرگنہ کس تالٗق نمبر 70 ہس پیٹھ اوس۔[1] چودھری سٕنٛد آبٲئی بنیاد کِس بارس منٛز چھ بیا",
+          "source": "70 of Egaroshati pargana.[1] Accounts are contradictory regarding Choudhury's ancestral origins.",
+          "mpw": 0.3214
+        },
+        {
+          "text": "چینی: Čiiii) : ¥ ¥ ′′ پنین: Hànyúiii لٹہٕ '' یا Čiín '¥ Zhōngwén' 'زبانن ہنٚز اکھ گروپ چھ یس مقٲمی طور پٲٹھؠ نسلی ہان چیٖنی اکثریتس سٔتۍ تہٕ",
+          "source": "'Han language' or 中文; Zhōngwén; 'Chinese writing') is a group of languages[lower-alpha 4] spoken nat",
+          "mpw": 0.4828
+        },
+        {
+          "text": "دی ڈبلیو بی کس ڈاسنز کریکس (1998–2003) منٛز ڈاسن لیری سٕنٛز تصویر کشی خٲطرٕ زاننہٕ یِوان، تٔمۍ کوٚر اپارٹمنٹ 23 (2012–2013) منٛز کلٹ اے بی س",
+          "source": "Known for his portrayal of Dawson Leery on The WB's Dawson's Creek (1998–2003), he also played a fic",
+          "mpw": 0.4154
+        }
+      ],
+      "urdu_function_word_drift": [
+        {
+          "text": "مدد کرنہٕ باپتھ شُکریہ!",
+          "source": "Thanks for helping!",
+          "mpw": 0.5
+        },
+        {
+          "text": "جے کے سی اے چھ جے اینڈ کے رجسٹرار آف سوسائٹیزس منٛز رجسٹرڈ۔",
+          "source": "JKCA is registered with J&K Registrar of Societies.",
+          "mpw": 0.0769
+        },
+        {
+          "text": "جموں و کشمیٖر اپنی پارٹی یا جۆم تہٕ کٔشیٖر پنٕن پارٹی (جے کے اے پی) چھ اکھ سیٲسی جماعت یوٚس مارچ 2020 ہس منٛز اِلتلاف بخشین قٲیم کٔر۔",
+          "source": "Jammu and Kashmir Apni Party (JKAP) is a political party established in March 2020 by Altaf Bukhari.",
+          "mpw": 0.4444
+        },
+        {
+          "text": "2016 ہس منٛز کٔر خانن بلائنڈ لو سۭتۍ پنٛنہ فلمی شروعات۔[2][3][4]مجھے خدا پے یاقیں ہے (2021)",
+          "source": "In 2016, Khan made her film debut with Blind Love.[2][3][4]Mujhe Khuda Pay Yaqeen Hai (2021).",
+          "mpw": 0.2667
+        },
+        {
+          "text": "مایکروسافٹ سِوِئفٹ کی چھُ اکھ ورچوئل کی بورڈ ایپ یُس اصلی ٹچ ٹایپ طرفہٕ اینڈرویِڈ تہٕ آی او ایس ڈیوایسَن خٲطرٕ تیار چھُ کوٚرمُت۔",
+          "source": "Microsoft SwiftKey is a virtual keyboard app originally developed by TouchType for Android and iOS d",
+          "mpw": 0.5417
+        }
+      ],
+      "urdu_specific_chars": [
+        {
+          "text": "سورٕس صَفہٕ آسہِ نُمایاں طورس پؠٹھ تبدیٖل گومُت، تہٕ تۄہیہ ہیٚکِو یژِھتھ ترجُمہٕ دۆبارٕ شۆروٗع کرُن۔",
+          "source": "The source page may have changed significantly, and you may want to restart the translation.",
+          "mpw": 1.25
+        },
+        {
+          "text": "کھاگیٚن مہَانتا زایہِ کالِٹا زٲژ ہرنٛدراناتھ تہٕ مہَانتا تہٕ لکسمیپریا دیوی ہَس ناگاؤں، آسامس مٕنٛز.",
+          "source": "Khagen Mahanta was born to Kalita caste Harendra Nath Mahanta and Laxmipriya Devi in Nagaon, Assam.",
+          "mpw": 0.8667
+        },
+        {
+          "text": "جَنٛڑٕ آو 24 ستمبر 1975 منٛز آزاد جموں و کشمیر سٹیٹ فلیگ آرڈیننس کہ ذریعہٕ اَپناونہٕ، یُس بٲنی صدر سردار محمد ابراہیم خانن مَنظوٗر کوٚر۔یہٕ ",
+          "source": "The flag was adopted on 24 September 1975 via the Azad Jammu and Kashmir State Flag Ordinance, passe",
+          "mpw": 0.6176
+        },
+        {
+          "text": "أمی چھےٚ شِرکَتھ کٕرمٕژ موٗسیقی خٲطرٕ ۱۹۷۹ فلم ماں بھوٗمی باپتھ.",
+          "source": "She contributed music for the 1979 film Maa Bhoomi.",
+          "mpw": 1.0
+        },
+        {
+          "text": "ماضی منٛز، ڈوڈہ اوس سارازی آبادی ہنٛدس ذریعہٕ زیادٕ تر آباد آمُت، گوٚو کشمیر تہٕ باقی آس پاسک علاقن سۭتۍ لوکن یہاں آباد گژھن شروع۔[1][2] تمن",
+          "source": "In the past, Doda was largely inhabited by a Sarazi population before people started settling here f",
+          "mpw": 0.4444
+        }
+      ],
+      "severe_missing_diacritics": [
+        {
+          "text": "وسیع پیمانس پیٹھ زیر نمونہٕ آیسوٹروپک پروجیکشن ری کنسٹرکشن (VIPR) فیز کنٹریسٹچ (پی سی) ایم آر آئی سیکوینس 56 وہر مردچ سیلیاک شریان (اوپری) ت",
+          "source": "Vastly undersampled Isotropic Projection Reconstruction (VIPR) of a Phase Contrast (PC) MRI sequence",
+          "mpw": 0.1333
+        },
+        {
+          "text": "لیمینار بہاؤ چھ حقیقی لومینس منٛز موجود (بند تیر تہٕ ہیلیکل بہاؤ چھ غلط لومینس (اوپن تیر) منٛز موجود۔[2]",
+          "source": "Laminar flow is present in the true lumen (closed arrow) and helical flow is present in the false lu",
+          "mpw": 0.2632
+        },
+        {
+          "text": "یم طریقہٕ چھ T1 T2 کہ فرقس تہٕ ووکسیل کہ مختلف ٹشوزن ہند کیمیاوی شفٹس پیٹھ مبنی۔",
+          "source": "These methods are based on the differences of T1, T2 and chemical shift of the different tissues of ",
+          "mpw": 0.1333
+        },
+        {
+          "text": "مالرکوٹلا اوس 1657 پیٹھہٕ 20 اگست 1948 تام اکھ شہزادی ریاست ییلہٕ یہٕ پٹیالہ تہٕ مشرقی پنجاب ریاستن ہند اتحادک حصہٕ بنیو۔",
+          "source": "Malerkotla was a princely state from 1657 until 20 August 1948 when it became a part of Patiala and ",
+          "mpw": 0.2632
+        },
+        {
+          "text": "جھیلچ خَجَر چھ موسمٲتی طور 30 پیٹھ 189 مربع کلومیٹر تام مختلف آسان۔",
+          "source": "The lake's size varies seasonally from 30 to 189 square kilometres.",
+          "mpw": 0.2727
+        }
+      ],
+      "low_arabic_script_share": [
+        {
+          "text": "of Sajdahs کانٛہہ تہِ نہٕ Opening muqaṭṭaʻāt الف لام را (الر) ← سوٗرَے یوسف سوٗرَے یونس →",
+          "source": "of Sajdahs none Opening muqaṭṭaʻāt ʾAlif Lām Rā الر ← Quran 10 Quran 12 →",
+          "mpw": 0.6364
+        },
+        {
+          "text": "جیفری چوسر (/ˈtʃɑːsər/c.",
+          "source": "Geoffrey Chaucer (/ˈtʃɔːsər/; c.",
+          "mpw": 0.0
+        },
+        {
+          "text": "فَیلیسِیا رشاد(/fɪˈliːʃə rəˈʃɑːd/fih-li-shə rə-shahad) (نیے ایرس-ایلن، پیدٲیش جون 19، 1948) چھےٚ اکھ امریکی اداکأر۔",
+          "source": "Phylicia Rashad (/fɪˈliːʃə rəˈʃɑːd/ fih-li-shə rə-shahd) (née Ayers-Allen; born June 19, 1948) is an",
+          "mpw": 0.4167
+        },
+        {
+          "text": "ایما شارلٹ ڈویر واٹسن Emma Charlotte Duerre) Watson) (پیدائش 15 اپریل 1990) چھےٚ اکھ انگریز اداکٲر۔",
+          "source": "Emma Charlotte Duerre Watson (born 15 April 1990) is an English actress.",
+          "mpw": 0.2
+        },
+        {
+          "text": "ایشین کُکِل (Eudynamys scolopaceus) چھ کوک آرڈر۔",
+          "source": "It forms a superspecies with the closely related black-billed koels, and Pacific koels which are som",
+          "mpw": 0.4
+        }
+      ],
+      "invalid_do_chashmi_heh": [
+        {
+          "text": "وینوگرافی (یتھ فھلبوگرافی یا اَسینڈینگ فھلبوگرافی تہٕ ونان چھِ) چھُ اکھ طریٖقہٕ کار یَےھ منٛز أڈجَن ہٕنٛز وَس نخس یا رگن منٛز اکھ خاص قٕسمُک",
+          "source": "Venography (also called phlebography or ascending phlebography) is a procedure in which an X-ray of ",
+          "mpw": 0.7297
+        },
+        {
+          "text": "1617) (963 ھ-1027 ھ) اوس اکھ کٲشُر صوٗفی شٲیِر۔[1] سُہ چھ پننس قلمی ناو \"حَبہٕ\" سٕتۍ زاننہٕ یوان۔",
+          "source": "1617) (963 AH - 1027 AH) was a Kashmiri Sufi poet.[1] He is known by his pen name \"Hubbi\".",
+          "mpw": 0.6875
+        }
+      ],
+      "zero_diacritics": [
+        {
+          "text": "برطانیہ اوس 1 جنوری 1973 پیٹھ یورپی یونینک رکن ۔",
+          "source": "Following Brexit, EU law and the Court of Justice of the European Union no longer have primacy over ",
+          "mpw": 0.0
+        },
+        {
+          "text": "لالا - او - گل نقش و ضحکۃ خائر المجالیس",
+          "source": "Laal-o-Gul Naqsh-e-Dawam Khayr al-Majalis",
+          "mpw": 0.0
+        },
+        {
+          "text": "سہ چھ وادی کشمیرک اکھ اسلامی مذہبی عالم تہ۔",
+          "source": "He is also an Islamic religious cleric of Kashmir Valley.",
+          "mpw": 0.0
+        },
+        {
+          "text": "ویکیپیڈیا: یونیفائیڈ لاگ ان وچھو۔",
+          "source": "See Wikipedia:Unified login.",
+          "mpw": 0.0
+        },
+        {
+          "text": "سٹریٹا چھ اکھ نوعک کمپلیکس۔[1]",
+          "source": "striata is a species complex.[1]",
+          "mpw": 0.0
+        }
+      ],
+      "source_markup_or_url": [
+        {
+          "text": "أکس ویکسیلس منز اوسط لینیر کمزوری کوفیشینٹ سْیت μ ، تَمِہ کِنۍ چُھ متعلقہ HU ویلیو دِنہٕ آمُت:",
+          "source": "In a voxel with average linear attenuation coefficient μ {\\displaystyle \\mu } , the corresponding HU",
+          "mpw": 0.5625
+        },
+        {
+          "text": "فورئیر ٹرانسفارم چھ اکھ تجزیٲتی عمل، یۄس پیچیدٕ قدرٕچ فنکشن چھ سڑاوان امکہ اجزاءچ تعدد تہٕ یمن ہنٛد طول و عرضس منٛز۔",
+          "source": "The Fourier transform is an analysis process, decomposing a complex-valued function f ( x ) {\\displa",
+          "mpw": 0.3182
+        },
+        {
+          "text": "الٹہٕ عمل چھ ترکیب، یۄس دوبارٕ چھ پیچیدٕ قدرٕچ فنکشن بَناون۔",
+          "source": "The inverse process is synthesis, which recreates f ( x ) {\\displaystyle \\textstyle f(x)} from its t",
+          "mpw": 0.5455
+        }
+      ],
+      "truncated_target_length_ratio": [
+        {
+          "text": "ٹورنامنٹ زیننہٕ سٟتؠ اختتام ۔[1]",
+          "source": "It started on 5 October and concluded on 19 November 2023, with Australia winning the tournament.[1]",
+          "mpw": 0.75
+        },
+        {
+          "text": "سوڈان چُھ دُنیاہُک دٔہِم سارِوٕے کھۄتہٕ بوٚڑ مُلک۔",
+          "source": "It was the largest country by area in Africa and the Arab League until the secession of South Sudan ",
+          "mpw": 1.375
+        }
+      ],
+      "foreign_script_leakage": [
+        {
+          "text": "اصلی خوبصوٗرتی (: Корен) چھ اکھ جنوبی کوریائی ٹیلی ویژن سیریز یتھ منٛز مون گا-ینگ چھا این ووٗ، ہوانگ ان-یوپ، تہٕ پارک یو-نا چھِ۔",
+          "source": "True Beauty (Korean: 여신강림) is a South Korean television series starring Moon Ga-young, Cha Eun-woo, ",
+          "mpw": 0.2
+        },
+        {
+          "text": "موٗن گا یۆنگ (: онгоен) (پیدائش 10 جولائی 1996) چھِ اکھ جرمن نژاد جنوبی کوریائی اداکأر تہٕ ماڈل۔",
+          "source": "Moon Ga-young (Korean: 문가영; born July 10, 1996) is a German-born South Korean actress and model.",
+          "mpw": 0.3571
+        },
+        {
+          "text": "ٹوٹھ گرٕ (: Сите тонтеския) چھِ اکھ جنوبی کوریائی apocalyptic خوژن ایکشن فینٹسی ٹیلی ویژن سیریٖز یتھ منٛز سونٛگ کانٛگ لی جن ووک تہٕ لی سی ین",
+          "source": "Sweet Home (Korean: 스위트홈) is a South Korean apocalyptic horror action fantasy television series star",
+          "mpw": 0.375
+        },
+        {
+          "text": "یہِ چُھ سایکو، مگر یہِ چُھ ٹھیٖک (: Корения тонт оке) چھُ اکھ 2020 جنوٗبی کوریائی ٹیلی ویژن سیریٖز یمۍ جو یونگن چھِ لؠکھمتۍ، یمچ ہدایت کٲری ",
+          "source": "It's Okay to Not Be Okay (Korean: 사이코지만 괜찮아) is a 2020 South Korean television series written by Jo ",
+          "mpw": 0.5
+        },
+        {
+          "text": "گوٚنٛگ جی-چھیٛول (کوریٲیی: 공지철) (پیدٲیش 10 جولایی 1979) ، یُس پنٛنِہ سٹیجک ناو گوٚنٛگ یوٗ (کوریٲئی: 공유) سٕتؠ زیادٕ مشہوٗر چھ، چھِ اکھ جنوٗبی",
+          "source": "Gong Ji-cheol (Korean: 공지철; born July 10, 1979), better known by his stage name Gong Yoo (Korean: 공유",
+          "mpw": 0.8261
+        }
+      ],
+      "devanagari_leakage": [
+        {
+          "text": "رام دیوناگری ( राम) ، ہیٚنٛدؠ افسانہٕ مُطٲبِق اوس رام ہیٚنٛدۍ دیوتا وِشنوٗ سُنٛد سٔتِم اوتار تہٕ اِکشواکو قٔبیٖلہٕ کِس ایودھیا کِس بادشاہ دش",
+          "source": "He is worshipped as the seventh and one of the most popular avatars of Vishnu.[2] In Rama-centric Hi",
+          "mpw": 1.1724
+        },
+        {
+          "text": "ہندی ویکیپیڈیا (ہندی:हिन्दी विकिपीडिया ) چھ وِکیپیٖڈیا ہک ماڈرن سٹینڈرڈ ہندی ایڈیشن۔",
+          "source": "The Hindi Wikipedia (Hindi: हिन्दी विकिपीडिया) is Modern Standard Hindi edition of Wikipedia.",
+          "mpw": 0.2
+        },
+        {
+          "text": "مانڈَلے (/ˌmændəˈleɪ//ˈmændनिट/برمی:مَیانمار چھ ینٛگون پتہٕ میانمارک دۆیم ساروی کھوتہٕ بۆڑ شہر۔",
+          "source": "Mandalay (/ˌmændəˈleɪ/ or /ˈmændəleɪ/; Burmese: မန္တလေး; MLCTS: manta.le: [màndəlé]) is the second-l",
+          "mpw": 0.5833
+        },
+        {
+          "text": "پِشاچ (سنسکرت:पिशाच, piśāca ) چھُ ہندو مذہب منٛز ماز کھؠنہٕ وٲلؠ راکشس، یم ہؠنٛدؠ تہٕ بُدھ مَت افسانس منٛز چِھ لبنہٕ یوان۔",
+          "source": "Pishachas (Sanskrit: पिशाच, piśāca) are flesh-eating demons in Indian religions, appearing in Hindu ",
+          "mpw": 0.8
+        },
+        {
+          "text": "کِرٛشنا یا کِرٛشن (/ˈkrɪʃnə/ سنسکرت: कृष्ण :Kṛṣṇa) [1] سنسکرت: [ˈkr̩ʂɳɐ] چھ ہؠنٛدؠ دَرٕم اکھ اہم دیوتا۔",
+          "source": "Krishna (/ˈkrɪʃnə/;[1] Sanskrit: कृष्ण, IAST: Kṛṣṇa Sanskrit: [ˈkr̩ʂɳɐ] ⓘ) is a major deity in Hindu",
+          "mpw": 0.8182
+        }
+      ],
+      "ocr_repeated_word_loop": [
+        {
+          "text": "مِصباح اُلحق پی پی پی ایس آیی (اردو: مصباح الحقق) (پیدٲیش 28 مئی 1974) چھ اکھ سابق پاکستٲنؠ کرٚکیٚٹر کوچ تہٕ سابق بین الاقوٲمی کِرکٹر۔",
+          "source": "Misbah-ul-Haq PP SI (Urdu: مصباح الحق ; born 28 May 1974) is a former Pakistani cricket coach and fo",
+          "mpw": 0.4348
+        }
+      ],
+      "identical_source_and_target": [
+        {
+          "text": "'Master Kong'; c.",
+          "source": "'Master Kong'; c.",
+          "mpw": 0.0
+        },
+        {
+          "text": "551 – c.",
+          "source": "551 – c.",
+          "mpw": 0.0
+        },
+        {
+          "text": "1555 – c.",
+          "source": "1555 – c.",
+          "mpw": 0.0
+        }
+      ],
+      "bloated_target_length_ratio": [
+        {
+          "text": "پرٛؠتھ ہفتہٕ اوس جمعہ چہ نماز پتہٕ لُکھ ہنٛدستٲنہ حکمرٲنی خِلاف احتجاج کران ییٚمہ کس نٔتیٖجس منٛز زیادٕ تر وقتہٕ علاقس منٛز کنؠ جنٛگ گژھان ا",
+          "source": "Nowhatta area has eighteen sub-communities Mohalla.",
+          "mpw": 0.6923
+        }
+      ],
+      "other_indic_leakage": [
+        {
+          "text": "لُوسنامسرین اویُن ایرڈین (منگولی: லுவсனனாமсраян оян-ердене) (پیدائش 29 جون 1980) چھ اکھ منگول سِیاسَتھ دان یس 2021 پیٹھ 2025 تام منگولیاہُک ",
+          "source": "Luvsannamsrain Oyun-Erdene (Mongolian: Лувсаннамсрайн Оюун-Эрдэнэ; born 29 June 1980) is a Mongolian",
+          "mpw": 0.3684
+        }
+      ]
+    }
+  },
+  {
+    "name": "training-data/coril/train.tsv",
+    "mode": "parallel",
+    "total": 21103,
+    "passed": 18267,
+    "passed_unique": 18250,
+    "pass_rate_pct": 86.56,
+    "tiers": {
+      "silver": 11861,
+      "gold": 6406,
+      "cpt_only": 1377,
+      "reject": 1459
+    },
+    "duplicates_among_passed": {
+      "skeletal": 5,
+      "near": 3,
+      "exact": 9
+    },
+    "avg_marks_per_word": 0.8148,
+    "mean_row_marks_per_word": 0.8183,
+    "arabic_words": 419528,
+    "rejection_reasons": {
+      "severe_missing_diacritics": 555,
+      "urdu_specific_chars": 437,
+      "zero_diacritics": 346,
+      "low_arabic_script_share": 115,
+      "urdu_function_word_drift": 70,
+      "ocr_excess_noise_symbols": 49,
+      "ocr_repeated_char_run": 26,
+      "identical_source_and_target": 21,
+      "ocr_markup_or_url": 7,
+      "source_markup_or_url": 6,
+      "truncated_target_length_ratio": 6,
+      "ocr_repeated_word_loop": 6,
+      "ocr_punctuation_only": 4
+    },
+    "warning_counts": {
+      "Unexpected loss of combining mark(s)": 5602,
+      "low_diacritics_cpt_only": 1451,
+      "ocr_glued_script_or_digit_in_word": 788,
+      "possible_urdu_word": 427,
+      "ocr_orphaned_combining_mark": 293,
+      "invalid_standalone_ھ": 70,
+      "normalized_urdu_yeh_hamza_ۓ": 32,
+      "normalized_arabic_yeh_ي": 15,
+      "normalized_arabic_kaf_ك": 12,
+      "normalized_arabic_alef_maksura_ى": 5
+    },
+    "sample_rejections": {
+      "severe_missing_diacritics": [
+        {
+          "text": "انتخابی ضابطہ اخلاق یَتھ ماڈل کوڈ آف کنڈکٹ (ایم سی سی) تہٕ ونان چِھ۔",
+          "source": "चुनावी आचार संहिता को आदर्श आचार संहिता ( Model Code of Conduct ,MCC) के रूप में भी जाना जाता है।",
+          "mpw": 0.2143
+        },
+        {
+          "text": "عزت افزٲٮٔی خٲطرٕ آسن مہمان  ڈاکٹر وثیق الرحمن فاروقی جوائنٹ سکریٹری ہندی پرچار سبھا سید حیدر علی انجینئر صدر سوپرب فیڈریشن آف پرائیوٹ اسکول",
+          "source": "विशिष्ट अतिथि डॉ. वसीक़ुर रहमान फ़ारूक़ी संयुक्त सचिव हिंदी प्रचार सभा सैयद हैदर अली इंजीनियर सुपर्ब",
+          "mpw": 0.1707
+        },
+        {
+          "text": "یہودی آباد کار چِھ مذہبی تعطیلاتس دوران مسجد الکاسس کُن گژھان ۔",
+          "source": "यहूदी आबाद कार धार्मिक छुट्टियों के दौरान मस्जिदे अक्सा की ओर रुख करते हैं।",
+          "mpw": 0.1818
+        },
+        {
+          "text": "(۱) ایکسلریٹڈ ایریگیشن بینیفٹس پروگرام (AIBP) (۲) ہر فیلڈس خٲطرٕ آب (HKKP)، فی ڈراپ مور کارپوریشن (فی قطرہ زیادٕ اناج) تہٕ واٹر شیڈ ڈویلپمنٹ",
+          "source": "(ए) त्वरित सिंचाई लाभ कार्यक्रम (एआईबीपी) (बी) हर क्षेत्र जल (एचकेकेपी), प्रति बूंद अधिक कॉर्प (प्रत",
+          "mpw": 0.1905
+        },
+        {
+          "text": "آبی ذخائر بندوبسُک  قومی پروجیکٹ (NAQUM)",
+          "source": "राष्ट्रीय जल जलाशय प्रबंधन परियोजना (NAQUM)",
+          "mpw": 0.2
+        }
+      ],
+      "urdu_function_word_drift": [
+        {
+          "text": "• کیٛا تُہۍ چھِو نٔے خیال وٲلۍ/أنٛدرٕ ہمل؟",
+          "source": "• क्या आप एक अन्वेषक/अंतर्मुखी बहिर्मुखी हैं?",
+          "mpw": 1.25
+        },
+        {
+          "text": "تب خاک کے پردے سے انساں نکلتے ہیں.",
+          "source": "तब ख़ाक के पर्दे से इंसान निकलते हैं",
+          "mpw": 0.0
+        },
+        {
+          "text": "حکُمرٲنی پیٚٹھ ٲسۍ آرے پلی موہن، پروین ریڈی، ستیہ نارائن گوڑ، رویندر ریڈی، مخدوم علی تاج، کے کرشنا، نواب، خواجہ علیم الدین، مولانا ندیم الدی",
+          "source": "पत्र लिखने वालों में आर ए पिल्ली मोहन, परवीन रेड्डी, सत्य नारायन गौड़, रविंद्र रेड्डी, मखदूम अली ताज ",
+          "mpw": 0.125
+        },
+        {
+          "text": "ایم کے دا",
+          "source": "एम ۔के ۔दास",
+          "mpw": 0.0
+        },
+        {
+          "text": "کے ٹی آر خٲطرٕ تیٚلنٛگانہ پبلک سروس کمیشن ، کے سی آر خٲطرٕ کالیشورم پروجیکٹ تہٕ کویتا خٲطرٕ سنگارینی کولریز چھ اے ٹی ایم مشینہٕ بنیمٕتۍ یم و",
+          "source": "केटीआर के लिए तेलंगाना पब्लिक सर्विस कमीशन, केसीआर के लिए कालीश्वरम परियोजना और कविता के लिए संगरिनी",
+          "mpw": 0.4375
+        }
+      ],
+      "urdu_specific_chars": [
+        {
+          "text": "مثالَن تُہہ ہٮ۪کِو لٮ۪کھِت ذِ ۔ '' اَز چُھ تۄہہِ فلاں آنٹی یا انکلَس فون کٔرِتھ سالگرہ مبارک ؤنُن '' ۔",
+          "source": "\"उदाहरण के लिए, आप लिख सकते हैं \"\"आज आपको फ़लां आंटी या अंकल को फ़ोन करके हैप्पी बर्थडे कहना है।\"\"\"",
+          "mpw": 0.8889
+        },
+        {
+          "text": "تب خاک کے پردے سے انساں نکلتے ہیں.",
+          "source": "तब ख़ाक के पर्दे से इंसान निकलते हैं",
+          "mpw": 0.0
+        },
+        {
+          "text": "ضلعہٕ کلکٹرن ووٚن زِ سی آر آیف سکیمہِ تحت چِھ ضلعہٕ میدکس  کُل ۴.۵ کرور روپین ہٕنز منظوری حٲصل گمٕژ یمیُک حلقہ اسمبلی نارائن کھیڑس چِھ کُل ۱",
+          "source": "ज़िला कलक्टर ने बताया कि सीआरआईएफ़ योजना के तहत मेडक ज़िले को कुल 4.5 करोड़ रुपये मिले हैं, जिसमें 1",
+          "mpw": 0.5625
+        },
+        {
+          "text": "یتتھ تام نہٕ کامیٲبی حٲصل سپدِ أسۍ  تھاووجنگ جٲری، پیش قدمی کرو تہٕ کرو حماسکٮ۪ن باقٔی علاقن مںٚز تہِ جنگ۔",
+          "source": "हम तब तक लड़ते रहेंगे जब तक जीत हासिल नहीं हो जाती, आगे बढ़ेंगे और हमास के अन्य क्षेत्रों में लड़ेंग",
+          "mpw": 0.6
+        },
+        {
+          "text": "ٲخٕر کار  پیو  تاپہٕ کرٚایہ منٚز بہوں۔",
+          "source": "अंततः कड़ी धूप में बैठना पड़ा।",
+          "mpw": 0.7143
+        }
+      ],
+      "zero_diacritics": [
+        {
+          "text": "•سروشکشا ابھیان",
+          "source": "• सरुष्काश अभियान",
+          "mpw": 0.0
+        },
+        {
+          "text": "-۲",
+          "source": "-2",
+          "mpw": 0.0
+        },
+        {
+          "text": "کول اتی کرم ۔",
+          "source": "कोल अती करम।",
+          "mpw": 0.0
+        },
+        {
+          "text": "اردو نثر۔",
+          "source": "उर्दू गद्य",
+          "mpw": 0.0
+        },
+        {
+          "text": "۲",
+          "source": "ii۔",
+          "mpw": 0.0
+        }
+      ],
+      "low_arabic_script_share": [
+        {
+          "text": "-۲",
+          "source": "-2",
+          "mpw": 0.0
+        },
+        {
+          "text": "۲",
+          "source": "ii۔",
+          "mpw": 0.0
+        },
+        {
+          "text": "۸",
+          "source": "viii -",
+          "mpw": 0.0
+        },
+        {
+          "text": "Toys (Quality Control) Second 2020 Amendment Order ۔",
+          "source": "खिलौने (गुणवत्ता नियंत्रण) द्वितीय 2020 ,संशोधन आदेश ۔",
+          "mpw": 0.0
+        },
+        {
+          "text": "زیادہ وزن (Overweight)",
+          "source": "अधीक वजन (overweight)",
+          "mpw": 0.0
+        }
+      ],
+      "identical_source_and_target": [
+        {
+          "text": "-۲",
+          "source": "-2",
+          "mpw": 0.0
+        },
+        {
+          "text": "-۶",
+          "source": "-6",
+          "mpw": 0.0
+        },
+        {
+          "text": "(https://egramswaraj.gov.in)",
+          "source": "(https://egramswaraj.gov.in)",
+          "mpw": 0.0
+        },
+        {
+          "text": "۱۸",
+          "source": "18",
+          "mpw": 0.0
+        },
+        {
+          "text": "۵۔",
+          "source": "5۔",
+          "mpw": 0.0
+        }
+      ],
+      "ocr_excess_noise_symbols": [
+        {
+          "text": "تاہم یِہ رپۄرٹ مدِ نظر تھٲوتھ ینٕہ بھولک پور کِس علاقس منز          3+2\\1+1    طرزِ عملس پٮ۪ٹھ مکان بناونٕہ۔",
+          "source": "अतः इस रिपोर्ट के दृष्टिगत भोलकपुर क्षेत्र में 1.1+2/1+3 शैली के मकानों का निर्माण किया जाएगा।",
+          "mpw": 0.5294
+        },
+        {
+          "text": "معزز مقررینن منٛز چِھ  جناب نارائن ریڈی ایڈوکیٹ , محترمہ رتن مالا , شفیق_الرحمن مہاجر , مادھو ریڈی ایڈوکیٹ , انعامالحق سابق چیف انجینئر , مو",
+          "source": "माननीय वक्ताओं में श्री नारायण रेड्डी एडवोकेट, सुश्री रतन माला, शफ़ीक़-उल-रहमान महाजर, माधव रेड्डी ए",
+          "mpw": 0.0732
+        },
+        {
+          "text": "٭A2+FL ۔",
+          "source": "٭A2+FL ۔",
+          "mpw": 0.0
+        },
+        {
+          "text": "* اِنٹیگریٹیڈ ایلمینٹ",
+          "source": "जुड़े हुए तत्व",
+          "mpw": 0.5
+        },
+        {
+          "text": "از ییٚلہِ وزیٖرِ اعظمَن اکھ خۄد انحصٲری ہُنٛد نوٚو جزبہِ پٲدٕ کوٚرمُت چِھ،اسہِ بروٗنٛہہ کنہِ چِھ سوال زِ کیاہ ہندوستان ہیٚکَہ پنٛنٮ۪ن مشکلات",
+          "source": "आज जब प्रधानमंत्री जी ने भारत में आत्मनिर्भरता का नया जज्बा पैदा किया है तो हमारे सामने सवाल है कि क",
+          "mpw": 0.9623
+        }
+      ],
+      "ocr_repeated_char_run": [
+        {
+          "text": "امہ کس نٔتیٖجس منٛز گوٚو ۱۲٠٠٠٠ ٹن فضلٕہ جمع۔",
+          "source": "नतीजतन, 120,000 टन कचरा जमा हो गया था।",
+          "mpw": 0.625
+        },
+        {
+          "text": "امہِ علاوٕ چھُ  دیہی انفرا اسٹرکچر ڈیولپمنٹُک فنڈ  بجٹ ۳٠٠٠٠ کرور روپیو پیٹھ بڑھٲوتھ ۴٠٠٠٠ کرور روپیہ کرنہٕ آمُت۔",
+          "source": "साथ ही ग्रामीण अधोसंरचना विकास कोष का बजट 30,000 करोड़ रुपये से बढ़ाकर 40,000 करोड़ रुपये कर दिया गय",
+          "mpw": 0.4118
+        },
+        {
+          "text": "سرکٲرۍ شعبٔکۍ نینک کرن  ۲٠٠٠٠ کرور  آضٲفی رقم  بنہٕ س منز مدد تہٕ  قرضہٕ باپتھ مطلوٗب رقمہٕ کہِ لہاز  گژھ یہِ مددگار ثٲبتھ۔",
+          "source": "20,000 करोड़ सार्वजनिक क्षेत्र के बैंकों को अतिरिक्त धन प्राप्त करने में मदद करेगा और उधार देने के ल",
+          "mpw": 0.5909
+        },
+        {
+          "text": "بجٹَس منٛز نیشنل ریسرچ فاؤنڈیشن خٲطرٕمجموعی تحقیقی ماحولیٲتی نِظام ، مستحکم کرنہٕ خٲطرٕ تہٕ یو نیورسٹی ہنٛدٕ ذریعہٕ تحقیقہٕ پٮ۪ٹھ توجہ دینہٕ",
+          "source": "समग्र अनुसंधान पारिस्थितिकी तंत्र को मजबूत करने और विश्वविद्यालयों के माध्यम से अनुसंधान पर ध्यान के",
+          "mpw": 0.9286
+        },
+        {
+          "text": "کُل ۵٠٠٠٠ کرۄر روپیٚن ہنٛدیٚن سکیٖمَن ہُند اعلان تہِ آو کرنہٕ۔",
+          "source": "कुल 5000 करोड़ रुपये की योजनाओं की भी घोषणा की गई।",
+          "mpw": 1.0
+        }
+      ],
+      "ocr_markup_or_url": [
+        {
+          "text": "نٔوۍ عوٲمی اؤٹ ریٖچ کامِہ یتھ کٔنۍ  گنگا کو ایسٹ کوئز (www.gangaquest.com) ریفٹنگ ایکسڈیشن، گنگا رن، گنگا اتسو بیترِ ہُنٛد انعقاد پوٗرٕ ؤر",
+          "source": "गंगा ईस्ट क्वेस्ट (www.ngaquest.com), रीफिटिंग अभियान, गंगा रन, गंगा उत्सव आदि जैसी कई नवीन सार्वजनि",
+          "mpw": 0.8246
+        },
+        {
+          "text": "ٲخرس چھُ یہ ونُن ضوٚروٗرۍ زِ انفارمیشن ٹیکنالوجی  بروئے کار أنتھ آو  www.ejalshakti.gov.in پوٹل بناونہٕ۔",
+          "source": "अंत में, यह उल्लेख करना महत्वपूर्ण है कि पोर्टल www.ejalshakti.gov.in सूचना प्रौद्योगिकी का उपयोग कर",
+          "mpw": 0.6429
+        },
+        {
+          "text": "(https://egramswaraj.gov.in)",
+          "source": "(https://egramswaraj.gov.in)",
+          "mpw": 0.0
+        },
+        {
+          "text": "تِمو ووٚن زِ ری کاؤنٛٹنٛگ جبابٕکۍ کاغَزن ہنٛدۍ فوٹو کاپی تہٕ ری ویریفیکیشن تہٕ باقٕے تمام تفصیلاتن خٲطرٕ ہیٚکو بورڈ آف انٹرمیڈیٹ ایجوکیشنٕچ",
+          "source": "इन्होंने बताया कि इंटरमिडिएट शिक्षा बोर्ड की वेबसाइट पर अन्य सभी विवरणों के लिए उत्तर पत्री की फ़ोटो",
+          "mpw": 0.8519
+        },
+        {
+          "text": "اَمہٕ علاوٕ ویب سائیٹ www.osmania.ac.in پٮ۪ٹھ تہٕ ہٮ۪کو ڈاؤن لوڈ کرِتھ۔",
+          "source": "इसके अलावा इसे वेबसाइट www.osmania.ac.in से भी डाउनलोड किया जा सकता है।",
+          "mpw": 0.8
+        }
+      ],
+      "source_markup_or_url": [
+        {
+          "text": "نٔوۍ عوٲمی اؤٹ ریٖچ کامِہ یتھ کٔنۍ  گنگا کو ایسٹ کوئز (www.gangaquest.com) ریفٹنگ ایکسڈیشن، گنگا رن، گنگا اتسو بیترِ ہُنٛد انعقاد پوٗرٕ ؤر",
+          "source": "गंगा ईस्ट क्वेस्ट (www.ngaquest.com), रीफिटिंग अभियान, गंगा रन, गंगा उत्सव आदि जैसी कई नवीन सार्वजनि",
+          "mpw": 0.8246
+        },
+        {
+          "text": "ٲخرس چھُ یہ ونُن ضوٚروٗرۍ زِ انفارمیشن ٹیکنالوجی  بروئے کار أنتھ آو  www.ejalshakti.gov.in پوٹل بناونہٕ۔",
+          "source": "अंत में, यह उल्लेख करना महत्वपूर्ण है कि पोर्टल www.ejalshakti.gov.in सूचना प्रौद्योगिकी का उपयोग कर",
+          "mpw": 0.6429
+        },
+        {
+          "text": "(https://egramswaraj.gov.in)",
+          "source": "(https://egramswaraj.gov.in)",
+          "mpw": 0.0
+        },
+        {
+          "text": "اَمہٕ علاوٕ ویب سائیٹ www.osmania.ac.in پٮ۪ٹھ تہٕ ہٮ۪کو ڈاؤن لوڈ کرِتھ۔",
+          "source": "इसके अलावा इसे वेबसाइट www.osmania.ac.in से भी डाउनलोड किया जा सकता है।",
+          "mpw": 0.8
+        },
+        {
+          "text": "مزید تفصیلاتَن  خٲطرٕ کٔرِو www.nationalunityawards.mha.gov.in ملٲحظہٕ ۔",
+          "source": "अधिक जानकारी के लिए www.nationalunityawards.mha.gov.in पर जाएं।",
+          "mpw": 1.4
+        }
+      ],
+      "truncated_target_length_ratio": [
+        {
+          "text": "أمیٚک بٲقی اثراتو علاوٕ، وبٲٮٔی مرض سۭتۍ چِھ دفٲقی تعلق",
+          "source": "इसके अन्य प्रभावों के बीच, महामारी ने संघीय संबंधों के एक नए चरण की शुरुआत की है, जहां राज्य केंद्र ",
+          "mpw": 0.9
+        },
+        {
+          "text": "اپریل ۲٠۱۱ ء",
+          "source": "6 अप्रैल 2011 को एन आई ए ने मक्का मस्जिद बम धमाका केस से संबंधित एफ आई आर जिस का नंबर 02 है और इस के",
+          "mpw": 0.0
+        },
+        {
+          "text": "ڈاکٹرو چُھ تِمن ہِنٛد تِہ ہنگٲمی آپریشن کوٚرمُت ۔",
+          "source": "डॉक्टरों ने एमरजेंसी ऑपरेशन भी किया। इस बीच, जालंधर में हिंसा भड़कने के बाद भारतीय लेकिन अधिकारियों ",
+          "mpw": 1.0
+        },
+        {
+          "text": "۔",
+          "source": "इसराइल ने हजारों फिलिस्तीनियों को मार डाला है।",
+          "mpw": 0.0
+        },
+        {
+          "text": "پرسنل لابورڈکہِ عاملٕہُک",
+          "source": "पर्सनल लॉ बोर्ड के कर्मचारियों की बैठक लोकसभा द्वारा पारित किए गए नए वक़्फ़ क़ानून की भी समीक्षा करे",
+          "mpw": 1.0
+        }
+      ],
+      "ocr_punctuation_only": [
+        {
+          "text": "“",
+          "source": "''",
+          "mpw": 0.0
+        },
+        {
+          "text": "۔",
+          "source": "इसराइल ने हजारों फिलिस्तीनियों को मार डाला है।",
+          "mpw": 0.0
+        },
+        {
+          "text": "۔",
+          "source": "۔",
+          "mpw": 0.0
+        },
+        {
+          "text": "‘‘۔",
+          "source": "'' ۔",
+          "mpw": 0.0
+        }
+      ],
+      "ocr_repeated_word_loop": [
+        {
+          "text": "تِمن شہرن یِمن منٛز سماٹ سٹی سہوٗلیتن تحت شٲمل کمانٛڈ تہٕ کنٹرٛول مرکز (آئی سی سی سی)  چہِ سہوٗلیتہٕ دستیاب آسہٕ، تِم آیہِ صوٗرتہِ حالٕچ",
+          "source": "जिन शहरों में स्मार्ट सिटी सुविधाओं के तहत एकीकृत कमान और कंट्रोल सेंटर (आईसीसीसी) की सुविधा  उपलब्ध",
+          "mpw": 0.68
+        },
+        {
+          "text": "یلِہ زن سڈکَن ہٕنٛدِس شعبَس منٛز ہٮ۪کِہ نٕہ  پی پی پی ماڈل آسٲنی سان بلڈ آپر یٹ ٹرانسفر ( بی اوٹی ) موڈَ “ بنٲوِیو،چلٲوِیو تٕہ واپس کٔریو“( ",
+          "source": "\"हालांकि सड़क क्षेत्र पीपीपी मॉडल को  आसानी से रक्त संचालित स्थानांतरण (बीओटी) \"\"बिल्ड, रन एंड डिलीव",
+          "mpw": 0.537
+        },
+        {
+          "text": "جی این آٮٔی GNI فی سرمایہِ آمدٔنی (۲٠۱۱ پی پی پی): کم کھۄتہٕ کم چھِ ۱٠٠ ڈالَر تہٕ ذیادٕ کھۄتہٕ کھۄتہٕ قدٕر ۷۵،٠٠٠ ڈالر۔",
+          "source": "जीएनआई  प्रति व्यक्ति आय (2011 पीपीपी): न्यूनतम मूल्य $100 है और अधिकतम मूल्य $75,000 है।",
+          "mpw": 0.6667
+        },
+        {
+          "text": "آل انڈیا انجیٖنٮٔرنگ دٲخلٕہ ٹسٹٕکۍ امتحان  ( اے آئی ای ای ای ) ازٕ گژھن وٲلِہ امتحانُک پرزٕہ چُھ اوسمُت کانپوٗرس منزنوٚن گوٚمُت۔",
+          "source": "उत्तर प्रदेश के कानपुर में आज की ऑल इंडिया इंजीनियरिंग एंट्रेंस टेस्ट (एआईईईई) परीक्षा का पेपर लीक ह",
+          "mpw": 0.8095
+        },
+        {
+          "text": "کسٹمر سینٹر یٹی منٛز چِھ یِہ مشکل زِ منٲسب  پالیسی منٛز سُدہار کرنٕہ سۭتۍ گژھِ پی پی پی ماڈلَس فٲٮٔدٕ واتُن۔۔",
+          "source": "ग्राहक केंद्रितता में चुनौती उचित नीतिगत सुधारों के साथ पीपीपी मॉडल का लाभ उठाना है।",
+          "mpw": 0.6818
+        }
+      ]
+    }
+  },
+  {
+    "name": "training-data/pali-wiki-monolingual.jsonl",
+    "mode": "mono",
+    "total": 933,
+    "passed": 862,
+    "passed_unique": 862,
+    "pass_rate_pct": 92.39,
+    "tiers": {
+      "gold": 683,
+      "silver": 179,
+      "cpt_only": 36,
+      "reject": 35
+    },
+    "duplicates_among_passed": {},
+    "avg_marks_per_word": 1.1497,
+    "mean_row_marks_per_word": 1.1319,
+    "arabic_words": 11264,
+    "rejection_reasons": {
+      "severe_missing_diacritics": 32,
+      "urdu_specific_chars": 13,
+      "ocr_excess_noise_symbols": 3,
+      "devanagari_leakage": 3,
+      "urdu_function_word_drift": 1,
+      "other_indic_leakage": 1,
+      "ocr_repeated_char_run": 1
+    },
+    "warning_counts": {
+      "ocr_orphaned_combining_mark": 25,
+      "low_diacritics_cpt_only": 21,
+      "normalized_arabic_kaf_ك": 13,
+      "ocr_glued_script_or_digit_in_word": 12,
+      "normalized_arabic_alef_maksura_ى": 11,
+      "normalized_arabic_yeh_ي": 10,
+      "invalid_standalone_ھ": 3,
+      "Unexpected loss of combining mark(s)": 2,
+      "possible_urdu_word": 2
+    },
+    "sample_rejections": {
+      "severe_missing_diacritics": [
+        {
+          "text": "یہنزی اطاعت کرنی چھےٚ پرتھ مسلمانس پؠٹھ واجب۔",
+          "source": "",
+          "mpw": 0.25
+        },
+        {
+          "text": "سید جواد نقوی صابن چھےٚ واریاہ کتابہ اردو تہ انگریزی پاٹھی لیشمژ۔",
+          "source": "",
+          "mpw": 0.0833
+        },
+        {
+          "text": "ڈیموکریٹک آزاد پارٹی چھےٚ اَکھ نوی سیاسی جماتھ۔",
+          "source": "",
+          "mpw": 0.25
+        },
+        {
+          "text": "یہِ کتاب چھےٚ غیر مطبوعہ یعنی یہِ کتاب چھینہ از تام شایع سپد مژ۔",
+          "source": "",
+          "mpw": 0.2143
+        },
+        {
+          "text": "یمن چھ اَصٕل عبرانی ناوک عربی ناو۔",
+          "source": "",
+          "mpw": 0.2857
+        }
+      ],
+      "urdu_specific_chars": [
+        {
+          "text": "ایہانہ ڈھلوں چھِ اَکھ ہِندوستٲنؠ اَداکارہ یۄس فِلمَن مَنٛز چھِ کٲم کَران.",
+          "source": "",
+          "mpw": 1.1667
+        },
+        {
+          "text": "\"مقدس انجیل، یتھ مںز شٲمل چھہ پۯون تہٕ نۆو صحیفہ، چھہ خدایہِ سُند الہام، کُنـ̡ اسمٲنـ̡ کتاب، تہٕ عیسٲے زندگـ̡ ہُند معیار\"۔",
+          "source": "",
+          "mpw": 0.4348
+        },
+        {
+          "text": "یہ گژھہِ آغہٕ سٕندِ رحمتہٕ کِس سایس تل خدایہ سٕنز وۅپتھ تہٕ نجات یاد پاونہٕ رٔنگـ̡ تہٕ ینہٕ واجنہِ زندگی مںز پوشٕوٕنہ رحتٕچ آش تھٲوِتھ گزارُ",
+          "source": "",
+          "mpw": 0.7037
+        },
+        {
+          "text": "وِکرمادِتیا تہٕ تمؠ سندؠ جاں نشینو کۄر یَتہِ پر ہُن سٕندؠ برونٛہ راج۔",
+          "source": "",
+          "mpw": 0.9231
+        },
+        {
+          "text": "فاضل میمورل ایواڈ چھِ جموں و کشمیر حکومت امسندس ناوس پؠٹھ دوان۔",
+          "source": "",
+          "mpw": 0.1667
+        }
+      ],
+      "ocr_excess_noise_symbols": [
+        {
+          "text": "أنٛز ( کٲشُر : / ə̃z/ ) چھُ اَکھ وُپھٕ وُن جاناوار۔",
+          "source": "",
+          "mpw": 1.2857
+        },
+        {
+          "text": "وۆژھ (کٲشُر : /wot͡sʰ/ ) چھُ اَکھ جانوَر۔",
+          "source": "",
+          "mpw": 1.2
+        },
+        {
+          "text": "برٛور ( کٲشُر : /broːr/ ) یا بیٛور ( کٲشُر : /bjoːr/ ) چھُ اَکھ وُرٲسؠ جانوَر ۔",
+          "source": "",
+          "mpw": 1.3333
+        }
+      ],
+      "urdu_function_word_drift": [
+        {
+          "text": "ابتدائی تٲلیٖم کٔرٕکھ سیالکوٹہٕ سےٕ مَنٛز حأصل۔",
+          "source": "",
+          "mpw": 1.2857
+        }
+      ],
+      "devanagari_leakage": [
+        {
+          "text": "یہِ کٲشُر‎‎ لَفٕظ چھُ سَنٛسکرِت لَفٕظ ज्ञान (گیٛانٔہ) پؠٹھٕ آمُت۔",
+          "source": "",
+          "mpw": 1.7778
+        },
+        {
+          "text": "یہِ لَفٕظ چھُ سَنٛسکرِت لَفٕظ जाति (جاتِ) پؠٹھ آمُت۔",
+          "source": "",
+          "mpw": 1.5
+        },
+        {
+          "text": "پرَٛبٕدٔر لَفٕظ چھُ سَنٛسکرِت لَفٕظ प्रबदर (پرَٛبَدَرَ) پؠٹھ آمُت تہٕ لَفٕظ گِلآس چھُ فارسی لَفٕظ گیلاس پؠٹھ آمُت.",
+          "source": "",
+          "mpw": 1.6471
+        }
+      ],
+      "other_indic_leakage": [
+        {
+          "text": "راجہٕ رَوی وَرما (مَلیٲلؠ زَبان: രാജാ രവിവർമ്മ؛ 29 اپریل 1747",
+          "source": "",
+          "mpw": 1.0
+        }
+      ],
+      "ocr_repeated_char_run": [
+        {
+          "text": "اَتھ مَنٛز چھِ تقریبن 6666 آیات، 114 سورہ تہٕ 3٠ سپار۔",
+          "source": "",
+          "mpw": 0.625
+        }
+      ]
+    }
+  },
+  {
+    "name": "training-data/indic-wikipedia-kashmiri/articles.jsonl",
+    "mode": "mono",
+    "total": 685,
+    "passed": 574,
+    "passed_unique": 574,
+    "pass_rate_pct": 83.8,
+    "tiers": {
+      "gold": 308,
+      "silver": 266,
+      "cpt_only": 14,
+      "reject": 97
+    },
+    "duplicates_among_passed": {},
+    "avg_marks_per_word": 0.8292,
+    "mean_row_marks_per_word": 1.0087,
+    "arabic_words": 32127,
+    "rejection_reasons": {
+      "urdu_specific_chars": 59,
+      "ocr_excess_noise_symbols": 27,
+      "devanagari_leakage": 6,
+      "severe_missing_diacritics": 5,
+      "ocr_repeated_char_run": 3,
+      "urdu_function_word_drift": 3,
+      "ocr_repeated_word_loop": 3,
+      "foreign_script_leakage": 3,
+      "zero_diacritics": 1,
+      "invalid_do_chashmi_heh": 1
+    },
+    "warning_counts": {
+      "ocr_glued_script_or_digit_in_word": 89,
+      "ocr_orphaned_combining_mark": 44,
+      "low_diacritics_cpt_only": 16,
+      "possible_urdu_word": 12,
+      "Unexpected loss of combining mark(s)": 10,
+      "normalized_arabic_kaf_ك": 8,
+      "normalized_urdu_yeh_hamza_ۓ": 6,
+      "invalid_standalone_ھ": 4,
+      "normalized_arabic_alef_maksura_ى": 2
+    },
+    "sample_rejections": {
+      "severe_missing_diacritics": [
+        {
+          "text": "احمد عبد الرحمن العرفج چھُ اَکھ سعودین.",
+          "source": "",
+          "mpw": 0.2857
+        },
+        {
+          "text": "اہل تشیع یا شیعیت (عربی: شیعة) چھُ اِسلامُک دویم فرقہ۔ یم حضرت علی کرم اللہ تعالی وجہ شریفس گوڈنیک خلیفہ مانان چھےٚ۔ اَمہِ علاوہ چھےٚ شیعہ خ",
+          "source": "",
+          "mpw": 0.2308
+        },
+        {
+          "text": "جموں وکشمیر بینک لمیٹڈ ( جے اینڈ کے بینک ) چھ جموں و کشمیرک اَکھ نیم ریاستی ملکیتہ وول بینک۔ یس 1 اکتوبر 1938 مَنٛز ہری سنگھ نہ ذریہ قٲیِم۔ ",
+          "source": "",
+          "mpw": 0.2955
+        },
+        {
+          "text": "حضرت امام محمد الجواد تقی علیہ السلام چھ امام علی رضاؑ سندی فرزند تہ اہلِ تشیعین ہندی نئم امام۔",
+          "source": "",
+          "mpw": 0.0526
+        },
+        {
+          "text": "عبد الحلیم محمود (عربی: الإہمام الأكبر عبد الحلیم محمد) (12 مئی 1910 - 17 اکتوبر 1978 2 جامعۃ الأوال 1328 AH - 14 القیدۃ 1398 AH) 1973 پؠٹھ ",
+          "source": "",
+          "mpw": 0.2759
+        }
+      ],
+      "ocr_repeated_char_run": [
+        {
+          "text": "نرنجِن اینٛگر یُس ڈومبِولی ، مہاراشٹرٛا، ہندوستانَس مَنٛز زامُت، چھُ اَکھ سکرین رائٹر تہٕ نغمہٕ نِگار یُس خاص پٲٹھؠ ہدایت کار کرن جوہرَس سٟت",
+          "source": "",
+          "mpw": 0.7
+        },
+        {
+          "text": "ساگایِنٛگ عَلاقہٕ (برمی: စစ့်််််် ်ဒ ်ဒ ြဒ ြိ، تلفظ [zɡáɪ táɪ táɪ dð dʑí]؛ گۄڈٕ ساگایِنٛگ ڈِوِجن) چھُ میانمارُک اَکھ انتظامی علاقہٕ، یُس لی",
+          "source": "",
+          "mpw": 1.0236
+        },
+        {
+          "text": "ووگ یو ایس، یَتھ امریکن ''ووگ''''' یا صرف ووگ کہ ناوٕ سٟتؠ تہٕ چھِ زاننہٕ یوان، چھ اَکھ ماہانہ فیشن تہٕ لائف سٹائل میگزین یۄس سٹائلٕچ خبرٕ ک",
+          "source": "",
+          "mpw": 0.4259
+        }
+      ],
+      "urdu_specific_chars": [
+        {
+          "text": "جاوید کریٖم (پیدٲیش 28 اکتوبر 1979) چھِ اَکھ امریکی سافٹ ویئر انجینئر تہٕ انٹرنیٹ کاروباری شخص۔ سہ چھ یوٗٹیٛوٗب شریک بانؠن مَنٛز اَکھ تہٕ سا",
+          "source": "",
+          "mpw": 0.5684
+        },
+        {
+          "text": "جموں و کشمیر کرٚکیٹ ایسوسی ایشن (جے کے سی اے اے) چھ اَکھ ادارٕ یس ہنٛدستٲنہ مرکزی زیر اِنتظام علاقہٕ جموں و کشمیرس مَنٛز کرکٹس کنٹرول تہٕ می",
+          "source": "",
+          "mpw": 0.4153
+        },
+        {
+          "text": "اہل تشیع یا شیعیت (عربی: شیعة) چھُ اِسلامُک دویم فرقہ۔ یم حضرت علی کرم اللہ تعالی وجہ شریفس گوڈنیک خلیفہ مانان چھےٚ۔ اَمہِ علاوہ چھےٚ شیعہ خ",
+          "source": "",
+          "mpw": 0.2308
+        },
+        {
+          "text": "جموں و کشمیر پیپلٕز ڈیموکریٹِک پارٹی (پی ڈی پی) یُس کٲشِرؠ پٲٹھؠ پننہِ نشان قلم دَوات سٟتؠ زاننہٕ چھِ یوان چھ جموں و کشمیر، ہندوستان۔ اَکھ ر",
+          "source": "",
+          "mpw": 0.4643
+        },
+        {
+          "text": "پاہوٗر چھِ جلگاؤں ضِلہٕ مہاراشٹر ہِندوستان مَنٛز واگھور دٔرؠ یاو کس بٔٹھس پؠٹھ اَکھ قصبہٕ۔ امک جغرافیائی نۄقطہٕ چھِ 20° 42' 0\" شمال، 75° 41'",
+          "source": "",
+          "mpw": 0.878
+        }
+      ],
+      "urdu_function_word_drift": [
+        {
+          "text": "جموں و کشمیر کرٚکیٹ ایسوسی ایشن (جے کے سی اے اے) چھ اَکھ ادارٕ یس ہنٛدستٲنہ مرکزی زیر اِنتظام علاقہٕ جموں و کشمیرس مَنٛز کرکٹس کنٹرول تہٕ می",
+          "source": "",
+          "mpw": 0.4153
+        },
+        {
+          "text": "ہُٹمر چھِ اَکھ گام یُس ہِنٛدوستان کس مرکزی زیر انتظام علاقہٕ جموں و کشمیر کس ضلعہٕ اننت ناگ کس مشرقی تحصیلس مَنٛز خوبصورت کے پی روڈس پؠٹھ وا",
+          "source": "",
+          "mpw": 0.6376
+        },
+        {
+          "text": "بروتی والا چھُ ہندوستان کِس رِیاسَتھ ہماچل پردیش کِس ضِلہٕ سولان کس دھرم پور منڈل اَکھ قصبہٕ۔ بروتی والا چھُ امکہ منڈل مین ٹاؤن دھرم پور پؠٹ",
+          "source": "",
+          "mpw": 0.4189
+        }
+      ],
+      "ocr_excess_noise_symbols": [
+        {
+          "text": "ساگایِنٛگ عَلاقہٕ (برمی: စစ့်််််် ်ဒ ်ဒ ြဒ ြိ، تلفظ [zɡáɪ táɪ táɪ dð dʑí]؛ گۄڈٕ ساگایِنٛگ ڈِوِجن) چھُ میانمارُک اَکھ انتظامی علاقہٕ، یُس لی",
+          "source": "",
+          "mpw": 1.0236
+        },
+        {
+          "text": "شاہیٖن آفریٖدی 6 اپریل 2000 مَنٛز پیدٲیش گژھن وول [chaːhtiːʃaːh aːfɾiːdiː] چھِ اَکھ پأکستانؠبین الاقوٲمی کرٚکیٚٹر تہٕ ٹی 20 آیی فارمیٹس مَنٛ",
+          "source": "",
+          "mpw": 0.8481
+        },
+        {
+          "text": "<=\"mwEQ\">ایڈورڈ مائیکل \"بیور۔\" گرٕلس OBE (/ˈgarɪlz/′ پیدٲیش 7 جون 1974) چھِ اَکھ برطأنوی ماضی ہُنٛد SAS ٹروپر، بقا ہِک مأہر، ایڈونچرر، تہٕ ٹ",
+          "source": "",
+          "mpw": 0.6134
+        },
+        {
+          "text": "جاوید اختر [ا] (پیدٲیش 17 جَنؤری 1945) چھُ اَکھ ہِندوستٲنؠ سکرین رائٹر نغمہ نگار، شٲیِر تہٕ سیاسی کارکن۔ ہنٛدی سیٚنماہس مَنٛز پننہ وسیع کامہ",
+          "source": "",
+          "mpw": 0.7929
+        },
+        {
+          "text": "کونکَنی زَبان IPA: [kökti] گۄڈٕ کنکنی یا کونکانیز، چھ اَکھ ہند-آریان زبان یس کونکَن لوٗکھ بنیٲدی طور پٲٹھؠ ہندوستان کس مغربی ساحلس سٟتؠ کونک",
+          "source": "",
+          "mpw": 0.6703
+        }
+      ],
+      "ocr_repeated_word_loop": [
+        {
+          "text": "ٹراماڈول یس الٹرام برانڈ ناوس تحت کٕنٛنہٕ چھُ یوان، چھُ اَکھ اوپییوڈ دگہٕ ہُنٛد دَوا یُس ہلکہ پیٚٹھٕ معتدل شدید واجنہٕ دگہ یَلاج کرنہٕ خٲطرٕ",
+          "source": "",
+          "mpw": 0.549
+        },
+        {
+          "text": "بدیا مصابنی (عربی: بدیعة مصابنی، پٲدٲیِش وادیہ مصابنی (عربی: ودیعة مصابنی) ؛ 1 فَرؤری 1892 ⁇ 23 جُلَے 1974، اوس اَکھ پیٹ ڈانسر، گلوکار، اداک",
+          "source": "",
+          "mpw": 0.6692
+        },
+        {
+          "text": "ڈیانا ہاداد (عربی: دیانا حداد۔ پیدٕ آمت 1 اکتوبر 1976) چھ اَکھ لبنانی گلوکار، اداکارہ تہٕ ٹیلی وِجَن شخصیات یم امریاتی شہریت تہٕ امریاتی اما",
+          "source": "",
+          "mpw": 0.6536
+        }
+      ],
+      "devanagari_leakage": [
+        {
+          "text": "ویٛاس (سنسکرت: व्यास) چھُ قٔدیٖم ہِندوستٲنؠ رؠوایتَس مَنٛز اَکھ رؠشؠ ماننہٕ یِوان ، یُس رؠوٲیتی طور ویدَن ہُنٛد ترتیب دِنہٕ وول تہٕ مہابارتُ",
+          "source": "",
+          "mpw": 0.9848
+        },
+        {
+          "text": "کَشیَٛپ (سنسکرت: कश्यप، Kaśyapa: ) چھ ہؠنٛدؠ دَرٕمُک اَکھ قٲبل احترام ویدک ریشؠ۔ سہ چھ سپتریشین مَنٛز اَکھ، رِگ وید ستھ قدیم رشی۔ کشیَٛپ چھ ",
+          "source": "",
+          "mpw": 0.6774
+        },
+        {
+          "text": "پوٗزا (سنسکرت: पूजा، رومانیزڈ: پوٗجا) چھِ اَکھ عبادتٕچ رسم یۄس ہیٚنٛدِ دٔسؠ أکِس یا زیٛادٕ دیوتاہَن عقیدت تہٕ عبادت کرنہٕ خٲطرٕ، کٲنٛسہِ محم",
+          "source": "",
+          "mpw": 1.0732
+        },
+        {
+          "text": "اتھروَ وید یا اتھروا ویدا (سنسکرت:اتھروویدا अथर्ववेद : اتھروا ویدا، اتھروون پؠٹھ، \"پُجٲر\" تہٕ وید، \"علم\" یا چھ \"اتھروانن ہند علمک گُدام، روز",
+          "source": "",
+          "mpw": 0.4805
+        },
+        {
+          "text": "شُوا مِٹاوُن، یا شُوا سنکوپ، چھُ اَکھ تِژھ رجحان یُس کُنہِ ساتہٕ آسامی، ہِندی، اُردوٗ، بَنٛگٲلؠ، کٲشُر، پَنٛجٲبؠ، گُجرٲتی تہٕ باقٕے واریاہن ",
+          "source": "",
+          "mpw": 1.0365
+        }
+      ],
+      "zero_diacritics": [
+        {
+          "text": "علی جابر 5 اگست 1961",
+          "source": "",
+          "mpw": 0.0
+        }
+      ],
+      "foreign_script_leakage": [
+        {
+          "text": "موکپو (کوریٲیی: 목포시) چھُ جۆنوٗبی کوریا کِس جۆنوٗب مغرِبی حِصس مَنٛز جۆنوٗبی جیٛولا صوٗبُک اَکھ اہم بَندرگاہ شَہَر۔ یہِ شَہَر چھُ پننہِ تٲریخ",
+          "source": "",
+          "mpw": 1.2903
+        },
+        {
+          "text": "پارٛک جیٛونٛگ مِن (کورین: 박정민) 24 مارٕچ 1987 مَنٛز پیدٕ گژھن واجین اَکھ جۆنوٗبی کوریائی اداکار، مصنف تہٕ کِتاب شایَع کرَن وول۔ بطور اَکھ شان",
+          "source": "",
+          "mpw": 0.5263
+        },
+        {
+          "text": "لی جوٗن گی (کوریائی: 이준기؛ پٲدٲیِش: 17 اپریل 1982) چھُ اَکھ جۆنوٗبی کوریائی اداکار، گلوکار تہٕ ڈانسر۔",
+          "source": "",
+          "mpw": 0.6
+        }
+      ],
+      "invalid_do_chashmi_heh": [
+        {
+          "text": "احمد علی سہارنپوری (1810 - 17 اپریل 1880). اوس اَکھ ہِندوستٲنؠ حدتک سکالر یمو ہندوستانس مَنٛز حدت ادب شایَع کرنس مَنٛز اہم کردار ادا کوٚر۔ س",
+          "source": "",
+          "mpw": 0.5282
+        }
+      ]
+    }
+  },
+  {
+    "name": "training-data/ud-kashmiri-zaan/evaluation.jsonl",
+    "mode": "parallel",
+    "total": 180,
+    "passed": 178,
+    "passed_unique": 178,
+    "pass_rate_pct": 98.89,
+    "tiers": {
+      "silver": 22,
+      "gold": 156,
+      "reject": 2
+    },
+    "duplicates_among_passed": {},
+    "avg_marks_per_word": 1.5021,
+    "mean_row_marks_per_word": 1.4686,
+    "arabic_words": 1924,
+    "rejection_reasons": {
+      "devanagari_leakage": 1,
+      "urdu_function_word_drift": 1
+    },
+    "warning_counts": {
+      "ocr_orphaned_combining_mark": 17,
+      "normalized_arabic_kaf_ك": 1
+    },
+    "sample_rejections": {
+      "devanagari_leakage": [
+        {
+          "text": "\"سَتیٛاگرَہ\" (ہِندی: सत्याग्रह) اوس گانٛدھی یُن تٔحریٖک کَرنُک طٔریٖقہٕ یَتھ مَنٛز اوس مارنہٕ وَرٲے تٔحریٖک سَپدان، تہٕ اِرادٕ تہِ اوس میلان",
+          "source": "'Satyagraha' was Gandhi's method of conducting a movement in which the struggle was carried out with",
+          "mpw": 1.3
+        }
+      ],
+      "urdu_function_word_drift": [
+        {
+          "text": "اَسلَم نَے یِیہِ مَگَر بہٕ یِمہِ ضَروٗر",
+          "source": "Aslam may not come, but I'll definitely come.",
+          "mpw": 1.7143
+        }
+      ]
+    }
+  },
+  {
+    "name": "assets/kashmiri-public-corpus.json [github.com/sinaahmadi/PersoArabicLID]",
+    "mode": "mono",
+    "total": 4170,
+    "passed": 2991,
+    "passed_unique": 2915,
+    "pass_rate_pct": 71.73,
+    "tiers": {
+      "silver": 773,
+      "reject": 1004,
+      "gold": 2218,
+      "cpt_only": 175
+    },
+    "duplicates_among_passed": {
+      "skeletal": 66,
+      "exact": 7,
+      "near": 3
+    },
+    "avg_marks_per_word": 1.0022,
+    "mean_row_marks_per_word": 0.9214,
+    "arabic_words": 33378,
+    "rejection_reasons": {
+      "zero_diacritics": 869,
+      "severe_missing_diacritics": 158,
+      "urdu_specific_chars": 32,
+      "devanagari_leakage": 13,
+      "ocr_excess_noise_symbols": 12,
+      "urdu_function_word_drift": 3,
+      "other_indic_leakage": 1
+    },
+    "warning_counts": {
+      "low_diacritics_cpt_only": 108,
+      "ocr_orphaned_combining_mark": 106,
+      "normalized_arabic_yeh_ي": 63,
+      "ocr_glued_script_or_digit_in_word": 54,
+      "normalized_arabic_kaf_ك": 40,
+      "normalized_arabic_alef_maksura_ى": 18,
+      "invalid_standalone_ھ": 12,
+      "possible_urdu_word": 10,
+      "Unexpected loss of combining mark(s)": 10,
+      "normalized_urdu_yeh_hamza_ۓ": 6
+    },
+    "sample_rejections": {
+      "urdu_specific_chars": [
+        {
+          "text": "\"ثى۪قہ عیسٲے کلیسا، یُس سٲن̡ آغہٕ عیسیٰ مسیحن 'آخری روٝد'کِس زماس مںز، چُھہ قٲیم کۆرمُت، چُھہ پیغمبرن ہندِ زمانُک نوِ سرٕ تعمیر کرنہٕ آمُت ث",
+          "source": "",
+          "mpw": 0.6429
+        },
+        {
+          "text": "آرتھوپوڈ چھُ دون لفظو پؠٹھ دارومت \" آرتھرواں\" تہِ \"پوس\" یمُک معنی جورت کھور چھُ. یمن جانوَرَن چھُ جسمس ہسہٕ آسان. یمن جانورن ہُنٛد فیلم چھُ ",
+          "source": "",
+          "mpw": 0.3939
+        },
+        {
+          "text": "امن خطر ن نش بچنہ خطر'چھ سافٹ ویئر یوان بنا ونہ یون بی سانیںموبائل فونین مَنٛز استمال یوں کرنہ۔",
+          "source": "",
+          "mpw": 0.1
+        },
+        {
+          "text": "اَلتَّقیّ، اَلسِّبط، اَلطَیِّب، اَلْوَزیر، اَلْقائِم، اَلْأمین، اَلْبَرّ، اَلزّاهِد، اَلْأمیر، اَلْحُجَّة، اَلْکَفیّ، اَلْوَلیّ، سِبطِ اَکبَ",
+          "source": "",
+          "mpw": 2.4783
+        },
+        {
+          "text": "اِندِرا گانٛدھي یادگار باغ چھُ سِری نَگَر جموں و کشمیرُ، مَنٛز بیگَم صٲب اِندِرا گانٛدھيک یادگار خٲطرٕ اَکھ عٔظیٖم ٹیولپ باغ۔",
+          "source": "",
+          "mpw": 0.9524
+        }
+      ],
+      "severe_missing_diacritics": [
+        {
+          "text": "1951ء پیٹھہ چھ تم نجف اشرف عراقس مَنٛز روزان۔",
+          "source": "",
+          "mpw": 0.2222
+        },
+        {
+          "text": "_بسم اللہ الرحمٰن الرحیم_",
+          "source": "",
+          "mpw": 0.25
+        },
+        {
+          "text": "آیت اللہ سید علی حسینی سیستانی المعروف آیت اللہ سیستانی،چھےٚ شیعین ہندی اَکھ بوڈ مجتہد۔",
+          "source": "",
+          "mpw": 0.125
+        },
+        {
+          "text": "آیت اللہ سید علی خامنائی تہ آیت اللہ سید علی سیستانی چھےٚ شیعین ہندی زہ آیت اللہ۔",
+          "source": "",
+          "mpw": 0.0588
+        },
+        {
+          "text": "آیت اللہ سید علی خامنائی صوب چھےٚ عالمہ اسلامک شان۔",
+          "source": "",
+          "mpw": 0.1
+        }
+      ],
+      "zero_diacritics": [
+        {
+          "text": "3. روغن جوش",
+          "source": "",
+          "mpw": 0.0
+        },
+        {
+          "text": "30 اکتوبر 2022ء شامس ہندوستانچہ گجراتکس شہرس موربی منز دریائے مچھوس پیٹھ بنامتی ایکھ رز دار کدل پیو اچانک وسی۔",
+          "source": "",
+          "mpw": 0.0
+        },
+        {
+          "text": "9. تبکھ ماز",
+          "source": "",
+          "mpw": 0.0
+        },
+        {
+          "text": "آتھیا شیٹی",
+          "source": "",
+          "mpw": 0.0
+        },
+        {
+          "text": "آثار استاد علامہ عسکری",
+          "source": "",
+          "mpw": 0.0
+        }
+      ],
+      "ocr_excess_noise_symbols": [
+        {
+          "text": "_بسم اللہ الرحمٰن الرحیم_",
+          "source": "",
+          "mpw": 0.25
+        },
+        {
+          "text": "احد زرگر|[اَکٕہ نَندُن] [مولوی نامٕہ] مثنوی [گُل صنوبر]",
+          "source": "",
+          "mpw": 0.6667
+        },
+        {
+          "text": "سٕہہ ( کٲشُر : /sɨh/ ) چھُ اَکھ جَنٛگلی جانوَر۔",
+          "source": "",
+          "mpw": 1.3333
+        },
+        {
+          "text": "مرٕد چھِ 63% تہٕ زنہٕ 37%",
+          "source": "",
+          "mpw": 1.0
+        },
+        {
+          "text": "ووٗنٛٹ ( کٲشُر : /wũːʈ/ ) چھُ اَکھ جانوَر یَس کَمبَرَس پؠٹھ تھۆد ٹونٛگ ہیٛوٗہ چھُ آسان۔",
+          "source": "",
+          "mpw": 1.3077
+        }
+      ],
+      "urdu_function_word_drift": [
+        {
+          "text": "اور چھِ واریاہ لکھ چکرن گَزان۔",
+          "source": "",
+          "mpw": 0.3333
+        },
+        {
+          "text": "پاکستان اور ڈاکٹر عبدالقدیر خان",
+          "source": "",
+          "mpw": 0.0
+        },
+        {
+          "text": "کَمپیوٗٹر کی بوڈ",
+          "source": "",
+          "mpw": 0.6667
+        }
+      ],
+      "devanagari_leakage": [
+        {
+          "text": "اۆگُن لَفٕظ چھُ سَنٛسکرِت لَفٕظ अग्नि (اَگنہِ) پؠٹھٕ آمُت تہٕ لَفٕظ نار چھُ عَربی لَفٕظ نار پؠٹھٕ آمُت۔",
+          "source": "",
+          "mpw": 1.4706
+        },
+        {
+          "text": "سُباش كاک (زیوٚن: 26 مارچ 1947؛ دؠوناگَرَؠ: सुभाष काक) اۄس اَكھ بارَتؠ",
+          "source": "",
+          "mpw": 1.1111
+        },
+        {
+          "text": "لَفٕظ چھُ سَنٛسکرِت لَفٕظ निकाय (نِکایۂ) پؠٹھ نِن آمُت۔",
+          "source": "",
+          "mpw": 1.625
+        },
+        {
+          "text": "مہمیت سید (دعوناگرؠ: मह्मीत सय्यद) چھُ اَکھ بًآرتسے کٲشِریس گیوُن۔",
+          "source": "",
+          "mpw": 0.75
+        },
+        {
+          "text": "نیٖرَج چوپڑا (ہِندی: नीरज चोपड़ा) چھُ اَکھ ہِندُستٲنی کھِلٲڑی یُس چھُ نیزٕ لایُن کھیل گِنٛدان۔",
+          "source": "",
+          "mpw": 1.2308
+        }
+      ],
+      "other_indic_leakage": [
+        {
+          "text": "سَرَبجیٖت سِنٛگھ (پعنجابی زبان مَنٛز: ਸਰਬਜੀਤ ਸਿੰਘ؛ 1963 یا 1964 – 2 می 2013) اوسہ اکھہ بارتی فَرٕد۔",
+          "source": "",
+          "mpw": 0.75
+        }
+      ]
+    }
+  },
+  {
+    "name": "assets/kashmiri-public-corpus.json [ks.wikipedia.org]",
+    "mode": "mono",
+    "total": 2232,
+    "passed": 454,
+    "passed_unique": 454,
+    "pass_rate_pct": 20.34,
+    "tiers": {
+      "reject": 1755,
+      "cpt_only": 23,
+      "gold": 282,
+      "silver": 172
+    },
+    "duplicates_among_passed": {},
+    "avg_marks_per_word": 1.1165,
+    "mean_row_marks_per_word": 1.1532,
+    "arabic_words": 55174,
+    "rejection_reasons": {
+      "ocr_excess_noise_symbols": 1702,
+      "devanagari_leakage": 38,
+      "severe_missing_diacritics": 36,
+      "urdu_specific_chars": 35,
+      "low_arabic_script_share": 17,
+      "zero_diacritics": 11,
+      "ocr_markup_or_url": 9,
+      "urdu_function_word_drift": 7,
+      "foreign_script_leakage": 7,
+      "other_indic_leakage": 5,
+      "invalid_do_chashmi_heh": 4,
+      "ocr_repeated_char_run": 3,
+      "ocr_oversized_glued_token": 1,
+      "too_long": 1,
+      "ocr_placeholder_or_meta_text": 1
+    },
+    "warning_counts": {
+      "ocr_orphaned_combining_mark": 123,
+      "normalized_arabic_kaf_ك": 80,
+      "ocr_glued_script_or_digit_in_word": 62,
+      "normalized_arabic_yeh_ي": 61,
+      "low_diacritics_cpt_only": 21,
+      "invalid_standalone_ھ": 17,
+      "normalized_arabic_alef_maksura_ى": 13,
+      "possible_urdu_word": 12,
+      "Unexpected loss of combining mark(s)": 10,
+      "normalized_urdu_yeh_hamza_ۓ": 5
+    },
+    "sample_rejections": {
+      "ocr_excess_noise_symbols": [
+        {
+          "text": "\"اِنٛجیٖنٔرنٛگ\" یا ہندسیات (engineering) چُھ اکٛھ لاَطأنِی لفٕظ \"اِنجِیٚنِیَم\" یَمُیوٛک مَعنٰی گوٛۄ ہُوشٚیأرِی/چَالأکِھی تہٕ \"اِنجِیٚنِیرِیَ",
+          "source": "",
+          "mpw": 2.1515
+        },
+        {
+          "text": "\"سمنان\" چھُ اَکھ صوبہٕ سمنان دارُالحکوٗمتُک۔ یُس شُمالہٕ انٛدٕ گۄلدوبار ایران دٔنٛدِس پؠٹھ درماندٕ چھُ۔ یہِ چھُ ۲۱۶ کلومیٹر دوٗر تہران مشرق ",
+          "source": "",
+          "mpw": 1.1224
+        },
+        {
+          "text": "%5B%5BWikipedia%3ARedirects+for+discussion%5D%5D+debate+closed+as+delete #Redirect ہوٗن",
+          "source": "",
+          "mpw": 1.0
+        },
+        {
+          "text": "= ستیسار = ہِندوٗ کتابَن تہٕ کَلھننِہ راجترنگنی مَنٛز چھُ لیٚکھِتھ زِ کٔشیٖر ٲس گۄڈٕ اَکھ سَر- تَتھ سَرَس مَنٛز اوس اَکھ دؠو، جلودبھو روزان،",
+          "source": "",
+          "mpw": 0.6912
+        },
+        {
+          "text": "== Import of en:Template:Infobox_place_symbols == Can an administrator please import the template en:Template:Infobox_place_symbols, as it i",
+          "source": "",
+          "mpw": 2.0
+        }
+      ],
+      "low_arabic_script_share": [
+        {
+          "text": "%5B%5BWikipedia%3ARedirects+for+discussion%5D%5D+debate+closed+as+delete #Redirect ہوٗن",
+          "source": "",
+          "mpw": 1.0
+        },
+        {
+          "text": "== Import of en:Template:Infobox_place_symbols == Can an administrator please import the template en:Template:Infobox_place_symbols, as it i",
+          "source": "",
+          "mpw": 2.0
+        },
+        {
+          "text": "ایچ ٹی ایم ایل یا ہایپر ٹیکسٹ مارکاپ لینگویج چھۓ الھ مارکاپ لینگویج یۄس فرنٹ عینڈ نٔموٗنہٕ بَناوُنٟ کھترٕ زروزتھُلگان. مارک اپ مِثال Hello, ",
+          "source": "",
+          "mpw": 0.7
+        },
+        {
+          "text": "بِلحَنا اۄس اَکھہ صوُفیانہٕ کٲشُر شٲعِر۔ چورَپَنٛچاشِيٖكا چھُہ بِلحَنا كہَ کٲم۔ حَوالہٕ Introduction to The Secret Delights of Love, Peter P",
+          "source": "",
+          "mpw": 1.8333
+        },
+        {
+          "text": "جلدی مِٹاوُن حِکمَتہِ عَملی چھِ تِم حالات واضع کَران یِمَن مَنٛز اِنتِظامؠن چھُ اِجازَت آسان زِ یِم ہیکن کُنہٕ مَشور وَرٲے صَفہٕ مِٹٲوِتھ۔ م",
+          "source": "",
+          "mpw": 1.3936
+        }
+      ],
+      "ocr_oversized_glued_token": [
+        {
+          "text": "%5B%5BWikipedia%3ARedirects+for+discussion%5D%5D+debate+closed+as+delete #Redirect ہوٗن",
+          "source": "",
+          "mpw": 1.0
+        }
+      ],
+      "severe_missing_diacritics": [
+        {
+          "text": "'پب جی'(پریلس اننون بیٹلگروند) چہ اَکھ اندرواڈ تہ پیسی گیم - یہِ گیم چہ کرافٹن والو بنامعژ - یہِ چھ اَکھ یٹل راویل گیم - اَتھ مَنٛز چھ واریا",
+          "source": "",
+          "mpw": 0.2909
+        },
+        {
+          "text": "آیت اللہ سید علی حسینی سیستانی المعروف آیت اللہ سیستانی،چھےٚ شیعین ہندی اَکھ بوڈ مجتہد۔ یم چھےٚاثنائے عشری اصولی مسلکس ستی تعلق تھاوان۔ یم چ",
+          "source": "",
+          "mpw": 0.117
+        },
+        {
+          "text": "اثنا عشریہ اہل تشیع چھےٚ دون جماتن مَنٛز تقسیم گمتؠ۔ اصولی تہٕ اخباری۔ اصولی شیعہ گیہ تم شیعہ یم تقلید مانان چھ۔ غیبت کبراہس مَنٛز چھ یم مرا",
+          "source": "",
+          "mpw": 0.1304
+        },
+        {
+          "text": "اخباری چھ اثنا عشریہ مَنٛز اَکھ فِرقہٕ۔ یِم تقلید تہٕ مجتہد رد کران چھِ۔ یِم چھِ قرآن تہٕ حدیثِ حضرت محمد مصطفی صلی اللہ علیہ وآلہ وسلم تہٕ ",
+          "source": "",
+          "mpw": 0.2653
+        },
+        {
+          "text": "امام حسن عسکری علیہ السلام (پیدائش: 3 دسمبر 846ء— وفات: یکم جنوری 874ء) امام علی نقی علیہ السلامن ہندی فرزند تہ شیعین ہندی کہم امام۔ ابو محم",
+          "source": "",
+          "mpw": 0.0859
+        }
+      ],
+      "ocr_markup_or_url": [
+        {
+          "text": "== Import of en:Template:Infobox_place_symbols == Can an administrator please import the template en:Template:Infobox_place_symbols, as it i",
+          "source": "",
+          "mpw": 2.0
+        },
+        {
+          "text": "اِڈِرنَہ چھُ شُمٲلؠ مَغرَبی تُرکی یَس مَنٛز اَکھ شَہَر۔ یہِ اوس 1413 پؠٹھٕ 1458 تام عُثمٲنؠ سَلطَنتٕچ راز دٲنؠ۔ حَوالہٕ نؠبری لِنک www.edirn",
+          "source": "",
+          "mpw": 1.55
+        },
+        {
+          "text": "ایچ ٹی ایم ایل یا ہایپر ٹیکسٹ مارکاپ لینگویج چھۓ الھ مارکاپ لینگویج یۄس فرنٹ عینڈ نٔموٗنہٕ بَناوُنٟ کھترٕ زروزتھُلگان. مارک اپ مِثال Hello, ",
+          "source": "",
+          "mpw": 0.7
+        },
+        {
+          "text": "جلدی مِٹاوُن حِکمَتہِ عَملی چھِ تِم حالات واضع کَران یِمَن مَنٛز اِنتِظامؠن چھُ اِجازَت آسان زِ یِم ہیکن کُنہٕ مَشور وَرٲے صَفہٕ مِٹٲوِتھ۔ م",
+          "source": "",
+          "mpw": 1.3936
+        },
+        {
+          "text": "جموں کشمیٖر لِبَرؠشَن فرنٛٹ (اَنٖگرَیزی زَبانَ: Jammu Kashmir Liberation Front - JKLF) چھُ اَكھ کٔشِیر قوم پَرَستی تنظیٖم۔ جۄم کٔشېر لِبَرٖی",
+          "source": "",
+          "mpw": 1.0278
+        }
+      ],
+      "urdu_function_word_drift": [
+        {
+          "text": "== اِجازتہٕ == اِنتِظٲمؠ (Admin) اِنتِظٲمؠ (دَرخاست دِیو • دَرخاست وُچُھو): اِنتِظٲمؠ، Admin یا Adminstrator چھِ دُکُن یمن خاص حق چھُ دنہٕ ی",
+          "source": "",
+          "mpw": 1.1782
+        },
+        {
+          "text": "احد زرگر چھُ اَکھ کٲشُر شٲیِر.احد زرگر|دپان سأرسٕے کشیٖرٕ مَنٛز ووٗتھ اَتھ کلامَس پؠٹھ سخ شور و ش۔ ییلِہ زن عام پأٹھؠ چُھ یوان وَننہٕ زِ زرگ",
+          "source": "",
+          "mpw": 0.7899
+        },
+        {
+          "text": "انڈمان تہٕ نیکوبار جٔزیٖرٕ چھُ ہِنٛدوستانَس مَنٛز اَکھ مَرکٔزی عَلاقہٕ. ذاتیات تاریخ جغرافیہ ڈیموگرافکس نسلی گروہ زبانیں مذہب حکومت اور سیاس",
+          "source": "",
+          "mpw": 0.475
+        },
+        {
+          "text": "علامہ سید جواد نقوی چھےٚ اَکھ پاکستانی اصولی شیعہ عالمہ دین تہ فلاسفر۔ تم چھ 1952عیسویس مَنٛز ضلع ہری پور، خیبر پختونخوا، پاکستانکس ایکس گام",
+          "source": "",
+          "mpw": 0.022
+        },
+        {
+          "text": "عِمران اَحمَد خان نِیازی (اُردوٗ: عمران احمد خان نیازی‎‎) چھُ اَکھ پٲکِستٲنؠ سِیاسَتھ دان تہٕ سٲبقہٕ کِرٛکَٹ کھِلٲڑؠ یۆم پٲکِستانٕکؠ زٕتووُہ",
+          "source": "",
+          "mpw": 1.2208
+        }
+      ],
+      "invalid_do_chashmi_heh": [
+        {
+          "text": "اخباری چھ اثنا عشریہ مَنٛز اَکھ فِرقہٕ۔ یِم تقلید تہٕ مجتہد رد کران چھِ۔ یِم چھِ قرآن تہٕ حدیثِ حضرت محمد مصطفی صلی اللہ علیہ وآلہ وسلم تہٕ ",
+          "source": "",
+          "mpw": 0.2653
+        },
+        {
+          "text": "امام حسن عسکری علیہ السلام (پیدائش: 3 دسمبر 846ء— وفات: یکم جنوری 874ء) امام علی نقی علیہ السلامن ہندی فرزند تہ شیعین ہندی کہم امام۔ ابو محم",
+          "source": "",
+          "mpw": 0.0859
+        },
+        {
+          "text": "امام حسن علیہ السلام یا حسن بن علی بن ابی طالب علیہ السلام (پیدائش: 1 دسمبر 624ء–وفات: 1 اپریل 670ء) چھِ حضرت علی علیہ السلامن تہ حضرت محمد ",
+          "source": "",
+          "mpw": 0.4052
+        },
+        {
+          "text": "دعائے عھد ( عربی: دُعَاء ٱلْعَهْد ) چھ شیعہ مسلمانن خاطرہ بہمہ امام مہدی علیہ سلامن ہُنٛد عَربی زَبان دعا۔ اَتھ دعا پرنس چھےٚ آمژ واریاہ فضی",
+          "source": "",
+          "mpw": 2.2602
+        }
+      ],
+      "devanagari_leakage": [
+        {
+          "text": "ادٕزٲژ (انٛگریٖزی زَبان:subspecies) چھہٕ اَکھ رژٕوٲنؠ شرَٛنٛڈ. لَفظٕ آگُر یہِ لَفٕظ چھُ سَنٛسکرِت لَفٕظ अधः (اَدھہٕ) تہٕ کٲشِر لَفٕظ زٲژ ہِن",
+          "source": "",
+          "mpw": 1.6667
+        },
+        {
+          "text": "ادٕپرٛٲژؠ (انٛگریٖزی زَبان:subfamily) چھہٕ رژٕوٲنؠ شرَٛنٛڈَو مَنٛز اَکھ شرَٛنٛڈ۔ لَفظٕ آگُر یہِ لَفٕظ چھُ سَنٛسکرِت لَفٕظ अधः (اَدھہٕ) تہٕ ک",
+          "source": "",
+          "mpw": 1.8846
+        },
+        {
+          "text": "اَرنيٖمال (अर्णिमाल) اۄس اَکھ کٲشُر شٲعِر۔",
+          "source": "",
+          "mpw": 1.6
+        },
+        {
+          "text": "اۆگُن (کٲشُر‎‎ وۄشژار: [oɡun]) یا نار (کٲشُر‎‎ وۄشژار: [naːr]) چھُ اَکھ کیٖمیٲیی عَمَل یَتھ مَنٛز کێنٛہہ چیٖز آکسیٖجنَس سٟتؠ میٖلِتھ تَژَر، ",
+          "source": "",
+          "mpw": 1.5607
+        },
+        {
+          "text": "جَدیٖد معیاری ہِندی یا صِرِف ہِندی (کٲشُر‎‎ وۄشژار: [hindiː]، دیوناگری : हिन्दी) چھےٚ اَکھ ہِند-آریٲیی زَبان یۄس چھےٚ شُمٲلی ہِندوستانَس مَن",
+          "source": "",
+          "mpw": 1.0541
+        }
+      ],
+      "urdu_specific_chars": [
+        {
+          "text": "امام حسن علیہ السلام یا حسن بن علی بن ابی طالب علیہ السلام (پیدائش: 1 دسمبر 624ء–وفات: 1 اپریل 670ء) چھِ حضرت علی علیہ السلامن تہ حضرت محمد ",
+          "source": "",
+          "mpw": 0.4052
+        },
+        {
+          "text": "انڈمان تہٕ نیکوبار جٔزیٖرٕ چھُ ہِنٛدوستانَس مَنٛز اَکھ مَرکٔزی عَلاقہٕ. ذاتیات تاریخ جغرافیہ ڈیموگرافکس نسلی گروہ زبانیں مذہب حکومت اور سیاس",
+          "source": "",
+          "mpw": 0.475
+        },
+        {
+          "text": "اِندِرا گانٛدھي یادگار باغ چھُ سِری نَگَر جموں و کشمیرُ، مَنٛز بیگَم صٲب اِندِرا گانٛدھيک یادگار خٲطرٕ اَکھ عٔظیٖم ٹیولپ باغ۔ تَصویٖر خانہٕ ",
+          "source": "",
+          "mpw": 1.0417
+        },
+        {
+          "text": "اہل تشیع یا شیعیت (عربی: شيعة) چھُ اِسلامُک دویم فرقہ۔ یم حضرت علی کرم اللہ تعالی وجہ شریفس گوڈنیک خلیفہ مانان چھےٚ۔ اَمہِ علاوہ چھےٚ شیعہ ب",
+          "source": "",
+          "mpw": 0.0982
+        },
+        {
+          "text": "ایہانہ ڈھلوں چھِ اَکھ ہِندوستٲنؠ اَداکارہ یۄس فِلمَن مَنٛز چھِ کٲم کَران. زٲتی زِندگی فِلمی دور == حَوالہٕ ==",
+          "source": "",
+          "mpw": 1.1176
+        }
+      ],
+      "zero_diacritics": [
+        {
+          "text": "برصغیر ہند",
+          "source": "",
+          "mpw": 0.0
+        },
+        {
+          "text": "سید ذوالفقار چھ بانئ راہ اسلام تہ ادارہ اسلامیہ المہدیؑ۔",
+          "source": "",
+          "mpw": 0.0
+        },
+        {
+          "text": "موج چھ اکیس شورس زورانہ واجن۔",
+          "source": "",
+          "mpw": 0.0
+        },
+        {
+          "text": "مولانا",
+          "source": "",
+          "mpw": 0.0
+        },
+        {
+          "text": "काेतुर छुह अख जानाव्र।",
+          "source": "",
+          "mpw": 0.0
+        }
+      ],
+      "ocr_repeated_char_run": [
+        {
+          "text": "ترٛام (کٲشُر‎‎ وۄشژار: [traːm]) چھُ اَکھ کیٖمیٲیی عُنصُر تہٕ داتھ یَتھ اَنٛگریٖزی زَبان مَنٛز Copper چِھ ونان۔ ییٚمیوٚک نِشانہٕ چُھ \" Cu \"، ",
+          "source": "",
+          "mpw": 1.3902
+        },
+        {
+          "text": "قُرآن چھُ اِسلام مُطٲبِق اَكھ مُقَدَس تہٕ پاک کِتاب۔ اَتھ مَنٛز چھِ تقریبن ٦٦٦٦ آیات، ١١۴ سورہ تہٕ ٣٠ سپار۔ تَمام احکام چھِ اَتھ پاک کِتابہ ",
+          "source": "",
+          "mpw": 0.7838
+        },
+        {
+          "text": "وکیٖپیٖڈیاہَس پؠٹھ چھِ اَصٕل مَضموٗن تِمن وَنان یم اَصٕل مَضموٗن مٔیار چھِ پآس کران۔ یم چھِ صٔحیٖح تہٕ غیر جٲنِبدارانہٕ پآٹھ لیٚکھت آسان۔ اَ",
+          "source": "",
+          "mpw": 1.3836
+        }
+      ],
+      "too_long": [
+        {
+          "text": "جلدی مِٹاوُن حِکمَتہِ عَملی چھِ تِم حالات واضع کَران یِمَن مَنٛز اِنتِظامؠن چھُ اِجازَت آسان زِ یِم ہیکن کُنہٕ مَشور وَرٲے صَفہٕ مِٹٲوِتھ۔ م",
+          "source": "",
+          "mpw": 1.3936
+        }
+      ],
+      "ocr_placeholder_or_meta_text": [
+        {
+          "text": "جلدی مِٹاوُن حِکمَتہِ عَملی چھِ تِم حالات واضع کَران یِمَن مَنٛز اِنتِظامؠن چھُ اِجازَت آسان زِ یِم ہیکن کُنہٕ مَشور وَرٲے صَفہٕ مِٹٲوِتھ۔ م",
+          "source": "",
+          "mpw": 1.3936
+        }
+      ],
+      "other_indic_leakage": [
+        {
+          "text": "راجہٕ رَوی وَرما (مَلیٲلؠ زَبان: രാജാ രവിവർമ്മ؛ ۲۹ اپریل ۱۷۴۷ - ۵ اکتوبر ۱۹۰۶) أؤسہ اَکھ مَشہوٗر بأرَتی رَنٛگ ساز تہٕ فَن کار. == نِگار خانہ",
+          "source": "",
+          "mpw": 1.0526
+        },
+        {
+          "text": "سَرَبجیٖت سِنٛگھ (پعنجابی زبان مَنٛز: ਸਰਬਜੀਤ ਸਿੰਘ؛ 1963 یا 1964 – 2 می 2013) اوسہ اکھہ بارتی فَرٕد۔ سنگھ پؠٹھ پاکستان تتھ دہشت ک ہانژ۔",
+          "source": "",
+          "mpw": 0.5263
+        },
+        {
+          "text": "موہَن داس کَرَمچَنٛد گانٛدھی (گُجرٲتؠ: મોહનદાસ કરમચંદ ગાંધી) یا مَہاتما گانٛدھی اوس اَکھ ہِندوستٲنؠ ؤکیٖل، سِیاسَتھ دان تہٕ آزٲدی تٔحریٖکَس ",
+          "source": "",
+          "mpw": 1.4762
+        },
+        {
+          "text": "نَورات چھٗ اَکھ حیندٗ تَقریٖب. بیٚیِہ ناون नवरात्री Navarātrī નવરાત્રી Navarātrī নৗরাতরী Norātarī নৱৰাত্রি Nararaātri ਨਰਾਤੇ Narātē ನವರಾತರೀ N",
+          "source": "",
+          "mpw": 1.125
+        },
+        {
+          "text": "گٗروُ نانَک (پعنجابی زبان مَنٛز : ਗੁਰੂ ਨਾਨਕ) چھُ سِكھ مَت ک بانی.",
+          "source": "",
+          "mpw": 0.8
+        }
+      ],
+      "foreign_script_leakage": [
+        {
+          "text": "روٗس (کٲشُر‎‎ وۄشژار: [ruːs]، Russian: Россия، روٗسی وۄشژار: [rɐˈsʲijə]) چھُ مَشرِقی یوٗرپَس تہٕ شُمٲلی ایشیاہَس مَنٛز اَکھ مُلُک۔ یہِ چھُ ر",
+          "source": "",
+          "mpw": 1.5366
+        },
+        {
+          "text": "روٗسی زَبان (Russian: русский язык) چھےٚ اَكھ مَشرِقی سٕلاوی زَبانَ یہِ روٗس مُلکَس مَنٛز بولنہٕ یِوان چھےٚ۔ == حَوالہٕ ==",
+          "source": "",
+          "mpw": 1.3333
+        },
+        {
+          "text": "نوواک جوکووِچ (Новак Ђоковић) چھُ سَربِیاہُک اَکھ ٹینِس کھِلٲڑؠ یُس چھُ حالُک دُنؠ یاہُک نَمبَر 7 کھِلٲڑؠ۔ تٔمؠ چھِ 21 گرٛینٛڈ سلیم زیٖنؠ مٕ",
+          "source": "",
+          "mpw": 1.5405
+        },
+        {
+          "text": "ولادِمیٖر پُٹِن (Russian: Владимир Путин) چھُ اَکھ روٗسی سِیاسَت دان یُس چھُ وُنؠ روٗسُک صَدٕر۔ == حَوالہٕ ==",
+          "source": "",
+          "mpw": 1.4615
+        },
+        {
+          "text": "ولادِیمِیر اِلِیچ لینٖن (Russian: Влади́мир Ильи́ч Ле́нин) اوس اَکھ عٔظیٖم روٗسک اِشتِمٲلی اِنقلابی تہٕ بانی صؤوِت اِتِفاق۔",
+          "source": "",
+          "mpw": 1.3846
+        }
+      ]
+    }
+  },
+  {
+    "name": "assets/kashmiri-public-corpus.json [openslr.org/122]",
+    "mode": "mono",
+    "total": 1934,
+    "passed": 1502,
+    "passed_unique": 1501,
+    "pass_rate_pct": 77.66,
+    "tiers": {
+      "cpt_only": 212,
+      "gold": 741,
+      "reject": 220,
+      "silver": 761
+    },
+    "duplicates_among_passed": {
+      "skeletal": 1
+    },
+    "avg_marks_per_word": 0.7665,
+    "mean_row_marks_per_word": 0.8005,
+    "arabic_words": 26976,
+    "rejection_reasons": {
+      "urdu_specific_chars": 113,
+      "severe_missing_diacritics": 83,
+      "zero_diacritics": 46,
+      "urdu_function_word_drift": 24,
+      "ocr_markup_or_url": 10,
+      "ocr_excess_noise_symbols": 10,
+      "invalid_do_chashmi_heh": 9,
+      "low_arabic_script_share": 6,
+      "ocr_repeated_word_loop": 3,
+      "too_long": 1
+    },
+    "warning_counts": {
+      "low_diacritics_cpt_only": 172,
+      "possible_urdu_word": 57,
+      "invalid_standalone_ھ": 37,
+      "ocr_orphaned_combining_mark": 23,
+      "normalized_arabic_yeh_ي": 3,
+      "ocr_glued_script_or_digit_in_word": 3,
+      "Unexpected loss of combining mark(s)": 1
+    },
+    "sample_rejections": {
+      "low_arabic_script_share": [
+        {
+          "text": "(mustard)یا ہیہنس سنزر یعنے",
+          "source": "",
+          "mpw": 0.0
+        },
+        {
+          "text": "<GARBAGE>",
+          "source": "",
+          "mpw": 0.0
+        },
+        {
+          "text": "<Garbage>",
+          "source": "",
+          "mpw": 0.0
+        },
+        {
+          "text": "<garbage>",
+          "source": "",
+          "mpw": 0.0
+        },
+        {
+          "text": "آیہ کَر ہٓن یٕم (comfortable)",
+          "source": "",
+          "mpw": 0.5
+        }
+      ],
+      "zero_diacritics": [
+        {
+          "text": "(mustard)یا ہیہنس سنزر یعنے",
+          "source": "",
+          "mpw": 0.0
+        },
+        {
+          "text": "<GARBAGE>",
+          "source": "",
+          "mpw": 0.0
+        },
+        {
+          "text": "<Garbage>",
+          "source": "",
+          "mpw": 0.0
+        },
+        {
+          "text": "<garbage>",
+          "source": "",
+          "mpw": 0.0
+        },
+        {
+          "text": "آ",
+          "source": "",
+          "mpw": 0.0
+        }
+      ],
+      "ocr_markup_or_url": [
+        {
+          "text": "<GARBAGE>",
+          "source": "",
+          "mpw": 0.0
+        },
+        {
+          "text": "<Garbage>",
+          "source": "",
+          "mpw": 0.0
+        },
+        {
+          "text": "<garbage>",
+          "source": "",
+          "mpw": 0.0
+        },
+        {
+          "text": "آ جِناب یِہ چھ وارِیاہ اصل مِہ وُچھ زِ ٹنٛگ مرگٕکِہ لوکل لُکھ ٲسِہ وارِیاہ گُلمرگِہ منٛز مِہ چھ باسان تِمن خٲتر چھ یِہ روزی روٹی یُک اکھ وار",
+          "source": "",
+          "mpw": 0.7111
+        },
+        {
+          "text": "اِنشا اللہ اِنڈسٹری<GARBAGE> کرو کہں ایسٹیبلِش یا اِنڈسٹرییَس منٛز کرو کٲم",
+          "source": "",
+          "mpw": 0.6364
+        }
+      ],
+      "ocr_excess_noise_symbols": [
+        {
+          "text": "<GARBAGE>",
+          "source": "",
+          "mpw": 0.0
+        },
+        {
+          "text": "<Garbage>",
+          "source": "",
+          "mpw": 0.0
+        },
+        {
+          "text": "<garbage>",
+          "source": "",
+          "mpw": 0.0
+        },
+        {
+          "text": "آ جِناب یِہ چھ وارِیاہ اصل مِہ وُچھ زِ ٹنٛگ مرگٕکِہ لوکل لُکھ ٲسِہ وارِیاہ گُلمرگِہ منٛز مِہ چھ باسان تِمن خٲتر چھ یِہ روزی روٹی یُک اکھ وار",
+          "source": "",
+          "mpw": 0.7111
+        },
+        {
+          "text": "اِنشا اللہ اِنڈسٹری<GARBAGE> کرو کہں ایسٹیبلِش یا اِنڈسٹرییَس منٛز کرو کٲم",
+          "source": "",
+          "mpw": 0.6364
+        }
+      ],
+      "invalid_do_chashmi_heh": [
+        {
+          "text": "آ بِ آس اوے ڈل کیِن، میھ چُھ میھ اَیس پاے یِکن گسِ تھۆڈھ دِل تھۆڈھ بَھُت خُش اوے آس بِ یَپیر واک کرنِ خاترہ",
+          "source": "",
+          "mpw": 0.6
+        },
+        {
+          "text": "آز چُھ گسآن مشکِل مآز اَنُن تِ، آز چھِ ساڈ شیھ ھَت رُوپؠِ کِلُو ، اُتآن ایس انآن پانژن ھتن، ژُن ھتن ، وینکین چِھ منچھآن اننس",
+          "source": "",
+          "mpw": 0.6
+        },
+        {
+          "text": "اتِہ چھِ لکُن جنگلس ھُند تازٕ ھوا تِہ میلان",
+          "source": "",
+          "mpw": 0.6667
+        },
+        {
+          "text": "اس ھاز چھُ رۆزان سھۆپِان",
+          "source": "",
+          "mpw": 0.8
+        },
+        {
+          "text": "اِنشاہ اَلاہ، اتھ پیٹھ روزِ نِ بروس، ھیکین نِ بیہیر کرِتھ کیھ",
+          "source": "",
+          "mpw": 0.5
+        }
+      ],
+      "urdu_specific_chars": [
+        {
+          "text": "آ جِناب یِہ چھ وارِیاہ اصل مِہ وُچھ زِ ٹنٛگ مرگٕکِہ لوکل لُکھ ٲسِہ وارِیاہ گُلمرگِہ منٛز مِہ چھ باسان تِمن خٲتر چھ یِہ روزی روٹی یُک اکھ وار",
+          "source": "",
+          "mpw": 0.7111
+        },
+        {
+          "text": "آ ستِہ چھ اکھ چیز اکھ ییتِہ چھ نیران اگر کہں پوسٹ دراو اِنفیکٹ اگر کہں ایم بی اے وول اوس تیمِس چھ پؠوان کرُن",
+          "source": "",
+          "mpw": 0.24
+        },
+        {
+          "text": "آر بی آے چھُہ لوُکنَ پاَنسہِ دِونَ یہِ پاَنسہِ مطلبَ ڈفرنٹلی دِونَ مختلف تریقو ساںَ لوُکنَ دِوںَ",
+          "source": "",
+          "mpw": 1.0588
+        },
+        {
+          "text": "آر بیِ آے چھُہ دِونَ اںِٹرشٹ کِمنَ آر بیِ آے چھُہ دِونَ پاَنسہ بؠنکنَ تتھَ چھِہ وَننَ رپوُرؠٹ",
+          "source": "",
+          "mpw": 1.1111
+        },
+        {
+          "text": "آرٹس یاَ کاَمرس سٹوُڈںٹ اگر پننس فأیلڈسَ منٛز اسل پأٹھئ محنت کرؠن کؠازِ اپرچنٹی چھہِ واَریاَہ خاص کرَ سولَ سروسنَ منٛز",
+          "source": "",
+          "mpw": 0.8095
+        }
+      ],
+      "severe_missing_diacritics": [
+        {
+          "text": "آ ستِہ چھ اکھ چیز اکھ ییتِہ چھ نیران اگر کہں پوسٹ دراو اِنفیکٹ اگر کہں ایم بی اے وول اوس تیمِس چھ پؠوان کرُن",
+          "source": "",
+          "mpw": 0.24
+        },
+        {
+          "text": "آ سورئی کہنِہ چھ اسِہ میلان تاز تازے",
+          "source": "",
+          "mpw": 0.25
+        },
+        {
+          "text": "آ پنُن چھ کماوان",
+          "source": "",
+          "mpw": 0.25
+        },
+        {
+          "text": "آر بی آے چھُہ",
+          "source": "",
+          "mpw": 0.25
+        },
+        {
+          "text": "آز ہز چھ تھوڈا اصٕل آز چھ فرق فرق ہز چھ",
+          "source": "",
+          "mpw": 0.0909
+        }
+      ],
+      "urdu_function_word_drift": [
+        {
+          "text": "اسِہ چھ لیبر پیوان انُن چھتیسگرُک لیبر چھ اتھ پیوان ونِہ گو لیبر کاسٹس گئے وارِیاہ ہائے ڈبُل گئے ریٹس",
+          "source": "",
+          "mpw": 0.3
+        },
+        {
+          "text": "اور کوچِنٛگ سنٹیٔز",
+          "source": "",
+          "mpw": 1.0
+        },
+        {
+          "text": "اور یِمِہ ساتہ پتہ یِہ بسن جاے چِھ",
+          "source": "",
+          "mpw": 0.5
+        },
+        {
+          "text": "اِمہ ہسا چھ اگر ہے إسِہ اورآل ولڈچ پوپولیشن وُچھو اِہنز پوپولیشن چھ وارِیاہ کم اِہنز اگر ہے إسِہ کنزرویشن یا إسِہ ونو ایہُند کیر ٹیکِنگ چ",
+          "source": "",
+          "mpw": 0.5357
+        },
+        {
+          "text": "اگر فؠمِلی کی طرف سے تہ آسہ پرٛؠشَر سُکول طرفہ تِہ آسہ پرؠشَر",
+          "source": "",
+          "mpw": 0.6923
+        }
+      ],
+      "ocr_repeated_word_loop": [
+        {
+          "text": "بونٛڈیس لگاوان تتھ تتھ تتھ ڈِمارکیٹ کراں سُہ ہسا اِوان سؠنٹرل گورمِنٹ یا نوٹِفے کران سُہ سؠنٹرل گورمِنٹ دِوان چھ سُہ جے کے گورمِنٹ یا کہں تِ",
+          "source": "",
+          "mpw": 0.5484
+        },
+        {
+          "text": "سیم سیم سیم فیلڈ چھ یِتِہ اسِہ چھ باسان لاہس کُن چھ کم مگر وارِیا چھ",
+          "source": "",
+          "mpw": 0.3125
+        },
+        {
+          "text": "چاہۓ سُہ جے ای ای ایٔسِن یا نیٖٹ أسِن",
+          "source": "",
+          "mpw": 0.6667
+        }
+      ],
+      "too_long": [
+        {
+          "text": "بِسمِلاہ ہِراہ مانِہ رحیم اگر ہے ٲسِہ یِتِہ ہز کتھ کرو سہ کرو ٲسِہ إزِکِس تہزیبس مُطلِک یُس سون تہزیب سون کلچر تٕہ دویِم یُس اَسِہ دین چھ س",
+          "source": "",
+          "mpw": 0.7479
+        }
+      ]
+    }
+  },
+  {
+    "name": "assets/kashmiri-quran-ocr.json",
+    "mode": "mono",
+    "total": 1694,
+    "passed": 0,
+    "passed_unique": 0,
+    "pass_rate_pct": 0.0,
+    "tiers": {
+      "reject": 1694
+    },
+    "duplicates_among_passed": {},
+    "avg_marks_per_word": 0.0864,
+    "mean_row_marks_per_word": 0.0903,
+    "arabic_words": 438663,
+    "rejection_reasons": {
+      "severe_missing_diacritics": 1669,
+      "urdu_specific_chars": 1599,
+      "urdu_function_word_drift": 1511,
+      "invalid_do_chashmi_heh": 1457,
+      "ocr_excess_noise_symbols": 702,
+      "ocr_repeated_char_run": 67,
+      "ocr_repeated_word_loop": 14,
+      "zero_diacritics": 10,
+      "ocr_oversized_glued_token": 2,
+      "empty_text": 1,
+      "too_short": 1
+    },
+    "warning_counts": {
+      "invalid_standalone_ھ": 1625,
+      "ocr_glued_script_or_digit_in_word": 1624,
+      "normalized_arabic_yeh_ي": 1548,
+      "ocr_orphaned_combining_mark": 1365,
+      "normalized_arabic_kaf_ك": 1360,
+      "normalized_arabic_alef_maksura_ى": 488,
+      "normalized_urdu_yeh_hamza_ۓ": 279,
+      "possible_urdu_word": 127,
+      "low_diacritics_cpt_only": 7
+    },
+    "sample_rejections": {
+      "urdu_specific_chars": [
+        {
+          "text": "ںہ 2\n\nس_مممممس سس\n\nٍ 2 یب\n\nّ- ْ- 1\nجو رس وو سے سر نر شور مور ورس سب .۲\n\nا",
+          "source": "",
+          "mpw": 0.0526
+        },
+        {
+          "text": "و با 21 ‎٤‏ ك۶ 0\n\nارک 40401172 ک ایا\n\n0 0 ۳ ۸۰۷( ۶ ا\n3\n\nنر ےر نہ رھ ےس 760\n\nحریک پ را چے 7س تم اگل ۔\n\nپناک یی ای ع21 ال اس کو\nکو تم ہار كت ی",
+          "source": "",
+          "mpw": 0.0227
+        },
+        {
+          "text": "یپ\n\nری ای\n\n۱ پ0 ُ۶\n1 کت و شس\nرھ پیک ڑچ سس\n۹ :. 2\n۹\n\n:\n۱\n۲\n.\n۱ٌ\n1۱\n۲\n۱\n۱ٌ\n۱ٌ\n۱\n:\n1\n1\n۱\n.\n۲\n\n۷۶ے 0 )ر۴ ۲ے اسر ۷و صرایہ 0\nبیياا جا تار ساب س9 ں",
+          "source": "",
+          "mpw": 0.025
+        },
+        {
+          "text": "مقدمة ۱\nبقلم معالی الشیخ: صاخ بن عبد العزیز بن حمد آل الشیخ |\nوزیر الشؤون الإسلامیة والأوقاف والدعوۃ والارشاد |\nالشرف العام علی ا جمع\n\nا حمد",
+          "source": "",
+          "mpw": 0.1041
+        },
+        {
+          "text": "مور مہ\nفلم جناب عزت اب فضیلہ ایخ صاع بن جالع نمھگ ای لیخ وز بر ائے خر بی امورہ\nااقافءد عوت بد ارشاد گر ان اع شع\nسار کی نتر یف شون ال تال یس ",
+          "source": "",
+          "mpw": 0.0085
+        }
+      ],
+      "ocr_repeated_char_run": [
+        {
+          "text": "ںہ 2\n\nس_مممممس سس\n\nٍ 2 یب\n\nّ- ْ- 1\nجو رس وو سے سر نر شور مور ورس سب .۲\n\nا",
+          "source": "",
+          "mpw": 0.0526
+        },
+        {
+          "text": "یپ\n\nری ای\n\n۱ پ0 ُ۶\n1 کت و شس\nرھ پیک ڑچ سس\n۹ :. 2\n۹\n\n:\n۱\n۲\n.\n۱ٌ\n1۱\n۲\n۱\n۱ٌ\n۱ٌ\n۱\n:\n1\n1\n۱\n.\n۲\n\n۷۶ے 0 )ر۴ ۲ے اسر ۷و صرایہ 0\nبیياا جا تار ساب س9 ں",
+          "source": "",
+          "mpw": 0.025
+        },
+        {
+          "text": "سے سم\n\nتا ۸ ايت ۲\n\nکاڈ یلم۸ نال فِرْعوت مہوووو ب سس لمداں\nار\n\nجچت7\n7 ہپس شس ا\nقرعوں عون و اٹن ینظروؤن“ وذ وعلتا م ٦ہ‏ لی ان ئن لیڈ\nتہ ِ كلَم",
+          "source": "",
+          "mpw": 0.0204
+        },
+        {
+          "text": "ال لھ البَقت ‎٢‏\n‎١ً‏ ےر ہے ہے ۶ ھو د وہ ہجمھوھ کو\nیہ پوس ہوم\n\nث ک8 مار 1- .ت عالس تا\nََتَيتا2ا لاق ڈازوۂ انیخْل یلو\nا6 ایا ان مت موم نہ\n\nآٹ",
+          "source": "",
+          "mpw": 0.0574
+        },
+        {
+          "text": "تلزی الرسل ۳ ۵۱ آل ران ‎٣‏\n\nوَی]ي اللہ مت ال اطوالِئرہ تن اِنْ\n7 ان صد رٹم او آو ہیں وه تنعل لم املہ تماما\nذاش تق لاس کال کرائیڑہ\nو یں ات من",
+          "source": "",
+          "mpw": 0.0399
+        }
+      ],
+      "severe_missing_diacritics": [
+        {
+          "text": "ںہ 2\n\nس_مممممس سس\n\nٍ 2 یب\n\nّ- ْ- 1\nجو رس وو سے سر نر شور مور ورس سب .۲\n\nا",
+          "source": "",
+          "mpw": 0.0526
+        },
+        {
+          "text": "و با 21 ‎٤‏ ك۶ 0\n\nارک 40401172 ک ایا\n\n0 0 ۳ ۸۰۷( ۶ ا\n3\n\nنر ےر نہ رھ ےس 760\n\nحریک پ را چے 7س تم اگل ۔\n\nپناک یی ای ع21 ال اس کو\nکو تم ہار كت ی",
+          "source": "",
+          "mpw": 0.0227
+        },
+        {
+          "text": "یپ\n\nری ای\n\n۱ پ0 ُ۶\n1 کت و شس\nرھ پیک ڑچ سس\n۹ :. 2\n۹\n\n:\n۱\n۲\n.\n۱ٌ\n1۱\n۲\n۱\n۱ٌ\n۱ٌ\n۱\n:\n1\n1\n۱\n.\n۲\n\n۷۶ے 0 )ر۴ ۲ے اسر ۷و صرایہ 0\nبیياا جا تار ساب س9 ں",
+          "source": "",
+          "mpw": 0.025
+        },
+        {
+          "text": "مقدمة ۱\nبقلم معالی الشیخ: صاخ بن عبد العزیز بن حمد آل الشیخ |\nوزیر الشؤون الإسلامیة والأوقاف والدعوۃ والارشاد |\nالشرف العام علی ا جمع\n\nا حمد",
+          "source": "",
+          "mpw": 0.1041
+        },
+        {
+          "text": "مور مہ\nفلم جناب عزت اب فضیلہ ایخ صاع بن جالع نمھگ ای لیخ وز بر ائے خر بی امورہ\nااقافءد عوت بد ارشاد گر ان اع شع\nسار کی نتر یف شون ال تال یس ",
+          "source": "",
+          "mpw": 0.0085
+        }
+      ],
+      "urdu_function_word_drift": [
+        {
+          "text": "و با 21 ‎٤‏ ك۶ 0\n\nارک 40401172 ک ایا\n\n0 0 ۳ ۸۰۷( ۶ ا\n3\n\nنر ےر نہ رھ ےس 760\n\nحریک پ را چے 7س تم اگل ۔\n\nپناک یی ای ع21 ال اس کو\nکو تم ہار كت ی",
+          "source": "",
+          "mpw": 0.0227
+        },
+        {
+          "text": "مور مہ\nفلم جناب عزت اب فضیلہ ایخ صاع بن جالع نمھگ ای لیخ وز بر ائے خر بی امورہ\nااقافءد عوت بد ارشاد گر ان اع شع\nسار کی نتر یف شون ال تال یس ",
+          "source": "",
+          "mpw": 0.0085
+        },
+        {
+          "text": "وب ان :ا لان اعدنالزن ذل عم\nدا تین ذاش دنا الغراط الس وو یراط الزن انت ع۸\nہو ۹ھ و کک ساظ۲گ ہے\nپنواڈواکنش لقع گوڑ ٹس بوکران خدای سیرہ وو سیت ",
+          "source": "",
+          "mpw": 0.027
+        },
+        {
+          "text": "‎٢ ۱‏ ساوج\n\n‏ہس اش\nاک اب دی لقن ان نت\n\n‏رو\n\n‏میم وو ہے نس فو دالیائن من ہ2\n۸ انل ايك وم نل ن٤‏ 6ر می ای یں\n\n‏سور م لقردہجہو ورک زوہت تد شی ش",
+          "source": "",
+          "mpw": 0.015
+        },
+        {
+          "text": "الک ا 52 ااہتےء ۲\n9ہ ص رر وے تن وص\" ہے ۳ے و وںک۹ ٹڈ ودے\nاول یی عل ںی نز ھم' واوليك هم المْفلخون٥‏\n\nسک وس وو ے۔ ری یھ ےد ےو 7 ,د22۶\n\nات[ الین",
+          "source": "",
+          "mpw": 0.0495
+        }
+      ],
+      "ocr_excess_noise_symbols": [
+        {
+          "text": "یپ\n\nری ای\n\n۱ پ0 ُ۶\n1 کت و شس\nرھ پیک ڑچ سس\n۹ :. 2\n۹\n\n:\n۱\n۲\n.\n۱ٌ\n1۱\n۲\n۱\n۱ٌ\n۱ٌ\n۱\n:\n1\n1\n۱\n.\n۲\n\n۷۶ے 0 )ر۴ ۲ے اسر ۷و صرایہ 0\nبیياا جا تار ساب س9 ں",
+          "source": "",
+          "mpw": 0.025
+        },
+        {
+          "text": "مقدمة ۱\nبقلم معالی الشیخ: صاخ بن عبد العزیز بن حمد آل الشیخ |\nوزیر الشؤون الإسلامیة والأوقاف والدعوۃ والارشاد |\nالشرف العام علی ا جمع\n\nا حمد",
+          "source": "",
+          "mpw": 0.1041
+        },
+        {
+          "text": "وب ان :ا لان اعدنالزن ذل عم\nدا تین ذاش دنا الغراط الس وو یراط الزن انت ع۸\nہو ۹ھ و کک ساظ۲گ ہے\nپنواڈواکنش لقع گوڑ ٹس بوکران خدای سیرہ وو سیت ",
+          "source": "",
+          "mpw": 0.027
+        },
+        {
+          "text": "الک ا 52 ااہتےء ۲\n9ہ ص رر وے تن وص\" ہے ۳ے و وںک۹ ٹڈ ودے\nاول یی عل ںی نز ھم' واوليك هم المْفلخون٥‏\n\nسک وس وو ے۔ ری یھ ےد ےو 7 ,د22۶\n\nات[ الین",
+          "source": "",
+          "mpw": 0.0495
+        },
+        {
+          "text": "3\n]حا\n\nم۲ ال>َْقتة ‎۲٢‏\n\nو ہے ن الله\n\n۰ ‏۱ھ وا میں وو۔۔ >ڈو۔و‎ ٦\n‏میں عو نا‎\n\nالین |منوا\nوم اھر مَعرو ن6 فیدر اش كهُ مرہ\nاکا اث ات کادوا کن ",
+          "source": "",
+          "mpw": 0.086
+        }
+      ],
+      "empty_text": [
+        {
+          "text": "",
+          "source": "",
+          "mpw": 0
+        }
+      ],
+      "zero_diacritics": [
+        {
+          "text": "نا لاح الشریف و تج ےب تن\n\nہے\n\nسس رو سرع سو >٭ ۔",
+          "source": "",
+          "mpw": 0.0
+        },
+        {
+          "text": "مرینہ مورہ عمللت سجودی عحرب",
+          "source": "",
+          "mpw": 0.0
+        },
+        {
+          "text": "واذاسمحوا ے لاف امہ\nا ری اللہ عنم راع ة ذ زط\nوك الک وت والاض وراف ون دم می می ون\n\nلکوت دای بای پادغابنت جج ہآسائن منز یز لن معزیمی تن سارلی ",
+          "source": "",
+          "mpw": 0.0
+        },
+        {
+          "text": "تال الھ ٦ا‏ ۸۰۸ الکھف ۱۸\nقل(عا داب کروی مال دودح ای\nرتا دک ور اد رادان\n\nپک ام راو وع سے تہ مہ انا رکران ہتحو ہت ہکیازەہ ئع کان موا يک اتا\nول",
+          "source": "",
+          "mpw": 0.0
+        },
+        {
+          "text": "حم ۲۲۷ ۹ .7\n\nکا\n\nوش کرام ورتہ اللہ تعالی حم بے نیاز سنہ ودنہ متا غککانس ہگن بلح پچھوہ کی لت سکن متاح\nران ناکد لو عا ولاک الک برکا وت بت بچلر",
+          "source": "",
+          "mpw": 0.0
+        }
+      ],
+      "invalid_do_chashmi_heh": [
+        {
+          "text": "مقدمة ۱\nبقلم معالی الشیخ: صاخ بن عبد العزیز بن حمد آل الشیخ |\nوزیر الشؤون الإسلامیة والأوقاف والدعوۃ والارشاد |\nالشرف العام علی ا جمع\n\nا حمد",
+          "source": "",
+          "mpw": 0.1041
+        },
+        {
+          "text": "مور مہ\nفلم جناب عزت اب فضیلہ ایخ صاع بن جالع نمھگ ای لیخ وز بر ائے خر بی امورہ\nااقافءد عوت بد ارشاد گر ان اع شع\nسار کی نتر یف شون ال تال یس ",
+          "source": "",
+          "mpw": 0.0085
+        },
+        {
+          "text": "وب ان :ا لان اعدنالزن ذل عم\nدا تین ذاش دنا الغراط الس وو یراط الزن انت ع۸\nہو ۹ھ و کک ساظ۲گ ہے\nپنواڈواکنش لقع گوڑ ٹس بوکران خدای سیرہ وو سیت ",
+          "source": "",
+          "mpw": 0.027
+        },
+        {
+          "text": "‎٢ ۱‏ ساوج\n\n‏ہس اش\nاک اب دی لقن ان نت\n\n‏رو\n\n‏میم وو ہے نس فو دالیائن من ہ2\n۸ انل ايك وم نل ن٤‏ 6ر می ای یں\n\n‏سور م لقردہجہو ورک زوہت تد شی ش",
+          "source": "",
+          "mpw": 0.015
+        },
+        {
+          "text": "الک ا 52 ااہتےء ۲\n9ہ ص رر وے تن وص\" ہے ۳ے و وںک۹ ٹڈ ودے\nاول یی عل ںی نز ھم' واوليك هم المْفلخون٥‏\n\nسک وس وو ے۔ ری یھ ےد ےو 7 ,د22۶\n\nات[ الین",
+          "source": "",
+          "mpw": 0.0495
+        }
+      ],
+      "ocr_repeated_word_loop": [
+        {
+          "text": "اذ اسمحوا ے ك۳ للكام: ہ\n\nع ہت چس ا کے\n\nدے سی الین ئا ال 2 دی ام ر7\n\nیعَلوا ای کی رض وَاكَ الله و\n\nیعام صم تر\n\nکالہ سَیید‌الوقاپ وان الله عَف",
+          "source": "",
+          "mpw": 0.0862
+        },
+        {
+          "text": "د اذ اسمحوا ے ۳ الانثًم٠‏\n\nو2وسهھ 22 ًرے 9> کم\nمن دوںه ون ولا مع یحقون ك۵\n\nپریں دن وجَهةماعليِك بن جس اوھ ین تئ و\n7 \"صد> کداوے صا سر\nمان ايك",
+          "source": "",
+          "mpw": 0.0476
+        },
+        {
+          "text": "٠ماکنالا‎ ۳٣٣۴ ۸ ‏دلواننا‎\n\n۰ مر 1 ٌُ ‎٦‏\n‏سن الکو یتاکن2\nسے سے سے\n\nسیا ڈیم[ ۰۴ 2ل نوا ءاییڈ رکش\nَلوشَاء ال ەما فصو دد ره وماِشترْتَ ‎٥‏\n‏لو",
+          "source": "",
+          "mpw": 0.205
+        },
+        {
+          "text": "تال البلاہ ‎6۴٦‏ الأے راف ے\n\nالِرة ای انس میں افاددمیلوں؟ واازن لوت\nاب وَ ام اَل ال شْمْۂ.َجراتضْیحیَ ‎٥‏\n‏)و می ا دک\n\nحر سے\n\nھ ت١۸[‏ و 5 ےھ",
+          "source": "",
+          "mpw": 0.0728
+        },
+        {
+          "text": "یعتنذروت ١ا‏ اگوہ ھمُوداا\n\nلیب اغومت ابنه توتی ات ون ندان علبو ار ال\n\nب۴ سے ابی سس ٭٭ بی\n\nوی1 ای لک یں ا پ ابر ودک کا 9 ,وو\n\nتعید اون الہ ان",
+          "source": "",
+          "mpw": 0.0181
+        }
+      ],
+      "ocr_oversized_glued_token": [
+        {
+          "text": "قں مع الله ۳) اےْمَة٣٢٠‏\n\n]مجحجتتییجججہججججحج٦يحجیججیجحخججحہہججعحعججمخجےحہتججتیھججچجچگجیجچھیچچیجمیپيکسچ‎\n\n2\n\n: ے الہ اليَخین اليٌحْوہ\nاین شو",
+          "source": "",
+          "mpw": 0.0266
+        },
+        {
+          "text": "حجیججچچچجہخجکیچجہججچججی۲خ۲ججچجہججججہججججہجہجچجخکجححجچجححججحجٰٗجتحححج\n\nصروں ہے صر ں ص ‏ ہک ہے کا ٢ص‏ ہے ےصح سے صکاے یر پر ے سے\nسے اسم رك الا ",
+          "source": "",
+          "mpw": 0.089
+        }
+      ],
+      "too_short": [
+        {
+          "text": "دن\nاع و",
+          "source": "",
+          "mpw": 0.0
+        }
+      ]
+    }
+  },
+  {
+    "name": "assets/kashmiri-school-textbooks-ocr.json",
+    "mode": "mono",
+    "total": 490,
+    "passed": 0,
+    "passed_unique": 0,
+    "pass_rate_pct": 0.0,
+    "tiers": {
+      "reject": 488,
+      "cpt_only": 2
+    },
+    "duplicates_among_passed": {},
+    "avg_marks_per_word": 0.0774,
+    "mean_row_marks_per_word": 0.0731,
+    "arabic_words": 16168,
+    "rejection_reasons": {
+      "low_arabic_script_share": 400,
+      "severe_missing_diacritics": 366,
+      "ocr_excess_noise_symbols": 214,
+      "zero_diacritics": 106,
+      "urdu_specific_chars": 68,
+      "ocr_markup_or_url": 53,
+      "ocr_repeated_char_run": 25,
+      "empty_text": 12,
+      "urdu_function_word_drift": 6,
+      "too_short": 4
+    },
+    "warning_counts": {
+      "normalized_arabic_kaf_ك": 445,
+      "normalized_arabic_yeh_ي": 439,
+      "normalized_arabic_alef_maksura_ى": 119,
+      "ocr_glued_script_or_digit_in_word": 75,
+      "possible_urdu_word": 68,
+      "ocr_orphaned_combining_mark": 30,
+      "low_diacritics_cpt_only": 4
+    },
+    "sample_rejections": {
+      "empty_text": [
+        {
+          "text": "",
+          "source": "",
+          "mpw": 0
+        },
+        {
+          "text": "",
+          "source": "",
+          "mpw": 0
+        },
+        {
+          "text": "",
+          "source": "",
+          "mpw": 0
+        },
+        {
+          "text": "",
+          "source": "",
+          "mpw": 0
+        },
+        {
+          "text": "",
+          "source": "",
+          "mpw": 0
+        }
+      ],
+      "low_arabic_script_share": [
+        {
+          "text": "علا لون\n\n‎ot}‏ بجا نات\n‎Ww 52 D‏\n‎Wht‏ مم 8 ‎an‏\n\n‎SALE LESS‏ , مالي\n\n‎449",
+          "source": "",
+          "mpw": 0.0
+        },
+        {
+          "text": "SOLA LIME\n٠\n\nphe\nSG Gees\n\n7\n\nbbs\n\nPU me\n\nHA\nknw Saal ity ‏موا‎",
+          "source": "",
+          "mpw": 0.0
+        },
+        {
+          "text": "نَل خط دارا كين رما 1 ‎MUA‏ كج أل\n.و7 و\nفور ‎gba‏ وخ ‎set‏ انسان واج ريسن\n‎beef‏ بج 2ك :تل ميتس ال دقل ةا\n‎er‏ يا ضازسك مات فاك سارو كحو 21 ",
+          "source": "",
+          "mpw": 0.0536
+        },
+        {
+          "text": "AEN, Bf}, 1 2 6\nNAtiteeiy san 52 Vie\n\ng ‏رد يت ياشو رفز ره‎ oy\n2592 ‏وات ناكا لوطيو را بيك ره‎ guy\n\nti, 2 ٠\"\nMeN ‏ب‎ LE ‏نيد توس وار يار وزي",
+          "source": "",
+          "mpw": 0.0625
+        },
+        {
+          "text": "= 1-1\nj ‏م‎\n\n>\nOM BGS Bi brie teh\n‏بي زات‎ pf NACI SAE ng eg ‏وأ‎ fis\"\nta Tio Wir wrietist 1 ‏أبن‎\n‏يلريك شار ا قرا كز‎ Wet ‏با ن لشي رسك و‎",
+          "source": "",
+          "mpw": 0.044
+        }
+      ],
+      "ocr_markup_or_url": [
+        {
+          "text": "علا لون\n\n‎ot}‏ بجا نات\n‎Ww 52 D‏\n‎Wht‏ مم 8 ‎an‏\n\n‎SALE LESS‏ , مالي\n\n‎449",
+          "source": "",
+          "mpw": 0.0
+        },
+        {
+          "text": "AEN, Bf}, 1 2 6\nNAtiteeiy san 52 Vie\n\ng ‏رد يت ياشو رفز ره‎ oy\n2592 ‏وات ناكا لوطيو را بيك ره‎ guy\n\nti, 2 ٠\"\nMeN ‏ب‎ LE ‏نيد توس وار يار وزي",
+          "source": "",
+          "mpw": 0.0625
+        },
+        {
+          "text": ". 2 .\nسا لسفيس؛ رو يان ]وى ءاوسو د سْرا وال\n\nكبلق ميد وق ل/رى وأإترععيقات/ن ‎SO‏ اب\nصاب يعمل نيك فز جردا ‎PNB LEM SS‏\nيع لوطت .يويك مطل يأ ز",
+          "source": "",
+          "mpw": 0.0617
+        },
+        {
+          "text": "و\n‎\"as th‏\n\na, Spit wesley 73 wipe 1\nMALL boo dito ‏مبضح يانم‎ Voz\nAirey. Soy G4: ot\n2” ‏قزرو‎ MONE ‏سير‎ pep sion tii\n‏ل 7د اوسراضت‎ pee wh",
+          "source": "",
+          "mpw": 0.0278
+        },
+        {
+          "text": "و\nم جوتت ندجي باب نز ايعان و\n,- م\nارو سسا ‎2yeyv‏\n\nents Poy highs\n\nPA ‏روت إل‎ Luh wire top ‏و جضن‎ $A\n\n4g\n\nمارم بشعز تيتا تمان -\n2\n‎wo J 8‏",
+          "source": "",
+          "mpw": 0.04
+        }
+      ],
+      "zero_diacritics": [
+        {
+          "text": "علا لون\n\n‎ot}‏ بجا نات\n‎Ww 52 D‏\n‎Wht‏ مم 8 ‎an‏\n\n‎SALE LESS‏ , مالي\n\n‎449",
+          "source": "",
+          "mpw": 0.0
+        },
+        {
+          "text": "SOLA LIME\n٠\n\nphe\nSG Gees\n\n7\n\nbbs\n\nPU me\n\nHA\nknw Saal ity ‏موا‎",
+          "source": "",
+          "mpw": 0.0
+        },
+        {
+          "text": "js\n\na.\n4; ao? 7 5 5 71\n‏ج: ا‎ 2 Aa LI ‏نوو‎ Ash ‏مثو‎\n\ndoll ‏ور لمن وا‎ 2 oe Suh, 72 ue ig\n\nFe MIE ef ahi eee oie Sat ag wo\nZ57 Tey soot Fos",
+          "source": "",
+          "mpw": 0.0
+        },
+        {
+          "text": "a\n‏ره‎ BEN AL LK\nyes ye ‏اذه‎ OM\" ‏يوان‎\n‎BS ‏كنوع‎ 2A, ‏م وك صا‎\n‏يه وك السده باع البسياء‎\n‏حت سمماء اولياء‎ o> Se\nAE IEF 25 ‏فى‎\n‎ME ‏اام ",
+          "source": "",
+          "mpw": 0.0
+        },
+        {
+          "text": "7\nSti ‏و‎ i wee jp\n‏دين‎ SO ‏يار‎ foe oF\n‏الاده سي‎ LH ‏بل ياد د‎\n1G PEAK ‏ردم‎\n‏ظزاء‎ Ula ‏لوكت‎\n‎Morice 22 i\n“at ‏رصان ع لله‎ Meet\noe\n52 ‏",
+          "source": "",
+          "mpw": 0.0
+        }
+      ],
+      "urdu_specific_chars": [
+        {
+          "text": "نَل خط دارا كين رما 1 ‎MUA‏ كج أل\n.و7 و\nفور ‎gba‏ وخ ‎set‏ انسان واج ريسن\n‎beef‏ بج 2ك :تل ميتس ال دقل ةا\n‎er‏ يا ضازسك مات فاك سارو كحو 21 ",
+          "source": "",
+          "mpw": 0.0536
+        },
+        {
+          "text": "و\n\n1p ff\n\n‎spl 0 pte‏ ب\n‎hoo‏\n\n‏لم ووسلاره ‎Six‏\n\n‏يكت تان اواو\n\n‎i pw‏ يب\n‎Dey‏ 2 بصنا ‎SY yh) yt‏\nونان يهب دنيا تصني ةفل\n\n‏ع دياع بترن ون ",
+          "source": "",
+          "mpw": 0.0333
+        },
+        {
+          "text": "2\nنل 1 ‎as‏ 7 رسن\nنب رض مرو رط الى كوه و يي هن\n‎gpg‏ 2 فصي ‎air olny OST)‏\n‎Byer‏ ري تطرين نخست أبس ‎ern‏ 82\n‎br pie IP ELLE‏ .لوا سس امكو ع",
+          "source": "",
+          "mpw": 0.0633
+        },
+        {
+          "text": "7\nSti ‏و‎ i wee jp\n‏دين‎ SO ‏يار‎ foe oF\n‏الاده سي‎ LH ‏بل ياد د‎\n1G PEAK ‏ردم‎\n‏ظزاء‎ Ula ‏لوكت‎\n‎Morice 22 i\n“at ‏رصان ع لله‎ Meet\noe\n52 ‏",
+          "source": "",
+          "mpw": 0.0
+        },
+        {
+          "text": "re\n\n5 ee Buf\nSport ‏رو رو‎\n\nte tigger Ca\nEL ae ‏وراب‎ BS ‏ووه‎\n‏لووك جار‎ by pox ‏وال‎ OK\n‏بسانت ثور‎ ol ‏كو لو‎\n\nsno“? ‏بابل‎ eToys\n(CL EN ",
+          "source": "",
+          "mpw": 0.0
+        }
+      ],
+      "severe_missing_diacritics": [
+        {
+          "text": "نَل خط دارا كين رما 1 ‎MUA‏ كج أل\n.و7 و\nفور ‎gba‏ وخ ‎set‏ انسان واج ريسن\n‎beef‏ بج 2ك :تل ميتس ال دقل ةا\n‎er‏ يا ضازسك مات فاك سارو كحو 21 ",
+          "source": "",
+          "mpw": 0.0536
+        },
+        {
+          "text": "AEN, Bf}, 1 2 6\nNAtiteeiy san 52 Vie\n\ng ‏رد يت ياشو رفز ره‎ oy\n2592 ‏وات ناكا لوطيو را بيك ره‎ guy\n\nti, 2 ٠\"\nMeN ‏ب‎ LE ‏نيد توس وار يار وزي",
+          "source": "",
+          "mpw": 0.0625
+        },
+        {
+          "text": ". 2 .\nسا لسفيس؛ رو يان ]وى ءاوسو د سْرا وال\n\nكبلق ميد وق ل/رى وأإترععيقات/ن ‎SO‏ اب\nصاب يعمل نيك فز جردا ‎PNB LEM SS‏\nيع لوطت .يويك مطل يأ ز",
+          "source": "",
+          "mpw": 0.0617
+        },
+        {
+          "text": "= 1-1\nj ‏م‎\n\n>\nOM BGS Bi brie teh\n‏بي زات‎ pf NACI SAE ng eg ‏وأ‎ fis\"\nta Tio Wir wrietist 1 ‏أبن‎\n‏يلريك شار ا قرا كز‎ Wet ‏با ن لشي رسك و‎",
+          "source": "",
+          "mpw": 0.044
+        },
+        {
+          "text": "و\n\n1p ff\n\n‎spl 0 pte‏ ب\n‎hoo‏\n\n‏لم ووسلاره ‎Six‏\n\n‏يكت تان اواو\n\n‎i pw‏ يب\n‎Dey‏ 2 بصنا ‎SY yh) yt‏\nونان يهب دنيا تصني ةفل\n\n‏ع دياع بترن ون ",
+          "source": "",
+          "mpw": 0.0333
+        }
+      ],
+      "ocr_excess_noise_symbols": [
+        {
+          "text": ". 2 .\nسا لسفيس؛ رو يان ]وى ءاوسو د سْرا وال\n\nكبلق ميد وق ل/رى وأإترععيقات/ن ‎SO‏ اب\nصاب يعمل نيك فز جردا ‎PNB LEM SS‏\nيع لوطت .يويك مطل يأ ز",
+          "source": "",
+          "mpw": 0.0617
+        },
+        {
+          "text": "= 1-1\nj ‏م‎\n\n>\nOM BGS Bi brie teh\n‏بي زات‎ pf NACI SAE ng eg ‏وأ‎ fis\"\nta Tio Wir wrietist 1 ‏أبن‎\n‏يلريك شار ا قرا كز‎ Wet ‏با ن لشي رسك و‎",
+          "source": "",
+          "mpw": 0.044
+        },
+        {
+          "text": "و\n\n1p ff\n\n‎spl 0 pte‏ ب\n‎hoo‏\n\n‏لم ووسلاره ‎Six‏\n\n‏يكت تان اواو\n\n‎i pw‏ يب\n‎Dey‏ 2 بصنا ‎SY yh) yt‏\nونان يهب دنيا تصني ةفل\n\n‏ع دياع بترن ون ",
+          "source": "",
+          "mpw": 0.0333
+        },
+        {
+          "text": "و\nم جوتت ندجي باب نز ايعان و\n,- م\nارو سسا ‎2yeyv‏\n\nents Poy highs\n\nPA ‏روت إل‎ Luh wire top ‏و جضن‎ $A\n\n4g\n\nمارم بشعز تيتا تمان -\n2\n‎wo J 8‏",
+          "source": "",
+          "mpw": 0.04
+        },
+        {
+          "text": "429\n‏ب/‎ gees |\n\nS\n\nري ‎bv‏ | |\nز مقانظا ‎ek‏ :\nْ 707-00 لقم الم\n\n| بمعلاد ‎Big‏ ا 0 73 ‎any Wee‏ 0 د\n‎AES 7 ee‏ ا\n\nMudebhang hie 2707 ‏عرفا",
+          "source": "",
+          "mpw": 0.0667
+        }
+      ],
+      "ocr_repeated_char_run": [
+        {
+          "text": "4\n\n4, ‏نمت يوتست اقبال‎ OW.\n‏سسسسركار وا[ هضور‎ Gly\n‏در عدرل 3 «اد‎ 4 ax gly\nies AT srg ir\n(io is Saidg He Ye\nPE ECF 765\nOM ‏ددم د‎ WF UL Gh",
+          "source": "",
+          "mpw": 0.0
+        },
+        {
+          "text": "مم\n‎Si BIL OSE‏\n‎a‏ > دكت :\n\nrow tala Sr ‏دا‎\n‎ea AN ‏من دوجم‎\n\n00110000\nEber Ke 33 ‏ب‎\n‎af = Sf 1\n‏ا‎\n‏ا يو‎\n\nواس\n,4\nع ‎FB pry‏ ما ء ‎Morb‏",
+          "source": "",
+          "mpw": 0.0526
+        },
+        {
+          "text": "Th ad\n\nEJB ‏نلك‎ by\n! Lprivininde)\nLo ‏مس كا‎ Avy 3 4\n‏و اماس كذ‎ ia\n\nNi Gb epee ‏أو‎ Poe\nNeto kor?\n‏أب ونان‎ Wd am\nWE bei i\nMage ALLA\n‏داو ",
+          "source": "",
+          "mpw": 0.12
+        },
+        {
+          "text": "sy\n‏ان ل اس سسا وارلا مان‎\nKi, obi & 7 ‏و‎\n‎SEG BS) we fis\n‏وال‎ sh ol Bp as\nSA ob Lo 4\n‏و رحد ادر سال وال‎ F ‏سب‎\n‎J 0 5\nPF ‏در كار‎ eA]\nfw",
+          "source": "",
+          "mpw": 0.0233
+        },
+        {
+          "text": "19°\n7 ‏امسا‎ SII ANS | ‏بش‎ AS 1 AHL ‘HN ‏ا منت‎\n\nووز أسووووروكار ‎oink)‏ ن .نر لون ينار ‎pees‏\n‎J thre:‏ وس وود ‎S19‏ لصم اولاد عا 5 ‎td‏ 7",
+          "source": "",
+          "mpw": 0.0506
+        }
+      ],
+      "urdu_function_word_drift": [
+        {
+          "text": "رت ‎Biting fair‏\n233 سمرت وأ كو مرا سس اندر\nكبس صو وك سخ أ يد ما ‎ei‏ سس\n‎CUCU OF ok‏\nكرانوا ‎Ij ~W 7 LY,‏\n‎tbe‏ 9 دو قاد\n‎Ke hpfi, nigh s ,",
+          "source": "",
+          "mpw": 0.0625
+        },
+        {
+          "text": "4\n\n3S ‏ذ» يي‎ Sos. er tele Mi 03s ‏م‎ - 010\n173 ‏الى‎ Wl 4, Bett bi ap oouies\n. ‏رفظ اموازق‎ ed eae BP Med\nALP Ab ‏حور لس‎ bi ax SP 2b ) ‏ذل",
+          "source": "",
+          "mpw": 0.0843
+        },
+        {
+          "text": "60\n\nكن بج أمس موق راي ‎Th fi Sigh‏ ري وا وأ ‎SUP‏\n‏رأغب - بكر لومش كاذ ول ‎ot Bute HU‏ كو\nهاداد د مايل ل شت ‎trod‏ اوركن مأل يحؤرء\n‎SPF obec",
+          "source": "",
+          "mpw": 0.1294
+        },
+        {
+          "text": "فى\n\n‎Si‏ داوان_مَكر يت لسوتي َل ‎Agee‏ :ته كو\n‎ek‏ رس ‎ty att‏ دوو سوكس ين ‎pop‏ أت نهم كتير\nنا كن جل ‎Bees‏ سار يلك كاكن دو لصن ولو\n2 دداكا",
+          "source": "",
+          "mpw": 0.0938
+        },
+        {
+          "text": "162\n\n&\n‎rs of‏\n‎Hews‏ رمس أبن كو كى\n‎ws‏\n‏وال دروا كم ‎oP Like‏\n. زورسان\nارد م ىلا6 1/161 )\n‎SPA‏ أرط ‎STR‏\n‏10 رج لوم\nشين مون\nديشر ومراوز م",
+          "source": "",
+          "mpw": 0.1304
+        }
+      ],
+      "too_short": [
+        {
+          "text": "570006) +",
+          "source": "",
+          "mpw": 0.0
+        },
+        {
+          "text": "145",
+          "source": "",
+          "mpw": 0.0
+        },
+        {
+          "text": "# €\n\n444\n\nمَل",
+          "source": "",
+          "mpw": 1.0
+        },
+        {
+          "text": "255",
+          "source": "",
+          "mpw": 0.0
+        }
+      ]
+    }
+  },
+  {
+    "name": "assets/koul-book-ocr.json",
+    "mode": "mono",
+    "total": 140,
+    "passed": 0,
+    "passed_unique": 0,
+    "pass_rate_pct": 0.0,
+    "tiers": {
+      "reject": 140
+    },
+    "duplicates_among_passed": {},
+    "avg_marks_per_word": 0.0322,
+    "mean_row_marks_per_word": 0.0253,
+    "arabic_words": 2300,
+    "rejection_reasons": {
+      "low_arabic_script_share": 131,
+      "ocr_excess_noise_symbols": 119,
+      "zero_diacritics": 86,
+      "severe_missing_diacritics": 45,
+      "ocr_markup_or_url": 38,
+      "empty_text": 9,
+      "urdu_specific_chars": 9,
+      "urdu_function_word_drift": 1
+    },
+    "warning_counts": {
+      "normalized_arabic_yeh_ي": 89,
+      "normalized_arabic_kaf_ك": 82,
+      "ocr_glued_script_or_digit_in_word": 40,
+      "normalized_arabic_alef_maksura_ى": 33,
+      "ocr_orphaned_combining_mark": 22,
+      "possible_urdu_word": 6
+    },
+    "sample_rejections": {
+      "low_arabic_script_share": [
+        {
+          "text": "KASHMIRI-ENGLISH\n\nDICTIONARY\nFOR\nSECOND LANGUAGE LEARNERS\n\nCENTRAL INSTITUTE OF INDIAN LANGUAGES\nMANASAGANGOTRI, MYSORE, INDIA",
+          "source": "",
+          "mpw": 0.0
+        },
+        {
+          "text": "KASHMIRI-ENGLISH\nDICTIONARY\nFOR SECOND LANGUAGE LEARNERS",
+          "source": "",
+          "mpw": 0.0
+        },
+        {
+          "text": "INSTITUTE OF INDIAN LANGUAGES\nTION NO.458",
+          "source": "",
+          "mpw": 0.0
+        },
+        {
+          "text": "FOR SECOND LANGUAGE LEARNERS\n\nOMKAR N. KOUL\n5. N. RAINA\nROOP KRISHEN BHAT\n\nMANASAGANGOTRI, MYSORE, INDIA",
+          "source": "",
+          "mpw": 0.0
+        },
+        {
+          "text": "Kashmitl-Engllsh Dictionary for Second Language Learners\n\nSee eee e eee eal\n\nOmikar N. Koul\n\nS.N. Raina\n\nRoop Krishen Bhat\n/ April 2000\nFirs",
+          "source": "",
+          "mpw": 0.0
+        }
+      ],
+      "zero_diacritics": [
+        {
+          "text": "KASHMIRI-ENGLISH\n\nDICTIONARY\nFOR\nSECOND LANGUAGE LEARNERS\n\nCENTRAL INSTITUTE OF INDIAN LANGUAGES\nMANASAGANGOTRI, MYSORE, INDIA",
+          "source": "",
+          "mpw": 0.0
+        },
+        {
+          "text": "KASHMIRI-ENGLISH\nDICTIONARY\nFOR SECOND LANGUAGE LEARNERS",
+          "source": "",
+          "mpw": 0.0
+        },
+        {
+          "text": "INSTITUTE OF INDIAN LANGUAGES\nTION NO.458",
+          "source": "",
+          "mpw": 0.0
+        },
+        {
+          "text": "FOR SECOND LANGUAGE LEARNERS\n\nOMKAR N. KOUL\n5. N. RAINA\nROOP KRISHEN BHAT\n\nMANASAGANGOTRI, MYSORE, INDIA",
+          "source": "",
+          "mpw": 0.0
+        },
+        {
+          "text": "Kashmitl-Engllsh Dictionary for Second Language Learners\n\nSee eee e eee eal\n\nOmikar N. Koul\n\nS.N. Raina\n\nRoop Krishen Bhat\n/ April 2000\nFirs",
+          "source": "",
+          "mpw": 0.0
+        }
+      ],
+      "empty_text": [
+        {
+          "text": "",
+          "source": "",
+          "mpw": 0
+        },
+        {
+          "text": "",
+          "source": "",
+          "mpw": 0
+        },
+        {
+          "text": "",
+          "source": "",
+          "mpw": 0
+        },
+        {
+          "text": "",
+          "source": "",
+          "mpw": 0
+        },
+        {
+          "text": "",
+          "source": "",
+          "mpw": 0
+        }
+      ],
+      "ocr_markup_or_url": [
+        {
+          "text": "Kashmitl-Engllsh Dictionary for Second Language Learners\n\nSee eee e eee eal\n\nOmikar N. Koul\n\nS.N. Raina\n\nRoop Krishen Bhat\n/ April 2000\nFirs",
+          "source": "",
+          "mpw": 0.0
+        },
+        {
+          "text": "We have followed the order of the entries in the following manner:\n\nب حن حجن هم بو - ‎OO‏ ها ‎COR‏ ”اي هماه\n\n‎fe i Ce}‏ ال\nكل ‎Bo‏\n\n‎Sr\n\n‎hi",
+          "source": "",
+          "mpw": 0.0
+        },
+        {
+          "text": "A\n7\nAkim (a) first\n‏ماعط‎ (m.) A sacred fire i.e. Agni\nAch (f.) eye/eyes\n\nAcharva:1 2 | fe 1 eye lashes\n\nAchu:t (m.) ey P| 1 an untouchable\n",
+          "source": "",
+          "mpw": 0.1111
+        },
+        {
+          "text": "Kashmiri-English Dictionary\n\nAxjizi: sain (ad\\4% 577 Le humbly\n\n2\nA:lici kul (n) Sat\n\ndamson tree\n\n‎(f.s.) yf ] stone of a fruit A:li:sha:n ",
+          "source": "",
+          "mpw": 0.0
+        },
+        {
+          "text": "is\nakIhA:Th (a) Z CS\nakid>h(ad) Deh? if\naki laTi(ad) J ‏كل‎\n‎akTar (m.) 7\naktu:bar (m.) eu\n\nakli monD (a) 0 ‏ول‎\n\naksar (ad) Af\nakh (a) ‏اله",
+          "source": "",
+          "mpw": 0.0
+        }
+      ],
+      "ocr_excess_noise_symbols": [
+        {
+          "text": "Kashmitl-Engllsh Dictionary for Second Language Learners\n\nSee eee e eee eal\n\nOmikar N. Koul\n\nS.N. Raina\n\nRoop Krishen Bhat\n/ April 2000\nFirs",
+          "source": "",
+          "mpw": 0.0
+        },
+        {
+          "text": "INTRODUCTION\n\n_ The Kashmiri-English Dictionary presents English equivalents of Kashmiri lexical items. An\nattempt has been made to include ",
+          "source": "",
+          "mpw": 0.0
+        },
+        {
+          "text": "d 011850118160 voiced dental stop\nvoiced dental nasal\n\n3\n\nvoiceless unaspirated bilabial stop\nvoiceless aspirated bilabial stop\n\nvoiced unas",
+          "source": "",
+          "mpw": 0.0
+        },
+        {
+          "text": "Palatalization of consonants has been indicated by an apost ophe after the ‘consonant as in\nthe following examples : p’aTh ‘on’ r’ath ‘month",
+          "source": "",
+          "mpw": 0.0
+        },
+        {
+          "text": "A\n7\nAkim (a) first\n‏ماعط‎ (m.) A sacred fire i.e. Agni\nAch (f.) eye/eyes\n\nAcharva:1 2 | fe 1 eye lashes\n\nAchu:t (m.) ey P| 1 an untouchable\n",
+          "source": "",
+          "mpw": 0.1111
+        }
+      ],
+      "urdu_specific_chars": [
+        {
+          "text": "A\n7\nAkim (a) first\n‏ماعط‎ (m.) A sacred fire i.e. Agni\nAch (f.) eye/eyes\n\nAcharva:1 2 | fe 1 eye lashes\n\nAchu:t (m.) ey P| 1 an untouchable\n",
+          "source": "",
+          "mpw": 0.1111
+        },
+        {
+          "text": "is\nakIhA:Th (a) Z CS\nakid>h(ad) Deh? if\naki laTi(ad) J ‏كل‎\n‎akTar (m.) 7\naktu:bar (m.) eu\n\nakli monD (a) 0 ‏ول‎\n\naksar (ad) Af\nakh (a) ‏اله",
+          "source": "",
+          "mpw": 0.0
+        },
+        {
+          "text": "Kashmiri-English Dictionary\n\ng\nFg\ngoshIbob (m.) ‏َك لوب‎ soft pears 851:5 baty (f.s.) ‏روا‎ preasant’s wife,\n5 goshIbAb’ (p) peasant woman\no",
+          "source": "",
+          "mpw": 0.0606
+        },
+        {
+          "text": "jy (f.s.)\n\njora:bI (m.)\njola:bI (m.)\nj>:kar (ad)\njorrl (n)\nj>:InI (m.)\nj>:sh (n)\nj>:shi:ll (a)\n\njothl (a)\n\n7\nzi (a)\n\n2115 )1.5.(\n\nzij (£s.)\n",
+          "source": "",
+          "mpw": 0.0
+        },
+        {
+          "text": "Kashmiri-English Dictionary\n\nzevun (vi.) oy\nzen (f.) oy\nzehan (m.) ‏ذيبن‎\n‎ze:char (m.) Ee\nze:Th (m.) oi\n\n-. Ys\nze: Thun (vi.) 7\na\n\n7\n\n26:00",
+          "source": "",
+          "mpw": 0.0
+        }
+      ],
+      "severe_missing_diacritics": [
+        {
+          "text": "A\n7\nAkim (a) first\n‏ماعط‎ (m.) A sacred fire i.e. Agni\nAch (f.) eye/eyes\n\nAcharva:1 2 | fe 1 eye lashes\n\nAchu:t (m.) ey P| 1 an untouchable\n",
+          "source": "",
+          "mpw": 0.1111
+        },
+        {
+          "text": "Kashmiri-English Dictionary\n\naDImo:r (a.m.)\naDllec (a.f.s.)\n\n2101101 (a.m.s.)\n\naDIvun/\naDIvon (ad)\n\naDIvInis (ad)\naDIvati (ad)\n\naDIvarl (a)\n",
+          "source": "",
+          "mpw": 0.1212
+        },
+        {
+          "text": "apIz’o:r (m.s.)\n\napIra:d (m.) af\napa:ri (ad) ‏بار‎ /\napna:vun (v) walzi\napa:ri yapo:r Lf\n(ad) 7\n‏انط‎ (m.) ‏بل‎ /\naphIvazh (f.) lea}\napharva",
+          "source": "",
+          "mpw": 0.037
+        },
+        {
+          "text": "Kashmiri-English Dictionary\n\nal (f.) J { pumpkin avza:r (m.) ‏أودادر‎ spare parts, tools\nall (p.) : a, 7\n=. 2 avlay (ad) —)/ — ininitial sta",
+          "source": "",
+          "mpw": 0.1724
+        },
+        {
+          "text": "2:\na: (ad) 1\na:ka:r (m.) 07\n?\na:ka:sh (m.) 27 ly}\na:gl (m.) me 7\na:gIba:y (f.s.) S|\na:gur (m) oy\n‏صر‎\n‎2:28: (a) ‏اراد‎\n‎Aun\n‎a:zA:di: (f.) ",
+          "source": "",
+          "mpw": 0.1176
+        }
+      ],
+      "urdu_function_word_drift": [
+        {
+          "text": "koc (a.m.s.)\n\nkotsh (m.)\nkoTh (m.s.)\nkot (ad)\n\nKot ta:m (ad)\nkonD (m.s.)\n\nkob (a.m.)\n\nk’om (m.s.)\n\nkom (m.)\n\nkor (m.s.)\n\nkol (a.m.s.)\n\nroe\na",
+          "source": "",
+          "mpw": 0.0
+        }
+      ]
+    }
+  },
+  {
+    "name": "assets/kashir-dictionary-ocr.json",
+    "mode": "mono",
+    "total": 2710,
+    "passed": 0,
+    "passed_unique": 0,
+    "pass_rate_pct": 0.0,
+    "tiers": {
+      "reject": 2710
+    },
+    "duplicates_among_passed": {},
+    "avg_marks_per_word": 0.0076,
+    "mean_row_marks_per_word": 0.0072,
+    "arabic_words": 390998,
+    "rejection_reasons": {
+      "ocr_excess_noise_symbols": 2573,
+      "urdu_function_word_drift": 2426,
+      "severe_missing_diacritics": 1577,
+      "urdu_specific_chars": 1520,
+      "zero_diacritics": 1112,
+      "low_arabic_script_share": 1023,
+      "invalid_do_chashmi_heh": 929,
+      "ocr_markup_or_url": 171,
+      "ocr_repeated_char_run": 157,
+      "ocr_repeated_word_loop": 34,
+      "empty_text": 21,
+      "too_long": 5,
+      "r12a_forbidden_chars": 3,
+      "too_short": 2,
+      "ocr_oversized_glued_token": 2
+    },
+    "warning_counts": {
+      "ocr_glued_script_or_digit_in_word": 2418,
+      "invalid_standalone_ھ": 1802,
+      "normalized_arabic_kaf_ك": 1574,
+      "ocr_orphaned_combining_mark": 1242,
+      "normalized_arabic_yeh_ي": 719,
+      "possible_urdu_word": 174,
+      "normalized_arabic_alef_maksura_ى": 166,
+      "normalized_urdu_yeh_hamza_ۓ": 111
+    },
+    "sample_rejections": {
+      "too_long": [
+        {
+          "text": "۰ . ۳ = = و = — ك قن ت یپ 5 5 7 »\n5 : TO å 4 ۳ ۳ a فب وع è + 3 58 ۳ سے بے و aa W= ھ + ےھ ۔ > 0 z\në 35۳5 ست حم a یہ جاک ee سس وی سے t 5 4 كھ ",
+          "source": "",
+          "mpw": 0.0033
+        },
+        {
+          "text": "1 = ۹\nوت ES RS وس سے\nو ہوسب\nà ۱ 1 جب ee a x : 7 4 3 i 3 í 2 ی A ے ے\n۰ یچ ۶ = ۳ ۳ سوہ = à = ga کے Í f ۹ i ak وی ° oe a 0 m - : 2 : 7 + E سط +",
+          "source": "",
+          "mpw": 0.0016
+        },
+        {
+          "text": "۳ ۰ گ8 \"= ۳ ہس ا یت لس - زی ےت ا ی ۳ = maze\n,= = سے وجب ot = ۰ = 7 i ر ۳ = . 7\nپا she = ئن یبا — ۳ a | mths کے a سو سا +a ہس سی سے سو تھے سس",
+          "source": "",
+          "mpw": 0.0026
+        },
+        {
+          "text": "سب\nچس\na ۳ ¬ چا = 1\n= \"۳ } = ا میں و سے ie =\nکے کلت : — این > - : -\n= س é : : ۰ ۳ ‘\n2 سر ee = ۳ — ۱ سوا\na 1 9 بے = ,= = ۳ a ne - > 5 :\n= = یت",
+          "source": "",
+          "mpw": 0.0024
+        },
+        {
+          "text": "F\ncri\n7\n1\n+\n(5\ni\nx ۴ نے ۳\nx\nا پڪ “Ere\nTi ۳ å ا و ا\nEb ن ا e = a\" ید کو Se e ee e\nتر مکی سز لس لیب ےک ےب ہے سے بح ہس سے رہ جاک ٣ئ سی\n7 بے سے ",
+          "source": "",
+          "mpw": 0.0009
+        }
+      ],
+      "low_arabic_script_share": [
+        {
+          "text": "۰ . ۳ = = و = — ك قن ت یپ 5 5 7 »\n5 : TO å 4 ۳ ۳ a فب وع è + 3 58 ۳ سے بے و aa W= ھ + ےھ ۔ > 0 z\në 35۳5 ست حم a یہ جاک ee سس وی سے t 5 4 كھ ",
+          "source": "",
+          "mpw": 0.0033
+        },
+        {
+          "text": "SRI PRATAP COLLEGE LIBRARY\nSRINAGAR ۲ (Kashmir )\n=\nDATE LOANED\nClass No, Ei) N Book No,\nee Eee\nAcc. ۸۷90.2. 7٤ s ۱ ۱ P\n1\nThis book May be ke",
+          "source": "",
+          "mpw": 0.0
+        },
+        {
+          "text": "SRI PRATAP COLLEGE LIBRARY\nSRINAGAR ( Kashmir )\nDATE LOANED\n: Class No. 4 _ Book No.\nc\nAcc. No. ا 8\nکے E\nThis book may be kept for 14 days, ",
+          "source": "",
+          "mpw": 0.0
+        },
+        {
+          "text": "SRI PRATAP COLLEGE LIBRARY\nSRINAGAR ( Kashmir )\nDATE LOANED\nClass No, eae. OO 7 No. E\nAcc. No.\nThis book may be ke\nCharge will be levied at ",
+          "source": "",
+          "mpw": 0.0
+        },
+        {
+          "text": "~\nal Std\ndesi L stipes دہف بای\ni .رل .کول پروٹیسرشجی So pil\nGH ناب اسر ی cfu)\n7 RR\nPATEL SOTTO HI",
+          "source": "",
+          "mpw": 0.0
+        }
+      ],
+      "urdu_specific_chars": [
+        {
+          "text": "۰ . ۳ = = و = — ك قن ت یپ 5 5 7 »\n5 : TO å 4 ۳ ۳ a فب وع è + 3 58 ۳ سے بے و aa W= ھ + ےھ ۔ > 0 z\në 35۳5 ست حم a یہ جاک ee سس وی سے t 5 4 كھ ",
+          "source": "",
+          "mpw": 0.0033
+        },
+        {
+          "text": "N ELE OM AL gue تم جات سیر ج\n> بت زگ ںہ جت یرو st خر رقم ر لو رکد wl:\n7\nا3 ۴ و z\nسین رم ت EE ڈوم د لامتسد م تہب نا فا تو ا پر بت\na ا IMU Lee",
+          "source": "",
+          "mpw": 0.0
+        },
+        {
+          "text": "ہے\nدت\nکے ہت o و ae\nپا tokoh شی اه ANG کم 27 ا ,6(\nون اڑا سس مت رن Bl ers 27 he;\nمریگ oA يرس سیق Bt\nےر 7 (dictionat Review | 4 if ae:\n0ئ آ یم",
+          "source": "",
+          "mpw": 0.0109
+        },
+        {
+          "text": "Z\n- چا زیو لور cab? ار ر و مر رل مر\nSwe متا و با at WA ل PA ws شرت رکا\nر ا رز کس مقر تر سا ےا زم کو Meh با وه g کم\nری مارا راف ی > یٹ ےآ همم",
+          "source": "",
+          "mpw": 0.0
+        },
+        {
+          "text": ">\nAe We Vin AL LSE LS AS A She 0, ره (PM\nFig رن ر رک ون رداب لش L¥ ek HRS رک لوٹ ری نن ۴ 1 ;أ\n‘ 1 ما ho al 2 eae ۱ رر 7 ۶ 1 ۰ مہ ٥\nbeth Fb ک",
+          "source": "",
+          "mpw": 0.0122
+        }
+      ],
+      "invalid_do_chashmi_heh": [
+        {
+          "text": "۰ . ۳ = = و = — ك قن ت یپ 5 5 7 »\n5 : TO å 4 ۳ ۳ a فب وع è + 3 58 ۳ سے بے و aa W= ھ + ےھ ۔ > 0 z\në 35۳5 ست حم a یہ جاک ee سس وی سے t 5 4 كھ ",
+          "source": "",
+          "mpw": 0.0033
+        },
+        {
+          "text": "ہے\nدت\nکے ہت o و ae\nپا tokoh شی اه ANG کم 27 ا ,6(\nون اڑا سس مت رن Bl ers 27 he;\nمریگ oA يرس سیق Bt\nےر 7 (dictionat Review | 4 if ae:\n0ئ آ یم",
+          "source": "",
+          "mpw": 0.0109
+        },
+        {
+          "text": "oie\nMle “iy سس نے تر\nbp SE uh PWS (Mg Lp, diay? سور Lois ae, Nye\nتی سذ PEPE و فرش ن اف رامش نم رہ PBEM EE\n.ریم چم i LO SS ای Pgh z\nBi) راش ا",
+          "source": "",
+          "mpw": 0.0
+        },
+        {
+          "text": ">\nAe We Vin AL LSE LS AS A She 0, ره (PM\nFig رن ر رک ون رداب لش L¥ ek HRS رک لوٹ ری نن ۴ 1 ;أ\n‘ 1 ما ho al 2 eae ۱ رر 7 ۶ 1 ۰ مہ ٥\nbeth Fb ک",
+          "source": "",
+          "mpw": 0.0122
+        },
+        {
+          "text": "۱ سس\n“a, .نا\nBodal\nدب ستایج۔\nLt te BIR ہو وو\nB تک Want\nag رل دروک و ورور رود ( ار ار Fae\n- ) i: PPIE Paes! Soot\n۱ ۳ ول gh BF.\nyp APE sab gh ",
+          "source": "",
+          "mpw": 0.0097
+        }
+      ],
+      "urdu_function_word_drift": [
+        {
+          "text": "۰ . ۳ = = و = — ك قن ت یپ 5 5 7 »\n5 : TO å 4 ۳ ۳ a فب وع è + 3 58 ۳ سے بے و aa W= ھ + ےھ ۔ > 0 z\në 35۳5 ست حم a یہ جاک ee سس وی سے t 5 4 كھ ",
+          "source": "",
+          "mpw": 0.0033
+        },
+        {
+          "text": "SRI PRATAP COLLEGE LIBRARY\nSRINAGAR ( Kashmir )\nDATE LOANED\n: Class No. 4 _ Book No.\nc\nAcc. No. ا 8\nکے E\nThis book may be kept for 14 days, ",
+          "source": "",
+          "mpw": 0.0
+        },
+        {
+          "text": "N ELE OM AL gue تم جات سیر ج\n> بت زگ ںہ جت یرو st خر رقم ر لو رکد wl:\n7\nا3 ۴ و z\nسین رم ت EE ڈوم د لامتسد م تہب نا فا تو ا پر بت\na ا IMU Lee",
+          "source": "",
+          "mpw": 0.0
+        },
+        {
+          "text": "SRI PRATAP COLLEGE LIBRARY\nSRINAGAR ( Kashmir )\nDATE LOANED\nClass No. Book No. نے Ee\nAcc. No. _ N E\nThis book may be kept for 14 days. An ov",
+          "source": "",
+          "mpw": 0.0
+        },
+        {
+          "text": "پک ضر یکا ITE MAN ز بپ د کول is) Locale ,کر لزا\nUIP ESS Se ball ئن دسا ہا سے سک کم ۳\nPES les ا b- ےس تم ےکا Nv رکا لک Le ~ جب GZ ASA ہے\ntnt ",
+          "source": "",
+          "mpw": 0.0
+        }
+      ],
+      "ocr_markup_or_url": [
+        {
+          "text": "۰ . ۳ = = و = — ك قن ت یپ 5 5 7 »\n5 : TO å 4 ۳ ۳ a فب وع è + 3 58 ۳ سے بے و aa W= ھ + ےھ ۔ > 0 z\në 35۳5 ست حم a یہ جاک ee سس وی سے t 5 4 كھ ",
+          "source": "",
+          "mpw": 0.0033
+        },
+        {
+          "text": "ہے\nدت\nکے ہت o و ae\nپا tokoh شی اه ANG کم 27 ا ,6(\nون اڑا سس مت رن Bl ers 27 he;\nمریگ oA يرس سیق Bt\nےر 7 (dictionat Review | 4 if ae:\n0ئ آ یم",
+          "source": "",
+          "mpw": 0.0109
+        },
+        {
+          "text": "CSE\nلام باب و yt Se hed} My پچ رب رژ Gh رت سے2\nHU تر ب ان نوریب روش big ا j f\nم2 1\n۱\nBP کو ت دبد by\nsy see 00707 م2 یاد be ب ابر لف سکاب\nا E",
+          "source": "",
+          "mpw": 0.0
+        },
+        {
+          "text": "M\nff\nT,\n~\nجوا سک\neta\ne\n5 ۳ {$ {- {~< we ws عها ee fe UC G&G ۰) ےء ۰ .-",
+          "source": "",
+          "mpw": 0.0
+        },
+        {
+          "text": "Wt دک\n— [sles +f آپاددس: . 00\nae ۱ یھر wot\n- دشر 2 قررک Fi 4 Le\nbh OUT ؛ \"0\nA پر پر یادن - چم نو دی بر | ریم\n:2\nie o ند\nJIA | ~ روو کر ب راو",
+          "source": "",
+          "mpw": 0.0
+        }
+      ],
+      "ocr_repeated_word_loop": [
+        {
+          "text": "۰ . ۳ = = و = — ك قن ت یپ 5 5 7 »\n5 : TO å 4 ۳ ۳ a فب وع è + 3 58 ۳ سے بے و aa W= ھ + ےھ ۔ > 0 z\në 35۳5 ست حم a یہ جاک ee سس وی سے t 5 4 كھ ",
+          "source": "",
+          "mpw": 0.0033
+        },
+        {
+          "text": "۳ ۰ گ8 \"= ۳ ہس ا یت لس - زی ےت ا ی ۳ = maze\n,= = سے وجب ot = ۰ = 7 i ر ۳ = . 7\nپا she = ئن یبا — ۳ a | mths کے a سو سا +a ہس سی سے سو تھے سس",
+          "source": "",
+          "mpw": 0.0026
+        },
+        {
+          "text": "ہر\nee وو ee وو سے ہے ہے سے کس سے سے سے سے سےا\nکے\nول ر\n6 تارتین - |\nAt wee ۳\n7027 اا مر\nام امک .۲ روز نا\nوا نز مر\n7 ر 7 سس رھ\nمن ۔ ہہ دی نھد\n",
+          "source": "",
+          "mpw": 0.014
+        },
+        {
+          "text": "Ba\nee\nدس سس سس سس a\nof\n} کی ورس مق کن Ae tly ور wie مر م تین - oe\nab _ بان Beh - کے bet\noly + J: نا۔ ول - ار <ره | dy” : : ۔ اون <زف Ur _ لو",
+          "source": "",
+          "mpw": 0.0
+        },
+        {
+          "text": "۱ S\nبویا ۰ ۱ و\nتو\nباون وناد کر زوا\nibe = I'L مش\noi BA Eb شرع ۱ ون Fd ون\nja I وش ۔ ٰ 27 شزرا وش\nif Zon ft (A SOLU e\not Bib). (PASS) : ۳ ا و ل",
+          "source": "",
+          "mpw": 0.015
+        }
+      ],
+      "ocr_excess_noise_symbols": [
+        {
+          "text": "۰ . ۳ = = و = — ك قن ت یپ 5 5 7 »\n5 : TO å 4 ۳ ۳ a فب وع è + 3 58 ۳ سے بے و aa W= ھ + ےھ ۔ > 0 z\në 35۳5 ست حم a یہ جاک ee سس وی سے t 5 4 كھ ",
+          "source": "",
+          "mpw": 0.0033
+        },
+        {
+          "text": "SRI PRATAP COLLEGE LIBRARY\nSRINAGAR ۲ (Kashmir )\n=\nDATE LOANED\nClass No, Ei) N Book No,\nee Eee\nAcc. ۸۷90.2. 7٤ s ۱ ۱ P\n1\nThis book May be ke",
+          "source": "",
+          "mpw": 0.0
+        },
+        {
+          "text": "۳\nستاف\nods ; ینرک Mih Leelee hv 1\n9 کا دا نر دای هکل of ناوخا تو ٹا engl\n1 Fi < e~ b ۱ 1 ی\n/ a, ۳ W 4 : = a 3 # پر WA\nat i A er q 1 4 4 1 p ",
+          "source": "",
+          "mpw": 0.0
+        },
+        {
+          "text": "SRI PRATAP COLLEGE LIBRARY\nSRINAGAR ( Kashmir )\nDATE LOANED\nClass No, == Book No.\nAcc. No.\nThis book may be kept for 14 days. An over - due\n",
+          "source": "",
+          "mpw": 0.0
+        },
+        {
+          "text": "N ELE OM AL gue تم جات سیر ج\n> بت زگ ںہ جت یرو st خر رقم ر لو رکد wl:\n7\nا3 ۴ و z\nسین رم ت EE ڈوم د لامتسد م تہب نا فا تو ا پر بت\na ا IMU Lee",
+          "source": "",
+          "mpw": 0.0
+        }
+      ],
+      "severe_missing_diacritics": [
+        {
+          "text": "۰ . ۳ = = و = — ك قن ت یپ 5 5 7 »\n5 : TO å 4 ۳ ۳ a فب وع è + 3 58 ۳ سے بے و aa W= ھ + ےھ ۔ > 0 z\në 35۳5 ست حم a یہ جاک ee سس وی سے t 5 4 كھ ",
+          "source": "",
+          "mpw": 0.0033
+        },
+        {
+          "text": "ہے\nدت\nکے ہت o و ae\nپا tokoh شی اه ANG کم 27 ا ,6(\nون اڑا سس مت رن Bl ers 27 he;\nمریگ oA يرس سیق Bt\nےر 7 (dictionat Review | 4 if ae:\n0ئ آ یم",
+          "source": "",
+          "mpw": 0.0109
+        },
+        {
+          "text": ">\nAe We Vin AL LSE LS AS A She 0, ره (PM\nFig رن ر رک ون رداب لش L¥ ek HRS رک لوٹ ری نن ۴ 1 ;أ\n‘ 1 ما ho al 2 eae ۱ رر 7 ۶ 1 ۰ مہ ٥\nbeth Fb ک",
+          "source": "",
+          "mpw": 0.0122
+        },
+        {
+          "text": "ra\nf\n= al E < ۔ مول :اہک UI 71 4\nv AS\nop Bade FAR- - دوم تم وک\npe POS fh وق زین کال ۔ g\nای رک برش ون مرش رورو ون رک رون\n1 کر ab مان و َ‫ نع ",
+          "source": "",
+          "mpw": 0.0278
+        },
+        {
+          "text": "۱ سس\n“a, .نا\nBodal\nدب ستایج۔\nLt te BIR ہو وو\nB تک Want\nag رل دروک و ورور رود ( ار ار Fae\n- ) i: PPIE Paes! Soot\n۱ ۳ ول gh BF.\nyp APE sab gh ",
+          "source": "",
+          "mpw": 0.0097
+        }
+      ],
+      "zero_diacritics": [
+        {
+          "text": "SRI PRATAP COLLEGE LIBRARY\nSRINAGAR ۲ (Kashmir )\n=\nDATE LOANED\nClass No, Ei) N Book No,\nee Eee\nAcc. ۸۷90.2. 7٤ s ۱ ۱ P\n1\nThis book May be ke",
+          "source": "",
+          "mpw": 0.0
+        },
+        {
+          "text": "SRI PRATAP COLLEGE LIBRARY\nSRINAGAR ( Kashmir )\nDATE LOANED\n: Class No. 4 _ Book No.\nc\nAcc. No. ا 8\nکے E\nThis book may be kept for 14 days, ",
+          "source": "",
+          "mpw": 0.0
+        },
+        {
+          "text": "SRI PRATAP COLLEGE LIBRARY\nSRINAGAR ( Kashmir )\nDATE LOANED\nClass No, eae. OO 7 No. E\nAcc. No.\nThis book may be ke\nCharge will be levied at ",
+          "source": "",
+          "mpw": 0.0
+        },
+        {
+          "text": "~\nal Std\ndesi L stipes دہف بای\ni .رل .کول پروٹیسرشجی So pil\nGH ناب اسر ی cfu)\n7 RR\nPATEL SOTTO HI",
+          "source": "",
+          "mpw": 0.0
+        },
+        {
+          "text": "۳\nستاف\nods ; ینرک Mih Leelee hv 1\n9 کا دا نر دای هکل of ناوخا تو ٹا engl\n1 Fi < e~ b ۱ 1 ی\n/ a, ۳ W 4 : = a 3 # پر WA\nat i A er q 1 4 4 1 p ",
+          "source": "",
+          "mpw": 0.0
+        }
+      ],
+      "empty_text": [
+        {
+          "text": "",
+          "source": "",
+          "mpw": 0
+        },
+        {
+          "text": "",
+          "source": "",
+          "mpw": 0
+        },
+        {
+          "text": "",
+          "source": "",
+          "mpw": 0
+        },
+        {
+          "text": "",
+          "source": "",
+          "mpw": 0
+        },
+        {
+          "text": "",
+          "source": "",
+          "mpw": 0
+        }
+      ],
+      "ocr_repeated_char_run": [
+        {
+          "text": "3\nا ial ای روز رکب تزور\n۳٣ پت we ies مزال Bes لک یمر\nو Bye سے رٹ 12 say ارآ کی srt\nJ اک ب oy) 7 = FA hi 000\nCZ وکو فر pb رصن شم شب Sh shih 0",
+          "source": "",
+          "mpw": 0.0
+        },
+        {
+          "text": "GE PH او و i\nی یس با وشن ون اکن و ۳12 اش ڑھ ا نڑھا\nobi ۔ وار وا Wh رن رکال\nتو 20 رم رن\nره راو ای نز\njpg pins Wf. o- ANF\nاف کم sb il کے مرن S",
+          "source": "",
+          "mpw": 0.0
+        },
+        {
+          "text": "9 : ارت 5 2\nLin Eat کات Be (igh وبا\nزره لیر سان پک pL 2 IS\nرما چپ\n27 کا u PIAT,\n90-0000001\nKA\nم7 os ر عو کات\nDAT امھ :ٹا\n$\nلات ہے سے رک کو\nر",
+          "source": "",
+          "mpw": 0.033
+        },
+        {
+          "text": "paid\n[bbi tidy- - 274)\nye مم PA eS\nd- رت\nالب 3 1 ہل aii با ِغ :ولا < ول ]\nPogost - gÉ\nG - i\nftsi : [ن مول :۱ اواك دس bs!\n/ g ey Vite ttn 4M\n",
+          "source": "",
+          "mpw": 0.0222
+        },
+        {
+          "text": "Hoog\nاتش\nیا\nرود [ حدس ۲ ام + پائ fl\nر /\nM\nسوڑے نکسم wt\n-[ oar (۱7۱۱۵۲ as\nشال س با پاپ تس ا z E\nBAG\nوو دار ار\nARE\n=\n-[ 7 اھ T wT\n7\nHye بر ول ",
+          "source": "",
+          "mpw": 0.0147
+        }
+      ],
+      "r12a_forbidden_chars": [
+        {
+          "text": "سے ٭ے e ۔ہ س ج CC\nغاب (فاپ‌ځال)\nس vo عم ہے = سس« zz > mes کے و ے ي ج بح« — o> e =\nادل او\nفا کس ا با کن رل\n۳ اسان چم ددڑغاب۔\nقاب در و ۰ س ند ",
+          "source": "",
+          "mpw": 0.0073
+        },
+        {
+          "text": "شسستسعکےے ژرے ڪڪ\nدرد او 7\nی رت رون ۔\nوو وك وچو ده و\nسح سم وا رکش\nوان ۶ گا راتس\nرع مین و۔\nرون 1ء وش تن زا او\nی ۲ و و دو ریځ ز د وج وزور\nبق . ",
+          "source": "",
+          "mpw": 0.0137
+        },
+        {
+          "text": "a اور -Po hls مرو\nکی پر bie\na ےو مو +2 “Ws\nG2 Si Se\nرواب LY. در sr\nبرض نو اق لبر\ngob\nرد یذ تاد اس\nihe, رم És Lig\nیسوی EE\nمرن وز روا که 5 بر\n",
+          "source": "",
+          "mpw": 0.0
+        }
+      ],
+      "too_short": [
+        {
+          "text": "eM با",
+          "source": "",
+          "mpw": 0.0
+        },
+        {
+          "text": "7 7 ۱ 00",
+          "source": "",
+          "mpw": 0.0
+        }
+      ],
+      "ocr_oversized_glued_token": [
+        {
+          "text": "7ن سز جات\nپاتکسد (م تلم بط\n7 222 رل انم ام ائے روز\nدم اٹول مارا اڈ کن ٹوٹ مولع سا 2\nکیان وو کار ریز ریق 7 ان ات جر زاس\nرل زن۔ بل »رتیل رس ان",
+          "source": "",
+          "mpw": 0.0268
+        },
+        {
+          "text": "اه اکر\nاون کین ان\n1 گنس اد ا یع.\nر رر\nگم نم 0\nDel 22 2 | 07 شوم\nلد قیال تر کرک الد\nدم #\nرر\nNA ۔ “صصح باس ہمون۔\nتن 7 2 2\nسنا وگ بی کرو اژنں\nو",
+          "source": "",
+          "mpw": 0.0107
+        }
+      ]
+    }
+  },
+  {
+    "name": "server-data/lexicon.json",
+    "mode": "lexicon",
+    "total": 49682,
+    "passed": 16841,
+    "passed_unique": 15389,
+    "pass_rate_pct": 33.9,
+    "tiers": {
+      "gold": 16437,
+      "reject": 32841,
+      "silver": 404
+    },
+    "duplicates_among_passed": {
+      "skeletal": 1414,
+      "exact": 38
+    },
+    "avg_marks_per_word": 0.8269,
+    "arabic_words": 58303,
+    "rejection_reasons": {
+      "zero_diacritics": 29977,
+      "placeholder_or_meta_definition": 23517,
+      "comma_packed_headword": 2068,
+      "low_arabic_script_share": 1967,
+      "urdu_specific_chars": 522,
+      "arabic_in_english_gloss": 162,
+      "devanagari_leakage": 81,
+      "urdu_function_word_drift": 57,
+      "ocr_repeated_char_run": 40,
+      "too_long": 27,
+      "invalid_do_chashmi_heh": 18,
+      "ocr_punctuation_only": 7,
+      "ocr_excess_noise_symbols": 4,
+      "r12a_forbidden_chars": 3
+    },
+    "warning_counts": {
+      "ocr_orphaned_combining_mark": 425,
+      "invalid_standalone_ھ": 397,
+      "Unexpected loss of combining mark(s)": 390,
+      "normalized_arabic_yeh_ي": 190,
+      "normalized_arabic_kaf_ك": 111,
+      "ocr_glued_script_or_digit_in_word": 102,
+      "long_definition_gloss": 70,
+      "normalized_urdu_yeh_hamza_ۓ": 45,
+      "low_diacritics_cpt_only": 44,
+      "normalized_arabic_alef_maksura_ى": 39,
+      "slash_variant_headword": 4
+    },
+    "sample_rejections": {
+      "comma_packed_headword": [
+        {
+          "k": "لایقِہ کار ،قٲبِل",
+          "e": "able"
+        },
+        {
+          "k": "بےمطلب،ناکام",
+          "e": "abortive"
+        },
+        {
+          "k": "پیٚٹھۍ،ہیوٚر",
+          "e": "above"
+        },
+        {
+          "k": "لۄکُٹ،ژھوٚٹ",
+          "e": "abridged"
+        },
+        {
+          "k": "جلد ی منٛز، دٔستی منٛز",
+          "e": "abruptly"
+        }
+      ],
+      "zero_diacritics": [
+        {
+          "k": "چالاک",
+          "e": "able"
+        },
+        {
+          "k": "بےمطلب،ناکام",
+          "e": "abortive"
+        },
+        {
+          "k": "خیال",
+          "e": "abstract"
+        },
+        {
+          "k": "چور",
+          "e": "absurd"
+        },
+        {
+          "k": "جاے",
+          "e": "accommodation"
+        }
+      ],
+      "urdu_function_word_drift": [
+        {
+          "k": "ییٚتی اورٕ یور",
+          "e": "about"
+        },
+        {
+          "k": "اورٕ یورٕ",
+          "e": "around"
+        },
+        {
+          "k": "أند ۍ پٔکۍ،اورٕ یور",
+          "e": "around"
+        },
+        {
+          "k": "سُے",
+          "e": "just"
+        },
+        {
+          "k": "اَوَر",
+          "e": "over"
+        }
+      ],
+      "low_arabic_script_share": [
+        {
+          "k": "۔۔۔",
+          "e": "binding"
+        },
+        {
+          "k": "---",
+          "e": "civic"
+        },
+        {
+          "k": "...",
+          "e": "cross"
+        },
+        {
+          "k": "....",
+          "e": "dare"
+        },
+        {
+          "k": "ٰ۔۔۔۔",
+          "e": "dark"
+        }
+      ],
+      "ocr_punctuation_only": [
+        {
+          "k": "۔۔۔",
+          "e": "binding"
+        },
+        {
+          "k": "---",
+          "e": "civic"
+        },
+        {
+          "k": "...",
+          "e": "cross"
+        },
+        {
+          "k": "....",
+          "e": "dare"
+        },
+        {
+          "k": "ٰ۔۔۔۔",
+          "e": "dark"
+        }
+      ],
+      "too_long": [
+        {
+          "k": "بِلیک میل کَرُن،رازَس فاش کَرنٕچ دمکی دِنۍ",
+          "e": "blackmail"
+        },
+        {
+          "k": "رازٕچۍ کَتھ کَرنہٕ خٲطرٕکَمرَس مَنٛز بنٛد روزُن",
+          "e": "closet"
+        },
+        {
+          "k": "جَلدی کَرُن،دٔستی کَرُن،ؤلۍ ؤلۍ کَرُن",
+          "e": "hurry"
+        },
+        {
+          "k": "مُفیٖد آسُن،نَفع میلُن،فٲیدٕ مَنٛد روزُن",
+          "e": "pay"
+        },
+        {
+          "k": "نارٕ کرٛٮ۪کھ،کَنَن تٔرِتھ گَژھَن واجِنۍ کرٛٮ۪کھ",
+          "e": "penetrating"
+        }
+      ],
+      "ocr_repeated_char_run": [
+        {
+          "k": "....",
+          "e": "dare"
+        },
+        {
+          "k": "ہِجرَت....",
+          "e": "displacement"
+        },
+        {
+          "k": "شاندار....",
+          "e": "divine"
+        },
+        {
+          "k": "دِفٲقی....",
+          "e": "federal"
+        },
+        {
+          "k": "ناروٗو....",
+          "e": "flame"
+        }
+      ],
+      "urdu_specific_chars": [
+        {
+          "k": "سۭں سۭں کَرُن",
+          "e": "sigh"
+        },
+        {
+          "k": "پوںتھ",
+          "e": "a row, line (of people, trees)"
+        },
+        {
+          "k": "ووٗںْٹ",
+          "e": "camel m."
+        },
+        {
+          "k": "اهمنة",
+          "e": "OCR vocabulary word (English definition not supplied by the source)"
+        },
+        {
+          "k": "طعلة",
+          "e": "OCR vocabulary word (English definition not supplied by the source)"
+        }
+      ],
+      "devanagari_leakage": [
+        {
+          "k": "पेठॅ कनि",
+          "e": "above"
+        },
+        {
+          "k": "पत",
+          "e": "after"
+        },
+        {
+          "k": "बेयि",
+          "e": "again"
+        },
+        {
+          "k": "छुस",
+          "e": "am"
+        },
+        {
+          "k": "काँह ति",
+          "e": "any"
+        }
+      ],
+      "placeholder_or_meta_definition": [
+        {
+          "k": "أر",
+          "e": "feminine of اۆر (or)"
+        },
+        {
+          "k": "بادَم",
+          "e": "alternative form of بادام"
+        },
+        {
+          "k": "اَنٛگریٖزؠ",
+          "e": "alternative form of اَنٛگریٖزی (angrīzī)"
+        },
+        {
+          "k": "لاہور",
+          "e": "alternative spelling of لوہوٗر (lōhūr, “Lahore”)"
+        },
+        {
+          "k": "زُرؠ",
+          "e": "inflection of زُر (zur):; absolute plural"
+        }
+      ],
+      "arabic_in_english_gloss": [
+        {
+          "k": "أر",
+          "e": "feminine of اۆر (or)"
+        },
+        {
+          "k": "بادَم",
+          "e": "alternative form of بادام"
+        },
+        {
+          "k": "اَنٛگریٖزؠ",
+          "e": "alternative form of اَنٛگریٖزی (angrīzī)"
+        },
+        {
+          "k": "لاہور",
+          "e": "alternative spelling of لوہوٗر (lōhūr, “Lahore”)"
+        },
+        {
+          "k": "زُرؠ",
+          "e": "inflection of زُر (zur):; absolute plural"
+        }
+      ],
+      "ocr_excess_noise_symbols": [
+        {
+          "k": "فجر/صبح",
+          "e": "Fajr"
+        },
+        {
+          "k": "رۄہُن/رُہُن",
+          "e": "Garlic"
+        },
+        {
+          "k": "سوٗسؠ/کِلو",
+          "e": "Kilo 10³"
+        },
+        {
+          "k": "گھنؠر/ضرب",
+          "e": "Multiplication"
+        }
+      ],
+      "invalid_do_chashmi_heh": [
+        {
+          "k": "ھھھ",
+          "e": "OCR vocabulary word (English definition not supplied by the source)"
+        },
+        {
+          "k": "صصھصھ",
+          "e": "OCR vocabulary word (English definition not supplied by the source)"
+        },
+        {
+          "k": "ھھ",
+          "e": "OCR vocabulary word (English definition not supplied by the source)"
+        },
+        {
+          "k": "اٛےھھیمیمکھو",
+          "e": "OCR vocabulary word (English definition not supplied by the source)"
+        },
+        {
+          "k": "سھھےھ",
+          "e": "OCR vocabulary word (English definition not supplied by the source)"
+        }
+      ],
+      "r12a_forbidden_chars": [
+        {
+          "k": "فاپ‌ځال",
+          "e": "OCR vocabulary word (English definition not supplied by the source)"
+        },
+        {
+          "k": "ریځ",
+          "e": "OCR vocabulary word (English definition not supplied by the source)"
+        },
+        {
+          "k": "کمځاو",
+          "e": "OCR vocabulary word (English definition not supplied by the source)"
+        }
+      ]
+    }
+  }
+]
