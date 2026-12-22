@@ -16,12 +16,24 @@ const MAX_HISTORY_MESSAGES = 6;
 const UPSTREAM_TIMEOUT_MS = 155_000;
 
 const MODELS = {
+  'uqab-1.1': {
+    id: 'uqab-1.1',
+    label: 'Uqab 1.1',
+    urdu: 'عُقاب ۱.۱',
+    params: '9B',
+    description: 'Latest flagship Kashmiri & English model with native JSON cards (Qwen3.5-9B)',
+    endpoint: process.env.UQAB_11_URL || 'https://sameerahmad86232--uqab-11-serve-uqab11server-chat.us-east.modal.run',
+    systemPrompt:
+      'You are Uqab 1.1 (عُقاب 1.1), a helpful bilingual assistant specializing in Kashmiri (کٲشُر) and English. ' +
+      'Write Kashmiri in standard Perso-Arabic script with accurate diacritics, natural phrasing, and correct grammar. ' +
+      'Never drift into Urdu or Devanagari when asked for Kashmiri, and stay honest when uncertain.',
+  },
   'uqab-1.0': {
     id: 'uqab-1.0',
     label: 'Uqab 1.0',
     urdu: 'عُقاب ۱.۰',
     params: '9B',
-    description: 'Flagship Kashmiri & English model (Qwen3.5-9B)',
+    description: 'Previous Kashmiri & English model (Qwen3.5-9B)',
     endpoint: process.env.UQAB_10_URL || 'https://sameerahmad86232--uqab-10-serve-uqab10server-chat.us-east.modal.run',
     systemPrompt:
       'You are Uqab 1.0 (عُقاب 1.0), a helpful bilingual assistant specializing in Kashmiri (کٲشُر) and English. ' +
@@ -42,7 +54,7 @@ const MODELS = {
   },
 };
 
-const DEFAULT_MODEL_ID = 'uqab-1.0';
+const DEFAULT_MODEL_ID = 'uqab-1.1';
 
 const INDIC_FORBIDDEN_RE = /[\u0900-\u097F\u0980-\u0DFF\u{11180}-\u{111DF}]/gu;
 

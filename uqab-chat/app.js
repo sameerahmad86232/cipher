@@ -9,7 +9,7 @@ const MAX_AUDIO_BYTES = 2_800_000;
 const MAX_RECORD_MS = 29_000;
 
 const state = {
-  modelId: localStorage.getItem(STORAGE_MODEL) || 'uqab-1.0',
+  modelId: localStorage.getItem(STORAGE_MODEL) || 'uqab-1.1',
   replyMode: localStorage.getItem(STORAGE_REPLY_MODE) === 'auto' ? 'auto' : 'ks_json',
   threads: loadThreads(),
   activeThreadId: null,
@@ -103,7 +103,9 @@ function getActiveThread() {
 }
 
 function modelLabel(id) {
-  return id === 'uqab-0.1' ? 'Uqab 0.1' : 'Uqab 1.0';
+  if (id === 'uqab-0.1') return 'Uqab 0.1';
+  if (id === 'uqab-1.0') return 'Uqab 1.0';
+  return 'Uqab 1.1';
 }
 
 function showToast(msg) {
@@ -222,16 +224,17 @@ function applyQuota(quota) {
 }
 
 function applyModel(modelId) {
-  state.modelId = modelId === 'uqab-0.1' ? 'uqab-0.1' : 'uqab-1.0';
+  state.modelId = ['uqab-1.1', 'uqab-1.0', 'uqab-0.1'].includes(modelId) ? modelId : 'uqab-1.1';
   localStorage.setItem(STORAGE_MODEL, state.modelId);
   el.topbarModelName.textContent = modelLabel(state.modelId);
   const heroModelName = document.getElementById('hero-model-name');
   const emblemTag = document.getElementById('emblem-model-tag');
+  const params = state.modelId === 'uqab-0.1' ? '4B' : '9B';
   if (heroModelName) {
-    heroModelName.textContent = state.modelId === 'uqab-0.1' ? 'Uqab 0.1 (4B)' : 'Uqab 1.0 (9B)';
+    heroModelName.textContent = `${modelLabel(state.modelId)} (${params})`;
   }
   if (emblemTag) {
-    emblemTag.textContent = state.modelId === 'uqab-0.1' ? 'UQAB 0.1 · 4B' : 'UQAB 1.0 · 9B';
+    emblemTag.textContent = `${modelLabel(state.modelId).toUpperCase()} · ${params}`;
   }
   for (const btn of el.modelButtons) {
     const active = btn.dataset.model === state.modelId;
