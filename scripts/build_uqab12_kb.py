@@ -304,6 +304,47 @@ def main() -> None:
                 )
     print(f"After parallel & lexicon: {len(cards)} cards")
 
+    # 5b. Round 4: en.wikipedia Kashmir cultural/folk/geo reference cards (lang="en", CC BY-SA 4.0) & r12a-clean Wiktionary forms
+    r4_dir = os.path.join(REPO, "data", "uqab_11", "expansion_round4")
+    r4_en = os.path.join(r4_dir, "enwiki_kashmir_reference_cards.jsonl")
+    if os.path.exists(r4_en):
+        with open(r4_en, encoding="utf-8") as f:
+            for line in f:
+                r = json.loads(line)
+                add_card(
+                    prefix="enw",
+                    t="enwiki_kashmir_ref",
+                    title=r["title"],
+                    section=r.get("section", "Overview"),
+                    text=r["text"],
+                    src=r["source"],
+                    url=r.get("source_url", ""),
+                    lic=r.get("license", "CC BY-SA 4.0"),
+                    tier="gold",
+                    require_ks_clean=False,  # English reference card for RAG grounding only
+                )
+
+    r4_wikt = os.path.join(r4_dir, "en_wiktionary_forms_ks_arab.jsonl")
+    if os.path.exists(r4_wikt):
+        with open(r4_wikt, encoding="utf-8") as f:
+            for line in f:
+                r = json.loads(line)
+                txt = f"{r['kashmiri']} = {r['definition_en']}"
+                add_card(
+                    prefix="wkf",
+                    t="lexicon_card",
+                    title=r["kashmiri"],
+                    section="en.wiktionary:forms",
+                    text=txt,
+                    src=r.get("source", "en.wiktionary.org:non_lemma_and_forms"),
+                    url=r.get("source_url", ""),
+                    lic=r.get("license", "CC BY-SA 4.0"),
+                    tier=r.get("tier", "silver"),
+                    require_ks_clean=True,
+                    min_words=1,
+                )
+    print(f"After Round 4 Kashmir ref & Wiktionary forms: {len(cards)} cards")
+
     # 6. Write rich canonical cards.jsonl
     cards_jsonl = os.path.join(OUT_DIR, "cards.jsonl")
     with open(cards_jsonl, "w", encoding="utf-8") as f:
