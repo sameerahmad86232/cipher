@@ -1,7 +1,7 @@
 {
   "name": "Uqab 1.2 Verified Knowledge Base v2",
-  "total_cards": 46625,
-  "new_cards_added_over_v1_rag": 38298,
+  "total_cards": 48423,
+  "new_cards_added_over_v1_rag": 40096,
   "counts_by_type": {
     "grammar_copula": 1,
     "grammar_ergative": 1,
@@ -63,16 +63,19 @@
     "parallel_ref": 201,
     "usage_example": 6,
     "lexicon_card": 697,
-    "enwiki_kashmir_ref": 486
+    "enwiki_kashmir_ref": 1475,
+    "meta_wikimedia_ks": 712,
+    "vikaspedia_ks": 97
   },
   "counts_by_tier": {
-    "gold": 24454,
-    "silver": 22171
+    "gold": 26051,
+    "silver": 22372
   },
   "counts_by_license": {
     "Uqab Verified Reference (existing rag_docs.json)": 182,
-    "CC BY-SA 4.0": 45619,
-    "CC-BY 4.0": 824
+    "CC BY-SA 4.0": 47320,
+    "CC-BY 4.0": 824,
+    "ODC-BY-1.0 (FineWeb-2) / Vikaspedia": 97
   },
   "skipped_duplicates": {
     "wiki": 230,
@@ -111,12 +114,12 @@
     "detached_maddah": 0,
     "bad_noon_ghunna": 0,
     "non_nfc": 0,
-    "total_kashmiri_words": 843386,
-    "avg_marks_per_word": 0.7581
+    "total_kashmiri_words": 863982,
+    "avg_marks_per_word": 0.7637
   },
   "artifacts": {
     "cards_jsonl": "data/uqab_11/knowledge_base_v2/cards.jsonl",
-    "rag_docs_v2_json": "uqab-chat/data/rag_docs_v2.json (27.19 MB)",
+    "rag_docs_v2_json": "uqab-chat/data/rag_docs_v2.json (28.41 MB)",
     "rag_aliases_json": "uqab-chat/data/rag_aliases.json (167.3 KB)"
   }
 }

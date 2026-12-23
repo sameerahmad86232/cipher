@@ -345,6 +345,34 @@ def main() -> None:
                 )
     print(f"After Round 4 Kashmir ref & Wiktionary forms: {len(cards)} cards")
 
+    # 5c. Round 5: meta.wikimedia ks-arab + cached ks.vikaspedia.in + extended Kashmir enwiki/wikivoyage cards
+    r5_dir = os.path.join(REPO, "data", "uqab_11", "expansion_round5")
+    for fname, t_name, req_clean in [
+        ("meta_wikimedia_ks_arab.jsonl", "meta_wikimedia_ks", True),
+        ("vikaspedia_ks_arab_cached.jsonl", "vikaspedia_ks", True),
+        ("enwiki_kashmir_round5_cards.jsonl", "enwiki_kashmir_ref", False),
+    ]:
+        fpath = os.path.join(r5_dir, fname)
+        if not os.path.exists(fpath):
+            continue
+        with open(fpath, encoding="utf-8") as f:
+            for line in f:
+                r = json.loads(line)
+                add_card(
+                    prefix="r5",
+                    t=t_name,
+                    title=r.get("title", r.get("source", "")),
+                    section=r.get("section", ""),
+                    text=r.get("text", ""),
+                    src=r.get("source", fname),
+                    url=r.get("source_url", ""),
+                    lic=r.get("license", "CC BY-SA 4.0"),
+                    tier=r.get("tier", "silver"),
+                    require_ks_clean=req_clean,
+                    min_words=4 if req_clean else 1,
+                )
+    print(f"After Round 5 meta.wikimedia, Vikaspedia & extended Kashmir ref: {len(cards)} cards")
+
     # 6. Write rich canonical cards.jsonl
     cards_jsonl = os.path.join(OUT_DIR, "cards.jsonl")
     with open(cards_jsonl, "w", encoding="utf-8") as f:

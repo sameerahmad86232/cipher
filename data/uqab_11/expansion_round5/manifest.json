@@ -1,0 +1,95 @@
+{
+  "round": "expansion_round5",
+  "files": {
+    "meta_wikimedia_ks_arab.jsonl": {
+      "rows": 712,
+      "devanagari_hits": 0,
+      "sharada_hits": 0,
+      "other_indic_hits": 0,
+      "r12a_forbidden_hits": 0,
+      "non_ks_arabic_hits": 0,
+      "detached_maddah_hits": 0,
+      "bad_noon_ghunna_hits": 0,
+      "non_nfc_rows": 0,
+      "total_kashmiri_words": 16832,
+      "avg_marks_per_word": 0.9578,
+      "sources": {
+        "meta.wikimedia.org:ks-arab": 712
+      },
+      "licenses": {
+        "CC BY-SA 4.0": 712
+      }
+    },
+    "vikaspedia_ks_arab_cached.jsonl": {
+      "rows": 97,
+      "devanagari_hits": 0,
+      "sharada_hits": 0,
+      "other_indic_hits": 0,
+      "r12a_forbidden_hits": 0,
+      "non_ks_arabic_hits": 0,
+      "detached_maddah_hits": 0,
+      "bad_noon_ghunna_hits": 0,
+      "non_nfc_rows": 0,
+      "total_kashmiri_words": 3677,
+      "avg_marks_per_word": 1.1545,
+      "sources": {
+        "fineweb2:ks.vikaspedia.in": 97
+      },
+      "licenses": {
+        "ODC-BY-1.0 (FineWeb-2) / Vikaspedia": 97
+      }
+    },
+    "aksharantar_ks_arab_roman.jsonl": {
+      "rows": 56557,
+      "devanagari_hits": 0,
+      "sharada_hits": 0,
+      "other_indic_hits": 0,
+      "r12a_forbidden_hits": 0,
+      "non_ks_arabic_hits": 0,
+      "detached_maddah_hits": 0,
+      "bad_noon_ghunna_hits": 0,
+      "non_nfc_rows": 0,
+      "total_kashmiri_words": 57837,
+      "avg_marks_per_word": 0.4288,
+      "sources": {
+        "ai4bharat/Aksharantar:test": 6790,
+        "ai4bharat/Aksharantar:train": 45433,
+        "ai4bharat/Aksharantar:valid": 4334
+      },
+      "licenses": {
+        "CC-BY-4.0 / CC0 (AI4Bharat Aksharantar)": 56557
+      }
+    },
+    "enwiki_kashmir_round5_cards.jsonl": {
+      "rows": 989,
+      "unique_articles": 252,
+      "lang": "en (RAG reference only; zero Indic/bad Arabic chars)",
+      "license": "CC BY-SA 4.0"
+    }
+  },
+  "rejected_counts": {
+    "aksharantar:bad_noon_ghunna": 1158,
+    "aksharantar:overlap_eval": 218,
+    "meta_wikimedia:too_short": 87,
+    "meta_wikimedia:too_much_latin": 74,
+    "vikaspedia:overlap_train_exact": 59,
+    "aksharantar:non_ks_arabic": 47,
+    "vikaspedia:overlap_train_skel": 35,
+    "aksharantar:dup": 19,
+    "meta_wikimedia:dup": 16,
+    "vikaspedia:dup": 11,
+    "meta_wikimedia:non_ks_arabic": 9,
+    "vikaspedia:too_short": 5,
+    "meta_wikimedia:low_diacritics": 4,
+    "vikaspedia:too_much_latin": 2,
+    "vikaspedia:bad_noon_ghunna": 1,
+    "vikaspedia:non_ks_arabic": 1,
+    "vikaspedia:low_diacritics": 1
+  },
+  "checked_and_skipped": {
+    "query.wikidata.org/sparql": "Read timed out on both ks SPARQL queries; wbgetentities API works for specific QIDs.",
+    "CohereForAI/aya_dataset": "Apache 2.0, checked README — no Kashmiri (kas) subset present.",
+    "ZaanKoshur/Zaan-Koshur": "CC BY 4.0, clips.csv is header-only (0 rows) and transcriptions/ is empty.",
+    "QasimMughal05/Kashmiri-AI-Toolkit": "MIT, contains only a 1.2 KB sample sentiment CSV."
+  }
+}
