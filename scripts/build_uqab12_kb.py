@@ -373,6 +373,26 @@ def main() -> None:
                 )
     print(f"After Round 5 meta.wikimedia, Vikaspedia & extended Kashmir ref: {len(cards)} cards")
 
+    # 5d. Round 6: Wikipedia Vital Articles Level 4 Science, Health, Medicine, Tech, AI & Math cards (lang="en", RAG only)
+    r6_path = os.path.join(REPO, "data", "uqab_11", "expansion_round6", "science_tech_enwiki_cards.jsonl")
+    if os.path.exists(r6_path):
+        with open(r6_path, encoding="utf-8") as f:
+            for line in f:
+                r = json.loads(line)
+                add_card(
+                    prefix="sci",
+                    t="science_ref",
+                    title=r.get("title", ""),
+                    section=r.get("domain", "science"),
+                    text=r.get("text", ""),
+                    src=r.get("source", "en.wikipedia.org:science"),
+                    url=r.get("source_url", ""),
+                    lic=r.get("license", "CC BY-SA 4.0"),
+                    tier="gold",
+                    require_ks_clean=False,  # Already sanitized (0 Indic/bad Arabic chars)
+                )
+    print(f"After Round 6 science/health/tech/math cards: {len(cards)} cards")
+
     # 6. Write rich canonical cards.jsonl
     cards_jsonl = os.path.join(OUT_DIR, "cards.jsonl")
     with open(cards_jsonl, "w", encoding="utf-8") as f:

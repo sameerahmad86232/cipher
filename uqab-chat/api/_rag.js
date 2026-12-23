@@ -191,6 +191,15 @@ const CROSS_LINGUAL_ALIASES = [
   ['shahtoosh', 'شاہتوٗش', 'shawl', 'شال'],
   ['proverb', 'saying', 'ژَلِہ', 'گَلِہ', 'بَہار'],
   ['water', 'آب', 'book', 'کتاب', 'mother', 'مٲج', 'father', 'مول', 'house', 'گَرٕ'],
+  // Science, Health, Astronomy & Technology cross-lingual aliases
+  ['science', 'ساینس', 'سائنس', 'فزکس', 'physics', 'chemistry', 'کیمیا', 'biology', 'بائیولوجی'],
+  ['sun', 'سِری', 'آفتاب', 'solar', 'moon', 'زوٗن', 'earth', 'زٔمیٖن', 'star', 'تارکھ', 'planet', 'سیارہ'],
+  ['heart', 'دِل', 'brain', 'دِماغ', 'blood', 'خوٗن', 'lung', 'پھپھڑ', 'kidney', 'گُردٕ', 'liver', 'جِگر'],
+  ['medicine', 'دَوا', 'health', 'صحت', 'صیحَتھ', 'disease', 'بیمٲرؠ', 'vaccine', 'ویکسین', 'diabetes', 'شوگر'],
+  ['gravity', 'کشش', 'thiqal', 'energy', 'توانٲیی', 'electricity', 'بِجلی', 'light', 'گاش', 'روشنی'],
+  ['computer', 'کمپیوٗٹَر', 'کمپیوٹر', 'internet', 'انٹرنیٹ', 'artificial', 'intelligence', 'اے آی'],
+  ['earthquake', 'بُنیُل', 'بٕنیُل', 'volcano', 'آتش', 'climate', 'مۄسَم', 'snow', 'شیٖن', 'rain', 'روٗد'],
+  ['agriculture', 'زِراتھ', 'زِراعت', 'apple', 'ژوٗنٛٹھ', 'walnut', 'ڈوٗن', 'forest', 'جَنٛگَل', 'tree', 'کُل'],
 ];
 
 function expandQueryTokens(baseTokens, rawQuery, redirectAliases) {

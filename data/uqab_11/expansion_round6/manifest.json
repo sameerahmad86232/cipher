@@ -1,0 +1,17 @@
+{
+  "round": "expansion_round6_science_tech",
+  "source": "en.wikipedia.org Vital Articles Level 4 (Biology/Health, Physical Sciences, Technology, Mathematics) + core AI/CS/health/climate topics",
+  "license": "CC BY-SA 4.0",
+  "trainingEligible": false,
+  "purpose": "RAG factual grounding across science, medicine, health, physics, chemistry, biology, astronomy, earth science, math, engineering, CS & AI (sanitized: 0 Devanagari/Sharada/other Indic/bad Arabic chars).",
+  "total_cards": 3282,
+  "counts_by_domain": {
+    "technology": 620,
+    "biology_health": 1355,
+    "physical_sciences": 960,
+    "mathematics": 256,
+    "ai_tech_health_extra": 90,
+    "science_general": 1
+  },
+  "file": "data/uqab_11/expansion_round6/science_tech_enwiki_cards.jsonl"
+}
