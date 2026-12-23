@@ -1,6 +1,6 @@
 {
   "name": "Koshur-Eval",
-  "version": "1.0",
+  "version": "1.1",
   "script": "ks-Arab (strictly Perso-Arabic Kashmiri, r12a v32; 0 Devanagari/Sharada)",
   "devanagari_or_sharada_hits": 0,
   "zaan_skipped_non_perso_arabic": 1,
@@ -13,7 +13,7 @@
     "diacritic_restoration": 179,
     "asr_wer_ref": 179
   },
-  "total_items": 945,
+  "total_items": 1065,
   "opus_eval_rejected": {
     "ocr_excess_noise_symbols": 130,
     "urdu_specific_chars": 54,
@@ -34,5 +34,6 @@
     "honorifics_agreement": 5,
     "cultural_context": 6,
     "multiscript_norm": 2
-  }
+  },
+  "added_in_v1_1": "proverb_mcq_knowles_1885.jsonl (120 MIT MCQs from ahmed-ajaz17/Kashmiri-Proverb-Evaluation, verified 0 overlap vs v3)"
 }

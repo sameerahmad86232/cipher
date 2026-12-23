@@ -1,0 +1,25 @@
+{
+  "source": "Faizaniqbal/koshur-synthocr",
+  "upstream": "Omarrran/koshur-synthocr",
+  "shards_total": 31,
+  "kept_rows": 61996,
+  "kept_kashmiri_words": 1835847,
+  "avg_marks_per_word": 0.718,
+  "kept_by_split": {
+    "mixed": 34678,
+    "page": 18004,
+    "paragraph": 3201,
+    "sentence_line": 6113
+  },
+  "stats": {
+    "raw_rows": 62000,
+    "too_short": 5223,
+    "low_diac": 8712,
+    "bad_ghunna": 3131,
+    "dup": 14599,
+    "conflicting_vowel": 378,
+    "bad_arab": 103
+  },
+  "output_file": "data/uqab_11/expansion_round10_open/koshur_synthocr_clean_new.jsonl",
+  "script_guarantees": "strict_r12a, 0 Devanagari/Sharada/other Indic/bad_arab/bad_ghunna/conflicting_vowel/non_nfc/phone8/eval_overlap"
+}

@@ -1,0 +1,54 @@
+{
+  "round": 9,
+  "script": "ks-Arab (strictly Perso-Arabic Kashmiri; 0 Devanagari/Sharada/non-KS Arabic/bad ں)",
+  "gofile_552_raw": 552,
+  "auto_char_fixes_applied": {
+    "fixed_ێ": 11,
+    "fixed_ۆ": 110,
+    "fixed_ي": 10,
+    "fixed_ۓ": 97,
+    "fixed_ه": 19,
+    "fixed_ك": 1
+  },
+  "counts": {
+    "gofile_clean_public_safe": 206,
+    "gofile_clean_public_safe_new_vs_v3": 117,
+    "gofile_clean_poetry_license_review": 245,
+    "gofile_clean_poetry_new_vs_v3": 245,
+    "gofile_rejected": 75,
+    "knowles_1885_proverbs_mit": 120,
+    "knowles_1885_new_vs_v3_and_gofile": 10,
+    "kashmiri_proverb_mcq_eval_mit": 120,
+    "gofile_poetry_quarantined_conflicting_marks_or_urdu": 26
+  },
+  "rejected_reasons": {
+    "urdu_or_persian_noon_ghunna_ں": 8,
+    "very_low_diacritics(0.20)": 7,
+    "zero_diacritics": 7,
+    "very_low_diacritics(0.08)": 5,
+    "very_low_diacritics(0.12)": 5,
+    "very_low_diacritics(0.07)": 5,
+    "very_low_diacritics(0.14)": 4,
+    "very_low_diacritics(0.06)": 4,
+    "very_low_diacritics(0.15)": 4,
+    "very_low_diacritics(0.23)": 4,
+    "very_low_diacritics(0.19)": 4,
+    "very_low_diacritics(0.17)": 3,
+    "very_low_diacritics(0.11)": 3,
+    "very_low_diacritics(0.18)": 3,
+    "very_low_diacritics(0.13)": 3,
+    "very_low_diacritics(0.21)": 2,
+    "real_urdu_or_persian_drift": 1,
+    "very_low_diacritics(0.10)": 1,
+    "very_low_diacritics(0.09)": 1,
+    "invalid_do_chashmi_heh": 1,
+    "very_low_diacritics(0.24)": 1,
+    "very_low_diacritics(0.16)": 1
+  },
+  "devanagari_or_sharada_hits": 0,
+  "bad_arab_hits": 0,
+  "quarantine_breakdown": {
+    "conflicting_double_vowel": 25,
+    "urdu_verb_گئی": 1
+  }
+}

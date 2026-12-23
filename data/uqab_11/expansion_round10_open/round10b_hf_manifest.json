@@ -1,0 +1,107 @@
+{
+  "round": "10b_hf_open",
+  "kept_total_rows": 17046,
+  "kept_total_words": 315843,
+  "avg_marks_per_word": 0.8561,
+  "kept_by_source": {
+    "HPLT/HPLT2.0_cleaned:kas_Arab": {
+      "rows": 3355,
+      "words": 76193
+    },
+    "Omarrran/kashmiri_single_speaker_ttd_hf_dataset_2024": {
+      "rows": 2297,
+      "words": 24123
+    },
+    "Omarrran/kashmiri_tts_hf_dataset": {
+      "rows": 998,
+      "words": 14230
+    },
+    "cfilt/IITB-IndicMonoDoc:ks": {
+      "rows": 8133,
+      "words": 152355
+    },
+    "facebook/omnilingual-asr-corpus": {
+      "rows": 718,
+      "words": 20419
+    },
+    "muneebharoon/whisper-kashmiri": {
+      "rows": 14,
+      "words": 505
+    },
+    "yimberzol/project-zoon-preview": {
+      "rows": 1531,
+      "words": 28018
+    }
+  },
+  "drops_by_source": {
+    "HPLT/HPLT2.0_cleaned:kas_Arab": {
+      "short": 4722,
+      "bad_ghunna": 2098,
+      "low_diac": 9855,
+      "dup": 6497,
+      "urdu_strong": 39,
+      "conflicting_vowel": 48,
+      "loop": 234,
+      "indic": 194,
+      "phone8": 41,
+      "bad_arab": 18,
+      "eval_overlap": 7
+    },
+    "Omarrran/kashmiri_single_speaker_ttd_hf_dataset_2024": {
+      "phone8": 2,
+      "low_diac": 27,
+      "bad_ghunna": 37,
+      "conflicting_vowel": 13,
+      "bad_arab": 8,
+      "loop": 1,
+      "dup": 1,
+      "urdu_strong": 1
+    },
+    "Omarrran/kashmiri_tts_hf_dataset": {
+      "bad_ghunna": 91,
+      "low_diac": 22,
+      "short": 95,
+      "bad_arab": 3,
+      "loop": 5,
+      "conflicting_vowel": 6
+    },
+    "cfilt/IITB-IndicMonoDoc:ks": {
+      "short": 12740,
+      "indic": 1865,
+      "bad_ghunna": 1925,
+      "loop": 721,
+      "low_diac": 16564,
+      "dup": 3294,
+      "urdu_strong": 97,
+      "bad_arab": 469,
+      "conflicting_vowel": 70,
+      "eval_overlap": 10,
+      "phone8": 7
+    },
+    "facebook/omnilingual-asr-corpus": {
+      "low_diac": 73,
+      "bad_ghunna": 6,
+      "dup": 126,
+      "short": 7,
+      "loop": 1
+    },
+    "muneebharoon/whisper-kashmiri": {
+      "low_diac": 385,
+      "urdu_strong": 2,
+      "bad_ghunna": 13,
+      "loop": 6,
+      "bad_arab": 1
+    },
+    "yimberzol/project-zoon-preview": {
+      "low_diac": 31,
+      "bad_ghunna": 172,
+      "dup": 20,
+      "short": 17,
+      "conflicting_vowel": 2,
+      "loop": 2,
+      "bad_arab": 1
+    }
+  },
+  "output_file": "data/uqab_11/expansion_round10_open/round10b_hf_clean.jsonl",
+  "script_guarantees": "strict_r12a, 0 Devanagari/Sharada/other Indic/bad_arab/bad_ghunna/conflicting_vowel/urdu_strong/phone8/loop/non_nfc/eval_overlap"
+}

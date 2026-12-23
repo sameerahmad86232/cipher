@@ -1,0 +1,260 @@
+{
+  "lexicon_stats": {
+    "v2": {
+      "bases": 74755,
+      "bigrams": 277824,
+      "size_mb": 14.83
+    },
+    "v3": {
+      "bases": 129449,
+      "bigrams": 841311,
+      "size_mb": 41.89
+    },
+    "v4_all": {
+      "bases": 151380,
+      "bigrams": 952847,
+      "size_mb": 47.68
+    },
+    "v4_rich": {
+      "bases": 143000,
+      "bigrams": 918000,
+      "size_mb": 45.82
+    }
+  },
+  "diacritizer_benchmark": {
+    "v2": {
+      "ud_zaan_179": {
+        "sentences": 179,
+        "total_words": 1904,
+        "word_exact_match_pct": 66.86,
+        "mark_precision_pct": 86.72,
+        "mark_recall_pct": 69.85,
+        "mark_f1_pct": 77.38,
+        "gold_marks_per_word": 1.374,
+        "restored_marks_per_word": 1.107,
+        "skeleton_safety_pct": 100.0
+      },
+      "flores_dev_997": {
+        "sentences": 997,
+        "total_words": 21687,
+        "word_exact_match_pct": 43.56,
+        "mark_precision_pct": 31.84,
+        "mark_recall_pct": 59.8,
+        "mark_f1_pct": 41.56,
+        "gold_marks_per_word": 0.455,
+        "restored_marks_per_word": 0.855,
+        "skeleton_safety_pct": 100.0
+      },
+      "flores_devtest_1012": {
+        "sentences": 1012,
+        "total_words": 22685,
+        "word_exact_match_pct": 44.13,
+        "mark_precision_pct": 33.79,
+        "mark_recall_pct": 60.35,
+        "mark_f1_pct": 43.32,
+        "gold_marks_per_word": 0.48,
+        "restored_marks_per_word": 0.857,
+        "skeleton_safety_pct": 100.0
+      }
+    },
+    "v3": {
+      "ud_zaan_179": {
+        "sentences": 179,
+        "total_words": 1904,
+        "word_exact_match_pct": 62.29,
+        "mark_precision_pct": 85.61,
+        "mark_recall_pct": 65.23,
+        "mark_f1_pct": 74.04,
+        "gold_marks_per_word": 1.374,
+        "restored_marks_per_word": 1.047,
+        "skeleton_safety_pct": 100.0
+      },
+      "flores_dev_997": {
+        "sentences": 997,
+        "total_words": 21687,
+        "word_exact_match_pct": 45.26,
+        "mark_precision_pct": 33.93,
+        "mark_recall_pct": 62.01,
+        "mark_f1_pct": 43.86,
+        "gold_marks_per_word": 0.455,
+        "restored_marks_per_word": 0.832,
+        "skeleton_safety_pct": 100.0
+      },
+      "flores_devtest_1012": {
+        "sentences": 1012,
+        "total_words": 22685,
+        "word_exact_match_pct": 46.09,
+        "mark_precision_pct": 36.02,
+        "mark_recall_pct": 62.44,
+        "mark_f1_pct": 45.68,
+        "gold_marks_per_word": 0.48,
+        "restored_marks_per_word": 0.832,
+        "skeleton_safety_pct": 100.0
+      }
+    },
+    "v4_all": {
+      "ud_zaan_179": {
+        "sentences": 179,
+        "total_words": 1904,
+        "word_exact_match_pct": 61.76,
+        "mark_precision_pct": 85.41,
+        "mark_recall_pct": 65.07,
+        "mark_f1_pct": 73.87,
+        "gold_marks_per_word": 1.374,
+        "restored_marks_per_word": 1.047,
+        "skeleton_safety_pct": 100.0
+      },
+      "flores_dev_997": {
+        "sentences": 997,
+        "total_words": 21687,
+        "word_exact_match_pct": 45.09,
+        "mark_precision_pct": 33.87,
+        "mark_recall_pct": 61.93,
+        "mark_f1_pct": 43.79,
+        "gold_marks_per_word": 0.455,
+        "restored_marks_per_word": 0.832,
+        "skeleton_safety_pct": 100.0
+      },
+      "flores_devtest_1012": {
+        "sentences": 1012,
+        "total_words": 22685,
+        "word_exact_match_pct": 45.99,
+        "mark_precision_pct": 36.04,
+        "mark_recall_pct": 62.61,
+        "mark_f1_pct": 45.75,
+        "gold_marks_per_word": 0.48,
+        "restored_marks_per_word": 0.834,
+        "skeleton_safety_pct": 100.0
+      }
+    },
+    "v4_rich": {
+      "ud_zaan_179": {
+        "sentences": 179,
+        "total_words": 1904,
+        "word_exact_match_pct": 62.34,
+        "mark_precision_pct": 85.66,
+        "mark_recall_pct": 65.72,
+        "mark_f1_pct": 74.38,
+        "gold_marks_per_word": 1.374,
+        "restored_marks_per_word": 1.055,
+        "skeleton_safety_pct": 100.0
+      },
+      "flores_dev_997": {
+        "sentences": 997,
+        "total_words": 21687,
+        "word_exact_match_pct": 45.26,
+        "mark_precision_pct": 33.79,
+        "mark_recall_pct": 62.11,
+        "mark_f1_pct": 43.76,
+        "gold_marks_per_word": 0.455,
+        "restored_marks_per_word": 0.837,
+        "skeleton_safety_pct": 100.0
+      },
+      "flores_devtest_1012": {
+        "sentences": 1012,
+        "total_words": 22685,
+        "word_exact_match_pct": 46.13,
+        "mark_precision_pct": 35.98,
+        "mark_recall_pct": 62.61,
+        "mark_f1_pct": 45.69,
+        "gold_marks_per_word": 0.48,
+        "restored_marks_per_word": 0.835,
+        "skeleton_safety_pct": 100.0
+      }
+    }
+  },
+  "vocabulary_oov_benchmark": {
+    "v2": {
+      "ud_zaan_179": {
+        "token_oov_pct": 3.89,
+        "token_cov_pct": 96.11,
+        "uniq_base_cov_pct": 92.18,
+        "tokens": 1904,
+        "unique_bases": 818
+      },
+      "flores_dev_997": {
+        "token_oov_pct": 12.65,
+        "token_cov_pct": 87.35,
+        "uniq_base_cov_pct": 67.57,
+        "tokens": 21726,
+        "unique_bases": 7708
+      },
+      "flores_devtest_1012": {
+        "token_oov_pct": 12.37,
+        "token_cov_pct": 87.63,
+        "uniq_base_cov_pct": 68.31,
+        "tokens": 22685,
+        "unique_bases": 8008
+      }
+    },
+    "v3": {
+      "ud_zaan_179": {
+        "token_oov_pct": 2.94,
+        "token_cov_pct": 97.06,
+        "uniq_base_cov_pct": 93.64,
+        "tokens": 1904,
+        "unique_bases": 818
+      },
+      "flores_dev_997": {
+        "token_oov_pct": 9.26,
+        "token_cov_pct": 90.74,
+        "uniq_base_cov_pct": 75.78,
+        "tokens": 21726,
+        "unique_bases": 7708
+      },
+      "flores_devtest_1012": {
+        "token_oov_pct": 8.88,
+        "token_cov_pct": 91.12,
+        "uniq_base_cov_pct": 76.59,
+        "tokens": 22685,
+        "unique_bases": 8008
+      }
+    },
+    "v4_all": {
+      "ud_zaan_179": {
+        "token_oov_pct": 2.36,
+        "token_cov_pct": 97.64,
+        "uniq_base_cov_pct": 94.87,
+        "tokens": 1904,
+        "unique_bases": 818
+      },
+      "flores_dev_997": {
+        "token_oov_pct": 8.89,
+        "token_cov_pct": 91.11,
+        "uniq_base_cov_pct": 76.7,
+        "tokens": 21726,
+        "unique_bases": 7708
+      },
+      "flores_devtest_1012": {
+        "token_oov_pct": 8.52,
+        "token_cov_pct": 91.48,
+        "uniq_base_cov_pct": 77.52,
+        "tokens": 22685,
+        "unique_bases": 8008
+      }
+    },
+    "v4_rich": {
+      "ud_zaan_179": {
+        "token_oov_pct": 2.57,
+        "token_cov_pct": 97.43,
+        "uniq_base_cov_pct": 94.38,
+        "tokens": 1904,
+        "unique_bases": 818
+      },
+      "flores_dev_997": {
+        "token_oov_pct": 8.99,
+        "token_cov_pct": 91.01,
+        "uniq_base_cov_pct": 76.43,
+        "tokens": 21726,
+        "unique_bases": 7708
+      },
+      "flores_devtest_1012": {
+        "token_oov_pct": 8.63,
+        "token_cov_pct": 91.37,
+        "uniq_base_cov_pct": 77.22,
+        "tokens": 22685,
+        "unique_bases": 8008
+      }
+    }
+  }
+}

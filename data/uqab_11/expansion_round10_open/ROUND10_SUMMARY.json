@@ -1,0 +1,76 @@
+{
+  "round10_open_ks_arab_prose": {
+    "koshur_synthocr_polished.jsonl": {
+      "rows": 51574,
+      "words": 1392843,
+      "avg_mpw": 0.764,
+      "size_mb": 24.84
+    },
+    "round10b_hf_clean.jsonl": {
+      "rows": 17046,
+      "words": 315843,
+      "avg_mpw": 0.856,
+      "size_mb": 5.62
+    },
+    "krish_new_ks_arab_sentences.jsonl": {
+      "rows": 12934,
+      "words": 222527,
+      "avg_mpw": 0.806,
+      "size_mb": 3.62
+    }
+  },
+  "round10_supporting_open": {
+    "krish_roman_ks_arab_pairs.jsonl": {
+      "rows": 18618,
+      "words": 278328,
+      "avg_mpw": 0.71,
+      "size_mb": 10.62
+    },
+    "mzm_zabaan_lexicon_new.jsonl": {
+      "rows": 2121,
+      "words": 0,
+      "avg_mpw": 1.261,
+      "size_mb": 0.4
+    },
+    "lone_daily_roman_kashmiri_mit.jsonl": {
+      "rows": 1415,
+      "words": 0,
+      "avg_mpw": 0.0,
+      "size_mb": 0.27
+    }
+  },
+  "round10_local_copyright_review_only": {
+    "neab_kashmirilanguage_local_copyright_review.jsonl": {
+      "rows": 2384,
+      "words": 67470,
+      "avg_mpw": 0.647,
+      "size_mb": 1.1,
+      "by_site_rows": {
+        "neabinternational.org": 222,
+        "www.kashmirilanguage.com": 2162
+      },
+      "by_site_words": {
+        "neabinternational.org": 9321,
+        "www.kashmirilanguage.com": 58149
+      }
+    },
+    "mzm_literary_books_copyright_review.jsonl": {
+      "rows": 2035,
+      "words": 56346,
+      "avg_mpw": 0.674,
+      "size_mb": 0.83
+    }
+  },
+  "v3_baseline_on_hf": {
+    "rows": 252634,
+    "words": 4661807
+  },
+  "totals": {
+    "round10_open_new_rows": 81554,
+    "round10_open_new_words": 1931213,
+    "round10_local_copyright_rows": 4419,
+    "round10_local_copyright_words": 123816,
+    "grand_total_open_ks_arab_words_v3_plus_r10": 6593020,
+    "grand_total_all_ks_arab_words_incl_local_review": 6722744
+  }
+}

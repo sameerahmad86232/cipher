@@ -1,0 +1,39 @@
+{
+  "source_file": "kashmiri_social_pairs.jsonl (https://gofile.io/d/5gSQARda)",
+  "note": "Filename says 'social', actual content is 100% Sufi/classical Kashmiri poetry & proverbs from kashmiripoetrysimplified.blogspot.com",
+  "script": "ks-Arab (strictly Perso-Arabic Kashmiri; 0 Devanagari/Sharada/non-KS Arabic/bad ں/conflicting double vowels)",
+  "raw_rows": 260,
+  "auto_char_fixes_applied": {
+    "fixed_ۓ": 65,
+    "fixed_ك": 2,
+    "fixed_ۆ": 28,
+    "fixed_ۅ_to_ۄ": 4,
+    "fixed_ه": 14,
+    "stripped_ؔ_takhallus": 3,
+    "fixed_ي": 2
+  },
+  "counts": {
+    "clean_poetry_license_review": 209,
+    "clean_topics": {
+      "poetry": 186,
+      "proverb": 23
+    },
+    "clean_kashmiri_words": 2269,
+    "clean_avg_marks_per_word": 0.662,
+    "quarantined_conflicting_double_vowel": 17,
+    "rejected": 34,
+    "all_260_new_vs_v3_and_round9": true
+  },
+  "rejected_reasons": {
+    "very_low_diacritics(<0.25)": 30,
+    "zero_diacritics": 3,
+    "invalid_do_chashmi_heh": 2,
+    "urdu_or_persian_noon_ghunna_ں": 1
+  },
+  "devanagari_or_sharada_hits": 0,
+  "bad_arab_hits": 0,
+  "bad_ghunna_hits": 0,
+  "non_nfc_hits": 0,
+  "eval_or_flores_overlap_hits": 0,
+  "license_warning": "ALL 260 rows come from kashmiripoetrysimplified.blogspot.com — keep local/private until translation copyright is verified."
+}

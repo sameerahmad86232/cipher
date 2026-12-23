@@ -1,0 +1,79 @@
+{
+  "ks_wikipedia_full_clean": {
+    "rows": 8320,
+    "words": 467606,
+    "gold": 4711,
+    "silver": 3609,
+    "size_mb": 7.47,
+    "dev_shrd": 0,
+    "other_indic": 0,
+    "bad_arab": 0,
+    "bad_ghunna": 0,
+    "non_nfc": 0
+  },
+  "kashmir_category_fact_cards": {
+    "rows": 474,
+    "words": 9346,
+    "gold": 0,
+    "silver": 0,
+    "size_mb": 0.27,
+    "dev_shrd": 0,
+    "other_indic": 0,
+    "bad_arab": 0,
+    "bad_ghunna": 0,
+    "non_nfc": 0
+  },
+  "fact_cards_ks_arab": {
+    "rows": 151,
+    "words": 2975,
+    "gold": 0,
+    "silver": 0,
+    "size_mb": 0.12,
+    "dev_shrd": 0,
+    "other_indic": 0,
+    "bad_arab": 0,
+    "bad_ghunna": 0,
+    "non_nfc": 0
+  },
+  "nawab_ks_arab_new": {
+    "rows": 30287,
+    "words": 455400,
+    "gold": 18738,
+    "silver": 11549,
+    "size_mb": 10.59,
+    "dev_shrd": 0,
+    "other_indic": 0,
+    "bad_arab": 0,
+    "bad_ghunna": 0,
+    "non_nfc": 0
+  },
+  "injila_lexicon_new": {
+    "rows": 2061,
+    "words": 5948,
+    "gold": 0,
+    "silver": 0,
+    "size_mb": 0.33,
+    "dev_shrd": 0,
+    "other_indic": 0,
+    "bad_arab": 0,
+    "bad_ghunna": 0,
+    "non_nfc": 0
+  },
+  "ks_wiktionary_full_clean": {
+    "rows": 576,
+    "proverbs": 105,
+    "note": "raw file includes optional dev= field; strip before ks-Arab export"
+  },
+  "combined_strictly_new_prose_vs_hf_v1": {
+    "rows": 36325,
+    "words": 819137
+  },
+  "hf_v1_baseline_already_live": {
+    "rows": 52508,
+    "words": 798929
+  },
+  "grand_total_ks_arab_potential": {
+    "rows": 90894,
+    "words": 1618066
+  }
+}
