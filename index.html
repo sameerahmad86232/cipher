@@ -26,9 +26,28 @@
 <a class="resource" data-kind="Tools" href="https://koshurquran.my.id/#speech" target="_blank" rel="noopener"><span class="tag">Tools</span><strong>Koshur Quran Speech Studio</strong><small>Kashmiri transcription in the Quran web app</small><span class="arrow">↗</span></a></div><div class="other"><h2 class="sectiontitle">Beyond language research.</h2><div class="resources"><a class="resource" href="https://lumioai.dev"><span class="tag">Learning</span><strong>Lumio AI</strong><small>A free Python lesson and a roadmap for learning AI.</small><span class="arrow">↗</span></a><a class="resource" href="https://koshurquran.my.id/"><span class="tag">Language</span><strong>Koshur Quran</strong><small>Read the Qur'an in Kashmiri.</small><span class="arrow">↗</span></a><a class="resource" href="https://github.com/sameerahmad86232/Realitylab"><span class="tag">Experiment</span><strong>RealityLab</strong><small>Interactive engineering blueprints and build guides.</small><span class="arrow">↗</span></a><a class="resource" href="https://sameerahmad86232.github.io/zameer/"><span class="tag">Language</span><strong>Ar-Raheeq Al-Makhtum</strong><small>Kashmiri translation reader.</small><span class="arrow">↗</span></a></div></div><footer class="closing"><span>© 2026 Sameer Ahmad Najar</span><a href="https://github.com/sameerahmad86232/cipher">Cipher source repository ↗</a><a href="#track">Back to top ↑</a></footer></section><script>(function(){let active='All'; const entries=[...document.querySelectorAll('#portfolio .resources:first-of-type .resource[data-kind]')];const all=[...document.querySelectorAll('.resource[data-kind]')]; const input=document.getElementById('search');function refresh(){let n=0;for(const el of all){const show=(active==='All'||el.dataset.kind===active)&&el.textContent.toLowerCase().includes(input.value.trim().toLowerCase());el.hidden=!show;if(show)n++;}document.getElementById('resultcount').textContent=n+' release'+(n===1?'':'s');}for(const b of document.querySelectorAll('.filter'))b.addEventListener('click',()=>{active=b.dataset.filter;document.querySelectorAll('.filter').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));refresh();});input.addEventListener('input',refresh);})();</script><script type="module">import * as THREE from 'three';try{(function run(THREE,WORK){
 const $=id=>document.getElementById(id),clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),mix=(a,b,t)=>a+(b-a)*t,ease=t=>t*t*(3-2*t),out=t=>1-(1-t)**3,span=(p,a,b)=>clamp((p-a)/(b-a));
 if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-const canvas=$('gl'),renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});
+let canvas=$('gl'),renderer;
+try { renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true}); }
+catch(e) {
+  // Project the same 3D geometry in Canvas2D on devices without WebGL.
+  const fresh=canvas.cloneNode(false);canvas.replaceWith(fresh);canvas=fresh;
+  const ctx=canvas.getContext('2d');let ratio=1,width=1,height=1;
+  if(!ctx)throw e;
+  renderer={setClearColor(){},setPixelRatio(r){ratio=r},setSize(w,h){width=w;height=h;canvas.width=Math.round(w*ratio);canvas.height=Math.round(h*ratio)},render(scene,cam){
+    ctx.setTransform(ratio,0,0,ratio,0,0);ctx.clearRect(0,0,width,height);
+    const focal=height/(2*Math.tan(cam.fov*Math.PI/360)),slices=[];
+    const project=(a,i)=>[width/2+a.getX(i)*focal/-a.getZ(i),height/2-a.getY(i)*focal/-a.getZ(i)];
+    for(const mesh of scene.children){if(!mesh.visible)continue;const a=mesh.geometry.attributes.position,img=mesh.material.uniforms.map.value.image;
+      const stride=29,bottom=3*stride;
+      for(let j=0;j<28;j++){const tl=project(a,j),tr=project(a,j+1),bl=project(a,bottom+j),br=project(a,bottom+j+1);const cross=(tr[0]-tl[0])*(bl[1]-tl[1])-(tr[1]-tl[1])*(bl[0]-tl[0]);const back=cross<0;const z=(a.getZ(j)+a.getZ(j+1)+a.getZ(bottom+j)+a.getZ(bottom+j+1))/4;slices.push({tl:back?tr:tl,tr:back?tl:tr,bl:back?br:bl,br:back?bl:br,z,img,j:back?27-j:j});}
+    }
+    slices.sort((a,b)=>a.z-b.z);
+    for(const s of slices){const {tl,tr,bl,br,img,j}=s;const sw=img.width/28;ctx.save();ctx.setTransform(ratio,0,0,ratio,0,0);ctx.beginPath();ctx.moveTo(...tl);ctx.lineTo(...tr);ctx.lineTo(...br);ctx.lineTo(...bl);ctx.closePath();ctx.clip();ctx.transform((tr[0]-tl[0])/sw,(tr[1]-tl[1])/sw,(bl[0]-tl[0])/img.height,(bl[1]-tl[1])/img.height,tl[0],tl[1]);ctx.drawImage(img,j*sw,0,sw,img.height,0,0,sw,img.height);ctx.restore();}
+  }};
+  document.documentElement.dataset.renderer='canvas2d';
+}
 renderer.setClearColor(0,0);renderer.outputColorSpace=THREE.LinearSRGBColorSpace;
-const scene=new THREE.Scene(),FOV=35,camera=new THREE.PerspectiveCamera(FOV,1,.1,100);
+if(!document.documentElement.dataset.renderer)document.documentElement.dataset.renderer='webgl';const scene=new THREE.Scene(),FOV=35,camera=new THREE.PerspectiveCamera(FOV,1,.1,100);
 let path,PATH_L=1;const SAMPLES=1200,pathP=[],pathT=[],PH0=-1.5,PH1=Math.PI*2+1.35;
 function buildPath(){const pts=[];for(let i=0;i<=160;i++){const t=i/160,ph=mix(PH0,PH1,t),cs=Math.cos(ph),u=2*t-1;const depth=cs>0?7.6+16.4*cs**.9:7.6+2.2*cs;const edge=.84+.5*span(.14-t,0,.14)+.8*span(t,.84,1);pts.push(new THREE.Vector3(edge*Math.sin(ph)*depth*.561,.5*Math.sign(u)*Math.abs(u)**1.4*depth*.63,-depth));}path=new THREE.CatmullRomCurve3(pts,false,'centripetal');path.arcLengthDivisions=1500;PATH_L=path.getLength();pathP.length=pathT.length=0;for(let i=0;i<=SAMPLES;i++){const u=i/SAMPLES;pathP.push(path.getPointAt(u));pathT.push(path.getTangentAt(u));}}
 const at=(s,op,ot)=>{const f=clamp(s/PATH_L)*SAMPLES,i=Math.min(SAMPLES-1,Math.floor(f)),k=f-i;op.lerpVectors(pathP[i],pathP[i+1],k);ot.lerpVectors(pathT[i],pathT[i+1],k).normalize();};
