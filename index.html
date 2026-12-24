@@ -39,10 +39,11 @@ catch(e) {
     const project=(a,i)=>[width/2+a.getX(i)*focal/-a.getZ(i),height/2-a.getY(i)*focal/-a.getZ(i)];
     for(const mesh of scene.children){if(!mesh.visible)continue;const a=mesh.geometry.attributes.position,img=mesh.material.uniforms.map.value.image;
       const stride=29,bottom=3*stride;
+      if(Math.abs(a.getZ(0)-a.getZ(14))<.0001&&Math.abs(a.getZ(0)-a.getZ(28))<.0001){const tl=project(a,0),tr=project(a,28),bl=project(a,bottom),br=project(a,bottom+28);slices.push({tl,tr,bl,br,z:a.getZ(0),img,j:0,full:true});continue;}
       for(let j=0;j<28;j++){const tl=project(a,j),tr=project(a,j+1),bl=project(a,bottom+j),br=project(a,bottom+j+1);const cross=(tr[0]-tl[0])*(bl[1]-tl[1])-(tr[1]-tl[1])*(bl[0]-tl[0]);const back=cross<0;const z=(a.getZ(j)+a.getZ(j+1)+a.getZ(bottom+j)+a.getZ(bottom+j+1))/4;slices.push({tl:back?tr:tl,tr:back?tl:tr,bl:back?br:bl,br:back?bl:br,z,img,j:back?27-j:j});}
     }
     slices.sort((a,b)=>a.z-b.z);
-    for(const s of slices){const {tl,tr,bl,br,img,j}=s;const sw=img.width/28;ctx.save();ctx.setTransform(ratio,0,0,ratio,0,0);ctx.beginPath();ctx.moveTo(...tl);ctx.lineTo(...tr);ctx.lineTo(...br);ctx.lineTo(...bl);ctx.closePath();ctx.clip();ctx.transform((tr[0]-tl[0])/sw,(tr[1]-tl[1])/sw,(bl[0]-tl[0])/img.height,(bl[1]-tl[1])/img.height,tl[0],tl[1]);ctx.drawImage(img,j*sw,0,sw,img.height,0,0,sw,img.height);ctx.restore();}
+    for(const s of slices){const {tl,tr,bl,br,img,j}=s;const sw=s.full?img.width:img.width/28;ctx.save();ctx.setTransform(ratio,0,0,ratio,0,0);ctx.beginPath();ctx.moveTo(...tl);ctx.lineTo(...tr);ctx.lineTo(...br);ctx.lineTo(...bl);ctx.closePath();ctx.clip();ctx.transform((tr[0]-tl[0])/sw,(tr[1]-tl[1])/sw,(bl[0]-tl[0])/img.height,(bl[1]-tl[1])/img.height,tl[0],tl[1]);ctx.drawImage(img,j*sw,0,sw,img.height,0,0,sw,img.height);ctx.restore();}
   }};
   document.documentElement.dataset.renderer='canvas2d';
 }
