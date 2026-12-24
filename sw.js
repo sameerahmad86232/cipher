@@ -1,16 +1,1 @@
-const CACHE = 'koshur-lughat-shell-v13';
-const SHELL = ['/', '/manifest.webmanifest', '/assets/styles.css', '/assets/expanded.css', '/assets/app.js', '/assets/hybrid-translator.mjs', '/assets/hybrid-translation-index.json'];
-self.addEventListener('install', event => {
-  event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(SHELL)).then(() => self.skipWaiting()));
-});
-self.addEventListener('activate', event => {
-  event.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(key => key !== CACHE).map(key => caches.delete(key)))).then(() => self.clients.claim()));
-});
-self.addEventListener('fetch', event => {
-  if (event.request.method !== 'GET' || new URL(event.request.url).origin !== self.location.origin) return;
-  event.respondWith(fetch(event.request).then(response => {
-    const copy = response.clone();
-    caches.open(CACHE).then(cache => cache.put(event.request, copy));
-    return response;
-  }).catch(() => caches.match(event.request)));
-});
+self.addEventListener('install',event=>event.waitUntil(self.skipWaiting()));self.addEventListener('activate',event=>event.waitUntil((async()=>{for(const key of await caches.keys()){if(key.startsWith('koshur-lughat-shell-'))await caches.delete(key)}await self.clients.claim();await self.registration.unregister()})()));
