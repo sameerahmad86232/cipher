@@ -1,0 +1,112 @@
+{
+  "source": "ks.wikipedia.org (Dec 1, 2026 XML dump + live Dec 1-23, 2026 delta)",
+  "license": "CC BY-SA 4.0",
+  "coverage": {
+    "total_mainspace_articles": 12204,
+    "live_new_articles_since_dec1": 70,
+    "live_updated_articles_since_dec1": 121,
+    "total_article_words_lossless": 1004384,
+    "total_lead_words_lossless": 611656,
+    "total_body_words_lossless": 372249,
+    "infoboxes_extracted": 3455,
+    "infobox_key_value_facts": 30302,
+    "tables_extracted": 311,
+    "table_data_rows": 12263,
+    "redirect_aliases": 4844,
+    "categories_extracted": 1560
+  },
+  "files": {
+    "articles_full.jsonl": {
+      "rows": 12204,
+      "note": "Lossless full archive (leads + all body sections + categories + metadata)"
+    },
+    "infobox_facts.jsonl": {
+      "rows": 3455,
+      "facts": 30302
+    },
+    "table_facts.jsonl": {
+      "rows": 311,
+      "data_rows": 12263
+    },
+    "redirects_aliases.jsonl": {
+      "rows": 4844
+    },
+    "categories_hierarchy.jsonl": {
+      "rows": 1560
+    },
+    "strict_r12a_all_cards.jsonl": {
+      "rows": 21582,
+      "devanagari_hits": 0,
+      "sharada_hits": 0,
+      "other_indic_hits": 0,
+      "r12a_forbidden_hits": 0,
+      "non_ks_arabic_hits": 0,
+      "detached_maddah_hits": 0,
+      "bad_noon_ghunna_hits": 0,
+      "non_nfc_rows": 0,
+      "total_kashmiri_words": 820395,
+      "avg_marks_per_word": 0.7542,
+      "sources": {
+        "ks.wikipedia.org:lead": 12388,
+        "ks.wikipedia.org:infobox": 1280,
+        "ks.wikipedia.org:body": 7914
+      },
+      "licenses": {
+        "CC BY-SA 4.0": 21582
+      }
+    },
+    "strict_r12a_new_only.jsonl": {
+      "rows": 18940,
+      "devanagari_hits": 0,
+      "sharada_hits": 0,
+      "other_indic_hits": 0,
+      "r12a_forbidden_hits": 0,
+      "non_ks_arabic_hits": 0,
+      "detached_maddah_hits": 0,
+      "bad_noon_ghunna_hits": 0,
+      "non_nfc_rows": 0,
+      "total_kashmiri_words": 765448,
+      "avg_marks_per_word": 0.751,
+      "sources": {
+        "ks.wikipedia.org:lead": 9941,
+        "ks.wikipedia.org:infobox": 1280,
+        "ks.wikipedia.org:body": 7719
+      },
+      "licenses": {
+        "CC BY-SA 4.0": 18940
+      }
+    }
+  },
+  "strict_r12a_rejections": {
+    "infobox:too_much_latin": 1276,
+    "lead:dup_internal": 1171,
+    "body:too_short": 796,
+    "body:low_diacritics": 476,
+    "body:dup_internal": 451,
+    "lead:bad_noon_ghunna": 433,
+    "body:bad_noon_ghunna": 398,
+    "lead:too_short": 335,
+    "lead:non_ks_arabic": 246,
+    "lead:devanagari": 213,
+    "lead:overlap_eval_ngram8": 203,
+    "body:non_ks_arabic": 200,
+    "lead:too_much_latin": 143,
+    "body:too_much_latin": 116,
+    "infobox:bad_noon_ghunna": 99,
+    "body:devanagari": 80,
+    "lead:low_diacritics": 62,
+    "body:overlap_eval_ngram8": 56,
+    "infobox:too_short": 47,
+    "infobox:non_ks_arabic": 40,
+    "lead:other_indic": 33,
+    "body:urdu_contamination": 32,
+    "lead:urdu_contamination": 29,
+    "lead:overlap_eval_skel": 16,
+    "lead:markup_or_placeholder": 15,
+    "body:overlap_eval_skel": 8,
+    "infobox:other_indic": 6,
+    "body:markup_or_placeholder": 6,
+    "infobox:urdu_contamination": 5,
+    "infobox:devanagari": 4
+  }
+}

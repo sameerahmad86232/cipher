@@ -1,0 +1,125 @@
+{
+  "round": "expansion_round7_bpcc",
+  "source": "ai4bharat/BPCC (kas_Arab)",
+  "note": "Human-verified seed/daily/wiki splits are kept separate from LaBSE-mined nllb_filtered (silver_mined). Zero overlap with uqab_v1, nawabhussain, injilashah, Rounds 3/5, koshur-eval-v1, cipher evals, or FLORES-200.",
+  "files": {
+    "bpcc_seed_human_en_ks.jsonl": {
+      "rows": 84805,
+      "devanagari_hits": 0,
+      "sharada_hits": 0,
+      "other_indic_hits": 0,
+      "r12a_forbidden_hits": 0,
+      "non_ks_arabic_hits": 0,
+      "detached_maddah_hits": 0,
+      "bad_noon_ghunna_hits": 0,
+      "non_nfc_rows": 0,
+      "total_kashmiri_words": 1400059,
+      "avg_marks_per_word": 0.5505,
+      "sources": {
+        "ai4bharat/BPCC:bpcc-seed-latest": 84805
+      },
+      "licenses": {
+        "CC-BY-4.0 / CC0-1.0 (AI4Bharat BPCC)": 84805
+      }
+    },
+    "bpcc_daily_conv_en_ks.jsonl": {
+      "rows": 2007,
+      "devanagari_hits": 0,
+      "sharada_hits": 0,
+      "other_indic_hits": 0,
+      "r12a_forbidden_hits": 0,
+      "non_ks_arabic_hits": 0,
+      "detached_maddah_hits": 0,
+      "bad_noon_ghunna_hits": 0,
+      "non_nfc_rows": 0,
+      "total_kashmiri_words": 30064,
+      "avg_marks_per_word": 0.7269,
+      "sources": {
+        "ai4bharat/BPCC:daily": 2007
+      },
+      "licenses": {
+        "CC-BY-4.0 / CC0-1.0 (AI4Bharat BPCC)": 2007
+      }
+    },
+    "bpcc_wiki_en_ks.jsonl": {
+      "rows": 3040,
+      "devanagari_hits": 0,
+      "sharada_hits": 0,
+      "other_indic_hits": 0,
+      "r12a_forbidden_hits": 0,
+      "non_ks_arabic_hits": 0,
+      "detached_maddah_hits": 0,
+      "bad_noon_ghunna_hits": 0,
+      "non_nfc_rows": 0,
+      "total_kashmiri_words": 62342,
+      "avg_marks_per_word": 0.7132,
+      "sources": {
+        "ai4bharat/BPCC:wiki": 3039,
+        "ai4bharat/BPCC:nllb_seed": 1
+      },
+      "licenses": {
+        "CC-BY-4.0 / CC0-1.0 (AI4Bharat BPCC)": 3039,
+        "CC0-1.0 (AI4Bharat BPCC)": 1
+      }
+    },
+    "bpcc_nllb_filtered_silver.jsonl": {
+      "rows": 955,
+      "devanagari_hits": 0,
+      "sharada_hits": 0,
+      "other_indic_hits": 0,
+      "r12a_forbidden_hits": 0,
+      "non_ks_arabic_hits": 0,
+      "detached_maddah_hits": 0,
+      "bad_noon_ghunna_hits": 0,
+      "non_nfc_rows": 0,
+      "total_kashmiri_words": 4979,
+      "avg_marks_per_word": 0.5941,
+      "sources": {
+        "ai4bharat/BPCC:nllb_filtered": 955
+      },
+      "licenses": {
+        "CC0-1.0 (AI4Bharat BPCC mined)": 955
+      }
+    }
+  },
+  "eval_overlap_blocks": {
+    "ai4bharat/BPCC:nllb_filtered:overlap_eval_ngram8": 3
+  },
+  "top_rejections": {
+    "ai4bharat/BPCC:nllb_filtered:overlap_train_exact": 48998,
+    "ai4bharat/BPCC:nllb_filtered:low_diacritics": 44557,
+    "ai4bharat/BPCC:nllb_filtered:dup_internal": 10748,
+    "ai4bharat/BPCC:nllb_filtered:too_short": 8803,
+    "ai4bharat/BPCC:bpcc-seed-latest:non_ks_arabic": 8664,
+    "ai4bharat/BPCC:wiki:dup_internal": 7716,
+    "ai4bharat/BPCC:nllb_filtered:bad_noon_ghunna": 5627,
+    "ai4bharat/BPCC:nllb_seed:overlap_train_exact": 5231,
+    "ai4bharat/BPCC:nllb_filtered:too_much_latin": 3089,
+    "ai4bharat/BPCC:wiki:overlap_train_skel": 1841,
+    "ai4bharat/BPCC:wiki:non_ks_arabic": 1821,
+    "ai4bharat/BPCC:bpcc-seed-latest:overlap_train_exact": 1605,
+    "ai4bharat/BPCC:bpcc-seed-latest:overlap_train_skel": 1321,
+    "ai4bharat/BPCC:nllb_filtered:non_ks_arabic": 1248,
+    "ai4bharat/BPCC:daily:overlap_train_skel": 1231,
+    "ai4bharat/BPCC:bpcc-seed-latest:bad_noon_ghunna": 1182,
+    "ai4bharat/BPCC:bpcc-seed-latest:devanagari": 1005,
+    "ai4bharat/BPCC:daily:overlap_train_exact": 992,
+    "ai4bharat/BPCC:wiki:overlap_train_exact": 709,
+    "ai4bharat/BPCC:nllb_filtered:overlap_train_skel": 394,
+    "ai4bharat/BPCC:nllb_seed:overlap_train_skel": 374,
+    "ai4bharat/BPCC:wiki:bad_noon_ghunna": 353,
+    "ai4bharat/BPCC:nllb_filtered:r12a_forbidden": 344,
+    "ai4bharat/BPCC:nllb_seed:too_much_latin": 253,
+    "ai4bharat/BPCC:nllb_seed:bad_noon_ghunna": 209,
+    "ai4bharat/BPCC:bpcc-seed-latest:dup_internal": 147,
+    "ai4bharat/BPCC:nllb_seed:non_ks_arabic": 119,
+    "ai4bharat/BPCC:bpcc-seed-latest:too_much_latin": 104,
+    "ai4bharat/BPCC:bpcc-seed-latest:urdu_contamination": 89,
+    "ai4bharat/BPCC:nllb_filtered:devanagari": 73,
+    "ai4bharat/BPCC:daily:too_much_latin": 31,
+    "ai4bharat/BPCC:nllb_filtered:urdu_contamination": 28,
+    "ai4bharat/BPCC:nllb_filtered:length_mismatch": 23,
+    "ai4bharat/BPCC:daily:too_short": 22,
+    "ai4bharat/BPCC:daily:non_ks_arabic": 21
+  }
+}

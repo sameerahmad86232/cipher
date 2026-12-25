@@ -1,0 +1,12 @@
+{
+  "id": "knowles-1885-proverbs",
+  "title": "A Dictionary of Kashmiri Proverbs & Sayings: Explained and Illustrated from the Rich and Interesting Folklore of the Valley",
+  "creator": "Rev. J. Hinton Knowles",
+  "year": 1885,
+  "license": "Public domain (pre-1930 publication)",
+  "source_url": "https://archive.org/details/dictionaryofkash00knowrich",
+  "pdf_url": "https://archive.org/download/dictionaryofkash00knowrich/dictionaryofkash00knowrich.pdf",
+  "trainingEligible": false,
+  "policy": "Raw DjVu OCR contains 19th-century scan errors (e.g., 'J)m/', 'ovorscrupnlons', 'roan'). Kept strictly as a metadata pointer for future VLM OCR or human-verified proverb extraction — NOT mixed into rag_docs_v2.json or sft_gold.",
+  "notes": "Same quality policy as training-data/wade-grammar/."
+}

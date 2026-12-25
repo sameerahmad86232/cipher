@@ -1,0 +1,255 @@
+{
+  "round": "expansion_round3",
+  "output_dir": "/home/antigravity/data/uqab_11/expansion_round3",
+  "script_standard": "ks-Arab (r12a v32, NFC, zero Devanagari/Sharada/other Indic/r12a-forbidden/non-KS Arabic/bad noon ghunna/detached U+0653)",
+  "exclusions_loaded": {
+    "train:uqab_v1/cpt.jsonl": 27673,
+    "train:uqab_v1/dpo.jsonl": 89,
+    "train:uqab_v1/lexicon.jsonl": 16844,
+    "train:uqab_v1/sft_gold.jsonl": 4169,
+    "train:uqab_v1/sft_silver.jsonl": 5279,
+    "train:nawabhussain": 47334,
+    "train:injilashah/kashmiri_zabaan.csv": 10133,
+    "eval:koshur_eval/asr_wer_ref.jsonl": 358,
+    "eval:koshur_eval/diacritic_restoration.jsonl": 537,
+    "eval:koshur_eval/en_to_ks_opus_eval.jsonl": 200,
+    "eval:koshur_eval/en_to_ks_ud_zaan.jsonl": 179,
+    "eval:koshur_eval/grammar_honorifics_culture.jsonl": 157,
+    "eval:koshur_eval/ks_to_en_ud_zaan.jsonl": 179,
+    "eval:cipher_eval/evaluation-silver.jsonl": 455,
+    "eval:cipher_eval/evaluation.jsonl": 180,
+    "eval:flores/kas_Arab.dev": 997,
+    "eval:flores/kas_Arab.devtest": 1012
+  },
+  "files": {
+    "wiki_body_knowledge_cards.jsonl": {
+      "rows": 7179,
+      "devanagari_hits": 0,
+      "sharada_hits": 0,
+      "other_indic_hits": 0,
+      "r12a_forbidden_hits": 0,
+      "non_ks_arabic_hits": 0,
+      "detached_maddah_hits": 0,
+      "bad_noon_ghunna_hits": 0,
+      "non_nfc_rows": 0,
+      "total_kashmiri_words": 290600,
+      "avg_marks_per_word": 0.761,
+      "sources": {
+        "ks.wikipedia.org:body_sections": 7179
+      },
+      "licenses": {
+        "CC BY-SA 4.0": 7179
+      }
+    },
+    "wiki_kashmir_scientists_inventions.jsonl": {
+      "rows": 4,
+      "devanagari_hits": 0,
+      "sharada_hits": 0,
+      "other_indic_hits": 0,
+      "r12a_forbidden_hits": 0,
+      "non_ks_arabic_hits": 0,
+      "detached_maddah_hits": 0,
+      "bad_noon_ghunna_hits": 0,
+      "non_nfc_rows": 0,
+      "total_kashmiri_words": 464,
+      "avg_marks_per_word": 0.7694,
+      "sources": {
+        "ks.wikipedia.org:kashmir_scientists_inventions": 4
+      },
+      "licenses": {
+        "CC BY-SA 4.0": 4
+      }
+    },
+    "cpt_new_ks_arab.jsonl": {
+      "rows": 22871,
+      "devanagari_hits": 0,
+      "sharada_hits": 0,
+      "other_indic_hits": 0,
+      "r12a_forbidden_hits": 0,
+      "non_ks_arabic_hits": 0,
+      "detached_maddah_hits": 0,
+      "bad_noon_ghunna_hits": 0,
+      "non_nfc_rows": 0,
+      "total_kashmiri_words": 570857,
+      "avg_marks_per_word": 0.7244,
+      "sources": {
+        "ks.wikipedia.org:body_sections": 7179,
+        "ai4bharat_rasa_ks_mirror:train": 13164,
+        "ai4bharat_rasa_ks_mirror:test": 1295,
+        "ai4bharat/IndicCorpV2:kas_Arab": 562,
+        "openlanguagedata/oldi_seed:kas_Arab": 671
+      },
+      "licenses": {
+        "CC BY-SA 4.0": 7850,
+        "CC-BY 4.0": 14459,
+        "CC0-1.0": 562
+      }
+    },
+    "parallel_new_en_ks.jsonl": {
+      "rows": 1524,
+      "devanagari_hits": 0,
+      "sharada_hits": 0,
+      "other_indic_hits": 0,
+      "r12a_forbidden_hits": 0,
+      "non_ks_arabic_hits": 0,
+      "detached_maddah_hits": 0,
+      "bad_noon_ghunna_hits": 0,
+      "non_nfc_rows": 0,
+      "total_kashmiri_words": 28328,
+      "avg_marks_per_word": 0.386,
+      "sources": {
+        "google/smol:smolsent_en_ks": 834,
+        "openlanguagedata/oldi_seed:kas_Arab": 671,
+        "en.wiktionary.org:usage_examples": 19
+      },
+      "licenses": {
+        "CC-BY 4.0": 834,
+        "CC BY-SA 4.0": 690
+      }
+    },
+    "lexicon_new_ks_arab.jsonl": {
+      "rows": 1916,
+      "devanagari_hits": 0,
+      "sharada_hits": 0,
+      "other_indic_hits": 0,
+      "r12a_forbidden_hits": 0,
+      "non_ks_arabic_hits": 0,
+      "detached_maddah_hits": 0,
+      "bad_noon_ghunna_hits": 0,
+      "non_nfc_rows": 0,
+      "total_kashmiri_words": 3016,
+      "avg_marks_per_word": 0.1916,
+      "sources": {
+        "google/smol:gatitos_en_ks": 1916
+      },
+      "licenses": {
+        "CC-BY 4.0": 1916
+      }
+    },
+    "sft_new_ks_arab.jsonl": {
+      "rows": 7358,
+      "devanagari_hits": 0,
+      "sharada_hits": 0,
+      "other_indic_hits": 0,
+      "r12a_forbidden_hits": 0,
+      "non_ks_arabic_hits": 0,
+      "detached_maddah_hits": 0,
+      "bad_noon_ghunna_hits": 0,
+      "non_nfc_rows": 0,
+      "total_kashmiri_words": 272465,
+      "avg_marks_per_word": 0.7703,
+      "sources": {
+        "ks.wikipedia.org:body_sections": 5000,
+        "google/smol:smolsent_en_ks": 1668,
+        "openlanguagedata/oldi_seed:kas_Arab": 671,
+        "en.wiktionary.org:usage_examples": 19
+      },
+      "licenses": {
+        "CC BY-SA 4.0": 5690,
+        "CC-BY 4.0": 1668
+      }
+    }
+  },
+  "rejected_counts": {
+    "oldi_seed_kas_Arab:overlap_train_exact": 4649,
+    "rasa_ks:too_short": 3794,
+    "indiccorp_v2_ks:empty": 3243,
+    "google_smol_gatitos:overlap_train_skel": 1225,
+    "rasa_ks:dup_internal_exact": 1079,
+    "rasa_ks:low_diacritics": 1078,
+    "rasa_ks:non_ks_arabic": 956,
+    "indiccorp_v2_ks:overlap_train_exact": 932,
+    "indiccorp_v2_ks:overlap_train_skel": 819,
+    "kswiki_body:too_short": 737,
+    "rasa_ks:overlap_train_skel": 467,
+    "kswiki_body:low_diacritics": 424,
+    "google_smol_gatitos:overlap_train_exact": 418,
+    "oldi_seed_kas_Arab:overlap_train_skel": 391,
+    "kswiki_body:bad_noon_ghunna": 385,
+    "google_smol_gatitos:dup_internal_exact": 366,
+    "rasa_ks:dup_internal_skel": 347,
+    "tatoeba_kas:too_short": 232,
+    "indiccorp_v2_ks:too_short": 224,
+    "rasa_ks:bad_noon_ghunna": 223,
+    "indiccorp_v2_ks:dup_internal_exact": 218,
+    "oldi_seed_kas_Arab:bad_noon_ghunna": 209,
+    "kswiki_body:non_ks_arabic": 192,
+    "kswiki_body:too_much_latin": 163,
+    "oldi_seed_kas_Arab:too_much_latin": 146,
+    "kswiki_body:overlap_train_skel": 138,
+    "indiccorp_v2_ks:low_diacritics": 121,
+    "oldi_seed_kas_Arab:non_ks_arabic": 119,
+    "indiccorp_v2_ks:non_ks_arabic": 93,
+    "indiccorp_v2_ks:dup_internal_skel": 91,
+    "indiccorp_v2_ks:too_much_latin": 76,
+    "kswiki_body:devanagari": 65,
+    "kswiki_body:overlap_eval_ngram8": 58,
+    "en_wikt_ux:overlap_train_exact": 56,
+    "kswiki_body:overlap_train_exact": 54,
+    "indiccorp_v2_ks:overlap_eval_ngram8": 45,
+    "rasa_ks:overlap_train_exact": 42,
+    "indiccorp_v2_ks:devanagari": 34,
+    "kswiki_body:urdu_contamination": 31,
+    "kswiki_body:dup_internal_exact": 29,
+    "google_smol_gatitos:overlap_eval_skel": 23,
+    "kswiki_body:bad_title_script": 22,
+    "indiccorp_v2_ks:bad_noon_ghunna": 22,
+    "google_smol_smolsent:bad_noon_ghunna": 17,
+    "google_smol_gatitos:dup_internal_skel": 17,
+    "rasa_ks:urdu_contamination": 16,
+    "google_smol_gatitos:bad_noon_ghunna": 16,
+    "google_smol_gatitos:non_ks_arabic": 16,
+    "google_smol_smolsent:non_ks_arabic": 9,
+    "google_smol_gatitos:overlap_eval_exact": 9,
+    "kswiki_body:overlap_eval_skel": 8,
+    "rasa_ks:overlap_eval_ngram8": 8,
+    "google_smol_gatitos:urdu_contamination": 8,
+    "kswiki_body:markup_or_placeholder": 5,
+    "oldi_seed_kas_Arab:too_short": 4,
+    "oldi_seed_kas_Arab:urdu_contamination": 4,
+    "kswiki_body:overlap_eval_exact": 3,
+    "indiccorp_v2_ks:detached_maddah": 3,
+    "kswiki_body:other_indic": 2,
+    "indiccorp_v2_ks:other_indic": 2,
+    "en_wikt_ux:too_short": 2,
+    "kswiki_body:dup_internal_skel": 1,
+    "kswiki_body:detached_maddah": 1,
+    "kswiki_body:sharada": 1,
+    "kswiki_sci_inv:overlap_eval_ngram8": 1,
+    "rasa_ks:overlap_eval_skel": 1,
+    "rasa_ks:detached_maddah": 1,
+    "indiccorp_v2_ks:overlap_eval_skel": 1,
+    "google_smol_smolsent:detached_maddah": 1,
+    "google_smol_smolsent:urdu_contamination": 1,
+    "google_smol_smolsent:too_short": 1,
+    "en_wikt_ux:overlap_train_skel": 1
+  },
+  "rejected_or_skipped_external_sources": {
+    "humairmunirawn/aya-kashmiri-only": "SKIPPED after spot-check: severe MT corruption (e.g., '١ - چُھٹ برازیل', '1،83 ملیننننن', 'وَہراتھ'), no license tag.",
+    "Rutts07/mgap-kas_Arab": "SKIPPED after spot-check: broken MT (proper noun 'Hell' mistranslated as 'جہنمُک عذاب', Urdu 'بھی').",
+    "ai4bharat/sangraha/verified/kas": "SKIPPED after spot-check: non-Kashmiri junk (legacy font Latin gibberish 'keÀes', Hindi lyrics, Devanagari).",
+    "Faizaniqbal/koshur-synthocr": "SKIPPED per open-license requirement: no license declared in dataset card.",
+    "humair025/KashmiriSpeech-IndicVoices": "SKIPPED: no README/license declared, huge audio shards.",
+    "HuggingFaceFW/fineweb-2/kas_Arab": "DEFERRED: only 264 rows (mostly ks.wikipedia duplicates + gotquestions.org mixed-script pages; ~60 newschecker.in / 9 vikaspedia.in).",
+    "jkbose.jk.gov.in": "UNREACHABLE from this VM (connection timed out).",
+    "HF_TOKEN gated targets": [
+      "ai4bharat/BPCC",
+      "ai4bharat/Rasa (direct; CC-BY 4.0 mirror Krish187653/rasa-kashmiri-codemixing-transliterations WAS ingested)",
+      "ai4bharat/IndicVoices",
+      "ai4bharat/IN22-Gen & IN22-Conv",
+      "Omarrran/* (manual gating)",
+      "SMUQamar/Kashmiri-English-Dataset-270K (manual gating)"
+    ]
+  },
+  "overlap_verification": {
+    "checked_against": [
+      "Sameer0313/uqab-11-kashmiri-perso-arabic (52,508 rows)",
+      "nawabhussain/Kashmiri-Language-Corpus (47,344 rows)",
+      "injilashah/Kashmiri-language-text-dataset (kashmiri_zabaan.csv + wordphonemes-meaning.csv)",
+      "Sameer0313/koshur-eval-v1-ks-arab (945 eval items)",
+      "sameerahmad86232/cipher eval sets (ud-kashmiri-zaan, opus-en-ks eval, heldout grammar)",
+      "FLORES-200 kas_Arab (dev 997 + devtest 1,012 = 2,009 sentences)"
+    ],
+    "overlap_rows_in_outputs": 0
+  }
+}

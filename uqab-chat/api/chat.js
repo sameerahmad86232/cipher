@@ -1,5 +1,6 @@
 import crypto from 'node:crypto';
-import { retrieveContext } from './_rag.js';
+import { retrieveContextHybrid, ABSTENTION_MESSAGE_KS, ABSTENTION_MESSAGE_EN } from './_rag.js';
+import { factCheckAnswer } from './_factcheck.js';
 
 export const config = { maxDuration: 180 };
 
@@ -542,12 +543,44 @@ export default async function handler(req, res) {
 
   const replyMode = body?.replyMode === 'auto' ? 'auto' : 'ks_json';
   const quota = buildQuotaPayload(postMax, dayInfo, backend);
-  const rag = retrieveContext(latest.content, 3, 4);
+  const rag = await retrieveContextHybrid(latest.content, 3, 4);
+  const strictGrounded = process.env.STRICT_GROUNDED_ONLY === 'true';
+
+  if (strictGrounded && rag.abstained && rag.reason === 'no_relevant_card') {
+    setRateHeaders(res, quota);
+    const abstainCard = {
+      type: 'ks_card',
+      ks: ABSTENTION_MESSAGE_KS,
+      rom: 'Me chhune yath sawalas babat paka zaankaari maujood.',
+      en: ABSTENTION_MESSAGE_EN,
+      facts: [],
+      verified: false,
+      abstained: true,
+      citations: [],
+    };
+    return res.status(200).json({
+      modelId: model.id,
+      model: `${model.label} (${model.params})`,
+      reply: ABSTENTION_MESSAGE_KS,
+      uiCard: abstainCard,
+      replyMode,
+      sources: [],
+      abstained: true,
+      confidence: 'low',
+      retrievalMode: rag.mode,
+      factCheck: factCheckAnswer({}, [], { abstained: true }),
+      n_tokens: 0,
+      gen_sec: 0,
+      tok_per_sec: 0,
+      quota,
+    });
+  }
+
   const upstreamMessages = messages.map((m) => ({ ...m }));
   const modeDirective =
     replyMode === 'ks_json'
-      ? '\n\nOutput rule: ALWAYS answer in pure Kashmiri (Perso-Arabic script with diacritics, ZERO Devanagari, ZERO Urdu) regardless of whether the user asked in English or Kashmiri. Return ONLY compact valid JSON (no markdown fences; use single quotes inside text, never double quotes) with keys: {"ks":"concise 1-2 sentence Kashmiri answer","rom":"plain readable Roman transliteration","en":"brief English meaning","facts":[{"k":"label","v":"value"}]} (2-4 short facts).'
-      : '\n\nOutput rule: Never output Devanagari or Sharada characters.';
+      ? '\n\nOutput rule: ALWAYS answer in pure Kashmiri (Perso-Arabic script with diacritics, ZERO Devanagari, ZERO Urdu) regardless of whether the user asked in English or Kashmiri. If the verified reference cards do not support the answer and you are uncertain, say honestly you do not know instead of guessing names, dates, or numbers. Return ONLY compact valid JSON (no markdown fences; use single quotes inside text, never double quotes) with keys: {"ks":"concise 1-2 sentence Kashmiri answer","rom":"plain readable Roman transliteration","en":"brief English meaning","facts":[{"k":"label","v":"value"}]} (2-4 short facts).'
+      : '\n\nOutput rule: Never output Devanagari or Sharada characters. If you do not have verified facts, say you do not know instead of guessing.';
 
   if (upstreamMessages.length > 0) {
     const lastIdx = upstreamMessages.length - 1;
@@ -600,6 +633,17 @@ export default async function handler(req, res) {
     }
 
     const { uiCard, cleanReply } = parseJsonCard(rawReply, replyMode);
+    const factCheck = factCheckAnswer(
+      uiCard ? { ks: uiCard.ks, en: uiCard.en, facts: uiCard.facts } : { rawText: cleanReply },
+      rag.cards,
+      { abstained: rag.abstained },
+    );
+    if (uiCard) {
+      uiCard.verified = factCheck.verified;
+      uiCard.citations = rag.sources;
+      if (factCheck.warnings.length > 0) uiCard.warnings = factCheck.warnings;
+    }
+
     setRateHeaders(res, quota);
     return res.status(200).json({
       modelId: model.id,
@@ -608,6 +652,10 @@ export default async function handler(req, res) {
       uiCard,
       replyMode,
       sources: rag.sources,
+      abstained: rag.abstained,
+      confidence: rag.confidence,
+      retrievalMode: rag.mode,
+      factCheck,
       n_tokens: Number(data?.n_tokens || 0),
       gen_sec: Number(data?.gen_sec || 0),
       tok_per_sec: Number(data?.tok_per_sec || 0),
