@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import zlib from 'node:zlib';
 import { fileURLToPath } from 'node:url';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
@@ -72,15 +73,23 @@ function trigramOverlap(qGrams, docText) {
 
 function loadRagBundle() {
   if (cache) return cache;
+  const docsV3Path = path.join(DATA_DIR, 'rag_docs_v3.json.gz');
   const docsV2Path = path.join(DATA_DIR, 'rag_docs_v2.json');
   const docsV1Path = path.join(DATA_DIR, 'rag_docs.json');
-  const docsPath = fs.existsSync(docsV2Path) ? docsV2Path : docsV1Path;
   const lexPath = path.join(DATA_DIR, 'rag_lexicon.json');
   const aliasPath = path.join(DATA_DIR, 'rag_aliases.json');
   const embMetaPath = path.join(DATA_DIR, 'rag_embeddings_meta.json');
   const embBinPath = path.join(DATA_DIR, 'rag_embeddings.bin');
 
-  const docs = fs.existsSync(docsPath) ? JSON.parse(fs.readFileSync(docsPath, 'utf8')) : [];
+  let docsPath = '';
+  let docs = [];
+  if (fs.existsSync(docsV3Path)) {
+    docsPath = docsV3Path;
+    docs = JSON.parse(zlib.gunzipSync(fs.readFileSync(docsV3Path)).toString('utf8'));
+  } else {
+    docsPath = fs.existsSync(docsV2Path) ? docsV2Path : docsV1Path;
+    docs = fs.existsSync(docsPath) ? JSON.parse(fs.readFileSync(docsPath, 'utf8')) : [];
+  }
   const lexicon = fs.existsSync(lexPath) ? JSON.parse(fs.readFileSync(lexPath, 'utf8')) : [];
   const redirectAliases = fs.existsSync(aliasPath) ? JSON.parse(fs.readFileSync(aliasPath, 'utf8')) : {};
 
